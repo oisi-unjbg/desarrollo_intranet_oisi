@@ -1,0 +1,57 @@
+@using Microsoft.AspNetCore.Identity
+@using AKDEMIC.SERVER.Models
+@model LoginViewModel
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User) || User?.Identity.IsAuthenticated == true)
+{
+    <div class="m-topbar__userpic text-center group">
+        @*<img src="@(string.IsNullOrEmpty(User.GetPictureUrl()) ? "/images/user.png" :  $"/imagenes/{User.GetPictureUrl()}")" class="m--img-rounded m--marginless m--img-centered" alt="" />*@
+        <img src="/images/user.png" class="m--img-rounded m--marginless m--img-centered" alt="" style="height: 110px;" />
+    </div>
+    <div class="m-topbar__name group text-center">
+        @User.GetFullName() <br />
+        <strong>@User.GetRoles()</strong>
+    </div>
+    @*<form method="post" asp-action="Logout" asp-controller="Account">
+        </form>*@
+    <div class="group">
+        <div class="text-right">
+            @*<button class="forget-password-label" type="submit">Cerrar sesi&oacute;n</button>*@
+            <a class="forget-password-label" asp-controller="Account" asp-action="Logout">Cerrar sesi&oacute;n</a>
+        </div>
+    </div>
+}
+else
+{
+    <form asp-route-returnurl="@ViewData["ReturnUrl"]" id="main_form_login" method="post" asp-action="Login" asp-controller="Account">
+        <input asp-for="Token" type="hidden" />
+        <div asp-validation-summary="All" class="text-danger" style="font-weight: 500;"></div>
+        <div class="group">
+            <input asp-for="UserName" placeholder="Usuario" name="username" autocomplete="off" />
+            <img class="ico" src="~/images/login/user.svg" />
+            <div class="bar"></div>
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+        <div class="group">
+            <input asp-for="Password" type="password" placeholder="Contrase&ntilde;a" name="password" autocomplete="off" />
+            <i class="fa fa-eye"></i>
+            <img class="ico" src="~/images/login/pass.svg" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <div class="bar"></div>
+        </div>
+        <div class="group">
+            <button id="m_login_signin_submit" class="btn  button-submit">
+                Iniciar Sesi&oacute;n
+            </button>
+            @if (ConstantHelpers.GENERAL.ExternalAuthentication.GOOGLE)
+            {
+                <a id="google" style="width:100%;margin-top:0px !important; border:0px !important;" class="btn btn-lg button-submit" asp-controller="Account" asp-action="ExternalLogin" asp-route-provider="Google" asp-route-returnurl="@ViewData["ReturnUrl"]">
+                    Ingresar con Google
+                </a>
+            }
+        </div>
+    </form>
+}

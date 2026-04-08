@@ -1,0 +1,59 @@
+﻿@model AKDEMIC.INTRANET.Areas.Teacher.Models.EvaluationReportViewModels.SignEvaluationReportViewModel
+@{
+    ViewData["Title"] = "Firmar Acta";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Listado de Actas", Controller = "EvaluationReport", Action = "Index", Area = "Teacher" },
+    new BreadcrumbViewData { Name = "Firmar Acta" }
+    };
+}
+
+
+<div class="m-content">
+    <div class="m-portlet" id="sign_portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-12">
+                    <div id="evaluation-report-pdf-viewer"></div>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" asp-for="FullFilePath" />
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ParamUrl" />
+
+        <div class="m-portlet__foot">
+            <div class="row align-items-center">
+                <div class="col-lg-6 m--valign-middle">
+                    <a asp-action="Index" asp-area="Teacher" asp-controller="EvaluationReport" class="btn btn-secondary">Regresar</a>
+                </div>
+                @if (Model.Status == ConstantHelpers.Intranet.EvaluationReport.GENERATED)
+                {
+                    <div class="col-lg-6 m--align-right">
+                        <div class="d-inline-block">
+                            <div id="addComponent" style="display: none;"></div>
+                            <button type="button" class="btn btn-primary" onclick="sendParam()">Iniciar Firma</button>
+                        </div>
+                    </div>
+                }
+         
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="~/js/lib/pdfobject/pdfobject.min.js"></script>
+    <script src="~/js/areas/teacher/evaluationreport/sign-evaluation-report.js" asp-append-version="true"></script>
+    <script src="https://apps.firmaperu.gob.pe/web/clienteweb/firmaperu.min.js"></script>
+}

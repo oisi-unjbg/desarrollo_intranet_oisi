@@ -1,0 +1,55 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.TeacherSectionViewModel.SectionViewModel
+<div class="modal fade" id="section_modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form_section">
+                <div class="modal-body">
+                    <input asp-for="CourseId" type="hidden" />
+                    <input asp-for="TermId" type="hidden" />
+                    <input asp-for="SectionId" type="hidden" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="Code">C&oacute;digo:</label>
+                            <select asp-for="Code" class="form-control m-select2" placeholder="Código" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="Vacancies">Vacantes:</label>
+                            <input asp-for="Vacancies" class="form-control m-input" placeholder="Número de Estudiantes" required min="0" value="0">
+                        </div>
+                        @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+                        {
+                            <div class="form-group m-form__group col-lg-12">
+                                <label asp-for="PrincipalTeacherId">Docentes Principales:</label>
+                                <select asp-for="PrincipalTeacherId" placeholder="Docente" class="form-control m-input m-select2 select2-principal-teacher" multiple></select>
+                            </div>
+
+                            <div class="form-group m-form__group col-lg-12">
+                                <label asp-for="TeachersId">Docente:</label>
+                                <select asp-for="TeachersId" placeholder="Docente" class="form-control m-input m-select2 select2-teachers" multiple></select>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

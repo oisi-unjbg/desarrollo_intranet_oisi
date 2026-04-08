@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Stock de insumos";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Stock de insumos", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;"><i class="flaticon-interface">&ensp;</i>Stock de insumos</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="form-group m-form__group row align-items-center">
+                            <div class="col-xl-4">
+                                <label>Proveedor:</label>
+                                <select id="provider_select" class="m-select2">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="col-xl-4">
+                                <label>Turno:</label>
+                                <select id="TurnType" class="m-select2">
+                                    @foreach (var item in ConstantHelpers.CAFETERIA_TURN_TYPE.VALUES)
+                                    {
+                                        <option value="@(item.Key)">@(item.Value)</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-xl-3" style="margin-top: 23px;">
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-bordered" id="tbl-data">
+                <thead>
+                    <tr>
+                        <th hidden></th>
+                        <th>Insumo</th>
+                        <th>Cantidad</th>
+                        <th>Turno</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/dataTables.rowGroup.js"></script>
+    <script src="~/js/views/cafeteriastock/index.js"></script>
+}
+@section Styles{
+    <style>
+        table.dataTable tr.dtrg-group td {
+            background-color: #e0e0e0
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-0 td {
+            font-weight: bold
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-1 td, table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f0f0f0;
+            padding-top: 0.25em;
+            padding-bottom: 0.25em;
+            padding-left: 2em;
+            font-size: 0.9em
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f3f3f3
+        }
+    </style>
+}

@@ -1,0 +1,123 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.User.ViewModels.PerformanceEvaluation.ResolutionViewModel
+
+@inject IViewLocalizer Localizer
+ 
+
+@{
+    ViewBag.Title = Model.ResolutionTypeName;
+    ViewBag.SubTitle = $"Detalle de Resolución de {Model.ResolutionTypeName}";
+
+    string resolutionTypeName = Model.ResolutionTypeName;
+    if (Model.ResolutionTypeName.Length > 20)
+    {
+        resolutionTypeName = Model.ResolutionTypeName.Substring(0, 19);
+        resolutionTypeName = $"{resolutionTypeName}...";
+    }
+
+    ViewBag.BackUrl = Url.Action("Detail", "PerformanceEvaluation");
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = "Detalle de Personal", Area = "User", Controller = "User", Action = "Detail"},
+    new BreadcrumbViewData { Name = "Evaluaciones", Area = "User", Controller = "PerformanceEvaluation", Action = "Index" },
+    new BreadcrumbViewData { Name = resolutionTypeName, Controller = null, Action = null }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-form m-form--state m-form--fit" id="detail-info">
+            <div class="m-portlet__body">
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="DocumentType" class="form-control-label"></label>
+                        <input class="form-control m-input" value="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.SCALERESOLUTION_DOCUMENT_TYPE.VALUES[Model.DocumentType]" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ResolutionNumber" class="form-control-label"></label>
+                        <input asp-for="ResolutionNumber" class="form-control m-input" />
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="IssueAgency" class="form-control-label"></label>
+                        <input asp-for="IssueAgency" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub text-center col-lg-4">
+                        <label asp-for="ResolutionDocument" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <a href="/documentos/@Model.ResolutionDocumentUrl" class="btn btn-sm m-btn m-btn--icon" title='Descargar' download><img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image" /></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ExpeditionDate" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="ExpeditionDate" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="BeginDate" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="BeginDate" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="EndDate" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="EndDate" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label asp-for="Observation" class="form-control-label"></label>
+                        <input asp-for="Observation" class="form-control m-input" />
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="EvaluationType" class="form-control-label"></label>
+                        <input asp-for="EvaluationType" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="BaseScore" class="form-control-label"></label>
+                        <input asp-for="BaseScore" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="Qualification" class="form-control-label"></label>
+                        <input asp-for="Qualification" class="form-control m-input" />
+                    </div>
+                </div>
+
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+                <div class="m-form__actions">
+                    <a asp-area="User" asp-controller="PerformanceEvaluation" asp-action="Index" class="btn btn-secondary m-btn m-btn--custom m-btn--icon m--margin-right-5">
+                        Regresar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/user/evaluation/resolution/detail.js"></script>
+}

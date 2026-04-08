@@ -1,0 +1,416 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserInternalProcedureViewModels
+@model UserInternalProcedureViewModel
+@{
+    ViewData["Title"] = "Editar Trámite Interno";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Trámites Internos", Action = "Index", Area = "Dependency", Controller = "UserInternalProcedure" },
+new BreadcrumbViewData { Name = "Editar Trámite Interno" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "UserInternalProcedure", new { area = "Dependency" });
+}
+
+<style type="text/css">
+    .note-editor.note-frame .note-editing-area .note-editable {
+        padding: 18px;
+    }
+
+    .pdfobject-container {
+        height: 100%;
+    }
+
+    #pdf-viewer, #pdf-viewer2 {
+        background: #323639;
+        height: 100%;
+    }
+</style>
+
+<input id="OriginalId" value="@ViewBag.OriginalId" type="hidden" />
+<input id="UserId" value="@ViewBag.UserId" type="hidden" />
+<input id="FullName" value="@ViewBag.FullName" type="hidden" />
+<input id="DependencyId" value="@ViewBag.DependencyId" type="hidden" />
+<input id="DependencyName" value="@ViewBag.DependencyName" type="hidden" />
+<input id="UserDestinId" value="@ViewBag.UserDestinId" type="hidden" />
+<input id="UserDestin" value="@ViewBag.UserDestin" type="hidden" />
+
+<div class="m-content">
+
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Editar Trámite Interno
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs m-tabs-line   m-tabs-line--right m-tabs-line-danger" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active show" data-toggle="tab" href="#m_portlet_tab_1_1" role="tab" aria-selected="true">
+                            Editar
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item optional">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_tab_1_2" role="tab" aria-selected="false">
+                            Historico
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body tab-content">
+            <div id="m_portlet_tab_1_1" class="tab-pane active show">
+
+                <form id="user-internal-procedure-edit-form" class="m-form m-form--fit m-form--label-align-right m-form--state" asp-action="SendInternalProcedure" asp-area="Dependency" enctype="multipart/form-data" asp-controller="InternalProcedure" method="post">
+                    <input asp-for="Id" type="hidden">
+                    <input asp-for="InternalProcedureId" type="hidden">
+
+                    <input asp-for="InternalProcedureViewModel.DocumentTypeId" hidden />
+                    <input asp-for="InternalProcedureViewModel.Duration" hidden />
+
+                    <input asp-for="InternalProcedureViewModel.InternalProcedureParentId" hidden />
+
+
+                    <div class="m-portlet__body">
+                        @*
+                            <div class="form-group m-form__group">
+                                <label asp-for="DependencyId" class="required-form-label">Dependencia</label>
+                                <select asp-for="DependencyId" class="form-control m-input m-select2 dependency-select2" required></select>
+                            </div>
+                        *@
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <label asp-for="InternalProcedureViewModel.Subject" class="required-form-label">Asunto</label>
+                                <input asp-for="InternalProcedureViewModel.Subject" class="form-control m-input" required>
+                            </div>
+                        </div>
+                        @*
+                            <div class="form-group m-form__group row">
+                                    <div class="col-lg-6 m-form__group-sub">
+                                        <label asp-for="DependencyId" class="required-form-label">Dependencia</label>
+                                        <select asp-for="InternalProcedureViewModel.DependencyId" value="" class="form-control m-input dependency-select2" required>
+                                            @if (ViewBag.DependencyId != Guid.Empty)
+                                            {
+                                                <option value="@ViewBag.DependencyId" selected></option>
+                                            }
+                                            else
+                                            {
+
+                                                <option value=""></option>
+                                            }
+                                        </select>
+                                        @if (ViewBag.DependencyId != Guid.Empty)
+                                        {
+                                            <span class="m-form__help">Sugerido: @ViewBag.DependencyName</span>
+                                        }
+                                    </div>
+                                    <div class="col-lg-6 m-form__group-sub">
+                                        <label asp-for="UserId" class="form-label">Usuario</label>
+                                        <select asp-for="InternalProcedureViewModel.UserId" value="" class="form-control m-input user-select2">
+                                            @if (!String.IsNullOrEmpty(ViewBag.UserId))
+                                            {
+                                                <option value="@ViewBag.UserId" selected></option>
+                                            }
+                                            else
+                                            {
+
+                                                <option value=""></option>
+                                            }
+                                        </select>
+                                        @if (!String.IsNullOrEmpty(ViewBag.UserId))
+                                        {
+                                            <span class="m-form__help">Sugerido: @ViewBag.FullName</span>
+                                        }
+                                    </div>
+                                </div>
+                        *@
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <button name="Destinatary" type="button" class="btn btn-primary" onclick="testingCreateModal(this, event)">Crear Destinatario</button>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <div class="m-datatable" id="UserInternalProcedureViewModels"></div>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <label asp-for="InternalProcedureViewModel.Content">Contenido</label>
+                                <textarea asp-for="InternalProcedureViewModel.Content" class="form-control m-input disable-resize content-summernote" rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="m-separator m-separator--dashed"></div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <h5 class="m--font-boldest">Referencias</h5>
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button type="button" class="btn btn-primary m-btn m-btn--icon" onclick="userInternalProcedure.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Agregar Referencia</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-12 m-form__group-sub">
+                                @await Html.PartialAsync("Edit/_InternalProcedureReferences")
+
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-12 m-form__group-sub d-flex align-items-center">
+                                <h5 class="font-weight-bold">Documentos del trámite</h5>
+                                &emsp;
+
+                                @if (AKDEMIC.DOCUMENTARYPROCEDURE.Helpers.ConstantHelpers.DIGITAL_SIGNATURE.ENABLED)
+                                {
+                                    <a asp-action="Create" asp-controller="SignedDocument" asp-area="Dependency" target="_blank" class="m-btn btn btn-primary btn-sm" title="Agregar archivo"><i class="la la-plus"></i></a>
+
+                                    <button data-toggle="modal" data-target="#modal_signed_documents" type="button" class="m-btn btn btn-secondary btn-sm" title="Listar documentos firmados"><i class="la la-paperclip"></i></button>
+                                }
+                            </div>
+                            <div class="col-lg-6 m-form__group-sub">
+                                <label asp-for="InternalProcedureViewModel.Priority" class="required-form-label">Prioridad de Asunto</label>
+                                <select asp-for="InternalProcedureViewModel.Priority" class="form-control m-input priority-select2" required>
+                                    @foreach (var keyValues in AKDEMIC.CORE.Helpers.ConstantHelpers.INTERNAL_PROCEDURES.PRIORITY.VALUES)
+                                    {
+                                        <option value="@((int)keyValues.Key)">@keyValues.Value</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-6 m-form__group-sub">
+                                <label asp-for="InternalProcedureViewModel.Pages" class="required-form-label">Folios</label>
+                                <input asp-for="InternalProcedureViewModel.Pages" type="number" class="form-control m-input" placeholder="Folios" min="0" max="@int.MaxValue" required>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <label asp-for="InternalProcedureViewModel.DocumentFiles">Documentos</label>
+                                <div class="custom-file">
+                                    <input id="DocumentFiles" type="file" class="custom-file-input" placeholder="Documentos" accept="application/*" multiple>
+                                    <label class="custom-file-label" for="SignatureFile">Seleccione archivos</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="m-form__group-sub col-lg-12">
+                                <table class="table table-striped table-bordered" id="tbl-files">
+                                    <thead>
+                                        <tr>
+                                            <th>Nombre de Archivo</th>
+                                            <th>Opción</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="m-separator m-separator--dashed"></div>
+
+                        @if (Model.InternalProcedureViewModel.UserExternalProcedure != Guid.Empty)
+                        {
+                            <div class="m-form__heading m--margin-top-20">
+                                <h5 class="m-form__custom-heading-subtitle">Documentos Adjuntados por el Usuario Externo</h5>
+                            </div>
+
+                            <div class="form-group m-form__group row">
+                                <div class="m-form__group-sub col-lg-12">
+                                    <table class="table table-striped table-bordered" id="tbl-files2">
+                                        <thead>
+                                            <tr>
+                                                <th>Nombre de Archivo</th>
+                                                <th>Tamaño</th>
+                                                <th>Opción</th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                        <div class="m-portlet__foot m-portlet__no-border">
+                            <div class="m-form__actions m-form__actions--solid">
+                                <button id="Update" type="submit" class="btn btn-primary">Guardar Borrador</button>
+                                <button id="Send" type="submit" class="btn btn-primary">Enviar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div id="m_portlet_tab_1_2" class="tab-pane">
+                <div id="Historic_Internal_Procedures"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--begin::Modal Referencias-->
+<div class="modal fade" id="user-internal-procedure-modal-reference" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Nueva Referencia
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body tab-content m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_reference_msg">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="add_form_msg_txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label>Referencia</label>
+                        <input id="Reference" class="form-control m-input alphanum" required maxlength="50" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Cerrar
+                </button>
+                <button id="btnAddReference" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                    <span class="ladda-label">Guardar</span>
+                    <span class="ladda-spinner"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::Modal User Dependency-->
+<div class="modal fade" id="user-internal-procedure-modal-dependency" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Asigna Usuario
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="asign-userdependency-form">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_reference_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="index" name="index" value="" />
+                    <input type="hidden" id="user_name" name="user_name" value="" />
+                    <div class="form-group m-form__group">
+                        <label asp-for="UserId">Usuario</label>
+                        <select id="UserId" name="UserId" class="form-control m-input m-select2 user2-select2">
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnAddUserDependency" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+<div class="modal fade" id="modal_signed_documents" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Documentos firmados</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="min-height: 700px">
+                    <div class="col-5">
+                        <table class="table table-striped table-bordered" id="table_signed_documents"></table>
+                    </div>
+                    <div class="col-7">
+                        <div id="pdf-viewer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Edit/_UserInternalProcedureModalCreate")
+
+
+<div class="modal fade" id="pdf-viewer-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pdf-viewer-modal-title">Documento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="min-height: 700px">
+                    <div class="col-12">
+                        <div id="pdf-viewer2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @if (AKDEMIC.DOCUMENTARYPROCEDURE.Helpers.ConstantHelpers.DIGITAL_SIGNATURE.ENABLED)
+                {
+                    <form id="signed-document-form" asp-action="ImportFile" asp-controller="SignedDocument" asp-area="Dependency">
+                        <input id="pdf-viewer-path" name="FilePath" hidden />
+                        <input id="pdf-viewer-name" name="FileName" hidden />
+                        @*<button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>*@
+                        <button type="submit" class="btn btn-primary">Agregar a bandeja</button>
+                    </form>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var internalProcedureId = '@Model.InternalProcedureId';
+    </script>
+    <script src="~/js/lib/pdfobject/pdfobject.min.js"></script>
+    <script src="~/js/modules/file.js"></script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/modules/unit.js"></script>
+    <script src="~/js/areas/dependency/userinternalprocedure/edit.js" asp-append-version="true"></script>
+    <script src="~/js/areas/dependency/userinternalprocedure/historic.js" asp-append-version="true"></script>
+}

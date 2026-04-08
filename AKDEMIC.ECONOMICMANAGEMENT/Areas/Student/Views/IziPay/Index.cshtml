@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "IZIPAY";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "izipay" }
+    };
+}
+
+@section Styles {
+    <script src="https://static.micuentaweb.pe/static/js/krypton-client/V4.0/stable/kr-payment-form.min.js"
+            kr-public-key="69693358:testpublickey_44JF8GilPMQGnNH8BCdLLCS3Sn2f551dNMheeSgxEtmmo"
+            kr-post-url-success="/izipay-test/pago"
+            kr-language="es-MX"></script>
+
+    <!-- theme and plugins. should be loaded after the javascript library -->
+    <!-- not mandatory but helps to have a nice payment form out of the box -->
+    <link rel="stylesheet"
+          href="https://static.micuentaweb.pe/static/js/krypton-client/V4.0/ext/classic-reset.css">
+    <script src="https://static.micuentaweb.pe/static/js/krypton-client/V4.0/ext/classic.js">
+    </script>
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Prueba de IziPay
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+
+                        <button id="btn-new" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Abrir modal</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            @*            <div class="text-center">
+            <h1 class="display-4">C# Test</h1>
+            <div class="mycontainer">
+            <!-- payment form -->
+            <div class="kr-embedded"
+            kr-form-token="@ViewData["formToken"]">
+
+            <!-- payment form fields -->
+            <div class="kr-pan"></div>
+            <div class="kr-expiry"></div>
+            <div class="kr-security-code"></div>
+
+            <!-- payment form submit button -->
+            <button class="kr-payment-button"></button>
+
+            <!-- error zone -->
+            <div class="kr-form-error"></div>
+            </div>
+            </div>
+            </div>*@
+
+            <div class="text-center">
+                <div class="kr-embedded" kr-popin kr-form-token="@ViewData["formToken"]"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="create-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nuevo beneficio del estudiante
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-action="Create">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-alert-text">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/studentscale/index.js" asp-append-version="true"></script>
+}

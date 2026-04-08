@@ -1,0 +1,250 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ECONOMICMANAGEMENT.ViewModels.TemplateViewModels.InvoiceViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Boleta</title>
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+            width: 4.5in;
+            /*width: 80mm;*/
+            /*margin-bottom:15mm;*/
+        }
+
+        @@media screen {
+            body {
+                /*background: #e0e0e0*/
+            }
+
+            .sheet {
+                background: white;
+                /*box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);*/
+                /*margin: 5mm;*/
+            }
+        }
+
+        /** Fix for Chrome issue #273306 **/
+        @@media print {
+            body {
+                /*width: 3.875in;*/
+            }
+        }
+    </style>
+    <style>
+        body {
+            font-family: monospace;
+            /*background: #4a4a4a;*/
+            /*font-weight: bold;*/
+        }
+
+        .invoice {
+            padding: 0;
+            font-size: @($"{Model.FontSize}px");
+            padding: 15mm 3mm 0 8mm;
+            font-weight: bold;
+        }
+
+            .invoice table {
+                table-layout: fixed;
+                width: 100%;
+            }
+
+            .invoice .invoice-header {
+                text-align: center;
+            }
+
+                .invoice .invoice-header span {
+                    display: block;
+                }
+
+            .invoice .table-container {
+                padding: 2mm 0 2mm 0;
+            }
+
+        .table > thead > tr > th {
+            border-top: 1px dashed;
+            border-bottom: 1px dotted;
+            font-weight: inherit;
+        }
+
+        .table > tbody {
+            /*font-size: 16.5px;*/
+        }
+
+            .table > tbody > tr > th,
+            .table > tbody > tr > td {
+                vertical-align: top;
+            }
+
+                .table > tbody > tr > td.td-qty {
+                    width: 20mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-qty span {
+                        padding: 1mm 6mm 0 0;
+                    }
+
+                .table > tbody > tr > td.td-name {
+                    width: 72mm;
+                    text-transform: uppercase;
+                }
+
+                .table > tbody > tr > td.td-cost {
+                    width: 27mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-cost span {
+                        padding: 0 5mm 0 0;
+                    }
+
+        .invoice .invoice-total {
+            display: block;
+            text-align: right;
+            padding-right: 5mm;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="sheet invoice">
+        <div class="invoice-header">
+            @{
+                <span>@Model.InstitutionName</span>
+                <span>RUC: @Model.InstitutionRuc</span>
+                <span>@Model.InstitutionAddress</span>
+                <br />
+                <span>@Model.Title</span>
+            }
+            <br />
+            <br />
+            <span>@Model.DocumentType</span>
+            <span>@Model.Number.Substring(1)</span>
+            <br />
+        </div>
+        <table>
+            <tr>
+                <td>Cliente </td>
+                <td colspan="3">@Model.FullName</td>
+            </tr>
+            <tr>
+                <td>Doc. Ident. </td>
+                <td colspan="3">@Model.Ruc</td>
+            </tr>
+            @{
+                <tr>
+                    <td>Direc. </td>
+                    <td colspan="3">@Model.Address</td>
+                </tr>
+            }
+            <tr>
+                <td>Fecha Emis. </td>
+                <td>@Model.Date </td>
+
+                <td align="right">Hora </td>
+                <td>@Model.Time</td>
+            </tr>
+            <tr>
+                <td>Moneda </td>
+                <td colspan="3">Soles</td>
+            </tr>
+        </table>
+        <div class="row table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Cant.</th>
+                        <th>Und</th>
+                        <th>Precio</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var detail in Model.Details)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td colspan="4">@detail.Concept</td>
+                        </tr>
+                        <tr style="page-break-inside:avoid">
+                            <td class="td-qty"> <span>@detail.Quantity</span> </td>
+                            <td align="center"> <span>UND</span> </td>
+                            <td align="right"> <span>@detail.UnitaryAmount</span> </td>
+                            <td align="right"> <span>@detail.Amount</span> </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+        @*<div>TEXTO GENERAL AL PIE DE PAGINA</div>*@
+        <hr style="border-style:dashed !important" />
+
+        <table style="text-align:right">
+            <tr>
+                <td colspan="2">Sub.Total</td>
+                <td>@Model.SubTotal</td>
+            </tr>
+            @*<tr>
+            <td colspan="2">Op.Exonerada</td>
+            <td>@Model.Details.Sum(x => x.Exonerated)</td>
+            </tr>*@
+
+            @if (Model.Discount > 0)
+            {
+                <tr>
+                    <td colspan="2">Descuento</td>
+                    <td>@Model.Discount</td>
+                </tr>
+            }
+
+            @if (Model.Igv > 0)
+            {
+                <tr>
+                    <td colspan="2">IGV@(Model.Igv == 0M ? "(0%)" : "")</td>
+                    <td>@Model.Igv</td>
+                </tr>
+            }
+
+            <tr>
+                <td colspan="2">TOTAL S/</td>
+                <td>@Model.TotalAmount</td>
+            </tr>
+        </table>
+
+        <br />
+        <div>Son: @Model.AmountAsWords SOLES</div>
+        <br />
+        <div>En Efectivo: @Model.TotalAmount</div>
+
+        <br />
+        <br />
+        <div>Usuario: @Model.UserFullName</div>
+
+        @*@if (!string.IsNullOrEmpty(Model.Comment))
+        {
+        <br />
+        <div>Obs.: @Model.Comment</div>
+        }*@
+    </section>
+</body>
+</html>

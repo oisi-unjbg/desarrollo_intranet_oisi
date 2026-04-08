@@ -1,0 +1,235 @@
+﻿@{
+    ViewData["Title"] = "Trámites de Usuarios";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Trámites de Usuarios" }
+    };
+}
+
+<style type="text/css">
+    .m-datatable__table {
+        overflow: visible !important;
+    }
+
+    .legend {
+        list-style: none;
+    }
+
+        .legend li {
+            float: left;
+            margin-right: 20px;
+        }
+
+        .legend span {
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            float: left;
+            width: 12px;
+            height: 12px;
+            margin: 2px;
+        }
+        /* your colors */
+        .legend .greem {
+            background-color: #1c6f3c;
+        }
+
+        .legend .yellow {
+            background-color: #c8af25;
+        }
+
+        .legend .red {
+            background-color: #9b1b1b;
+        }
+
+    .not-applicable {
+        background-color: #ffdddd !important;
+    }
+
+        .not-applicable td {
+            background-color: #ffdddd !important;
+        }
+</style>
+
+<div class="m-content" style="padding-top:0;">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Trámites de Usuarios
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-1" class="nav-link m-tabs__link active show" data-toggle="tab" href="#user-internal-procedure-tab-1" role="tab">
+                            <i class="flaticon-email"></i> Entrada
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-2" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-2" role="tab">
+                            <i class="flaticon-suitcase"></i> Pendientes
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-3" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-3" role="tab">
+                            <i class="flaticon-mail"></i> Salida
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-4" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-4" role="tab">
+                            <i class="flaticon-folder"></i> Archivo
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-5" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-5" role="tab">
+                            <i class="flaticon-edit-1"></i> Borradores
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body" style="padding-top:0;">
+            <div class="tab-content">
+                <div class="tab-pane active show" id="user-internal-procedure-tab-1" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-recieved-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Dependencia</label>
+                                        <select class="m-select2 dependency-select">
+                                            <option value="0">Todos</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id=""></table>
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-2" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-dispatched-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Dependencia</label>
+                                        <select class="m-select2 dependency-select">
+                                            <option value="0">Todos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-2">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-dispatched-datatable-get"></table>
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-3" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-sent-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Dependencia</label>
+                                        <select class="m-select2 dependency-select">
+                                            <option value="0">Todos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-3">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-sent-datatable-get"></table>
+
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-4" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-archived-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Dependencia</label>
+                                        <select class="m-select2 dependency-select">
+                                            <option value="0">Todos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-4">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-archived-datatable-get"></table>
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-5" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-draft-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Dependencia</label>
+                                        <select class="m-select2 dependency-select">
+                                            <option value="0">Todos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-5">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="internal-procedure-draft-datatable-get"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="~/js/areas/admin/userinternalprodecure/index.js" asp-append-version="true"></script>
+}

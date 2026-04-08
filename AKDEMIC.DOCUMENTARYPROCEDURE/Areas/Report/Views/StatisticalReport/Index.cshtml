@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = $"Reporte Estadístico Anual";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                               <div class="form-group m-form__group col-md-4">
+                                <label>
+                                    Año
+                                </label>
+                                <select id="year_select"class="form-control m-input m-select2 user-select2" required>
+                                    @for (var i = 0; i < 5; i++)
+                                    {
+                                        <option value="@(DateTime.UtcNow.ToDefaultTimeZone().Year - i)">@(DateTime.UtcNow.ToDefaultTimeZone().Year - i)</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="report_container"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/report/statistical_report/index.js" asp-append-version="true"></script>
+}
+

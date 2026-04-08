@@ -1,0 +1,232 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.FormatViewModel.Format1BViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .filled {
+            background-color: darkgray;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 40px;width:55px" src="@Model.Image" />
+        <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;"></P>
+
+    </div>
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px; font-size:19px" class="negrita">@GeneralHelpers.GetInstitutionName().ToUpper()</p>
+        <p style="margin:0px; font-size:10px; font-family:Arial" class="negrita">VICEPRESIDENCIA ACADÉMICA</p>
+        <p style="margin:0px; font-size:10px; font-family:Arial" class="negrita">DIRECCIÓN DE ACTIVIDADES Y SERVICIOS ACADÉMICOS</p>
+        <br />
+        <p style="margin:0px;" class="negrita"></p>
+        <br />
+    </div>
+    <br />
+
+    <table style=" width: 100%">
+        <thead>
+            <tr>
+                <th class="border filled">CARGA ACADÉMICA LECTIVA Y NO LECTIVA - FORMATO 1 - B</th>
+            </tr>
+        </thead>
+    </table>
+    <br />
+    <table style="table-layout: fixed; width: 100%">
+        <thead>
+            <tr>
+                <th style="text-align:right;font-size:13px">SEMESTRE ACADÉMICO: @Model.Term </th>
+            </tr>
+        </thead>
+    </table>
+
+    <br />
+    <table style="width: 100%;text-align:left; font-size:12px">
+        <thead>
+            <tr>
+                <th style="width:20%; font-size:12px" colspan="1" class="border filled">&nbsp;ESCUELA PROFESIONAL</th>
+                <th style="width:80%; font-size:12px; text-transform:uppercase" colspan="3" class="border"> @Model.Career</th>
+            </tr>
+            <tr>
+                <th style="width:20%" colspan="1" class="border filled">&nbsp;NOMBRES DEL DOCENTE</th>
+                <th style="width:80%; text-transform:uppercase" colspan="3" class="border">&nbsp;@Model.Teacher</th>
+            </tr>
+            <tr>
+                <th class="border filled">&nbsp;CONDICIÓN</th>
+                <th style="width:30%; text-transform:uppercase" class="border text-uppercase">&nbsp;@Model.Condition</th>
+                <th style="width:20%" class="border filled">&nbsp;CATEGORÍA</th>
+                <th style="width:30%; text-transform:uppercase" class="border text-uppercase">&nbsp;@Model.Dedication</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+
+    <br /><br /><br />
+    <table style="width: 100%">
+        <thead>
+            <tr style="font-size:13px">
+                <th class="border filled">N</th>
+                <th class="border filled">ASIGNATURA/ACTIVIDAD</th>
+                <th class="border filled">ESCUELA PROFESIONAL/PROYECTO/CARGO</th>
+                <th class="border filled">RESOLUCION / DOCUMENTO</th>
+                <th class="border filled">HT</th>
+                <th class="border filled">HP</th>
+                <th class="border filled">TH</th>
+                <th class="border filled">AULA / UBICACIÓN</th>
+            </tr>
+            @for (var i = 0; i < Model.List.Count(); i++)
+            {
+                Model.TL += @Model.List[i].HT + @Model.List[i].HP;
+                <tr style="text-align:left">
+                    <th class="border">&nbsp;@(i + 1)</th>
+                    <th class="border">&nbsp;@Model.List[i].Course</th>
+                    <th class="border">&nbsp;@Model.List[i].Career</th>
+                    <th class="border"></th>
+                    <th class="border">&nbsp;@Model.List[i].HT</th>
+                    <th class="border">&nbsp;@Model.List[i].HP</th>
+                    <th class="border">&nbsp;@(Model.List[i].HT + Model.List[i].HP)</th>
+                    <th class="border">&nbsp;/@Model.List[i].ClassRoom</th>
+                </tr>
+            }
+
+                <tr style="text-align:left">
+                    <th class="border">&nbsp;@(Model.List.Count() + 1)</th>
+                    <th class="border">&nbsp;Preparación de clases</th>
+                    <th class="border">&nbsp;@Model.Career</th>
+                    <th class="border">&nbsp;</th>
+                    <th class="border">&nbsp;-</th>
+                    <th class="border">&nbsp;-</th>
+                    <th class="border">&nbsp;@Math.Round(Math.Round(Model.TL) / 4.00, 2)</th>
+                    <th class="border">&nbsp;/</th>
+                </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <br /><br />
+    <table style=" width: 13%; font-size: 8px">
+        <thead style="height:auto">
+            <tr style="height:auto">
+                <th style="float:left; height:auto">Total de Horas Lectivas</th>
+                <th style="height:auto">@(Math.Round(Model.TL) / 4.00 + Math.Round(Model.TL)) Horas</th>
+            </tr>
+            <tr style="height:auto">
+                <th style="float:left; height:auto">Total de Horas No Lectivas</th>
+                <th style="height:auto">0  Horas</th>
+            </tr>
+            <tr style="height:auto">
+                <th style="float:left; height:auto">Total de Horas</th>
+                <th style="height:auto">@(Math.Round(Model.TL) / 4.00 + Math.Round(Model.TL))  Horas</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+
+    <br /><br /><br /><br /><br />
+    <div style="width: 100%;">
+        <div style="width: 33%; text-align: center;  display: inline-block">
+            <label style="border-top: 1px solid black; width: 200px; display: inline-block;font-size:9px">
+                Firma del Docente
+            </label>
+        </div>
+        <div style="width: 33%; text-align: center;  display: inline-block">
+            <label style="border-top: 1px solid black; width: 200px; display: inline-block;font-size:9px">
+                Director de Escuela Profesional
+            </label>
+        </div>
+        <div style="width: 33%; text-align: center;  display: inline-block">
+            <label style="border-top: 1px solid black; width: 200px; display: inline-block;font-size:9px">
+                Vicepresidencia Académica
+            </label>
+        </div>
+    </div>
+    <br /><br /><br />
+    <div style="float: right;margin-top: -10px;margin-right: 20px;font-size:13px">
+        @{
+            var nowDateUtc = DateTime.UtcNow;
+            var nowDate = nowDateUtc.ToDefaultTimeZone();
+        }
+        @ConstantHelpers.WEEKDAY.VALUES[Model.WeekDay], @nowDate.Day de @ConstantHelpers.MONTHS.VALUES[nowDate.Month] del 2018
+    </div>
+</body>
+</html>

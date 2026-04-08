@@ -1,0 +1,213 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.PerformanceEvaluationViewModel.TeacherConstancyViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Constancia</title>
+    <style>
+        body {
+            font-family: "Arial";
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+            border: 1px solid black;
+            padding: 8px !important;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .body {
+            width: 100%;
+        }
+
+        .container_table_result {
+            width: 100%;
+            /*padding-bottom:20px !important;*/
+        }
+
+        .container_description {
+            /*margin-top: 190px !important;*/
+        }
+
+        .container_indicator {
+            margin-top: 10px !important;
+        }
+
+        table th {
+            background-color: lightgray;
+            font-size: 16px !important;
+            font-weight: bold !important;
+        }
+
+        .background-light {
+            background-color: lightgray;
+        }
+
+        .container_signature {
+            margin-top: 100px !important;
+        }
+
+        .no-signature {
+            border: 4px solid white;
+        }
+
+        .signature {
+            border-top: 1.5px dashed black;
+            border-bottom: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 90px;width:90px" src="@Model.Image" />
+    </div>
+    <br />
+    <div class="unk-header">
+        <p style="margin:0px;text-transform: uppercase; font-size:18px;" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px; font-size:17px;" id="123123">
+            @*VICERRECTORADO ACADÉMICO*@@Model.HeaderText
+        </p>
+        <p style="margin:0px; font-size:17px;">
+            @*           DIRECCIÓN UNIVERSITARIA DE ASUNTOS ACADÉMICOS*@@Model.SubHeaderText
+        </p>
+        <p style="margin:0px; font-size:20px;" class="negrita">
+            @Model.Evaluation.ToUpper()
+        </p>
+        <p style="margin:0px; font-size:18px;" class="negrita">
+            CONSTANCIA @Model.Term
+        </p>
+        <br />
+        <p style="margin:0px; font-size:18px;" class="negrita">
+            @Model.UserFullName.ToUpper()
+        </p>
+    </div>
+    <div class="body">
+        <div class="container_indicator">
+            <table style="width:100%;">
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Sem.</th>
+                        <th>Facultad/Especialidad</th>
+                        <th>Asignatura</th>
+                        <th>Puntaje</th>
+                        <th>Estud</th>
+                        <th>Calificación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.TeacherSections.Count(); i++)
+                    {
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>@Model.TeacherSections[i].AcademicYear.ToString("##") @Model.TeacherSections[i].Section</td>
+                            <td>@Model.TeacherSections[i].Faculty</td>
+                            <td>@Model.TeacherSections[i].CourseCode @Model.TeacherSections[i].Course</td>
+                            <td style="text-align:center !important;">@Model.TeacherSections[i].Score</td>
+                            <td style="text-align:center !important;">@Model.TeacherSections[i].Surveyed</td>
+                            <td style="text-align:center !important;">@Model.TeacherSections[i].Average</td>
+                        </tr>
+                    }
+                    <tr style="font-weight:bold; font-size:16px !important;">
+                        <td style="text-align:right !important; font-weight:bold;" colspan="4">TOTAL</td>
+                        <td style="font-weight:bold; text-align:center !important;">@Model.TeacherSections.Sum(x=>x.Score)</td>
+                        <td style="font-weight:bold; text-align:center !important;">@Model.TeacherSections.Sum(x=>x.Surveyed)</td>
+                        @{
+                            var average = 0M;
+
+                            if (Model.TeacherSections.Sum(x => x.Surveyed) != 0)
+                            {
+                                average = Model.TeacherSections.Sum(x => x.Score) / Model.TeacherSections.Sum(x => x.Surveyed);
+                            }
+                        }
+                        <td style="font-weight:bold; text-align:center !important;">@Math.Round(average,0,MidpointRounding.AwayFromZero)</td>
+                    </tr>
+
+                    @if (Model.Rubrics.Any())
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <ul>
+                                    @foreach (var item in Model.Rubrics)
+                                    {
+                                        <li>@item.Description (@item.Min - @item.Max)</li>
+                                    }
+                                </ul>
+                            </td>
+                        </tr>
+                    }
+
+                  
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</body>
+</html>

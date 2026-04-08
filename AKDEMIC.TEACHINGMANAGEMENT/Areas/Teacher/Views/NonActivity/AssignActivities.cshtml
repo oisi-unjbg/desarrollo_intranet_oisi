@@ -1,0 +1,152 @@
+﻿
+@{
+    ViewBag.Title = "Actividades no lectivas";
+    ViewBag.SubTitle = "Gestion de actividades";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title, Controller = null, Action = null}
+};
+}
+
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" type="text/css" rel="stylesheet" />
+    <link href="~/css/areas/admin/teacherschedule/index.css" type="text/css" rel="stylesheet" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-1 order-xl-12 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--icon btn-add" data-toggle="modal" data-target="#syllabus-modal-create">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Registrar Actividad</span>
+                            </span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            <div class="m-calendar__container"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal-add-edit" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="modal-title">
+                    Detalle de Clase
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="class-form" asp-controller="NonActivity" asp-action="RegisterNonLectiveClass" data-ajax="true" data-ajax-method="POST" data-ajax-begin="TeacherSchedule.submit.begin" data-ajax-complete="TeacherSchedule.submit.complete" data-ajax-success="TeacherSchedule.submit.success" data-ajax-failure="TeacherSchedule.submit.failure">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="equipment_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="equipment_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input id="ClassId" type="hidden" />
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Actividad</label>
+                            <select class="form-control m-select2" id="sNLActivity" name="sNLActivity" required disabled>
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Fecha</label>
+                            <input id="Date" name="Date" class="form-control m-input" required disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Empieza</label>
+                            <input id="Start" name="Start" class="form-control m-input" required disabled />
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Termina</label>
+                            <input id="End" name="End" class="form-control m-input" required disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal-detail" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="modal-title">
+                    Detalle de Clase
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="detail-form">
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Fecha</label>
+                            <input id="DetailActivity" name="DetailActivity" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Fecha</label>
+                            <input id="DetailDate" name="DetailDate" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Empieza</label>
+                            <input id="DetailStart" name="DetailStart" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Termina</label>
+                            <input id="DetailEnd" name="DetailEnd" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/jquery-ajax-unobtrusive.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+    <script src="~/js/areas/teacher/nonactivity/assignactivities.js" asp-append-version="true"></script>
+}

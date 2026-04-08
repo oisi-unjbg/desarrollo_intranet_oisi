@@ -1,0 +1,750 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Student.ViewModels.Profile.ProfileStudentViewModel
+@{
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Perfil", Controller=null, Action=null}
+};
+}
+<div class="m-content">
+    <div class="m-section__content">
+
+        <div class="m-alert m-alert--outline m-alert--square alert alert-info alert-dismissible fade show" role="alert">
+            <strong>La información registrada en el sistema debe ser verídica, en caso se detecte alguna información inconsistente se procederá a realizar el bloqueo de acceso a los sistemas integrados</strong>
+        </div>
+    </div>
+    <input asp-for="UserId" type="hidden">
+    <div class="row">
+        <div class="col-xl-4">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-archive">&ensp;</i>Perfil del estudiante</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);" data-toggle="modal" data-target="#EditProfile">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="m-portlet__body">
+                    <div class="panel-heading user-profile-title col-xl-12" style="text-align:center; display:block;">
+                        <a href="javascript:void(0);" style="height: auto; display: inline-flex; width: 100%; min-height:100px; min-width:100px">
+                            <img id="currentPicture" src="@Model.ImagePath" data-toggle="modal" data-target="#fotoperfil" style="margin: auto; width: 200px; height: 167px;">
+                        </a>
+                    </div>
+                    <div class="col-xl-12" style="padding: 25px;">
+                        <div class="company-container" style="width: 100%;   overflow: hidden;  text-overflow: ellipsis; font-size: 20px; color: #717075;text-align:center">
+                            <span style="font-size:15px"><b>@Model.FullName.ToUpper()</b> </span>
+                            <br />
+                            <span class="m--font-primary" style="font-size:15px">@Model.UniversityName</span>
+                            <br />
+                            <span style="font-size:15px">@Model.Career.ToUpper()</span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-briefcase">&ensp;</i>Datos personales</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-address-card"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Documento de Identidad</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.DNI) ? "--" : Model.DNI)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-birthday-cake"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Fecha de nacimiento</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-birthday" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Birthday) ? "--" : Model.Birthday) </span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-phone"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Teléfono móvil</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-phone" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Phone) ? "--" : Model.Phone)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-user-check"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Estado civil</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-civil-status" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.CivilStatus) ? "--" : Model.CivilStatus)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-user"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">G&eacute;nero</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Sex) ? "--" : Model.Sex)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-home"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Domicilio</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-address" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Address) ? "--" : Model.Address)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-envelope"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Correo personal</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-email" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Email) ? "--" : Model.Email)</span>
+                                </span>
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-xl-8">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-list-ul">&ensp;</i>Formación académica</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" data-toggle="modal" data-target="#EditAcademicFormation" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row col-lg-12 ">
+                        <div class="col-lg-12 ">
+                            <div style="padding-left: 0px;display: grid;" class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px;"><i class="fa fa-archive"></i> Nivel Primaria</h5>
+                                <div id="PrimaryContent">
+                                </div>
+                            </div>
+                            <div style="padding-left: 0px;display: grid; margin-top:5px; " class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Nivel Secundaria</h5>
+                                <div id="SecondaryContent">
+                                </div>
+                            </div>
+                            <div style="padding-left: 0px;display: grid;" class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Nivel Superior</h5>
+                                <div id="SuperiorContent">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-briefcase">&ensp;</i>Grados y títulos</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" data-toggle="modal" data-target="#EditDegree" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="DegreeContent"></div>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-eye">&ensp;</i>Habilidades y conocimientos</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);" data-toggle="modal" data-target="#EditAbilityInformation">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="AbilityContent">
+                    </div>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa 	fa-globe-asia">&ensp;</i>Idiomas</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);" data-toggle="modal" data-target="#EditLanguageInformation">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="LanguageContent">
+                    </div>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-briefcase">&ensp;</i>Académico</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <span class="user-profile-detalle-contenedor">
+                                <i class="fa fa-table"></i><span class="m--font-primary" style="margin-left: 5px;">Promedio Actual: <span id="CurrentAverageProm"> </span></span>
+                            </span>
+                        </div>
+                        <div class="col-xl-6">
+                            <span class="user-profile-detalle-contenedor">
+                                <i class="fa fa-group"></i><span class="m--font-primary">Situación Acdémica Actual: <span id="CurrentSituation"></span></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-list-ul">&ensp;</i>Cursos, Congresos, Talleres y Conferencias</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" data-toggle="modal" data-target="#EditComplementaryStudyModal" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row col-lg-12 ">
+                        <div class="col-lg-12 " id="complementaryStudyContainer">
+                            <div style="padding-left: 0px;display: grid;" class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px;"><i class="fa fa-archive"></i> Cursos</h5>
+                                <div id="CoursesContent">
+                                </div>
+                            </div>
+                            <div style="padding-left: 0px;display: grid;" class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Congresos</h5>
+                                <div id="CongressContent">
+                                </div>
+                            </div>
+                            <div style="padding-left: 0px;display: grid;" class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Talleres</h5>
+                                <div id="WorkShopContent">
+                                </div>
+                            </div>
+                            <div style="padding-left: 0px;display: grid;" class="row">
+                                <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Conferencias</h5>
+                                <div id="ConferenceContent">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div id="fotoperfil" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Cargar foto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="form-horizontal" enctype="multipart/form-data" id="uploadImageFrm" method="post" name="uploadImageFrm" role="form">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label><b>Sólo se permite archivos de tipo .jpg, .png, .jpeg</b></label>
+                        </div>
+                        <div class="col-md-12 m-form__group-sub">
+                            <div class="custom-file">
+                                <input id="Picture" name="Picture" type="file" class="custom-file-input" placeholder="Documento" accept="image/jpg, image/jpeg, image/png">
+                                <label class="custom-file-label" for="Picture">Seleccione archivo</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 m-form__group-sub">
+                            <label>Tama&ntilde;o máximo del archivo: 2MB </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSaveImage" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditProfile" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar perfil del estudiante
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-profile" class="m-form m-form--state">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label">Teléfono:</label>
+                            <input asp-for="Phone" class="form-control m-input" placeholder="Teléfono" minlength="7" maxlength="9" required>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label">Correo electrónico:</label>
+                            <input asp-for="Email" class="form-control m-input" placeholder="Correo electrónico" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label">Fecha de nacimiento:</label>
+                            <input asp-for="Birthday" class="form-control m-input" placeholder="Fecha de nacimiento" required autocomplete="off">
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="">Estado Civil:</label>
+                            <select asp-for="CivilStatusByte" class="form-control select2">
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.CIVIL_STATUS.VALUES)
+                                {
+                                    <option value="@((byte)item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label">Dirección:</label>
+                            <input asp-for="Address" class="form-control m-input" placeholder="Dirección" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEditProfile" name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditAcademicFormation" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar formación académica
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-profile-modal-form">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Nombre de la institución:</label>
+                            <input id="OrganizationName" name="OrganizationName" type="text" class="form-control m-input" placeholder="Institución" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="">Nivel de formación:</label>
+                            <select id="AcademicLevel" name="AcademicLevel" class="form-control select2">
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.VALUES)
+                                {
+                                    <option value="@((byte)item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Estudios terminados</label>
+                            <div class="m-checkbox-list" style="display: inline-block;">
+                                <label class="m-checkbox" style="display: inline;">
+                                    <input type="checkbox" name="IsStudying" id="IsStudying" value="true">
+                                    <input name="IsStudying" type="hidden" value="false">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Año de inicio:</label>
+                            <input id="DateInit" name="DateInit" class="form-control m-input datepickerCustom" placeholder="Año de inicio" autocomplete="off" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Año fin:</label>
+                            <input id="DateEnd" name="DateEnd" class="form-control m-input datepickerCustom" placeholder="Año fin" autocomplete="off" disabled>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <button id="Send" name="Send" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Agregar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row padding-top-20">
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="col-lg-12 ">
+                                <div class="row">
+                                    <div style="padding-left: 5px; padding-bottom:20px">
+                                        <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Nivel Primaria</h5>
+                                        <div id="contenedorPrimaria">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row">
+                                    <div style="padding-left: 5px; padding-bottom:20px">
+                                        <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Nivel Secundaria</h5>
+                                        <div id="contenedorSecundaria">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row">
+                                    <div style="padding-left: 5px; padding-bottom:20px">
+                                        <h5 class="m--font-primary" style="margin-bottom:5px"><i class="fa fa-archive"></i> Nivel Superior</h5>
+                                        <div id="contenedorSuperior">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="SendList" name="SendList" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditComplementaryStudyModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar Cursos, Congresos, Talleres y Conferencias
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-complementary-study-form" asp-area="Student" asp-controller="Profile" asp-action="AddComplementaryStudy" class="m-form m-form--state" method="post">
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label">Nombre de la institución:</label>
+                            <input name="Institution" type="text" class="form-control m-input" placeholder="Institución" required>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label">Tipo:</label>
+                            <select name="Type" class="form-control select2" required>
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.STUDENTCOMPLEMENTARYSTUDY.TYPE.VALUES)
+                                {
+                                    <option value="@(item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label">Fecha de Inicio:</label>
+                            <input type="text" name="StartDate" class="form-control m-input" placeholder="Fecha de inicio" autocomplete="off" required>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="form-control-label">Fecha de Fin:</label>
+                            <input type="text" name="EndDate" class="form-control m-input" placeholder="Fecha fin" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="btnEditComplementaryStudy" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditDegree" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar grados y títulos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-profile-modal-form-2">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Título adquirido:</label>
+                            <input id="DescriptionDegree" name="DescriptionDegree" type="text" class="form-control m-input" placeholder="Título adquirido" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Centro de estudios donde obtuvo el grado o título:</label>
+                            <input id="InstitutionDegree" name="InstitutionDegree" type="text" class="form-control m-input" placeholder="Centro de estudios" required>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <button id="AddDegree" name="AddDegree" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Agregar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row padding-top-20">
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="col-lg-12 user-profile-contenedor">
+                                Grados y títulos registrados :
+                                <div class="row" style="margin-top:7px; ">
+                                    <div style="padding-left:0px; padding-bottom:20px">
+                                        <div id="contenedorGrados">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="SendDegreeList" name="SendDegreeList" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditAbilityInformation" class="modal fade" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar habilidades y conocimientos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-profile-modal-form-3">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Habilidades:</label>
+                            <select id="AbilityId" class="m-select2"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Nivel de Experiencia:</label>
+                            <select id="LevelExperience" class="m-select2"></select>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <button id="AddAbility" name="AddAbility" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Agregar</span>
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Habilidades registradas :</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12" id="lstAbilitiesServer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="SendAbilityList" name="SendAbilityList" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditLanguageInformation" class="modal fade" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar idiomas
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-profile-modal-form-4">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Dialectos o idiomas:</label>
+                            <select id="LanguageId" class="m-select2"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Nivel de Experiencia:</label>
+                            <select id="LevelExperienceLanguage" class="m-select2"></select>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <button id="AddLanguage" name="AddLanguage" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Agregar</span>
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Idiomas registrados :</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12" id="lstLanguagesServer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="SendLanguageList" name="SendLanguageList" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/student/profile/index.js" asp-append-version="true"></script>
+}
+
+
+

@@ -1,0 +1,474 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Conference";
+}
+@section angular {
+<script src="~/app/Controllers/ConferenceController.js" asp-append-version="true"></script>
+}
+@section scripts {
+<script src="~/js/shared.js" asp-append-version="true"></script>
+<script src="~/assets/vendors/moment/min/moment.min.js"></script>
+<script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+<script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+<link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+<link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="~/css/views/conference/conference.css" />
+<style>
+    .btn.btn-sm {
+        margin-top: 0px !important;
+    }
+
+    td .btn.btn-sm {
+        padding: 1px 0px;
+        width: 27px;
+        text-align: center;
+    }
+
+        td .btn.btn-sm i {
+            font-size: 12px;
+        }
+</style>
+}
+<div class="row">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="~/images/loadingText.svg" ng-if="!Section" class="loader-text" /></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["VirtualClass"]</a></li>
+    </ul>
+</div>
+<div class="row" ng-controller="ConferenceController">
+    <div class="col-lg-12">
+        <div class="col-lg-9 col-md-12">
+            <div class="row row-header col-lg-12 dots-1-lines">
+                <img class="img-header" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-clasevirtual.svg" style="height:30px" />
+                <span class="title-header title-def">@SharedLocalizer["VirtualClass"]</span>
+                <div class="pull-right">
+
+                    @if (AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasWebex())
+                    {
+                        <button id="authenticate" class="btn btn-back btn-sm" ng-click="login();">Autenticar Webex</button>
+                    }
+
+                    @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                    {
+                        <button class="btn btn-back btn-sm" ng-show="view == 0" ng-click="view = 2; integration = '0'">Crear múltiples videoconferencias</button>
+                    }
+                    <button id="saveList" class="btn btn-back btn-sm" ng-show="view == 2" ng-click="saveList();" ng-disabled="!isValid">Crear videoconferencias</button>
+                    <a href="@Url.Action("Index","Course")?s={{SectionId}}" ng-show="view == 0" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+                    <button ng-show="view != 0" ng-click="view = 0" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</button>
+                </div>
+            </div>
+            <div class="">
+                <table id="table-list" class="table" ng-show="view == 0">
+                    <thead>
+                        <tr>
+                            <th>@SharedLocalizer["Title"]</th>
+                            <th></th>
+                            <th>@SharedLocalizer["Date"]</th>
+                            <th>@SharedLocalizer["Hora"]</th>
+                            <th>@SharedLocalizer["State"]</th>
+                            <th>@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listRooms">
+                            <td>{{item.title}}</td>
+                            <td ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.NONE'">
+                            </td>
+                            <td ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM'">
+                                <img style="height:29px;" src="~/images/virtual-class/zoom.png" title="Zoom">
+                            </td>
+                            <td ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.MEET'">
+                                <img style="height:29px;" src="~/images/virtual-class/meet.png" title="Google Meet">
+                            </td>
+                            <td ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.WEBEX'">
+                                <img style="height:29px;" src="~/images/virtual-class/webex.png" title="Cisco Webex">
+                            </td>
+                            <td ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.BBB'">
+                                <img style="height:29px;" src="~/images/virtual-class/bbb.png" title="BigBlueButton">
+                            </td>
+                            <td ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.TEAMS'">
+                                <img style="height:29px;" src="~/images/virtual-class/teams.png" title="Microsoft Teams">
+                            </td>
+                            <td>{{item.date}}</td>
+                            <td>{{item.start}}</td>
+                            <td>{{item.state}}</td>
+                            <td ng-if="item.state!='@SharedLocalizer["FinishClass"]'">
+                                <a ng-if="item.state!='@SharedLocalizer["FinishClass"]'" class="btn btn-sm btn-back vc-{{$index}}" ng-class="{'disabled' : item.state=='@SharedLocalizer["WaitingClass"]'}" href="@Url.Action("LaunchClass", "Conference")?s={{SectionId}}&id={{item.id}}" target="_blank" ng-click="finish(item.id);">
+                                    <i class="fa fa-sign-in"></i>
+                                </a>
+                                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                                {
+                                    <a ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.NONE'" class="btn btn-sm btn-back" href="#" title="Editar" ng-click="edit(item);">
+                                        <i class="fa fa-pencil"></i>
+                                    </a>
+                                    <a ng-if="item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.MEET' || item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.NONE' || item.integration == '@AKDEMIC.CORE.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.BBB'" href="#" title="Copiar enlace" class="btn btn-sm btn-back" ng-click="copyUrl(item.url,item.id,SectionId);">
+                                        <i class="fa fa-copy"></i>
+                                    </a>
+                                    <a ng-show="item.owner == true" href="#" class="btn btn-sm delete-element btn-back trash-{{$index}}" data-answer="@SharedLocalizer["DeleteAnswer"]" data-subtitle="@SharedLocalizer["DeleteSubtitle"]" data-title="@SharedLocalizer["DeleteTitle"]" data-url="@Url.Action("Delete","Conference")?c={{item.id}}&s={{SectionId}}" title="@SharedLocalizer["Delete"]">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                }
+                            </td>
+                            <td ng-if="item.state == '@SharedLocalizer["FinishClass"]'">
+                                <div ng-if="item.integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM' || item.integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.WEBEX' || item.integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.BBB' || item.integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.TEAMS'" class="dropdown">
+                                    <a ng-if="item.integration != '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.TEAMS'" ng-click="loadRecordings(item.id, item.integration)" class="btn btn-sm btn-back" title="Grabaciones">
+                                        <i class="fa fa-list"></i>
+                                    </a>
+                                    <a ng-click="getUsage(item.id, item.integration)" class="btn btn-sm btn-back" title="Reportes">
+                                        <i class="fa fa-bar-chart"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr ng-if="listRooms.length == 0">
+                            <td colspan="7" class="text-center">@SharedLocalizer["TableNoData"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="text-center" ng-if="!listRooms" style="margin-top:165px"><img src="~/images/loadingball.svg" style="width:125px" /></div>
+                <div id="formList" class="row" ng-if="view == 2">
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">Integración</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="radio-inline">
+                                <input name="integration" ng-model="integration" type="radio" value="0" ng-click="validateVC();setIntegration('0');" ng-checked="integration == '0'"> Enlace externo
+                            </label><br />
+                            @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasZoom())
+                            {
+                                <label class="radio-inline">
+                                    <input name="integration" ng-model="integration" type="radio" value="1" ng-click="setIntegration('1');loadConfig();cleanUrls();" ng-checked="integration == '1'"> Zoom
+                                </label>
+                                <br />
+                            }
+                            @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasWebex())
+                            {
+                                <label class="radio-inline">
+                                    <input name="integration" ng-model="integration" type="radio" value="2" ng-click="setIntegration('2');loadConfig();cleanUrls();" ng-checked="integration == '2'"> Cisco Webex
+                                </label>
+                                <br />
+                            }
+                            @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasMeet())
+                            {
+                                <label class="radio-inline">
+                                    <input name="integration" ng-model="integration" type="radio" value="3" ng-click="setIntegration('3');loadConfig();cleanUrls();" ng-checked="integration == '3'"> Google Meet
+                                </label>
+                                <br />
+                            }
+                            @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasBBB())
+                            {
+                                <label class="radio-inline">
+                                    <input name="integration" ng-model="integration" type="radio" value="4" ng-click="setIntegration('4');loadConfig();cleanUrls();" ng-checked="integration == '4'"> BigBlueButton
+                                </label>
+                                <br />
+                            }
+                            @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasTeams())
+                            {
+                                <label class="radio-inline">
+                                    <input name="integration" ng-model="integration" type="radio" value="5" ng-click="setIntegration('5');loadConfig();cleanUrls();" ng-checked="integration == '5'"> Microsoft Teams
+                                </label>
+                                <br />
+                            }
+                        </div>
+                    </div>
+
+                    @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasCredentials())
+                    {
+                        <div class="form-group row" ng-show="integration != '0' && integration != '4'">
+                            <div class="col-md-3">
+                                <label class="form-control-label">Credenciales*</label>
+                            </div>
+                            <div class="col-md-9">
+                                <div ng-if="integration == '3'">
+                                    <button ng-if="config.isValid == true" class="btn btn-sm btn-def google">{{config.googleEmail}}</button>
+                                    <button ng-if="config.isValid != true" class="btn btn-sm btn-def google" ng-click="handleAuthClick();">Google</button>
+                                    <button ng-if="config.isValid == true" class="btn btn-sm btn-def google" ng-click="signOut();"><i class="fa fa-power-off"></i></button>
+                                    <small ng-if="config.isValid == true"><i class="fa fa-check-circle" style="color:green"></i></small>
+                                    <small ng-if="config.isValid != true"><i class="fa fa-ban" style="color:red"></i>Falta configurar sus credenciales para la integración</small>
+                                </div>
+                                <div ng-if="integration != '3' && integration != '4'">
+                                    <button class="btn btn-sm btn-def" ng-click="showModalConfig();">Configurar</button>
+                                    <small ng-if="config.isValid == true"><i class="fa fa-check-circle" style="color:green"></i></small>
+                                    <small ng-if="config.isValid != true"><i class="fa fa-ban" style="color:red"></i>Falta configurar sus credenciales para la integración</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="col-md-12" style="border-bottom: 2px solid gray; padding: 8px;">
+                        <b class="col-md-4 form-control-label" style="text-align:center;">
+                            @SharedLocalizer["Title"]
+                        </b>
+                        <b class="col-md-3 form-control-label" style="text-align:center;">
+                            @SharedLocalizer["Contenido"]
+                        </b>
+                        <b class="col-md-2 form-control-label" style="text-align:center;">
+                            @SharedLocalizer["Date"]
+                        </b>
+                        <b class="col-md-2 form-control-label" style="text-align:center;">
+                            @SharedLocalizer["Minutos"]
+                        </b>
+                        <b class="col-md-1">
+                        </b>
+                    </div>
+                    <div class="col-md-12" ng-repeat="vc in list" style="border-bottom: 2px solid gray;padding: 8px;">
+                        <div class="col-md-4">
+                            <input ng-model="vc.name" class="form-control" ng-class="{'input-validation-error' : vc.name == undefined || vc.name == ''}" ng-change="validateVC();" placeholder="Nombre" maxlength="100">
+                        </div>
+                        <div class="col-md-3">
+                            <select ng-model="vc.contentId" class="form-control" ng-class="{'input-validation-error' : vc.contentId == undefined || vc.contentId == ''}">
+                                <option value="">-- @SharedLocalizer["Contenido"] --</option>
+                                <option value="{{option.contentId}}" ng-repeat="option in listContents" ng-selected="option.contentId == evaluation.contentId">{{option.name}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <input ng-model="vc.start" type="text" id="start-{{$index}}" class="form-control datepicker-init" ng-change="validateVC();" ng-class="{'input-validation-error' : vc.start == undefined || vc.start == ''}" placeholder="Fecha y hora">
+                        </div>
+                        <div class="col-md-2">
+                            <input ng-model="vc.minutes" class="form-control" ng-class="{'input-validation-error' : vc.minutes == undefined || vc.minutes == ''}" ng-change="validateVC();" placeholder="Minutos" min="1" max="300" step="1" type="number">
+                        </div>
+                        <div class="col-md-11" ng-if="integration == '0'">
+                            <input ng-model="vc.url" class="form-control" ng-class="{'input-validation-error' : vc.url == undefined || vc.url == ''}" ng-change="validateVC();" placeholder="Hipervínculo" maxlength="100">
+                        </div>
+                        <div class="col-md-1">
+                            <i class="fa fa-trash" ng-click="delete($index);validateVC();" style="cursor:pointer;"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-12" ng-click="addVC();validateVC();" style="cursor:pointer;text-align:center;">
+                        <div class="row body-color-tests course-hover" style="padding: 10px;">
+                            <div class="body-test-item-add" style=" border: 3px dashed #cccccc;">
+                                <img class="img-add-test" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-add.svg" style=" margin: 10px; height: 30px;" />
+                                <text>@SharedLocalizer["Agregar videoconferencia"]</text>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row row-body col-lg-12" ng-show="view == 1">
+                <div class="row panel-bg padding-15" style="margin-bottom: 10px;">
+                    <form class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Title"]</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-control-label">{{virtualClass.title}}</label>
+                            </div>
+                            <div class="pull-left" ng-if="listClassroom.length>0" style="position: absolute;right: 0;margin: 0px 16px;">
+                                <div class="dropdown">
+                                    <a href="@Url.Action("VideoconferenceReport","Report")?id={{virtualClass.id}}" class="btn btn-custom btn-sm">Reporte <i class="fa fa-file-excel-o"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["StartTime"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-control-label">{{virtualClass.startTime}}</label>
+                            </div>
+                        </div>
+                        <div class="row" ng-if="integration != '3'">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["EndTime"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-control-label">{{virtualClass.endTime}}</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div ng-repeat="classroom in listClassroom">
+                    <div class="row panel-bg padding-15" style="margin-bottom: 10px;">
+                        <form class="form-horizontal">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["PlaceHolderUser"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-control-label">{{classroom.username}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Duration"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-control-label">{{classroom.duration}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Inicio"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-control-label">{{classroom.start}}</label>
+                                </div>
+                            </div>
+                            <div class="row" ng-if="integration != '3'">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Fin"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-control-label">{{classroom.end}}</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="row panel-bg padding-15" style="margin-bottom: 10px;" ng-if="listClassroom.length == 0">
+                    <form class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <label class="form-control-label">@SharedLocalizer["NoReportsYet"]</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="row panel-bg padding-15" style="margin-bottom: 10px;" ng-if="!listClassroom">
+                    <form class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <label class="form-control-label">@SharedLocalizer["NoActivity"]</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="row title-header-sidebar col-lg-12 dots-1-lines" style="padding-left:0px">
+                <img class="img-header" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/sidebar/icon-course.svg" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}">{{Section.name}}</span><img src="~/images/loadingText.svg" ng-if="!Section" class="loader-text" />
+            </div>
+            @(await Html.PartialAsync("~/Views/Shared/_sidebarCourseTeacher.cshtml"))
+        </div>
+    </div>
+    <div id="recordings" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">Grabaciones</h4>
+                </div>
+                <div id="modal-body" class="modal-body" style="margin-left: 15px;">
+                    <br /><br /><br />
+                    <div class="col-lg-12">
+                        <table class="table table-hover" style="background: white;">
+                            <thead>
+                                <tr class="title-def" style="font-size: 15px;">
+                                    <th ng-if="integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM'">Inicio</th>
+                                    <th ng-if="integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM'">Fin</th>
+                                    <th>Ver</th>
+                                    <th ng-if="integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM' || integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.WEBEX'">Descargar</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="recording in recordings">
+                                    <td ng-if="integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM'">{{recording.start}}</td>
+                                    <td ng-if="integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM'">{{recording.end}}</td>
+                                    <td>
+                                        <a href="{{recording.playUrl}}" target="_blank" class="btn btn-sm btn-back" title="Ver clase"><i class="fa fa-play"></i></a>
+                                    </td>
+                                    <td ng-if="integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.ZOOM' || integration == '@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.WEBEX'">
+                                        <a href="{{recording.downloadUrl}}" target="_blank" class="btn btn-sm btn-back" title="Ver clase"><i class="fa fa-download"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center" ng-if="recordings.length == 0" colspan="4">No se encontraron registros</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-back btn-sm" data-dismiss="modal">@SharedLocalizer["Cerrar"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="config-modal" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">Configuración para la integración</h4>
+                </div>
+                <div class="modal-body" style="margin-left: 15px;">
+                    <br /><br /><br />
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">Email*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input ng-if="showModal" ng-model="config.email" type="text" autocomplete="no" class="form-control" ng-class="{'input-validation-error' : config.email == undefined || config.email == ''}" ng-change="validateConfig();" placeholder="Ingrese su email" maxlength="100">
+                            <small style="color:red;">{{config.emailMessage}}</small>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">Contraseña*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input ng-if="showModal" ng-model="config.password" type="password" autocomplete="no" class="form-control" ng-class="{'input-validation-error' : config.password == undefined || config.password == ''}" ng-change="validateConfig();" placeholder="Ingrese su contraseña" maxlength="100">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-success btn-sm" ng-click="saveConfig();showModal = false;" ng-disabled="config.isValid == false">@SharedLocalizer["Guardar"]</button>
+                    <button class="btn btn-back btn-sm" data-dismiss="modal" ng-click="showModal = false;">@SharedLocalizer["ButtonCancelMessageAlert"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">Editar videoconferencia</h4>
+                </div>
+                <div id="modal-body" class="modal-body" style="margin-left: 15px;">
+                    <br /><br /><br />
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">Url*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input ng-model="url" type="text" autocomplete="no" class="form-control" ng-class="{'input-validation-error' : url == undefined || url == ''}" placeholder="Ingrese el enlace" maxlength="500">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-success btn-sm" ng-click="saveVC();" ng-disabled="url == undefined || url == ''">@SharedLocalizer["Guardar"]</button>
+                    <button class="btn btn-back btn-sm" data-dismiss="modal">@SharedLocalizer["Cerrar"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $("body").on("click", ".delete-element", function () {
+        event.preventDefault();
+        var url = $(this).data('url')
+        var title = $(this).data('title')
+        var subtitle = $(this).data('subtitle')
+        var answer = $(this).data('answer')
+        swal({
+            title: title,
+            text: subtitle,
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: answer,
+            closeOnConfirm: false,
+            showLoaderOnConfirm: true
+        }, function (isconfirm) {
+            if (isconfirm) document.location.href = url
+        });
+    });
+</script>

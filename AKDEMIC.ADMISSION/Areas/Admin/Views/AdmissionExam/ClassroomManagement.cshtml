@@ -1,0 +1,672 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.AdmissionExamViewModels
+@model ClassroomManagementViewModel
+@{
+    ViewData["Title"] = "Examen de Admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de exámenes", Action="Index", Controller ="AdmissionExam", Area="Admin" },
+new BreadcrumbViewData { Name = "Aulas" }
+};
+}
+<div class="m-content">
+
+    <input asp-for="Id" hidden />
+    <h3>@Model.Exam</h3>
+    <br />
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de aulas asignadas
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row"></div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+
+                        <button id="m-btn-add-building" class="btn btn-brand btn-sm m-btn m-btn--icon btn-add" data-target="#building_modal" data-toggle="modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Cargar pabell&oacute;n</span>
+                            </span>
+                        </button>
+
+                        <button id="m-btn-add" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add" data-target="#classroom_modal" data-toggle="modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Asignar aula</span>
+                            </span>
+                        </button>
+
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered" id="classroom_table"></table>
+        </div>
+    </div>
+
+    @if (!Model.EnableRandomTeacher)
+    {
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Listado de postulantes asignados
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <a class="btn btn-primary btn-sm m-btn m-btn--icon pdf-dowmload" href="#" style="color:white" title="Descargar PDF">
+                                <span>
+                                    <i class="la la-file-pdf-o"></i>
+                                    <span>PDF</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="m-alert m-alert--icon alert alert-info" role="alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div id="error-text" class="m-alert__text">
+                                El aula asignada no se mostrar&aacute; hasta el día del examen
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="table table-striped table-bordered" id="postulant_table"></table>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8 offset-md-2">
+                            @if (Model.EnablePostulantUpload)
+                            {
+                                <button class="btn btn-primary btn-block" data-toggle="modal" data-target="#upload-modal">Cargar Excel de asignaciones</button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-primary btn-block btn-asign" id="btn-confirmation">Asignar postulantes a las aulas</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+    else
+    {
+        <div class="m-portlet m-portlet--tabs">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Listado de postulantes y supervisores
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="nav nav-tabs m-tabs m-tabs-line   m-tabs-line--right m-tabs-line-danger" role="tablist">
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_portlet_tab_1_1" role="tab" aria-selected="false">
+                                Postulantes
+                            </a>
+                        </li>
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_tab_1_2" role="tab" aria-selected="false">
+                                Supervisores
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+                <div class="tab-content">
+                    <div class="tab-pane active" id="m_portlet_tab_1_1">
+                        <div class="m-form--label-align-right m--margin-bottom-20">
+                            <div class="row align-items-center">
+                                <div class="col-xl-8 order-2 order-xl-1">
+                                    <div class="row"></div>
+                                </div>
+                                <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                    <button class="btn btn-info btn-sm m-btn m-btn--icon pdf-dowmload-classroom" style="color:white" title="Descargar PDF">
+                                        <span>
+                                            <i class="la la-file-pdf-o"></i>
+                                            <span>PDF Aulas</span>
+                                        </span>
+                                    </button>
+                                    <a class="btn btn-primary btn-sm m-btn m-btn--icon pdf-dowmload" href="#" style="color:white" title="Descargar PDF">
+                                        <span>
+                                            <i class="la la-file-pdf-o"></i>
+                                            <span>PDF Postulantes</span>
+                                        </span>
+                                    </a>
+                                    <div class="m-separator m-separator--dashed d-xl-none"></div>
+                                    @if (Model.EnablePostulantUpload)
+                                    {
+                                        <button id="btn-observations" class="btn btn-warning btn-sm m-btn m-btn--icon" title="Observaciones" data-toggle="modal" data-target="#observation-modal" style="display:none;">
+                                            <span>
+                                                <i class="la la-eye"></i>
+                                                <span>Observaciones</span>
+                                            </span>
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="m-alert m-alert--icon alert alert-info" role="alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div id="error-text" class="m-alert__text">
+                                El aula asignada no se mostrar&aacute; hasta el día del examen
+                            </div>
+                        </div>
+
+                        <table class="table table-striped table-bordered" id="postulant_table"></table>
+
+                        <div class="m-form__actions m-form__actions--solid">
+                            <div class="row">
+                                <div class="col-sm-12 col-md-8 offset-md-2">
+                                    @if (Model.EnablePostulantUpload)
+                                    {
+                                        <button class="btn btn-primary btn-block" data-toggle="modal" data-target="#upload-modal">Cargar Excel de asignaciones</button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-primary btn-block btn-asign" id="btn-confirmation">Asignar postulantes a las aulas</button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="m_portlet_tab_1_2">
+
+                        <div class="m-form--label-align-right m--margin-bottom-20">
+                            <div class="row align-items-center">
+                                <div class="col-xl-8 order-2 order-xl-1">
+                                    <div class="row"></div>
+                                </div>
+                                <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                    <button class="btn btn-primary btn-sm m-btn m-btn--icon btn-download-teacher-card" title="Descargar carné supervisores">
+                                        <span>
+                                            <i class="la la-users"></i>
+                                            <span>Descargar Carné</span>
+                                        </span>
+                                    </button>
+
+                                    <button class="btn btn-primary btn-sm m-btn m-btn--icon btn-add-teacher" title="Asignar nuevos supervisores" data-target="#teacher-modal" data-toggle="modal">
+                                        <span>
+                                            <i class="la la-plus"></i>
+                                            <span>Asignar supervisores</span>
+                                        </span>
+                                    </button>
+                                    <div class="m-separator m-separator--dashed d-xl-none"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="m-alert m-alert--icon alert alert-info" role="alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div id="error-text" class="m-alert__text">
+                                El aula asignada no se mostrar&aacute; hasta el día del examen
+                            </div>
+                        </div>
+
+                        <table class="table table-striped table-bordered" id="teacher-table"></table>
+
+                        <div class="m-form__actions m-form__actions--solid">
+                            <div class="row">
+                                <div class="col-sm-12 col-md-8 offset-md-2">
+                                    <button class="btn btn-primary btn-block btn-asign-teachers" id="btn-confirmation-teacher">Asignar supervisores a las aulas</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+</div>
+
+<div class="modal fade" id="classroom_modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Asignar aula
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" asp-controller="AdmissionExam" asp-action="AddExamClassroom" asp-route-id="@Model.Id" class="m-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-9 m-form__group-sub">
+                            <label asp-for="ClassroomId"></label>
+                            <select asp-for="ClassroomId" class="form-control m-select2" required>
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-3 m-form__group-sub">
+                            <label asp-for="Vacancies"></label>
+                            <input asp-for="Vacancies" class="form-control" type="number" required min="1" />
+                        </div>
+                    </div>
+
+                    @if (!Model.EnableRandomTeacher)
+                    {
+                        <div class="form-group m-form__group">
+                            <label asp-for="Teachers"></label>
+                            <select asp-for="Teachers" class="form-control m-select2 select2-teachers"></select>
+                        </div>
+                    }
+
+                    <h6>Asignaci&oacute;n de Escuelas Profesionales</h6>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-8">
+                            <label asp-for="ChannelId">Asignar escuelas por canal</label>
+                            <select asp-for="ChannelId" class="form-control m-select2 select2-channel">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" id="addloadcareers" class="btn btn-brand m-btn m-btn--icon">
+                                <span><i class="la la-save"></i><span>Cargar</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-8">
+                            <label>Asignar una escuela</label>
+                            <select id="add-career-select" class="form-control m-select2 select2-careers">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" id="addcareerbtn" class="btn btn-brand m-btn m-btn--icon btn-add-career">
+                                <span><i class="la la-save"></i><span>Cargar</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button id="addloadcareersDelete" type="button" class="btn btn-sm btn-danger m-btn m-btn--icon"><i class="la la-trash"></i> Limpiar</button>
+                    </div>
+                    <table class="table table-striped table-bordered" id="careers_table"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit_classroom_modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Editar aula
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="AdmissionExam" asp-action="EditExamClassroom" asp-route-id="@Model.Id" class="m-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="eId" name="Id" class="form-control" hidden />
+
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-9 m-form__group-sub">
+                            <label asp-for="ClassroomId"></label>
+                            <select id="eClassroomId" asp-for="ClassroomId" class="form-control m-select2" required>
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-3 m-form__group-sub">
+                            <label asp-for="Vacancies"></label>
+                            <input id="eVacancies" asp-for="Vacancies" class="form-control" type="number" required />
+                        </div>
+                    </div>
+
+                    @if (!Model.EnableRandomTeacher)
+                    {
+                        <div class="form-group m-form__group">
+                            <label asp-for="Teachers"></label>
+                            <select id="eTeachers" asp-for="Teachers" class="m-select2 select2-teachers"></select>
+                        </div>
+                    }
+
+                    <h6>Asignaci&oacute;n de Escuelas Profesionales</h6>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-8">
+                            <label asp-for="ChannelId">Asignar escuelas por canal</label>
+                            <select id="eChannel" asp-for="ChannelId" class="form-control m-select2 select2-channel-2">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" id="editloadcareers" class="btn btn-brand m-btn m-btn--icon">
+                                <span><i class="la la-save"></i><span>Cargar</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-8">
+                            <label>Asignar una escuela</label>
+                            <select id="edit-career-select" class="form-control m-select2 select2-careers-2 col-lg-4">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" id="editcareersbtn" class="btn btn-brand m-btn m-btn--icon btn-edit-career">
+                                <span><i class="la la-save"></i><span>Cargar</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button id="editloadcareersDelete" type="button" class="btn btn-sm btn-danger m-btn m-btn--icon"><i class="la la-trash"></i> Limpiar</button>
+
+                    </div>
+                    <table class="table table-striped table-bordered" id="careers_edit_table"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="building_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Cargar aulas de un pabell&oacute;n
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-building-form" asp-controller="AdmissionExam" asp-action="AddBuilding" asp-route-id="@Model.Id">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_form_msg_2">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt_2">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-9 m-form__group-sub">
+                            <label asp-for="BuildingId"></label>
+                            <select asp-for="BuildingId" class="form-control m-select2" required>
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-3 m-form__group-sub">
+                            <label asp-for="Vacancies">Vacantes por aula</label>
+                            <input id="bVacancies" asp-for="Vacancies" class="form-control" type="number" required min="1" />
+                        </div>
+                    </div>
+
+                    <h6>Asignaci&oacute;n de Escuelas Profesionales</h6>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-8">
+                            <label asp-for="ChannelId">Asignar escuelas por canal</label>
+                            <select id="bChannel" asp-for="ChannelId" class="form-control m-select2 select2-channel">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" id="bloadcareers" class="btn btn-brand m-btn m-btn--icon">
+                                <span><i class="la la-save"></i><span>Cargar</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-8">
+                            <label>Asignar una escuela</label>
+                            <select id="building-career-select" class="form-control m-select2 select2-careers">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" id="bcareerbtn" class="btn btn-brand m-btn m-btn--icon btn-add-career">
+                                <span><i class="la la-save"></i><span>Cargar</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <button id="bloadcareersDelete" type="button" class="btn btn-sm btn-danger m-btn m-btn--icon"><i class="la la-trash"></i> Limpiar</button>
+
+                    </div>
+                    <table class="table table-striped table-bordered" id="bcareers-table"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (Model.EnableRandomTeacher)
+{
+    <div class="modal fade" id="teacher-modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                        Agregar nuevos supervisores
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="add-teacher-form" asp-controller="AdmissionExam" asp-action="AddExamClassroomTeachers" asp-route-id="@Model.Id" class="m-form">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add-teacher-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="add-teacher-alert-txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Teachers">Supervisores</label>
+                            <select asp-for="Teachers" name="teachers" class="form-control m-select2 select2-teachers" required></select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.EnablePostulantUpload)
+{
+    <div class="modal fade" id="upload-modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                        Subir Excel de asignación de postulantes
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="upload-form" asp-controller="AdmissionExam" asp-action="UploadClassroomPostulants" class="m-form" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="upload-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="upload-alert-txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <input asp-for="Id" hidden id="exam-id" />
+                        <div class="form-group m-form__group m-form__group--first">
+                            <label>Archivo</label>
+                            <div class="custom-file">
+                                <input type="file" name="file" class="custom-file-input" id="custom-file" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                                <label class="custom-file-label" for="custom-file">Buscar archivo...</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="observation-modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Observaciones del Excel de asignación de postulantes
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group m-form__group m-form__group--first">
+                        <p id="observations-text" style="white-space: pre-wrap;"></p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+
+    @if (Model.EnableRandomTeacher)
+    {
+        <script src="~/js/areas/admin/admissionexam/classroomrt.js" asp-append-version="true"></script>
+    }
+    else
+    {
+        <script src="~/js/areas/admin/admissionexam/classroom.js" asp-append-version="true"></script>
+    }
+}

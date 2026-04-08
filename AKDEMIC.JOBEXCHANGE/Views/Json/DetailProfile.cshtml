@@ -1,0 +1,287 @@
+﻿
+@model AKDEMIC.REPOSITORY.Repositories.JobExchange.Templates.ProfileDetailTemplate.TemplateDataCV
+@{
+    ViewData["Title"] = "Perfil del estudiante";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+<div class="m-content">
+
+
+
+    @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOB_EXCHANGE_ADMIN))
+    {
+        <div style="margin-left:30px;margin-right:30px;text-align:right;">
+            <button type="button" class="btn btn-primary" id="changeDate">Editar Datos</button>
+        </div>
+
+
+    }
+    <div class="m-body">
+        <div style="text-align:center;padding-top:50px;margin-left:30px; margin-right:30px;margin-top: -90px;">
+            @*<img style="-webkit-border-radius:100%;" src='@(Model.Image)' width="200" height="200" />*@
+            <h1 class="m--font-primary" style="border-left: 2px solid #EEE;font-weight: 700;">@(Model.FullName)</h1>
+            <h3 style="font-weight: 700;" class="tagline padding-left-10">
+                @Model.Career
+            </h3>
+
+            @if (String.IsNullOrEmpty(Model.Description) != true)
+            {
+                <hr />
+                <p style="text-align:justify;">
+                    @(Model.Description)
+                </p>
+            }
+
+        </div>
+        <div style="margin-left:30px; margin-right:30px;display:grid;">
+            <h4 class="m--font-primary" style="border-bottom: 2px solid #CACACA">DATOS PERSONALES </h4>
+            <table style="width:100%;text-align:left;">
+                <tbody>
+                    <tr>
+                        <td style="width:33.33%">
+                            <i class="fa fa-address-card m--font-primary"></i>
+                            @*<img src="https://dl.dropboxusercontent.com/s/qwc760u97628cqg/address-book.svg" alt="Alternate Text" />*@
+                            <span>
+                                <span class="m--font-primary" style="font-size: 15px; padding-left: 0px;">&nbsp;Documento de Identidad</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.DNI) ? "--" : Model.DNI)</span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i class="fa fa-birthday-cake m--font-primary"></i>
+                            <span>
+                                <span class="m--font-primary" style="font-size: 15px; padding-left: 0px;">&nbsp;Fecha de nacimiento</span>
+                            </span>
+                            <br />
+                            <span id="d-birthday" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Birthday) ? "--" : Model.Birthday) </span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i class="fa fa-phone m--font-primary"></i>
+                            <span>
+                                <span class="m--font-primary" style="font-size: 15px; padding-left: 0px;">&nbsp;Teléfono móvil</span>
+                            </span>
+                            <br />
+                            <span id="d-mobile" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Phone) ? "--" : Model.Phone)</span>
+                        </td>
+                    </tr>
+                    <tr style="margin-top:15px;">
+                        <td style="width:33.33%">
+                            <i class="fa fa-user-check m--font-primary"></i>
+                            <span>
+                                <span class="m--font-primary" style="font-size: 15px; padding-left: 0px;">&nbsp;Estado civil</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.CivilStatus) ? "--" : Model.CivilStatus)</span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i class="fa fa-user m--font-primary"></i>
+                            <span>
+                                <span style="font-size: 15px; padding-left: 0px;">&nbsp;G&eacute;nero</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Sex) ? "--" : Model.Sex)</span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i class="fa fa-envelope m--font-primary"></i>
+                            <span>
+                                <span class="m--font-primary" style="font-size: 15px; padding-left: 0px;">&nbsp;Correo personal</span>
+                            </span>
+                            <br />
+                            <span id="d-email" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Email) ? "--" : Model.Email)</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        @if (Model.LstAbilityDates.Count() > 0)
+        {
+            <div style="margin-left:30px; margin-right:30px; margin-top:20px;display:grid;">
+                <h4 class="m--font-primary" style="border-bottom: 2px solid #CACACA;">HABILIDADES Y CONOCIMIENTOS </h4>
+                <div>
+                    @for (int i = 0; i < Model.LstAbilityDates.Count(); i++)
+                    {
+                        <h7 style="padding-top: 15px; padding-left: 0px;"><i class="fas fa-book-reader m--font-primary"></i> &nbsp; @(Model.LstAbilityDates[i].Ability) @(Model.LstAbilityDates[i].StringLevel)</h7>
+                        <br />
+                    }
+                </div>
+            </div>
+        }
+
+
+        @if (Model.LstLanguageDates.Count() > 0)
+        {
+            <div style="margin-left:30px; margin-right:30px; margin-top:20px;display:grid;">
+                <h4 class="m--font-primary" style="border-bottom: 2px solid #CACACA;">IDIOMAS </h4>
+                <div>
+                    @for (int i = 0; i < Model.LstLanguageDates.Count(); i++)
+                    {
+                        <h7 style="padding-top: 15px; padding-left: 0px;"><i class="fa fa-globe-asia m--font-primary"></i> &nbsp; @(Model.LstLanguageDates[i].Language) @(Model.LstLanguageDates[i].StringLevel)</h7>
+                        <br />
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.LstAcademicFormationDates.Count() > 0)
+        {
+            <div style="margin-left:30px; margin-right:30px; margin-top:20px;display:grid;">
+                <h4 class="m--font-primary" style="border-bottom: 2px solid #CACACA; ">FORMACIÓN ACADÉMICA </h4>
+                @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.PRIMARY).Count() > 0)
+                {
+                    <div style="margin-bottom:5px;">
+                        <h7 class="m--font-primary" style="margin-bottom:5px;"><i class="fa fa-archive m--font-primary"></i> &nbsp; &nbsp;Nivel Primaria</h7>
+                        <br />
+                        @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.PRIMARY))
+                        {
+                            <div style="display:flex">
+                                <h7 style="margin-top:6px; margin-left:32px;" class="pull-left">
+                                    @item.Description
+                                    <i style="margin-left: 10px;" class="fa fa-calendar-alt m--font-primary"></i> @item.RangeDate
+                                </h7>
+                            </div>
+                        }
+                    </div>
+                }
+                @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SECONDARY).Count() > 0)
+                {
+                    <div style="margin-bottom:5px;">
+                        <h7 class="m--font-primary" style="margin-bottom:5px;"><i class="fa fa-archive m--font-primary"></i> &nbsp; &nbsp;Nivel Secundaria</h7>
+                        <br />
+                        @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SECONDARY))
+                        {
+                            <div style="display:flex">
+                                <h7 style="margin-top:6px; margin-left:32px;" class="pull-left">
+                                    @item.Description
+                                    <i style="margin-left: 10px;" class="fa fa-calendar-alt m--font-primary"></i> @item.RangeDate
+                                </h7>
+                            </div>
+                        }
+                    </div>
+                }
+                @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SUPERIOR).Count() > 0)
+                {
+                    <div style="margin-bottom:5px;">
+                        <h7 class="m--font-primary" style="margin-bottom:5px;"><i class="fa fa-archive m--font-primary"></i> &nbsp; &nbsp;Nivel Superior</h7>
+                        <br />
+                        @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SUPERIOR))
+                        {
+                            <div style="display:flex">
+                                <h7 style="margin-top:6px; margin-left:32px;" class="pull-left">
+                                    @item.Description
+                                    <i style="margin-left: 10px;" class="fa fa-calendar-alt m--font-primary"></i> @item.RangeDate
+                                </h7>
+                            </div>
+                        }
+                    </div>
+                }
+
+
+            </div>
+        }
+
+
+
+
+        @if (!(Model.LstDegreeDates.Count() == 0 && Model.LstCertificateDates.Count() == 0))
+        {
+            <div style="margin-left:30px; margin-right:30px; margin-top:20px; display:grid;">
+                <h4 class="m--font-primary" style="border-bottom: 2px solid #CACACA;">GRADOS Y TÍTULOS </h4>
+                <div>
+                    @for (int i = 0; i < Model.LstDegreeDates.Count(); i++)
+                    {
+                        <div style="display:block;    margin-bottom: 6px;">
+                            <h7 style="padding-top: 1px; padding-left: 0px;"><i class="fa fa-graduation-cap m--font-primary"></i> &nbsp; @(Model.LstDegreeDates[i].Description) </h7>
+                            <br />
+                            <h7 style="padding-top: 1px; padding-left: 0px;">Centros de estudios: @(Model.LstDegreeDates[i].Institution)</h7>
+                            <br />
+                        </div>
+
+                    }
+                    @for (int j = 0; j < Model.LstCertificateDates.Count(); j++)
+                    {
+                        <div style="display:block;    margin-bottom: 6px;">
+                            <h7 style="padding-top: 1px; padding-left: 0px;"><i class="fa fa-graduation-cap m--font-primary"></i> &nbsp; @(Model.LstCertificateDates[j].Description)</h7>
+                            <br />
+                            <h7 style="padding-top: 1px; padding-left: 32px;">Centros de estudios: @(Model.LstCertificateDates[j].Institution)</h7>
+                            <br />
+                        </div>
+
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.LstExperienceDates.Count() > 0)
+        {
+            <div style="margin-left:30px; margin-right:30px; margin-top:20px;display:grid;">
+                <h4 class="m--font-primary" style="border-bottom: 2px solid #CACACA;">EXPERIENCIA LABORAL </h4>
+                <div>
+                    @for (int i = 0; i < Model.LstExperienceDates.Count(); i++)
+                    {
+                        <div style="display:block;    margin-bottom: 6px;">
+                            <h7 style="padding-top: 15px; padding-left: 0px;"><i class="fas fa-briefcase m--font-primary"></i> &nbsp; @(Model.LstExperienceDates[i].Description) @(Model.LstExperienceDates[i].RangeDate)</h7>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div id="modal-personal-data" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Edición de datos personales
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="personal-data-form">
+                <input type="hidden" name="Id" />
+                <div class="modal-body">
+                    <input type="hidden" asp-for="StudentId" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Correo personal:</label>
+                            <input asp-for="Email" class="form-control m-input" placeholder="Correo personal" autocomplete="off" required>
+                        </div>
+                        <div>
+                            <div class="form-group m-form__group col-md-12">
+                                <label class="form-control-label">Fecha de nacimiento:</label>
+                                <input asp-for="Birthday" class="form-control m-input" placeholder="Fecha de nacimiento" autocomplete="off" required>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Teléfono:</label>
+                            <input asp-for="Phone" class="form-control m-input" placeholder="Teléfono" autocomplete="off" maxlength="9" minlength="7">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="~/js/areas/admin/report/detail-profile.js"></script>
+}
+

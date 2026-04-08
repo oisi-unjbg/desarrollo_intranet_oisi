@@ -1,0 +1,164 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.PaymentRelationViewModels.PaymentRelationViewModel
+@{
+    ViewBag.Title = "Transparencia";
+    ViewBag.SubTitle = "Relación de pagos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <form class="m-form" id="general-form" asp-area="Admin" asp-controller="PaymentRelation" asp-action="Update">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            @ViewData["SubTitle"]
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <button type="submit" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>Guardar</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="alert-txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group m-form__group m-form__group--first">
+                    <label asp-for="Url" class="form-control-label">Tipo</label>
+                    <select class="m-select2" id="select_tariff">
+                        @if (Model.IsUrl)
+                        {
+                            <option value="1" selected>Enlace Externo</option>
+                            <option value="2">Archivo</option>
+                        }
+                        else
+                        {
+                            <option value="1">Enlace Externo</option>
+                            <option value="2" selected>Archivo</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first @(Model.IsUrl ? "" : "d-none") " id="div_url">
+                    <label asp-for="Url" class="form-control-label">Enlace externo</label>
+                    <input type="text" class="form-control m-input" asp-for="Url" placeholder="Enlace externo" />
+                    <span class="m-form__help">Incluir link completo (https://www...)</span>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first @(Model.IsUrl ? "d-none" : "")" id="div_file">
+                    <label asp-for="File" class="form-control-label">Archivo</label>
+                    <div class="form-group">
+                        <div class="custom-file">
+                            <input type="file" asp-for="File" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                @if (!Model.IsUrl && !string.IsNullOrEmpty(Model.Url))
+                {
+                    <a href="/documentos/@Model.Url" target="_blank">Descargar archivo adjunto</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <div class="m-portlet">
+        <form class="m-form" id="general-form-2" asp-area="Admin" asp-controller="PaymentRelation" asp-action="UpdateTupa">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            TUPA
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <button type="submit" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>Guardar</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="alert-txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <input type="hidden" asp-for="TupaId" />
+
+                <div class="form-group m-form__group m-form__group--first">
+                    <label asp-for="UrlTupa" class="form-control-label">Tipo</label>
+                    <select class="m-select2" id="select_tupa">
+                        @if (Model.IsUrlTupa)
+                        {
+                            <option value="1" selected>Enlace Externo</option>
+                            <option value="2">Archivo</option>
+                        }
+                        else
+                        {
+                            <option value="1">Enlace Externo</option>
+                            <option value="2" selected>Archivo</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first @(Model.IsUrlTupa ? "" : "d-none") " id="div_url_tupa">
+                    <label asp-for="UrlTupa" class="form-control-label">Enlace externo</label>
+                    <input type="text" class="form-control m-input" asp-for="UrlTupa" placeholder="Enlace externo" />
+                    <span class="m-form__help">Incluir link completo (https://www...)</span>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first @(Model.IsUrlTupa ? "d-none" : "")" id="div_file_tupa">
+                    <label asp-for="FileTupa" class="form-control-label">Archivo</label>
+                    <div class="form-group">
+                        <div class="custom-file">
+                            <input type="file" asp-for="FileTupa" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                @if (!Model.IsUrlTupa && !string.IsNullOrEmpty(Model.UrlTupa))
+                {
+                    <a href="/documentos/@Model.Url" target="_blank">Descargar archivo adjunto</a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/paymentrelation/index.js" asp-append-version="true"></script>
+}

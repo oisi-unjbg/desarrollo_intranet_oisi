@@ -1,0 +1,85 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.PostulantCardViewModels;
+@model List<PostulantCardSectionViewModel>
+@{
+    var countsect = 0;
+}
+<div class="sectioncount" data-sectioncount="@Model.Count()">
+
+    <div class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-unit-portlet postulantcard">
+        <div class="m-portlet m-portlet--head-solid-bg m-portlet--head-sm m-week-portlet" m-portlet="true">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <span class="m-portlet__head-icon">
+                            <i class="flaticon-folder"></i>
+                        </span>
+                        <h3 class="m-portlet__head-text">Secciones</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__body" style="">
+                <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true">
+                    <table>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <th width="40%">
+                                    <input type="hidden" class="@(countsect)-PostulantCardSectionId" value="@item.SectionId" />
+                                    @item.Name
+                                </th>
+                                <td>
+                                    Mostrar secci&oacute;n
+                                </td>
+                                <td>
+                                    <span class="m-switch" style="margin-top:10px">
+                                        <label>
+                                            @if (item.IsVisible)
+                                            {
+                                                <input type='checkbox' id='@(countsect)-status' checked>
+                                            }
+                                            else
+                                            {
+                                                <input type='checkbox' id='@(countsect)-status'>
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </td>
+                                <td>
+                                    ¿Es Obligatoria?
+                                </td>
+                                <td>
+                                    <span class="m-switch" style="margin-top:10px">
+                                        <label>
+                                            @{
+                                                var disableds = !item.IsVisible;
+                                            }
+                                            @if (item.IsRequired)
+                                            {
+                                                <input type='checkbox' id='@(countsect)-isrequired' checked>
+                                            }
+                                            else
+                                            {
+                                                if (disableds)
+                                                {
+                                                    <input type='checkbox' id='@(countsect)-isrequired' disabled>
+                                                }
+                                                else
+                                                {
+                                                    <input type='checkbox' id='@(countsect)-isrequired'>
+                                                }
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </td>
+                            </tr>
+                            countsect++;
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

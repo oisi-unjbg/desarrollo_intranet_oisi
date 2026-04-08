@@ -1,0 +1,94 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Teacher.ViewModels.TeacherPortafolioViewModels.SectionViewModel
+@{
+    ViewBag.Title = "Detalle";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Portafolio", Url = $"/docente/portafolio/{ViewBag.TeacherId}" },
+        new BreadcrumbViewData { Name = "Instrumentos", Controller = null, Action = null },
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null },
+    };
+}
+
+<input type="hidden" id="TeacherId" value="@ViewBag.TeacherId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="mb-4">
+                <strong>Curso : </strong> @Model.CourseCode - @Model.CourseName
+                <br />
+                <strong>Sección : </strong> @Model.Code
+                <br />
+                <strong>Periodo Académico: </strong> @Model.Term
+            </div>
+
+
+            <ul class="nav nav-tabs  m-tabs-line m-tabs-line--2x m-tabs-line--primary" role="tablist">
+
+                @for (int i = 0; i < Model.CourseUnits.Count(); i++)
+                {
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link @(i==0?"active":"")" data-toggle="tab" href="#m_tabs_@i" role="tab">@Model.CourseUnits[i].Name</a>
+                    </li>
+                }
+            </ul>
+            <div class="tab-content">
+                @for (int i = 0; i < Model.CourseUnits.Count(); i++)
+                {
+                    <div class="tab-pane @(i==0?"active":"")" id="m_tabs_@i" role="tabpanel">
+
+                        <div class="m-accordion m-accordion--default m-accordion--solid" id="m_accordion" role="tablist">
+
+
+                            @for (int v = 0; v < Model.CourseUnits[i].Contents.Count(); v++)
+                            {
+                                <div class="m-accordion__item">
+                                    <div class="m-accordion__item-head collapsed" role="tab" data-toggle="collapse" href="#m_accordion_@(i)_@(v)" aria-expanded="false">
+                                        <span class="m-accordion__item-icon"><i class="fa flaticon-list-3"></i></span>
+                                        <span class="m-accordion__item-title">@Model.CourseUnits[i].Contents[v].Name</span>
+                                        <span class="m-accordion__item-mode"></span>
+                                    </div>
+                                    <div class="m-accordion__item-body collapse" id="m_accordion_@(i)_@(v)" role="tabpanel" data-parent="#m_accordion" style="">
+                                        <div class="m-accordion__item-content">
+                                            <p>
+                                                <ul>
+                                                    @foreach (var item in Model.CourseUnits[i].Contents[v].Materials)
+                                                    {
+                                                        @if (string.IsNullOrEmpty(item.Url))
+                                                        {
+                                                            <li>@item.Name</li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li>
+                                                                <a href="/documentos/@item.Url" target="_blank">
+                                                                    <strong>@item.Name</strong>
+                                                                </a>
+                                                            </li>
+                                                        }
+                                                    }
+                                                </ul>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+
+    </div>
+</div>

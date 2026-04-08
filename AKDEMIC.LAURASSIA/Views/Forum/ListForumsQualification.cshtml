@@ -1,0 +1,91 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "ListForumQualification";
+    ViewBag.Section = "Qualifications";
+}
+<script src="~/app/Controllers/CourseController.js"></script>
+<div ng-controller="ListForumQualification">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{Forum.sectionId}}" ng-if="Forum">{{Forum.course}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index", "Qualification")?s={{Forum.sectionId}}">@SharedLocalizer["BreadCrumpQualification"]</a></li>
+            <li class="breadcrumb-active"><a href="#" ng-if="Forum">{{Forum.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Forum" style="width:17px;" /></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" style="height:28px" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calificaciones.svg" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["IndexQualificationTitle"]</span>
+                <a style="float: right;" class="btn btn-back btn-sm" href="@Url.Action("Index", "Qualification")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+            </div>
+            <div class="col-lg-12">
+                <table class="table table-hover" style="background: white;">
+                    <thead>
+                        <tr class="title-def" style="font-size: 15px;">
+                            <th>#</th>
+                            <th>@SharedLocalizer["QualificationCode"]</th>
+                            <th>@SharedLocalizer["QualificationName"]</th>
+                            <th>@SharedLocalizer["State"]</th>
+                            <th>@SharedLocalizer["QualificationScore"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in StudentQualification">
+                            <td>{{$index+1}}</td>
+                            <td>{{item.code}}</td>
+                            <td>{{item.fullname}}</td>
+                            <td class="color-success" ng-if="item.state == '@SharedLocalizer["Rated"]'">{{item.state}}</td>
+                            <td class="color-danger" ng-if="item.state == '@SharedLocalizer["NotTaken"]'">{{item.state}}</td>
+                            <td ng-if="item.state == '@SharedLocalizer["NotRated"]'">{{item.state}}</td>
+                            <td ng-if="item.state != '@SharedLocalizer["Rated"]'">-</td>
+                            <td ng-if="item.state == '@SharedLocalizer["Rated"]'">{{item.qualification.toFixed(2)}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="!StudentQualification" colspan="6"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            <td class="text-center" ng-if="StudentQualification.length == 0" colspan="6">@SharedLocalizer["NoQualification"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+    <div id="score" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content br-3">
+                <div class="col-xs-12 background-def" Style="border-top: 5px;border-bottom: 26px solid white;">
+                    <h4 style="margin:15px;color: white !important;">@SharedLocalizer["Score"]</h4>
+                </div>
+                <div class="modal-body" style="padding: 15px 20px !important;">
+                    <div class="form-group row">
+                    </div>
+                    <div class="form-group row">
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-def btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" ng-click="qualify();">
+                        @SharedLocalizer["ButtonOkMessageAlert"]
+                    </button>
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">
+                        @SharedLocalizer["Cancel"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexQualificationDetails.css")">
+}

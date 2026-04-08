@@ -1,0 +1,101 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.BankFileViewModels
+@model ProcessedDataViewModel
+@{
+    ViewData["Title"] = "Importar datos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Importar batch", Action = "Index", Controller = "BankFile", Area = "Admin" },
+new BreadcrumbViewData { Name = "Reporte procesado" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">Informaci&oacute;n procesada: @( Model.StartDate == Model.EndDate ? $"{Model.StartDate}" : $"{Model.StartDate} - {Model.EndDate}" )</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1"></div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <a asp-action="DownloadGeneralInvoiceReportPdf" asp-controller="BankFile" asp-route-startDate="@Model.StartDateString" asp-route-endDate="@Model.EndDateString" asp-route-formatId="@Model.EntityFormatId" class="btn btn-sm btn-primary m-btn m-btn--icon" target="_blank">
+                            <span>
+                                <i class="la la-file-pdf-o"></i>
+                                <span>Imprimir Reporte</span>
+                            </span>
+                        </a>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered" id="data-table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Concepto</th>
+                        <th>Transacciones</th>
+                        <th>Monto</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Concepts)
+                    {
+                        if (item.IsBankTransactionConcept)
+                        {
+                            <tr style="background-color: rgba(54, 163, 247, 0.4) !important;">
+                                <td>@item.Code</td>
+                                <td>@item.Concept</td>
+                                <td class="text-right">@item.Transactions</td>
+                                <td class="text-right">@item.TotalAmount</td>
+                                <td>                                    
+                                    <a target="_blank" asp-action="DownloadConceptDetailExcel" asp-controller="BankFile" asp-route-id="@item.Id" asp-route-startDate="@Model.StartDateString" asp-route-endDate="@Model.EndDateString" asp-route-formatId="@Model.EntityFormatId" class="btn btn-success btn-sm m-btn m-btn--icon">
+                                        <span><i class="la la-file-excel-o"></i><span> Detalle </span></span>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td>@item.Code</td>
+                                <td>@item.Concept</td>
+                                <td class="text-right">@item.Transactions</td>
+                                <td class="text-right">@item.TotalAmount</td>
+                                <td>
+                                    @if (item.Id != Guid.Empty)
+                                    {
+                                        <a target="_blank" asp-action="DownloadConceptDetailExcel" asp-controller="BankFile" asp-route-id="@item.Id" asp-route-startDate="@Model.StartDateString" asp-route-endDate="@Model.EndDateString" asp-route-formatId="@Model.EntityFormatId" class="btn btn-success btn-sm m-btn m-btn--icon">
+                                            <span><i class="la la-file-excel-o"></i><span> Detalle </span></span>
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th style="text-align:right">@Model.TotalTransactions</th>
+                        <th style="text-align:right">@Model.TotalAmount</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/bankfile/processeddata.js" asp-append-version="true"></script>
+}

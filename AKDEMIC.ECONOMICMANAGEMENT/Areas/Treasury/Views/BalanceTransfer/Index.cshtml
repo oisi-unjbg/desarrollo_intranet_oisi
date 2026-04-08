@@ -1,0 +1,291 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Treasury.ViewModels.BalanceTransferViewModels
+@model BalanceTransferViewModel
+
+@{
+    ViewData["Title"] = "Transferencia entre Centros";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Transferencias" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de transferencias registradas
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        @*<div class="row">
+                                <div class="form-group m-form__group col-xl-4">
+                                    <div class="m-input m-input-icon m-input-icon--left">
+                                        <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                                            <span><i class="la la-search"></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>*@
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#createModal" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Transferencia</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div id="createModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Registrar transferencia
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="createForm" asp-action="Create" asp-area="Treasury" asp-controller="BalanceTransfer">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-modal-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-modal-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label for="">Tipo de pago</label>
+                        <select id="typeSelect" name="Type" class="form-control m-select2">
+                            <option value="1">Interna</option>
+                            <option value="2">CUT</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Date" class="required-form-label"></label>
+                        <input asp-for="Date" id="cDate" type="text" class="form-control m-input" autocomplete="off">
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="Amount" class="required-form-label"></label>
+                        <input asp-for="Amount" type="number" class="form-control m-input">
+                    </div>
+
+                    <div class="collapse show" id="internal-form-container">
+                        <div class="form-group m-form__group">
+                            <label asp-for="FromId" class="required-form-label"></label>
+                            <select asp-for="FromId" class="form-control m-select2"></select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="ToId" class="required-form-label"></label>
+                            <select asp-for="ToId" class="form-control m-select2"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="collapse" id="cut-form-container">
+                        <div class="form-group m-form__group m-form__group--first">
+                            <label asp-for="CutType">Tipo de transferencia CUT</label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio">
+                                    <input type="radio" asp-for="CutType" value="1" checked> Salida
+                                    <span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" asp-for="CutType" value="2"> Ingreso
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="ReferenceDocument" class="required-form-label"></label>
+                            <input asp-for="ReferenceDocument" class="form-control m-input" autocomplete="off">
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Order" class="required-form-label"></label>
+                            <input asp-for="Order" class="form-control m-input" autocomplete="off">
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Concept" class="required-form-label"></label>
+                            <input asp-for="Concept" class="form-control m-input" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar transferencia
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-action="Edit" asp-area="Treasury" asp-controller="BalanceTransfer">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-form-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="Id" id="eId" hidden />
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="Amount" class="required-form-label"></label>
+                        <input asp-for="Amount" id="eAmount" type="number" class="form-control m-input" required>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="FromId" class="required-form-label"></label>
+                        <select asp-for="FromId" id="eFromId" class="form-control m-select2"></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ToId" class="required-form-label"></label>
+                        <select asp-for="ToId" id="eToId" class="form-control m-select2"></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-cut-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar transferencia
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-cut-form" asp-action="Edit" asp-area="Treasury" asp-controller="BalanceTransfer">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-cut-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-cut-form-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="Id" id="ecutId" hidden />
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="Date" class="required-form-label"></label>
+                        <input asp-for="Date" id="ecutDate" type="text" class="form-control m-input" autocomplete="off">
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Amount" class="required-form-label"></label>
+                        <input asp-for="Amount" id="ecutAmount" type="number" step="0.01" min="0.01" class="form-control m-input" required>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="CutType">Tipo de transferencia CUT</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" asp-for="CutType" id="eCutType1" value="1"> Salida
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" asp-for="CutType" id="eCutType2" value="2"> Ingreso
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ReferenceDocument" class="required-form-label"></label>
+                        <input asp-for="ReferenceDocument" id="ecutReferenceDocument" class="form-control m-input" autocomplete="off">
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Order" class="required-form-label"></label>
+                        <input asp-for="Order" id="ecutOrder" class="form-control m-input" autocomplete="off">
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Concept" class="required-form-label"></label>
+                        <input asp-for="Concept" id="ecutConcept" class="form-control m-input" autocomplete="off">
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/treasury/balancetransfer/index.js"></script>
+}

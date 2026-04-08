@@ -1,0 +1,152 @@
+﻿@{
+    ViewBag.Title = "Solicitudes de Sustitutorio";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Solicitudes de Sustituorio", Area = "CareerDirector", Controller = "SubstituteExam", Action = "Index" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Periodos</label>
+                                <select class="select2-terms m-select2"></select>
+                            </div>
+                        </div>
+                    </div>
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+                    {
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button type="button" class="btn btn-primary m-btn m-btn--air m-btn--icon" data-toggle="modal" data-target="#request-modal-create">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nueva Solicitud</span>
+                                </span>
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="table-container">
+                <table class="table table-hover table-striped table-bordered" id="exams-datatable"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+{
+    <div class="modal fade" id="request-modal-create" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nueva Solicitud</h5>
+                </div>
+                <form id="request-modal-create-form" method="post" asp-action="New">
+                    <div class="modal-body">
+
+                        <div class="form-group m-form__group">
+                            <label>Estudiante</label>
+                            <select id="cStudentId" name="StudentId" class="form-control m-select2 select2-students" placeholder="Sección" autocomplete="off" required></select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label>Curso</label>
+                            <select id="cCourseId" name="CourseId" class="form-control m-select2 select2-courses" placeholder="Curso" autocomplete="off" disabled required></select>
+                        </div>
+
+                        <div class="form-group m-form__group ">
+                            <label class="form-control-label">Recibo de Pago</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input id="cPaymentReceipt" name="PaymentReceipt" class="form-control" type="text" placeholder="Recibo de pago" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group ">
+                            <label class="form-control-label">Descripcion</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <textarea id="cUnderpin" name="Underpin" class="form-control" type="text" placeholder="Descripcion" required></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                        <button type="submit" class="btn btn-primary"> Guardar </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="request-modal-edit" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Solicitud</h5>
+                </div>
+                <form id="request-modal-edit-form" method="post" asp-action="Update">
+                    <input type="hidden" id="uId" name="Id" value="" />
+                    <div class="modal-body">
+
+                        <div class="form-group m-form__group">
+                            <label>Estudiante</label>
+                            <select id="uStudentId" name="StudentId" class="form-control m-select2 select2-students" placeholder="Sección" autocomplete="off" required></select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label>Curso</label>
+                            <select id="uCourseId" name="CourseId" class="form-control m-select2 select2-courses" placeholder="Curso" autocomplete="off" disabled required></select>
+                        </div>
+
+                        <div class="form-group m-form__group ">
+                            <label class="form-control-label">Recibo de Pago</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input id="uPaymentReceipt" name="PaymentReceipt" class="form-control" type="text" placeholder="Recibo de pago" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group ">
+                            <label class="form-control-label">Descripcion</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <textarea id="uUnderpin" name="Underpin" class="form-control" type="text" placeholder="Descripcion" required></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                        <button type="submit" class="btn btn-primary"> Guardar </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+    {
+        <script src="~/js/areas/careerdirector/substitute-exam/index-dircar.js"></script>
+    }
+    else
+    {
+        <script src="~/js/areas/careerdirector/substitute-exam/index.js"></script>
+    }
+}

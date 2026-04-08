@@ -1,0 +1,101 @@
+﻿@model AKDEMIC.TUTORING.Areas.SupportOfficeUser.ViewModels.TutoringStudentViewModels.TutoringSessionAttendanceViewModel
+
+<!--begin::Modal-->
+<div class="modal fade" id="attendance-modal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Atenci&oacute;n de Tutorado
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="problems-form" class="m-form m-form--state">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="problems-msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="problems-msg-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input hidden asp-for="TutoringSessionId" />
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-4">
+                            <label class="required-form-label form-control-label">Categor&iacute;a</label>
+                            <select class="form-control m-input m-select2 select2-categories" required>
+                                <option value="-1" disabled selected>Seleccione un Categoría</option>
+                                @foreach (var item in ConstantHelpers.TUTORING.PROBLEM_CATEGORIES.VALUES)
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="m-form__group-sub col-lg-8">
+                            <label asp-for="TutoringProblemId" class="required-form-label form-control-label"></label>
+                            <select asp-for="TutoringProblemId" class="form-control m-input m-select2 select2-problems" required disabled>
+                                <option value="0" disabled selected>Seleccione un Problema</option>
+                            </select>
+                            <span asp-validation-for="TutoringProblemId" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-lg-12 text-right">
+                            <button id="btnSaveProblem" type="submit" class="btn btn-primary m-btn m-btn--air m-btn--icon m-btn--icon-left btn-submit">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="m--margin-top-20"></div>
+                <table class="table table-hover table-striped table-bordered problems-datatable"></table>
+                <form id="attendance-form" class="m-form m-form--state">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="attendance-msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="attendance-msg-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input hidden asp-for="TutoringSessionStudentId" />
+                    <input hidden asp-for="TutoringSessionId" />
+                    <input hidden asp-for="TutoringStudentId" />
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="Observation" class="required-form-label form-control-label"></label>
+                            <textarea asp-for="Observation" class="form-control"></textarea>
+                            <span asp-validation-for="Observation" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-lg-12 text-right">
+                            <button id="btnSaveAttendance" type="submit" class="btn btn-primary m-btn m-btn--air m-btn--icon m-btn--icon-left btn-submit">
+                                <span>
+                                    <i class="la la-save"></i>
+                                    <span>Guardar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="m--margin-top-20"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->

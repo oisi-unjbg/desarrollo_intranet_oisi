@@ -1,0 +1,189 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstitutionalWelfareSurveyViewModels
+@model List<SectionViewModel>
+@{
+    var count = 1;
+}
+
+@foreach (var item in Model)
+{
+    <div class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-year-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon">
+                        <i class="flaticon-folder"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        @item.Title (@item.MaxScore pts.)
+                    </h3>
+                </div>
+            </div>
+            @if (item.CanEdit)
+            {
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <button type="button" data-id="@item.Id" class="btn btn-success btn-sm m-btn m-btn--icon add-question">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nueva Pregunta</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="m-portlet__nav-item">
+                            <a href="javascript:;" data-id="@item.Id" class="m-portlet__nav-link btn btn-secondary m-btn m-btn--icon m-btn--icon-only edit-section">
+                                <i class="la la-edit"></i>
+                            </a>
+                        </li>
+                        <li class="m-portlet__nav-item">
+                            <a href="javascript:;" data-id="@item.Id" class="m-portlet__nav-link btn btn-danger m-btn m-btn--icon m-btn--icon-only delete-section">
+                                <i class="la la-trash"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                @foreach (var question in item.Questions)
+                {
+                    <div class="col-md-6">
+                        <div class="form-group m-form__group m--margin-bottom-25">
+                            <label>@count .-  @question.Description (@question.Score pts.)</label>
+
+                            @if (item.CanEdit)
+                            {
+                                <div style="float: right">
+                                    <a style="color:#1b76d6;cursor: pointer;" class="edit-question" data-id="@question.Id"><i class="la la-edit"></i></a>
+                                    <a style="color:#EC6248;cursor: pointer;" class="delete-question" data-id="@question.Id"><i class="la la-trash"></i></a>
+                                </div>
+                            }
+
+                            @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.TEXT_QUESTION)
+                            {
+                                <input class="form-control m-input col-md-12" value="" disabled="disabled">
+                            }
+
+
+
+
+                            @foreach (var answers in question.Answers)
+                            {
+                                @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.MULTIPLE_SELECTION_QUESTION)
+                                {
+                                    <div class="m-radio-inline">
+                                        <label class="m-checkbox">
+                                            <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                }
+                                @*@if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.UNIQUE_SELECTION_QUESTION)
+                                    {
+                                        if (question.Answers.Count < 6)
+                                        {
+                                            <div class="m-radio-inline">
+                                                <label class="m-checkbox">
+                                                    <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                        }
+
+                                    }*@
+                            }
+                            @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.UNIQUE_SELECTION_QUESTION)
+                            {
+                                if (question.Answers.Count < 6)
+                                {
+                                    <div class="m-radio-inline">
+
+                                        @foreach (var answers in question.Answers)
+                                        {
+                                            <label class="m-checkbox">
+                                                <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                <span></span>
+                                            </label>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <select class="form-control m-input m-input--square" disabled>
+                                        @foreach (var answers in question.Answers)
+                                        {
+                                            <option value="@answers.Id">@answers.Description (@answers.Score pts.)</option>
+                                        }
+
+                                    </select>
+                                }
+                            }
+
+
+                            @*else
+                                {
+
+                                }
+
+                                @if (question.Answers.Where(x => x.))
+                                {
+
+                                }*@
+
+                            @*<div class="m-radio-inline">
+                                    @foreach (var answers in question.Answers)
+                                    {
+                                        @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.MULTIPLE_SELECTION_QUESTION)
+                                        {
+                                            <label class="m-checkbox">
+                                                <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                <span></span>
+                                            </label>
+                                        }
+                                    }
+                                </div>*@
+
+
+                            @*<div class="m-radio-inline">
+
+                                    @foreach (var answers in question.Answers)
+                                    {
+                                        @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.MULTIPLE_SELECTION_QUESTION)
+                                        {
+                                            <label class="m-checkbox">
+                                                <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                <span></span>
+                                            </label>
+                                        }
+                                        @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.UNIQUE_SELECTION_QUESTION)
+                                        {
+
+                                            //public Guid Id { get; set; }
+                                            //public string Description { get; set; }
+                                            //public int Score { get; set; }
+
+                                            if (question.Answers.Count < 6)
+                                            {
+                                                <label class="m-radio">
+                                                    <input type="radio" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                    <span></span>
+                                                </label>
+                                            }
+                                            else
+                                            {
+
+                                            }
+
+                                        }
+                                    }
+                                </div>*@
+                        </div>
+                    </div>
+                    count++;
+                }
+            </div>
+        </div>
+    </div>
+    count = 1;
+}

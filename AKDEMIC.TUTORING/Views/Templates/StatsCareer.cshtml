@@ -1,0 +1,612 @@
+﻿@model AKDEMIC.TUTORING.ViewModels.TemplatesViewModels.ExportPdfCareersViewModel
+@{
+    Layout = null;
+}
+
+<style type="text/css">
+
+    body {
+        font-family: Arial;
+    }
+
+    .document-header {
+        text-align: center;
+        height: auto;
+        width: 100%;
+    }
+
+    * {
+        font-family: Arial;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: Calibri;
+        margin-bottom: 0 !important;
+        margin-top: 0 !important;
+        margin-block-start: 0 !important;
+        margin-block-end: 0 !important;
+    }
+
+    .institution-title {
+        font-weight: bold;
+        font-size: xx-large;
+        text-transform: uppercase;
+    }
+
+    h3.area-title1 {
+        font-weight: 600;
+        font-size: medium;
+        margin-top: 3px !important;
+    }
+
+    h3.area-title2 {
+        font-weight: 600;
+        font-size: medium;
+    }
+
+    .logo-container {
+        float: left;
+        width: 100px;
+        margin-left: 20px;
+        position: absolute;
+        top: 5px;
+        left: 5px;
+    }
+
+    .logo {
+        width: 100%;
+        height: auto;
+    }
+
+    .barcode {
+        width: 100%;
+    }
+
+    .barcode-object {
+        width: 50%;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    td, th {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+
+    .wrap {
+        width: 5%;
+        white-space: nowrap;
+    }
+
+    .student-info {
+        margin-top: 5px;
+    }
+
+    .student-info-title {
+        text-transform: uppercase;
+        font-size: large;
+        margin-left: 5px;
+        font-weight: normal;
+        margin-block-start: 0;
+        margin-block-end: 0;
+    }
+
+    .student-info-table {
+        border-collapse: collapse;
+        border: 1px solid black;
+        width: 100%;
+    }
+
+        .student-info-table td {
+            border: 1px solid black;
+        }
+
+        .student-info-table .label {
+            background-color: lightgray;
+            font-size: medium;
+        }
+
+        .student-info-table td {
+            font-size: small;
+        }
+
+    .academic-history {
+        margin-top: 5px;
+    }
+
+    .academic-history-title {
+        font-size: large;
+        text-transform: uppercase;
+        margin-left: 5px;
+        font-weight: normal;
+        margin-block-start: 0;
+        margin-block-end: 0;
+    }
+
+    .academic-history-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+        .academic-history-table th {
+            background-color: lightgray;
+            font-weight: lighter;
+        }
+
+        .academic-history-table td, .academic-history-table th {
+            border: 1px solid black;
+        }
+
+        .academic-history-table td {
+            font-size: small;
+        }
+
+        .academic-history-table tr {
+            page-break-inside: avoid;
+        }
+
+        .academic-history-table tfoot {
+            display: table-row-group; /* fix: footer repeat each page */
+        }
+
+    .director-signature {
+        margin-top: 10px;
+    }
+
+    td.center {
+        text-align: center;
+    }
+
+    .academic-history-footer {
+        font-size: small;
+        text-transform: uppercase;
+    }
+
+        .academic-history-footer td {
+            border: 0;
+            padding-left: 5px;
+        }
+
+    .director-signature {
+        margin-top: 200px;
+        border-top: 2px solid black;
+        text-align: center;
+        width: 30%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .signature-text {
+        text-align: center;
+        width: 40%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        .signature-text p {
+            font-size: x-small;
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+
+    .document-footer {
+        font-style: italic;
+        font-size: medium;
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+</style>
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    @if (string.IsNullOrEmpty(Model.JsPath))
+    {
+        <script src="~/js/lib/jsbarcode/JsBarcode.all.min.js"></script>
+    }
+    else
+    {
+        <script src="@Model.JsPath"></script>
+    }
+</head>
+
+<body>
+    <header class="document-header">
+        <div class="document-title">
+            <h1 class="institution-title">@GeneralHelpers.GetInstitutionName()</h1>
+            <h3 class="area-title1">OFICINA DE TUTORÍA Y SERVICIO PSICOPEDAGÓGICO</h3>
+            <h3 class="area-title2">@Model.Day de @Model.Month del @Model.Year</h3>
+        </div>
+        <div class="logo-container" style="margin-top:40px;">
+            @if (string.IsNullOrEmpty(Model.Logo))
+            {
+                <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+            }
+            else
+            {
+                <img class="logo" src="@Model.Logo" />
+            }
+        </div>
+    </header>
+
+    <div class="academic-history" style="margin-top:100px;">
+        <h3 class="academic-history-title" style="font-weight:bold">REPORTE DE ESTADÍSTICAS POR ESCUELA PROFESIONAL</h3>
+
+        <table class="academic-history-table">
+            <thead>
+                <tr>
+                    <th style="font-size:11px;" class="wrap">CÓDIGO</th>
+                    <th style="font-size:11px;">ESCUELA</th>
+                    <th style="font-size:11px;">TUTORES</th>
+                    <th style="font-size:11px;">TUTORES (DATOS)</th>
+                    <th style="font-size:11px;">TUTORADOS</th>
+                    <th style="font-size:11px;">TUTORADOS (DATOS)</th>
+                    <th style="font-size:11px;">SESIONES INDIVIDUALES</th>
+                    <th style="font-size:11px;">SESIÓN GRUPAL 1</th>
+                    @if (Model.QuantitySession >= 2)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 2</th>
+                    }
+                    @if (Model.QuantitySession >= 3)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 3</th>
+                    }
+                    @if (Model.QuantitySession >= 4)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 4</th>
+                    }
+                    @if (Model.QuantitySession >= 5)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 5</th>
+                    }
+                    @if (Model.QuantitySession >= 6)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 6</th>
+                    }
+                    @if (Model.QuantitySession >= 7)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 7</th>
+                    }
+                    @if (Model.QuantitySession >= 8)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 8</th>
+                    }
+                    @if (Model.QuantitySession >= 9)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 9</th>
+                    }
+                    @if (Model.QuantitySession >= 10)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 10</th>
+                    }
+                    @if (Model.QuantitySession >= 11)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 11</th>
+                    }
+                    @if (Model.QuantitySession >= 12)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 12</th>
+                    }
+                    @if (Model.QuantitySession >= 13)
+                    {
+                        <th style="font-size:11px;">SESIÓN GRUPAL 13</th>
+                    }
+
+                    <th style="font-size:11px;">REFERIDOS</th>
+                    <th style="font-size:11px;">ATENDIDOS</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Result)
+                {
+                    <tr>
+                        <td class="center">@item.Code</td>
+                        <td>@item.Name</td>
+                        <td style="text-align:center;">@item.Tutors</td>
+                        <td style="text-align:center;">@item.DataTutors</td>
+                        <td style="text-align:center;">@item.TutoringStudents</td>
+                        <td style="text-align:center;">@item.DataTutoringStudents</td>
+
+                        @if (item.SingleSessions == item.TutoringStudents || item.SingleSessions > item.TutoringStudents * 0.75)
+                        {
+                            <td style="background-color: #b2ebb5; text-align:center;">@item.SingleSessions</td>
+                        }
+                        else if (item.SingleSessions > item.TutoringStudents * 0.5)
+                        {
+                            <td style="background-color: #f6ebae; text-align:center;">@item.SingleSessions</td>
+                        }
+                        else
+                        {
+                            <td style="background-color: #f39797; text-align:center;">@item.SingleSessions</td>
+                        }
+
+
+                        @if (item.Tutors == item.GroupSessions1 || item.GroupSessions1 > item.Tutors * 0.70)
+                        {
+                            <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions1</td>
+                        }
+                        else if (item.GroupSessions1 > item.TutoringStudents * 0.5)
+                        {
+                            <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions1</td>
+                        }
+                        else
+                        {
+                            <td style="background-color: #f39797; text-align:center;">@item.GroupSessions1</td>
+                        }
+
+
+                        @if (Model.QuantitySession >= 2)
+                        {
+                            if (item.Tutors == item.GroupSessions2 || item.GroupSessions2 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions2</td>
+                            }
+                            else if (item.GroupSessions2 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions2</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions2</td>
+                            }
+                        }
+
+
+                        @if (Model.QuantitySession >= 3)
+                        {
+                            if (item.Tutors == item.GroupSessions3 || item.GroupSessions3 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions3</td>
+                            }
+                            else if (item.GroupSessions3 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions3</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions3</td>
+                            }
+                        }
+
+
+                        @if (Model.QuantitySession >= 4)
+                        {
+                            if (item.Tutors == item.GroupSessions4 || item.GroupSessions4 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions4</td>
+                            }
+                            else if (item.GroupSessions4 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions4</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions4</td>
+                            }
+                        }
+
+                        @if (Model.QuantitySession >= 5)
+                        {
+                            if (item.Tutors == item.GroupSessions5 || item.GroupSessions5 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions5</td>
+                            }
+                            else if (item.GroupSessions5 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions5</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions5</td>
+                            }
+                        }
+
+
+                        @if (Model.QuantitySession >= 6)
+                        {
+                            if (item.Tutors == item.GroupSessions6 || item.GroupSessions6 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions6</td>
+                            }
+                            else if (item.GroupSessions6 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions6</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions6</td>
+                            }
+                        }
+
+
+                        @if (Model.QuantitySession >= 7)
+                        {
+                            if (item.Tutors == item.GroupSessions7 || item.GroupSessions7 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions7</td>
+                            }
+                            else if (item.GroupSessions7 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions7</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions7</td>
+                            }
+                        }
+
+                        @if (Model.QuantitySession >= 8)
+                        {
+                            if (item.Tutors == item.GroupSessions8 || item.GroupSessions8 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions8</td>
+                            }
+                            else if (item.GroupSessions8 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions8</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions8</td>
+                            }
+                        }
+
+                        @if (Model.QuantitySession >= 9)
+                        {
+                            if (item.Tutors == item.GroupSessions9 || item.GroupSessions9 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions9</td>
+                            }
+                            else if (item.GroupSessions9 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions9</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions9</td>
+                            }
+                        }
+
+                        @if (Model.QuantitySession >= 10)
+                        {
+                            if (item.Tutors == item.GroupSessions10 || item.GroupSessions10 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions10</td>
+                            }
+                            else if (item.GroupSessions10 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions10</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions10</td>
+                            }
+                        }
+
+                        @if (Model.QuantitySession >= 11)
+                        {
+                            if (item.Tutors == item.GroupSessions11 || item.GroupSessions11 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions11</td>
+                            }
+                            else if (item.GroupSessions11 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions11</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions11</td>
+                            }
+                        }
+
+                        @if (Model.QuantitySession >= 12)
+                        {
+                            if (item.Tutors == item.GroupSessions12 || item.GroupSessions12 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions12</td>
+                            }
+                            else if (item.GroupSessions12 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions12</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions12</td>
+                            }
+                        }
+
+
+                        @if (Model.QuantitySession >= 13)
+                        {
+                            if (item.Tutors == item.GroupSessions13 || item.GroupSessions13 > item.Tutors * 0.70)
+                            {
+                                <td style="background-color: #b2ebb5; text-align:center;">@item.GroupSessions13</td>
+                            }
+                            else if (item.GroupSessions13 > item.TutoringStudents * 0.5)
+                            {
+                                <td style="background-color: #f6ebae; text-align:center;">@item.GroupSessions13</td>
+                            }
+                            else
+                            {
+                                <td style="background-color: #f39797; text-align:center;">@item.GroupSessions13</td>
+                            }
+                        }
+
+                        <td style="text-align:center;">@item.Referred</td>
+                        <td style="text-align:center;">@item.Attended</td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="2" style="font-weight:bold">TOTAL</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalTutors</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalDataTutors</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalTutoringStudents</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalDataTutoringStudents</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalSingleSessions</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions1</td>
+                    @if (Model.QuantitySession >= 2)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions2</td>
+                    }
+                    @if (Model.QuantitySession >= 3)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions3</td>
+                    }
+                    @if (Model.QuantitySession >= 4)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions4</td>
+                    }
+                    @if (Model.QuantitySession >= 5)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions5</td>
+                    }
+                    @if (Model.QuantitySession >= 6)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions6</td>
+                    }
+                    @if (Model.QuantitySession >= 7)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions7</td>
+                    }
+
+                    @if (Model.QuantitySession >= 8)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions8</td>
+                    }
+                    @if (Model.QuantitySession >= 9)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions9</td>
+                    }
+                    @if (Model.QuantitySession >= 10)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions10</td>
+                    }
+                    @if (Model.QuantitySession >= 11)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions11</td>
+                    }
+                    @if (Model.QuantitySession >= 12)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions12</td>
+                    }
+                    @if (Model.QuantitySession >= 13)
+                    {
+                        <td style="font-weight:bold; text-align:center;">@Model.TotalGroupSessions13</td>
+                    }
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalReferred</td>
+                    <td style="font-weight:bold; text-align:center;">@Model.TotalAttended</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="document-footer">
+        @Model.Day de @Model.Month del @Model.Year
+    </footer>
+</body>
+</html>

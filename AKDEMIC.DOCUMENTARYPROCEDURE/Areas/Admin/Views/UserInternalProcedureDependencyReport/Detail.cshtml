@@ -1,0 +1,206 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserInternalProcedureDependencyReportViewModels
+@model UserInternalProcedureDependencyReportViewModel
+@{
+    ViewData["Title"] = "Detalle del Reporte del Trámite Interno por Dependencia";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes de Trámites Internos", Action = "Index", Area = "Admin", Controller = "UserInternalProcedureDependencyReport" },
+new BreadcrumbViewData { Name = "Detalle" }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reporte del Trámite Interno
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span>
+                            <i class="la la-download"></i>
+                            <span>Descargar</span>
+                        </span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right stefanvdotherdown" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                        <a class="dropdown-item" href="#" onclick="userInternalProcedure.download.load.excel(this, event)">
+                            <i class="la la-file-excel-o"></i> Generar Excel
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="userInternalProcedure.download.load.pdf(this, event)">
+                            <i class="la la-file-pdf-o"></i> Generar PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-dependency-report-header-form">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-4">
+                                <label asp-for="DependencyViewModel.Name">Dependencia</label>
+                                <input name="DependencyViewModel.Name" type="text" class="form-control m-input" placeholder="Dependencia del Trámite" value="@Model.DependencyViewModel.Name" disabled readonly>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                            <div class="form-group m-form__group col-md-4">
+                                <label for="Total">Número de Trámites Gestionados</label>
+                                <input name="Total" type="text" class="form-control m-input user-internal-procedure-total" placeholder="Número de Trámites Gestionados" disabled readonly>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Dependencias Remitentes
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Dependencias remitentes de los trámites internos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="internal-procedure-dependency-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Prioridades
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Prioridades de las derivaciones de los trámites internos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="internal-procedure-priority-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Estados
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Estados de las derivaciones de los trámites internos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="user-internal-procedure-status-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row align-items-center">
+                <div class="col-xl-8 order-2 order-xl-1">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-4">
+                            <label name="Status">Estado</label>
+                            <select id="status" class="form-control m-select2">
+                                <option>Todos</option>
+                                <option value="1" data-select2-id="9">Pendiente</option>
+                                <option value="2" data-select2-id="10">Archivado</option>
+                                <option value="3" data-select2-id="10">Aceptado</option>
+                                <option value="4" data-select2-id="11">No Procede</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="user-internal-procedure-datatable-get" class="m-datatable"></div>
+        </div>
+    </div>
+</div>
+
+<div id="internal-procedure-modal-detailDate" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Detalle de Fechas
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="internal-procedure-modal-create-form-alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create_msg_txt">
+                        Por favor, corrija los errores pertinentes
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <span id="passDay" style="font-weight:bold;" class="required-form-label"></span>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Fecha de Derivaci&oacute;n</label>
+                    <input id="parsedCreatedAt" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Fecha de Recepci&oacute;n</label>
+                    <input id="updateAt" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Duraci&oacute;n (en días)</label>
+                    <input id="duration" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Fecha l&iacute;mite</label>
+                    <input id="finishAt" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Observaci&oacute;n</label>
+                    <input id="observation" class="form-control m-input" disabled />
+                </div>
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var dependencyId = '@Model.DependencyViewModel.Id';
+        var internalProcedurePriorityValues = JSON.parse('@Json.Serialize(Model.InternalProcedurePriorityValues)');
+        var userInternalProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusValues)');
+    </script>
+    <script src="~/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/userinternalproceduredependencyreport/detail.js" asp-append-version="true"></script>
+}

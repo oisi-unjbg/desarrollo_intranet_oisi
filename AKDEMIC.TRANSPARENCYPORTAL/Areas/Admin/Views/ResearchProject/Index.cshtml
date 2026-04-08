@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Proyectos de Investigación";
+    ViewBag.SubTitle = "Listado de Proyectos de Investigación";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = ViewBag.Title }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#createModal" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva proyecto de investigaci&oacute;n</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="createModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nueva proyecto de investigaci&oacute;n
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="createForm" asp-controller="ResearchProject" asp-action="Create" asp-area="Admin" class="m-form m-form--state">
+                <div class="modal-body">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="createAlert">
+                        <div class="m-alert__text" id="createAlertText">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Nombre de la informaci&oacute;n p&uacute;blica</label>
+                        <input name="Title" class="form-control m-input" placeholder="Ingrese un nombre" required autocomplete="off">
+                    </div>
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Año</label>
+                        <input name="Year" type="number" min="1900" max="3000" class="form-control m-input" placeholder="Ingrese el año" required autocomplete="off">
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <label class="col-5 col-form-label">¿Con hipervínculo?</label>
+                        <div class="col-3">
+                            <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                                <label>
+                                    <input type="checkbox" name="WithHyperlink" value="true">
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group m-form__group--first d-none" id="hyperlink_div">
+                        <label>Hipervínculo</label>
+                        <input name="Hyperlink" class="form-control m-input" placeholder="Ingrese enlace" autocomplete="off">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/research-project/index.js" asp-append-version="true"></script>
+}
+

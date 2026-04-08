@@ -1,0 +1,111 @@
+﻿@{
+    ViewBag.Title = "Control de Asistencia";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+    };
+};
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs" id="main_portlet_control">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs m-tabs-line m-tabs-line--brand  m-tabs-line--right m-tabs-line-danger" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <button data-toggle="modal" data-target="#modal_formats" class="nav-link m-tabs__link" style="cursor:pointer">
+                            <i class="flaticon-list-3"></i>
+                            Formatos
+                        </button>
+                    </li>
+                    <li class="nav-item dropdown m-tabs__item">
+                        <a class="nav-link m-tabs__link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"><i class="flaticon-line-graph"></i> Reportes</a>
+                        <div class="dropdown-menu dropdown-menu-right" x-placement="bottom-end" style="position: absolute; transform: translate3d(-33px, 52px, 0px); top: 0px; left: 0px; will-change: transform;">
+                            <a class="dropdown-item" asp-area="Admin" asp-action="ConsolidatedReport" asp-controller="Assistance" style="cursor:pointer">Reporte Consolidado</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-12">
+                        <form id="assistance" class="m-form m-form--state" method="POST" enctype="multipart/form-data" asp-area="Admin" asp-action="UploadExcel" asp-controller="Assistance">
+                            <div class="m-form__content">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-lg-3 m-form__group-sub">
+                                        <label class="form-control-label">Formato</label>
+                                        <select class="m-select2" name="formatType" required>
+                                            <option value=""></option>
+                                            @foreach (var item in ConstantHelpers.WORKING_DAY.TEACHER_ASSISTANCE_FORMAT.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-9 m-form__group-sub">
+                                        <label class="form-control-label">Archivo</label>
+                                        <div class="custom-file">
+                                            <input class="form-control custom-file-input" type="file" name="file" id="input-file" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
+                                            <label class="custom-file-label" for="input-file">Escoja un Archivo</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-form__actions m--align-right" style="padding: 30px 0px;">
+                                <button id="btnSave" class="btn btn-primary m-btn m-btn--custom m-btn--icon" type="submit">
+                                    <span>
+                                        <i class="la la-save"></i>
+                                        &nbsp;&nbsp;
+                                        <span>
+                                            Guardar
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_formats" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Formatos de Carga de Asistencia</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                @foreach (var item in ConstantHelpers.WORKING_DAY.TEACHER_ASSISTANCE_FORMAT.VALUES)
+                {
+                    <a asp-area="Admin" asp-controller="Assistance" asp-action="GetExcelFormat" asp-route-formatType="@item.Key" role="button" class="btn btn-primary m-btn--icon" title="">
+                        <span>
+                            <i class="la la-download"></i>
+                            &nbsp;&nbsp;
+                            <span>
+                                Descargar @item.Value.ToString()
+                            </span>
+                        </span>
+                    </a>
+                    <hr>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/assistance/index.js"></script>
+}

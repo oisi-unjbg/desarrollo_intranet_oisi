@@ -1,0 +1,128 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.LaborReport.LaborReportViewModel
+ 
+
+@{
+    ViewBag.Title = "Reportes";
+    ViewBag.SubTitle = "Reporte de Información Laboral";
+    ViewBag.Breadcrumbs = new[] { new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null } };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-6">
+                    <div class="m-form__heading">
+                        <h5 class="m-form__heading-title">
+                            Nro. de Usuarios por Régimen Laboral
+                        </h5>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-6">
+                            <div class="form-group m-form__group">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" id="search-labor-regimes" class="form-control m-input m-input--pill m-input--solid" placeholder='Buscar...'>
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-6 text-right">
+                            <button id="btn-download-labor-regimes" class="btn btn-primary m-btn m-btn--icon m--margin-top-30">
+                                <i class="la la-download"></i>&nbsp;Descargar
+                            </button>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-labor-regimes">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-6">
+                    <div class="m-form__heading">
+                        <h5 class="m-form__heading-title">
+                            Nro. de Usuarios por Sistema de Pensión
+                        </h5>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 text-right">
+                            <button id="btn-download-retirement-system" class="btn btn-primary m-btn m-btn--icon m--margin-top-30">
+                                <i class="la la-download"></i>&nbsp;Descargar
+                            </button>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-retirement-system" style="margin-top: 52px !important;">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.LstRetirementSystems)
+                            {
+                                <tr>
+                                    <td>@item.Item1</td>
+                                    <td>@item.Item2</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="row m--padding-top-30">
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="m-form__heading">
+                        <h5 class="m-form__heading-title">
+                            Listado de Personal
+                        </h5>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-4">
+                            <div class="form-group m-form__group">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" id="search-users" class="form-control m-input m-input--pill m-input--solid" placeholder='Buscar...'>
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-8 text-right">
+                            <button id="btn-download-users" class="btn btn-primary m-btn m-btn--icon m--margin-top-30">
+                                <i class="la la-download"></i>&nbsp;Descargar
+                            </button>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="users-table"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/report/labor/list-by-regime.js"></script>
+    <script src="~/js/areas/report/labor/list-by-retirement-system.js"></script>
+    <script src="~/js/areas/report/labor/list-by-users.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,81 @@
+﻿@using AKDEMIC.JOBEXCHANGE.Areas.Admin.ViewModels.ExternalLinkViewModels
+
+@model ExternalLinkEditViewModel
+@{
+    ViewData["SubTitle"] = "Editar Enlace Externo";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Gestión de Enlaces Externos", Action="Index", Controller="ExternalLink",Area="Admin"},
+    new BreadcrumbViewData { Name = "Editar" }
+    };
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form class="m-form m-form--state m-form--fit" id="edit-form" method="post" asp-controller="ExternalLink" asp-area="Admin" asp-action="UpdateExternalLink" enctype="multipart/form-data">
+                <input asp-for="Id" hidden />
+                <div class="row">
+                    <div class="m-card-profile" style="width:100%">
+                        <div class="m-card-profile__title">
+                            Imagen
+                        </div>
+                        <div class="m-card-user" style="margin:auto">
+                            <div class="m-card-profile" style="text-align:center">
+                                <img id="current-picture" style="width:50%;height:100%;" src="@(string.IsNullOrEmpty(Model.ImageUrl)?"/images/default-banner.jpg": $"/imagenes/{Model.ImageUrl}")" />
+                            </div>
+                        </div>
+                        <div class="m-card-profile__details">
+                            <div class="form-group m-form__group row">
+                                <div class="m-form__group-sub col-lg-6 mx-auto">
+                                    <div class="custom-file">
+                                        <input asp-for="ImageFile" type="file" class="custom-file-input" placeholder="Documento" accept="image/jpg, image/jpeg, image/png" >
+                                        <label class="custom-file-label">Seleccione archivo</label>
+                                    </div>
+                                    <label><b>Sólo se permite archivos de tipo .jpg, .png, .jpeg</b></label>
+                                    <br />
+                                    <label>Tamaño máximo del archivo: 20MB  </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label class="required-form-label">Descripción</label>
+                        <textarea asp-for="Description" class="form-control m-input" required></textarea>
+                    </div>
+                </div>
+                <input id="TypeDefault" value="@Model.Type" hidden/>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Tipo de Enlace Externo</label>
+                        <select asp-for="Type" class="form-control" required>
+                            <option value="-1" disabled>Seleccione un Tipo de Enlace Externo</option>
+                        </select>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Enlace Externo</label>
+                        <input asp-for="ExternalUrl" class="form-control m-input" required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btnSave" type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/externallink/edit.js" asp-append-version="true" type="text/javascript"></script>
+}

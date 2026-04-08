@@ -1,0 +1,66 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='NU' && !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_NU_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["Numeric"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-NUM-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div ng-init="question.AnswisIsSelectedfinished=0">
+        @*<div ng-repeat="number in question.numbers">
+               {{number}}
+            </div>*@
+        <div ng-repeat="number in question.numbers">
+            <input ng-change="TestEstate()" class="form-control" ng-model="number.NumberId" hidden />
+            <div class="form-group row ">
+                <div class="col-md-4">
+                    <label style="float: right;" class="form-control-label">@SharedLocalizer["ForumAnswer"] {{$index +1}}</label>
+                </div>
+                <div class="col-md-8">
+                    <input ng-class="{'input-validation-error' : number.answer==''}" ng-model="number.answer" ng-blur="RefreshNumber();DuplicateNumber();"
+                           style="width:90%;" class="form-control number" maxlength="15" type="text" />
+                </div>
+            </div>
+            <div class="form-group row ">
+                <div class="col-md-4">
+                    <label style="float: right;" class="form-control-label">@SharedLocalizer["Error"] {{$index +1}}</label>
+                </div>
+                <div class="col-md-8">
+                    <input ng-class="{'input-validation-error' : number.error==''}" ng-model="number.error" ng-blur="RefreshError();"
+                           style="width:90%;" class="form-control error" maxlength="15" type="text" />
+                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                    {
+                        <a ng-if="question.numbers.length>1" style="float: right;margin-top: -55px;margin-right: 10px; cursor: pointer;">
+                            <i style="font-size:22px;" ng-click="DeleteNumber($index);DuplicateNumber();" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-if="ErrorNumbers" class="form-group row input-validation-error">
+        <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4">
+            @SharedLocalizer["BusinnesLogicNum"]
+        </div>
+    </div>
+    <div class="form-group row">
+        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+        {
+            <div class="col-md-8 col-md-offset-4">
+                <input type="button" class="btn btn-sm btn-def" ng-click="AddNumber();DuplicateNumber();" value="@SharedLocalizer["AddReply"]">
+            </div>
+        }
+    </div>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def">@SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]</button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">@SharedLocalizer["Cancel"]</button>
+        </div>
+    </div>
+</div>

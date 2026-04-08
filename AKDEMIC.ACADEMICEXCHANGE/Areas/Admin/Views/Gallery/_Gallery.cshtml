@@ -1,0 +1,54 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Gallery
+@model List<ItemGalleryViewModel>
+
+<div class="" style="display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap;">
+    @foreach (var item in Model)
+    {
+        <div class="item">
+            <div class="" style="width:100%">
+                <h5> @item.Name</h5>
+            </div>
+            <div class="gallery">
+                <img class="image-net" src="/imagenes/@item.Url" alt="@item.Name" width="600" height="400">
+            </div>
+                <div class="desc">
+                    <a href="#" data-id="@item.Id" data-url="@item.Url" class="btn btn-primary btn-download-image m-btn m-btn--icon btn-sm pull-left">
+                        <span>
+                            <i class="la la-download"></i>
+                            @*<span>Descargar</span>*@
+                        </span>
+                    </a>
+                    <a href="#" data-id="@item.Id" class="btn btn-danger btn-delete-image m-btn m-btn--icon btn-sm pull-right">
+                        <span >
+                            <i class="la la-trash"></i>
+                            @*<span>Eliminar</span>*@
+                        </span>
+                    </a>&emsp;
+                </div>
+        </div>
+    }
+</div>
+<div class="row" style="text-align:center;margin:auto">
+    @if (Model.Count == 0)
+    {
+        <div style="text-align:center;margin:auto">
+            <h4>No hay im&aacute;genes/videos disponibles por el momento.</h4>
+        </div>
+    }
+    @if (Model.Count != 0)
+    {
+        <div style="text-align:center;margin:auto">
+            @for (var i = 0; i < (ViewBag.Total - 1) / 5 + 1; i++)
+            {
+                if (ViewBag.Page == i)
+                {
+                    <span class="page active" data-page="@i">@(i + 1)</span>
+                }
+                else
+                {
+                    <span class="page" data-page="@i">@(i + 1)</span>
+                }
+            }
+        </div>
+    }
+</div>

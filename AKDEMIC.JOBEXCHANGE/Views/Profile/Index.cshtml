@@ -1,0 +1,193 @@
+﻿
+@using AKDEMIC.JOBEXCHANGE.Models
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Perfil";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+
+};
+}
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-3 col-lg-4">
+            <div class="m-portlet m-portlet--full-height  ">
+                <div class="m-portlet__body">
+                    <div class="m-card-profile">
+                        <div class="m-card-profile__title m--hide">
+                            Tu Perfil
+                        </div>
+                        <div class="m-card-profile__pic">
+                            <div class="m-card-profile__pic-wrapper">
+                                <img src="@(string.IsNullOrEmpty(Model.Picture) ? "/images/demo/user.png" : Model.Picture)" alt="" />
+                            </div>
+                        </div>
+                        <div class="m-card-profile__details">
+                            <span class="m-card-profile__name">
+                                @User.GetFullName()
+                            </span>
+                            <span href="" class="m-card-profile__email ">
+                                @Model.Dni
+                            </span>
+                        </div>
+                    </div>
+                    <ul class="nav nav-tabs m-nav m-nav--hover-bg m-portlet-fit--sides" role="tablist">
+                        <li class="m-nav__item">
+                            <a href="#tab_1" class="nav-link m-nav__link active" data-toggle="tab" role="tab">
+                                <i class="m-nav__link-icon flaticon-avatar"></i>
+                                <span class="m-nav__link-text">
+                                    Datos Personales
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-nav__item">
+                            <a href="#tab_2" class="nav-link m-nav__link" data-toggle="tab" role="tab">
+                                <i class="m-nav__link-icon flaticon-mark"></i>
+                                <span class="m-nav__link-text">
+                                    Cambio de contraseña
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-9 col-lg-8">
+            <!---->
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_1" role="tabpanel">
+                    <div class="m-portlet m-portlet--full-height m-portlet--tab">
+                        <form class="m-form m-form--fit m-form--label-align-right" id="formPersonal-information-update" data-ajax="true" data-ajax-method="POST" action="@Url.Action("PersonalInformation","Profile")" method="post">
+                            <input name="Id" value="@Model.Id" hidden />
+                            <div class="m-portlet__body">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-10 ml-auto">
+                                        <h3 class="m-form__section">
+                                            Datos Personales
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Nombre Completo
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" type="text" value="@User.GetFullName()" disabled="disabled">
+                                    </div>
+                                </div>
+
+
+
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Correo Institutional
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" type="text" name="Email" value="@((Model.Email!=null)?@Model.Email: "")" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Correo Personal
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" type="text" name="PersonalEmail" value="@((Model.PersonalEmail!=null)?@Model.PersonalEmail: "")">
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Tel&eacute;fono
+                                    </label>
+                                    <div class="col-7 m-form__group-sub">
+                                        <input class="form-control m-input" name="PhoneNumber" value="@((Model.PhoneNumber!=null)?@Model.PhoneNumber: "")" required>
+                                    </div>
+                                </div>
+
+
+                                <div class="m-portlet__foot m-portlet__foot--fit">
+                                    <div class="m-form__actions">
+                                        <div class="row">
+                                            <div class="col-2"></div>
+                                            <div class="col-10">
+                                                <button type="submit" name="btn-submit" class="btn btn-primary">
+                                                    Guardar Cambios
+                                                </button>
+                                                &nbsp;&nbsp;
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab_2" role="tabpanel">
+                    <div class="m-portlet m-portlet--full-height m-portlet--tab">
+                        <form class="m-form m-form--fit m-form--label-align-right" id="form-password-change" data-ajax="true" data-ajax-method="POST" action="@Url.Action("ChangePassword","Profile")" method="post" autocomplete="off">
+                            <div class="m-portlet__body">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-10 ml-auto">
+                                        <h3 class="m-form__section">
+                                            Cambio de contraseña
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Contraseña Actual
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" name="CurrentPassword" type="password" autocomplete="off" required minlength="6" maxlength="50">
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Nueva Contraseña
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" name="NewPassword" type="password" autocomplete="off" required minlength="6" maxlength="50">
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Repetir Contraseña
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" name="RepeatPassword" type="password" autocomplete="off" required minlength="6" maxlength="50">
+                                    </div>
+                                </div>
+                                <div class="m-portlet__foot m-portlet__foot--fit">
+                                    <div class="m-form__actions">
+                                        <div class="row">
+                                            <div class="col-2"></div>
+                                            <div class="col-10">
+                                                <button type="submit" name="btn-submit" class="btn btn-primary">
+                                                    Guardar Cambios
+                                                </button>
+                                                &nbsp;&nbsp;
+                                                <button type="reset" class="btn btn-secondary">
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="tab-pane" id="m_user_profile_tab_2"></div>
+                        <div class="tab-pane" id="m_user_profile_tab_3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/views/profile/Index.js" type="text/javascript" asp-append-version="true"></script>
+}

@@ -1,0 +1,77 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.TupaViewModels.TupaViewModel
+@{
+    ViewBag.Title = "Información del TUPA";
+    ViewBag.SubTitle = "Información del TUPA";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form class="m-form" id="tupa-form" asp-area="Admin" asp-controller="Tupa" asp-action="Update" method="post" enctype="multipart/form-data">
+            <div class="m-portlet__body">
+                <input type="hidden" asp-for="@Model.Id" />
+
+                <div class="form-group m-form__group m-form__group--first">
+                    <label asp-for="@Model.Description" class="form-control-label"></label>
+                    <textarea asp-for="@Model.Description" class="summernote mv_summernote"></textarea>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label asp-for="Title" class="form-control-label"></label>
+                    <input type="text" class="form-control m-input" asp-for="Title" required/>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label asp-for="File" class="form-control-label"></label>
+                    <div class="custom-file">
+                        <input type="file" name="file" asp-for="File" class="custom-file-input" lang="es" />
+                        <label class="custom-file-label" for="file">
+                            Seleccione un archivo
+                        </label>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Url))
+                    {
+                        <label class="mt-2">Descargar archivo actual <a href="@Model.Url">aquí</a></label>
+                    }
+                </div>
+            </div>
+            @*<div class="modal-footer">
+                <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar cambios </button>
+            </div>*@
+
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar cambios</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <script src="~/js/areas/admin/tupa/index.js" asp-append-version="true"></script>
+}

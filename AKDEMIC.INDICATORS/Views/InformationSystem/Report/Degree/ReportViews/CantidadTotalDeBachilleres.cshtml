@@ -1,0 +1,60 @@
+﻿@model CommonReportServiceModel<TotalNumberOfBachelorsViewModel>
+@{
+    ViewBag.Title = Model.SystemName;
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+        new BreadcrumbViewData { Name = Model.SystemName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}"},
+        new BreadcrumbViewData { Name = Model.ReportName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}/{Model.ReportUrl}"},
+    };
+
+    var reportModel = Model.ReportModel;
+}
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reporte de alumnos bachilleres
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <div class="col-xs-12">
+                <label>Facultades:</label>
+                <select id="faculties" data-select2-id="faculties" class="form-control select2-hidden-accessible" asp-items="@reportModel.FacultiesSelectList"></select>
+            </div>
+            <br>
+            <div class="col-xs-12">
+                <label>Escuela Profesional:</label>
+                <select id="careers" data-select2-id="careers" class="form-control select2-hidden-accessible" asp-items="@reportModel.CareerSelectList" disabled></select>
+            </div>
+            <br>
+            <div class="col-xs-12">
+                <label>Programas:</label>
+                <select id="programs" data-select2-id="programs" class="form-control select2-hidden-accessible" asp-items="@reportModel.ProgramSelectList" disabled></select>
+            </div>
+            <br>
+            <div class="col-xs-12" style="text-align:right">
+                <button id="btnSend" class="btn btn-primary">Generar reporte</button>
+            </div>
+
+        </div>
+        <div>
+            <div class="m-portlet__body" style="text-align:center">
+                <div id="chart_div_report_bachelor">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/views/informationsystems/report/degree/cantidad-total-bachilleres.js"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+}
+
+

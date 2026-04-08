@@ -1,0 +1,168 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.ProcedureViewModels
+@model ProcedureViewModel
+@{
+    if (ConstantHelpers.GENERAL.Institution.Value == ConstantHelpers.Institution.UNJBG)
+    {
+        ViewData["Title"] = "Trámites TUPA";
+    }
+    else
+    {
+        ViewData["Title"] = "Gestión de Trámites Académicos";
+    }
+
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#procedure-tab-1" role="tab">
+                            <i class="flaticon-list-3"></i> Trámites
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#procedure-tab-2" role="tab">
+                            <i class="flaticon-squares-4"></i> Categorías
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#procedure-tab-3" role="tab">
+                            <i class="flaticon-squares-3"></i> Subcategorías
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="procedure-tab-1" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="procedure-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="ProcedureCategoryId">Categoría</label>
+                                        <select name="ProcedureCategoryId" class="form-control m-input m-select2 procedure-category-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="ProcedureSubcategoryId">Subcategoría</label>
+                                        <select name="ProcedureSubcategoryId" class="form-control m-input m-select2 procedure-subcategory-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="procedure.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nuevo Trámite</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="procedure-datatable-get" class="table table-striped"></table>
+                </div>
+                <div class="tab-pane" id="procedure-tab-2" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="form-group m-form__group row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-2">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="procedureCategory.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nueva Categoría</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="procedure-category-datatable-get" class="table table-striped"></table>
+                </div>
+                <div class="tab-pane" id="procedure-tab-3" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="procedure-subcategory-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="ProcedureCategoryId">Categoría</label>
+                                        <select name="ProcedureCategoryId" class="form-control m-input m-select2 procedure-category-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-3">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="procedureSubcategory.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nueva Subcategoría</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="procedure-subcategory-datatable-get" class="table table-striped"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("Index/_ProcedureCategoryModalCreate", new ProcedureCategoryViewModel())
+@await Html.PartialAsync("Index/_ProcedureCategoryModalUpdate", new ProcedureCategoryViewModel())
+@await Html.PartialAsync("Index/_ProcedureModalCreate")
+@await Html.PartialAsync("Index/_ProcedureSubcategoryModalCreate", new ProcedureSubcategoryViewModel())
+@await Html.PartialAsync("Index/_ProcedureSubcategoryModalUpdate", new ProcedureSubcategoryViewModel())
+
+@section Scripts {
+    <script>
+        var procedureScores = JSON.parse('@Json.Serialize(Model.ProcedureScores)');
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/areas/admin/procedure/index.js"></script>
+}

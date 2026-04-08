@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "Perfil";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Perfil", Controller=null, Action=null}
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-archive">&ensp;</i>Perfil</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="panel-heading user-profile-title col-xl-12" style="text-align:center; display:block;">
+                <a href="javascript:void(0);" style="height: auto; display: inline-flex; width: 100%; min-height:100px; min-width:100px">
+                    <img id="picture" src="" data-toggle="modal" data-target="#profile_modal" style="margin: auto;max-height: 500px;  max-width: 500px;">
+                </a>
+            </div>
+            <div class="col-xl-12" style="padding: 25px;">
+                <div class="company-container" style="width: 100%;   overflow: hidden;  text-overflow: ellipsis; font-size: 20px; color: #717075;text-align:center">
+                    <span style="font-size:15px"><b id="name"></b> </span>
+                    <br />
+                    <span class="m--font-primary" style="font-size:15px">@GeneralHelpers.GetInstitutionName()</span>
+                    <br />
+                    <span style="font-size:15px">ADMINISTRADOR</span>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-briefcase">&ensp;</i>Datos personales</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);" data-toggle="modal" data-target="#personal_data_modal">Editar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="panel-body user-profile-contenedor">
+                <div class="row color-primario">
+                    <input id="id" hidden/>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <div><a class="text-primary"><i class="fa fa-user"></i> Género</a></div>
+                        <p id="sex" style="color:#9A9A9D"></p>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <div><a class="text-primary"><i class="fa fa-phone"></i> Número de Contacto</a></div>
+                        <p id="number" style="color:#9A9A9D"></p>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <div><a class="text-primary"><i class="fa fa-user-tie"></i> Puesto</a></div>
+                        <p style="color:#9A9A9D">Administrador</p>
+                    </div>
+                </div>
+                <div class="row color-primario">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <div><a class="text-primary"><i class="flaticon-users"></i> Estado Civil</a></div>
+                        <p id="civilStatus" style="color:#9A9A9D"></p>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <div><a class="text-primary"><i class="fa fa-birthday-cake"></i> Fecha de Nacimiento</a></div>
+                        <p id="birthday" style="color:#9A9A9D"></p>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <div><a class="text-primary"><i class="flaticon-mail"></i> Correo Electrónico</a></div>
+                        <p id="email" style="color:#9A9A9D"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="profile_modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Perfil</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="profile-form" asp-controller="Profile" asp-action="EditProfile">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="profile_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="profile_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-tools">
+                        </div>
+                    </div>
+                    @await Html.PartialForAsync("_ProfileFields.cshtml", "Edit")
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSaveProfile" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="personal_data_modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Datos Personales</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="personal-data-form" asp-controller="Profile" asp-action="EditPersonalData">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="personal_data_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="personal_data_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-tools">
+                        </div>
+                    </div>
+                    @await Html.PartialForAsync("_PersonalDataFields.cshtml", "Edit")
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSavePersonalData" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/profile/index.js" asp-append-version="true"></script>
+}

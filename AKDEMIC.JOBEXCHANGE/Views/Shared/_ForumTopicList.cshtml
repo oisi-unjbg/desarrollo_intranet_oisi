@@ -1,0 +1,171 @@
+﻿@using AKDEMIC.JOBEXCHANGE.ViewModels.ForumTopicViewModels
+@using AKDEMIC.JOBEXCHANGE.Models
+@model PaginatedList<ForumTopicViewModel>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+<style>
+    #forum-topic-list > div.m-widget4 :hover{
+        background: #dee1f8;
+    }
+</style>
+
+@if (Model.Count == 0)
+{
+    <div id="info-message" class="m-alert m-alert--icon alert alert-info" role="alert">
+        <div class="m-alert__icon">
+            <i class="la la-warning"></i>
+        </div>
+        <div id="error-text" class="m-alert__text">
+            No se encontró resultados
+        </div>
+    </div>
+}
+else
+{
+    <div class="m-widget4">
+        @foreach (var item in Model)
+        {
+            @*<a class="forum-category" href="/Foro/Categoria/3316a480-f755-4506-d3a5-08d6d76a63fa">*@
+
+            <div class="m-widget12__item forum-list-item">
+                <a style="cursor:pointer; display: block; text-decoration: none;" class="link" data-id="@item.Id">
+                    <div class="m-alert m-alert--icon m-alert--outline alert alert-primary">
+                        <div class="m-alert__icon">
+                            <img src="/images/demo/forum_topic.png" alt="">
+                        </div>
+                        <div class="m-alert__text">
+                            <span class="m-widget4__title">
+                                <b>@item.Name</b>
+                            </span><br>
+                            <span class="m-widget4__sub">
+                                Creado por : @item.UserName
+                            </span>
+                            <span class="m-widget4__sub" style="display:block;">
+                                Fecha : @item.CreationDate
+                            </span>
+                        </div>
+                        <div class="m-alert__actions" style="width: 200px;">
+                            <span class="m-widget4__ext">
+                                <span class="m-widget4__number m--font-primary">
+                                    <i style="margin-right:5px;" class="fas fa-comments"></i>@item.CountPosts
+                                </span>                                
+                                @if (item.TypeFile == 2)
+                                {
+                                    <span class="m-widget4__number m--font-danger">
+                                        <i style="margin-left:5px;" class="fas fa-trash delete" data-id="@item.Id"></i>
+                                    </span>
+                                }
+
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        }
+
+    </div>
+
+}
+<div class="text-center">
+    <a id="prev" data-url="@Url.Action("_ForumTopicList", "Json")" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-url="@Url.Action("_ForumTopicList", "Json")" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>
+
+
+
+
+
+<script>
+    $('.link').on('click', function (e) {
+        var id = $(this).data("id");
+        window.location.href = `/foro/tema/${id}`;
+    })
+
+    $('.delete').on('click', function (e) {
+        e.stopPropagation();
+        var aid = $(this).data("id");
+        swal({
+            title: "¿Está seguro?",
+            text: "El tema será eliminado permanentemente",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Si, eliminarlo",
+            confirmButtonClass: "btn btn-danger m-btn m-btn--custom",
+            cancelButtonText: "Cancelar"
+        }).then(function (result) {
+            if (result.value) {
+                $.ajax({
+                    url: `/foro/eliminar-tema`.proto().parseURL(),
+                    type: "POST",
+                    data: {
+                        id: aid
+                    },
+                    success: function () {
+                        toastr.success(_app.constants.toastr.message.success.task, _app.constants.toastr.title.success);
+                        ForumTopic.form();
+
+                    },
+                    error: function () {
+                        toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+                    }
+                });
+            }
+        });
+    });
+
+    $("#prev").click(function () {
+        var _this = $(this);
+        var prevPage = _this.data('id') - 1;
+
+        mApp.block("#forum-topic-list");
+
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            data: {
+                page: prevPage,
+                search: $("#search").val(),
+                isFavorite: $("#search_advanced").val(),
+                typeFile: type,
+                category: $("#search_category").val()
+            }
+        }).done(function (data) {
+            $("#forum-topic-list").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#forum-topic-list");
+        });
+    });
+
+    $("#next").click(function () {
+        var _this = $(this);
+        var nextPage = _this.data('id') + 1;
+
+        mApp.block("#forum-topic-list");
+
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            data: {
+                page: nextPage,
+                search: $("#search").val(),
+                isFavorite: $("#search_advanced").val(),
+                typeFile: type,
+                category: $("#search_category").val()
+            }
+        }).done(function (data) {
+            $("#forum-topic-list").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#forum-topic-list");
+        });
+    });
+</script>

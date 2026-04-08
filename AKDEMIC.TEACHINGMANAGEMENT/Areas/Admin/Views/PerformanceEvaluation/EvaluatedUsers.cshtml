@@ -1,0 +1,166 @@
+﻿@{
+    ViewData["Title"] = "Usuarios evaluados";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Evaluación de desempeño", Area = "Admin", Controller = "PerformanceEvaluation", Action = "Index" },
+new BreadcrumbViewData { Url=$"/admin/evaluacion-desempenio/plantilla/{ViewBag.TemplateId}" , Name="Departamentos Académicos"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+@section Styles{
+    <style>
+        .th_table_custom {
+            text-align: center;
+            background-color: #f4f5f8;
+            /*border: 1px solid #cecece !important;*/
+        }
+
+        .user_detail {
+            cursor: pointer;
+        }
+
+        .m-portlet__body {
+            padding-left: 3px !important;
+            padding-right: 3px !important;
+            font-size: 11.5px !important;
+        }
+
+        @@media (max-width: 820px) {
+            .header_table {
+                display: none !important;
+            }
+        }
+    </style>
+}
+<input type="hidden" value="@ViewBag.TemplateId" id="templateId" />
+<input type="hidden" value="@(ViewBag.AcademicDepartmentId != null ? ViewBag.AcademicDepartmentId : Guid.Empty)" id="academicDepartmentId" />
+<input type="hidden" value="@ViewBag.ToRoleId" id="toRoleId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"] (@(string.IsNullOrEmpty(ViewBag.AcademicDepartmentName) ? "Sin asignar" : ViewBag.AcademicDepartmentName))</h3>
+                </div>
+            </div>
+
+            <div class="m-portlet__head-tools">
+
+                <a asp-controller="PerformanceEvaluation" asp-action="Sections" asp-area="Admin" asp-route-templateId="@ViewBag.TemplateId" asp-route-academicDepartmentId="@ViewBag.AcademicDepartmentId" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-pie-chart"></i>
+                        <span>Reporte por Secci&oacute;n</span>
+                    </span>
+                </a>
+
+                <button data-toggle="modal" data-target="#exampleModal" class="ml-1 btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-pie-chart"></i>
+                        <span>Clasificaci&oacute;n</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <label class="col-1 col-form-label">Escala Vigesimal</label>
+                <div class="col-1">
+                    <span class="m-switch m-switch--icon m-switch--primary">
+                        <label>
+                            <input type="checkbox" checked="checked" id="vigesimalScale">
+                            <span></span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            @*<div class="form-group m-form__group col-xl-3">
+                            <label>&emsp;</label>
+                            <div class="m-input m-input-icon m-input-icon--left">
+                            <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                            <span><i class="la la-search"></i></span>
+                            </span>
+                            </div>
+                            </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table id="users-datatable" class="table table-striped">
+                <thead>
+                    <tr class="header_table">
+                        <th class="th_table_custom" colspan="3">&emsp;</th>
+                        <th class="th_table_custom" colspan="3">Estudiantes</th>
+
+                        @if (ViewBag.TargetEvaluation == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                        {
+                            <th class="th_table_custom" colspan="7">Autoridades</th>
+
+                        }
+                        <th class="th_table_custom" colspan="2">&emsp;</th>
+                    </tr>
+                    <tr>
+                        <th>Id</th>
+                        <th>C&oacute;digo</th>
+                        <th>Apellidos y Nombres</th>
+
+                        <th>Tot</th>
+                        <th>Res</th>
+                        <th>PE</th>
+
+                        @if (ViewBag.TargetEvaluation == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                        {
+                            <th>Decano</th>
+                            <th>Direc DA</th>
+                            <th>Direc Esc</th>
+                            <th>Coord RD</th>
+                            <th>Coord RS</th>
+                            <th>Coord Tut.</th>
+                            <th>PA</th>
+                        }
+
+                        <th>PF</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Clasificación</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="form-group m-form__group col-xl-12">
+                        <label>Ingresar máximo</label>
+                        <input class="m-input form-control" id="max_top" type="number" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="go_to_ranking">Ir</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var TargetIsAll = @(ViewBag.TargetEvaluation == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL ? "true" : "false");
+    </script>
+    <script src="~/js/areas/admin/performance-evaluation/evaluated-users.js" asp-append-version="true"></script>
+}

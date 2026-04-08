@@ -1,0 +1,88 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+@model AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.EvaluationViewModel
+@{
+    var evaluationByUnits = Boolean.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.TeacherManagement.EVALUATIONS_BY_UNIT));
+}
+
+<div class="modal fade" id="evaluation-modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Nueva Evaluación
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="evaluation-form">
+                <div class="modal-body">
+                    <input asp-for="Id" type="hidden" />
+
+                    <input asp-for="CourseId" type="hidden" />
+                    <input asp-for="TermId" type="hidden" />
+
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Name" class="required-form-label">Nombre:</label>
+                            <input asp-for="Name" class="form-control m-input" maxlength="50" placeholder="Nombre" required>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Percentage" class="required-form-label">Porcentaje:</label>
+                            <div class="input-group">
+                                <input asp-for="Percentage" class="form-control m-input" placeholder="Porcentaje" required min="1">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">
+                                        <i class="fa fa-percent"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (evaluationByUnits)
+                    {
+                        <div class="form-group row">
+                            <div class="m-form__group-sub col-md-12">
+                                <label asp-for="CourseUnitId" class="form-control-label required-form-label">Unidad</label>
+                                <select asp-for="CourseUnitId" class="form-control m-input m-select2" required></select>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-12">
+                            <label asp-for="Week" class="form-control-label required-form-label">Semana</label>
+                            <select asp-for="Week" class="form-control m-input m-select2 select2-week-2" required></select>
+                            <input type="hidden" name="Week_Value" />
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-12">
+                            <label asp-for="EvaluationTypeId" class="form-control-label required-form-label">Tipo</label>
+                            <select asp-for="EvaluationTypeId" class="form-control m-input m-select2"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-12">
+                            <label asp-for="Description" class="form-control-label required-form-label"></label>
+                            <textarea class="form-control" asp-for="Description" maxlength="500" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button btn-submit" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

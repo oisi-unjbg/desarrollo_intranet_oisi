@@ -1,0 +1,119 @@
+﻿@model AKDEMIC.VISITMANAGEMENT.Areas.Admin.Models.Visit.VisitViewModel
+
+@{
+    ViewData["Title"] = "Registrar Visita";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Gestión de Visitas", Area ="Admin" ,Controller = "Visit",Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+<div class="m-content">
+    <div class="m-portlet" id="new__portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+
+            </div>
+        </div>
+        <form id="new_Visit"> 
+            <div class="m-portlet__body">
+                <h5 class="m-form__heading-title"><i class="mr-2 m-form__heading-help-icon flaticon-user"></i>Datos del Visitante</h5>
+                <br />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-xl-10 col-md-10 col-sm-12">
+                        <label asp-for="Dni"></label>
+                        <input asp-for="Dni" class="form-control m-input letters" autocomplete="off" maxlength="8" />
+                    </div>
+                    <div class="form-group m-form__group col-xl-2 col-sm-12  col-md-2 d-flex align-items-end">
+                        <button type="button" id="search_external_user" class="btn btn-primary m-btn m-btn--icon"><i class="la la-search"></i>Buscar</button>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="PaternalSurname"></label>
+                        <input asp-for="PaternalSurname" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="MaternalSurname"></label>
+                        <input asp-for="MaternalSurname" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="WorkPosition"></label>
+                        <input asp-for="WorkPosition" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Type"></label>
+                        <select asp-for="Type" class="form-control m-select2 col-lg-12">
+                            <option></option>
+                            @foreach (var item in ConstantHelpers.VISITORINFORMATION_TYPE.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-12 collapse" id="div_companyRuc">
+                        <label asp-for="CompanyRUC"></label>
+                        <input asp-for="CompanyRUC" class="form-control m-input letters" autocomplete="off" maxlength="10" />
+                    </div>
+                </div>
+                <div class="m-separator m-separator--dashed m-separator--md"></div>
+
+                <h5 class="m-form__heading-title"><i class="mr-2 m-form__heading-help-icon flaticon-list-1"></i>Detalles de la Visita</h5>
+                <br />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="VisitDate">Fecha / Hora de Visita<i data-toggle="m-tooltip" data-width="auto" class="ml-2 m-form__heading-help-icon flaticon-info" title="" data-original-title="La fecha y hora no pueden ser modificados."></i></label>
+                        <input value="@ViewBag.CurrentDateTime" class="form-control m-input letters" autocomplete="off" readonly />
+                        <input type="hidden" asp-for="VisitDate" value="@ViewBag.CurrentDateTime" class="form-control m-input letters" autocomplete="off" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="DependencyId" style="margin-bottom:12px !important"></label>
+                        <select asp-for="DependencyId" class="form-control m-select2 col-lg-12">
+                            <option></option>
+                        </select>
+                    </div>
+                </div>
+                <div id="div_suggestion"></div>
+                <div class="form-group row collapse" id="div_userToVisit">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="UserToVisitId"></label>
+                        <select asp-for="UserToVisitId" class="form-control m-select2 col-lg-12"></select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Reason"></label>
+                        <input asp-for="Reason" class="form-control m-input letters" autocomplete="off" maxlength="300" />
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row col-12">
+                    <div class="col-6">
+                        <button type="button" id="btn-back" class="btn btn-secondary">Atrás</button>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class=" pull-right btn btn-primary">Registrar Visita</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/visit/add.js"></script>
+}

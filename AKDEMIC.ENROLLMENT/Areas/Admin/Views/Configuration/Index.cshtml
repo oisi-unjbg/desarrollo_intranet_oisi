@@ -1,0 +1,1933 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.ConfigurationViewModels.ConfigurationViewModel
+@{
+    ViewData["Title"] = "Configuración del sistema";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+
+    var integrated = (bool)ViewData["Integrated"];
+}
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-2"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            <strong>Advertencia</strong> Las variables de configuración mostradas son utilizadas en las distintas funcionalidades.
+            <br />Los cambios realizados se aplicar&aacute;n de manera instantanea en el sistema.
+        </div>
+        <div class="m-alert__close">
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet m-portlet--tabs">
+
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-tools">
+                    <ul class="nav nav-tabs m-tabs-line m-tabs-line--primary m-tabs-line--2x" role="tablist">
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_tabs_1" role="tab">
+                                <i class="la la-cog"></i> Información del sistema
+                            </a>
+                        </li>
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_2" role="tab">
+                                <i class="la la-bank"></i> Configuraci&oacute;n de manuales
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="m_tabs_1" role="tabpanel">
+                    <form id="configForm" class="m-form m-form--state" asp-action="UpdateConfigurations" asp-controller="Configuration" asp-area="Admin">
+
+                        <div class="m-portlet__body">
+                            <div class="m-form__section m-form__section--first">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">1. Configuraci&oacute;n general:</h3>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-xl-6 m-form__group-sub">
+                                        <label asp-for="InstitutionName" class="col-form-label"></label>
+                                        <input asp-for="InstitutionName" class="form-control" required />
+                                    </div>
+                                    <div class="col-xl-3 m-form__group-sub">
+                                        <label asp-for="InstitutionAcronym" class="col-form-label"></label>
+                                        <input asp-for="InstitutionAcronym" class="form-control" required />
+                                    </div>
+                                    <div class="col-xl-3 m-form__group-sub">
+                                        <label asp-for="InstitutionPhoneNumber" class="col-form-label"></label>
+                                        <input asp-for="InstitutionPhoneNumber" class="form-control" required />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <input type="hidden" id="institutionAuthorizationType" value="@Model.InstitutionAuthorizationType" />
+                                        <label asp-for="InstitutionAuthorizationType" class="col-form-label"></label>
+                                        <select asp-for="InstitutionAuthorizationType" class="form-control m-select2" required></select>
+                                    </div>
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label asp-for="InstitutionRUC" class="col-form-label"></label>
+                                        <input asp-for="InstitutionRUC" class="form-control" required />
+                                    </div>
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label asp-for="InstitutionEmail" class="col-form-label"></label>
+                                        <input asp-for="InstitutionEmail" class="form-control" required />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-12 m-form__group-sub">
+                                        <label asp-for="InstitutionAddress" class="col-form-label"></label>
+                                        <input asp-for="InstitutionAddress" class="form-control" required />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <input type="hidden" id="institutionValidity" value="@Model.InstitutionValidity" />
+                                        <label asp-for="InstitutionValidity" class="col-form-label"></label>
+                                        <select asp-for="InstitutionValidity" class="form-control m-select2" required></select>
+                                    </div>
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <input type="hidden" id="institutionManagementType" value="@Model.InstitutionManagementType" />
+                                        <label asp-for="InstitutionManagementType" class="col-form-label"></label>
+                                        <select asp-for="InstitutionManagementType" class="form-control m-select2" required></select>
+                                    </div>
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <input type="hidden" id="institutionConstitutionType" value="@Model.InstitutionConstitutionType" />
+                                        <label asp-for="InstitutionConstitutionType" class="col-form-label"></label>
+                                        <select asp-for="InstitutionConstitutionType" class="form-control m-select2" required></select>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label asp-for="InstitutionCode" class="col-form-label"></label>
+                                        <input asp-for="InstitutionCode" class="form-control" required />
+                                    </div>
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label asp-for="InstitutionGradeCode" class="col-form-label"></label>
+                                        <input asp-for="InstitutionGradeCode" class="form-control" required />
+                                    </div>
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label asp-for="InstitutionINEICode" class="col-form-label"></label>
+                                        <input asp-for="InstitutionINEICode" class="form-control" required />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="InstitutionWebsite" class="col-form-label"></label>
+                                        <input asp-for="InstitutionWebsite" class="form-control" required />
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="JobExchangeWebsite" class="col-form-label"></label>
+                                        <input asp-for="JobExchangeWebsite" class="form-control" required />
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-12 m-form__group-sub">
+                                        <label asp-for="EnrollmentLoginBackgroundImage"></label>
+                                        <div class="custom-file">
+                                            <input asp-for="EnrollmentLoginBackgroundImage" class="custom-file-input" accept="image/*" lang="es" type="file" autocomplete="off">
+                                            <label class="custom-file-label" for="DocumentLogoPath">
+                                                Seleccione un archivo
+                                            </label>
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(Model.EnrollmentLoginBackgroundImagePath))
+                                        {
+                                            <span class="m-form__help">Descargue la imagen actual <a href="/descargar/@Model.EnrollmentLoginBackgroundImagePath" target="_blank">aqu&iacute;</a></span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label asp-for="EnrollmentPaymentMethod"></label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.EnrollmentPaymentMethod == 1)
+                                                        {
+                                                            <input type="radio" asp-for="EnrollmentPaymentMethod" id="EnrollmentPaymentMethod1" value="1" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="EnrollmentPaymentMethod" id="EnrollmentPaymentMethod1" value="1" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Cobro de Matr&iacute;cula Previo
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        Se generar&aacute; la deuda del tr&aacute;mite de matricula previo a las fechas de matr&iacute;cula.<br />
+                                                        El sistema validar&aacute; si el estudiante realiz&oacute; el pago correspondiente antes de poder matricularse.
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.EnrollmentPaymentMethod == 2)
+                                                        {
+                                                            <input type="radio" asp-for="EnrollmentPaymentMethod" id="EnrollmentPaymentMethod2" value="2" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="EnrollmentPaymentMethod" id="EnrollmentPaymentMethod2" value="2" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Cobro de Matr&iacute;cula Posterior
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        El estudiante podr&aacute; ingresar y seleccionar los cursos en los que desea matricularse. En base a los cursos seleccionados se generar&aacute; la proforma que deber&aacute; pagar posteriormente.
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.EnrollmentPaymentMethod == 3)
+                                                        {
+                                                            <input type="radio" asp-for="EnrollmentPaymentMethod" value="3" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="EnrollmentPaymentMethod" value="3" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Al Momento de Pagar
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        Se generar&aacute; la deuda del tr&aacute;mite de matr&iacute;cula al momento de acercarse a tesorer&iacute;a<br />
+                                                        El pago se calcular&aacute; en base a las notas ingresadas a la fecha del pago
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="m-form__section">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">2. Informaci&oacute;n acad&eacute;mica:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="row">
+                                            <label asp-for="ReservationTimeLimit" class="col-md-6 col-form-label"></label>
+                                            <div class="col-xs-5 col-md-2">
+                                                <input asp-for="ReservationTimeLimit" class="form-control m--align-right" type="number" min="1" />
+                                            </div>
+                                            <label class="col-xs-5 col-md-2 col-form-label">años</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="ReservationRenewable" class="form-control" type="checkbox" value="true" />   <label asp-for="ReservationRenewable"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <input type="hidden" id="reservationProcedureId" value="@Model.ReservationProcedure" />
+                                        <label asp-for="ReservationProcedure"></label>
+                                        <select asp-for="ReservationProcedure" class="form-control m-select2" id="reservationProcedureSelect" required></select>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <input type="hidden" id="reentryConceptId" value="@Model.ReentryCostConcept" />
+                                        <label asp-for="ReentryCostConcept"></label>
+                                        <select asp-for="ReentryCostConcept" class="form-control m-select2" id="reentryConceptSelect"></select>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="row">
+                                            <label asp-for="PedagogicalHourTime" class="col-md-6 col-form-label"></label>
+                                            <div class="col-xs-5 col-md-2">
+                                                <input asp-for="PedagogicalHourTime" class="form-control m--align-right" type="number" min="1" />
+                                            </div>
+                                            <label class="col-xs-5 col-md-2 col-form-label">minutos</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="EnableChannels" class="form-control" type="checkbox" value="true" />   <label asp-for="EnableChannels"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="AllowTeacherTimeCrossing" class="form-control" type="checkbox" value="true" />   <label asp-for="AllowTeacherTimeCrossing"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="EnableMultipleGradesEquivalence" class="form-control" type="checkbox" value="true" />   <label asp-for="EnableMultipleGradesEquivalence"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="EnableDisapprovedCourseEquivalence" class="form-control" type="checkbox" value="true" />   <label asp-for="EnableDisapprovedCourseEquivalence"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="AllowStudentEnrollmentReset" class="form-control" type="checkbox" value="true" />   <label asp-for="AllowStudentEnrollmentReset"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="RequiredStudentPortfolio" class="form-control" type="checkbox" value="true" />   <label asp-for="RequiredStudentPortfolio"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="IncludeCreditsAcademicYearCalculation" class="form-control" type="checkbox" value="true" />   <label asp-for="IncludeCreditsAcademicYearCalculation"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                    </div>
+                                </div>
+
+
+
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">Configuraci&oacute;n del c&oacute;digo del estudiante:</h3>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="NewStudentCodeUseDocument" class="form-control" type="checkbox" value="true" />   <label asp-for="NewStudentCodeUseDocument"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label asp-for="StudentCodeFormat" class="col-form-label"></label>
+                                        <input asp-for="StudentCodeFormat" id="student-user-format" class="form-control" />
+                                        <span class="m-form__help">Ej: yyyypprrrr</span>
+                                    </div>
+
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="col-form-label">Vista previa</label>
+                                        <div id="format-example" style=" font-size: 16px; font-weight: 500;"></div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label class="col-form-label"></label>
+                                        <ul>
+                                            <li>y: año de ingreso</li>
+                                            <li>p: periodo de ingreso</li>
+                                            <li>f: código de facultad</li>
+                                            <li>c: código de carrera</li>
+                                            <li>m: modalidad de ingreso</li>
+                                            <li>o: identidad racial</li>
+                                            <li>r: correlativo</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="m-form__section">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">3. Configuraci&oacute;n de Notas:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="DisplayAverageGradeByEvaluationType" class="form-control" type="checkbox" value="true" />   <label asp-for="DisplayAverageGradeByEvaluationType"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="MinimumGradingScale" class="col-form-label"></label>
+                                        <div class="row">
+                                            <div class="col-3 col-xs-5">
+                                                <input asp-for="MinimumGradingScale" class="form-control m--align-right" type="number" min="0" />
+                                            </div>
+                                            -
+                                            <div class="col-3 col-xs-5">
+                                                <input asp-for="MaximumGradingScale" class="form-control m--align-right" type="number" min="0" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="SummerCourseCountsTry" class="form-control" type="checkbox" value="true" />   <label asp-for="SummerCourseCountsTry"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                    </div>
+                                </div>
+
+                                @*<div class="form-group m-form__group row">
+                                <div class="col-md-6 m-form__group-sub">
+                                <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                <input asp-for="EvaluationsByCompetence" class="form-control" type="checkbox" value="true" />   <label asp-for="EvaluationsByCompetence"></label>
+                                <span></span>
+                                </label>
+                                </div>
+
+                                <div class="@( Model.EvaluationsByCompetence ? "" : "m--hide" )" id="table-container">
+                                <div class="text-right">
+                                <button type="button" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#evaluation-modal">
+                                <span>
+                                <i class="la la-plus"></i>
+                                <span>Evaluaci&oacute;n</span>
+                                </span>
+                                </button>
+                                </div>
+
+                                <table class="table table-striped table-bordered" id="evaluation-table"></table>
+                                </div>
+                                </div>
+                                </div>*@
+                            </div>
+
+                            <div class="m-form__section">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">4. Matrícula para ingresantes:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label asp-for="AdmissionEnrollmentType"></label>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.AdmissionEnrollmentType == 1)
+                                                        {
+                                                            <input type="radio" asp-for="AdmissionEnrollmentType" id="AdmissionEnrollmentType1" value="1" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="AdmissionEnrollmentType" id="AdmissionEnrollmentType1" value="1" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Matr&iacute;cula autom&aacute;tica
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        El administrador se encargar&aacute; de realizar la primera matr&iacute;cula de los estudiantes ingresantes. (Los estudiantes solo ingresar&aacute;n a ver su horario generado.)
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.AdmissionEnrollmentType == 2)
+                                                        {
+                                                            <input type="radio" asp-for="AdmissionEnrollmentType" id="AdmissionEnrollmentType2" value="2" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="AdmissionEnrollmentType" id="AdmissionEnrollmentType2" value="2" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Matr&iacute;cula regular
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        Los estudiantes ingresantes tendran un turno de matr&iacute;cula y deberan ingresar al sistema para seleccionar las secciones de su preferencia. (El administrador podr&aacute; visualizar las secciones seleccionadas de los estudiantes.)
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="AdmissionEnrollmentProcedure"></label>
+                                        <select asp-for="AdmissionEnrollmentProcedure" class="form-control m-select2" id="admissionProcedureSelect" required></select>
+                                        <input type="hidden" id="admissionProcedureId" value="@Model.AdmissionEnrollmentProcedure" />
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="RequireAllCoursesForEntrants" class="form-control" type="checkbox" value="true" />   <label asp-for="RequireAllCoursesForEntrants"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="m-form__section">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">5. Matrícula para estudiantes regulares:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <input type="hidden" id="regularProcedureId" value="@Model.RegularEnrollmentProcedure" />
+                                        <label asp-for="RegularEnrollmentProcedure"></label>
+                                        <select asp-for="RegularEnrollmentProcedure" class="form-control m-select2" id="regularProcedureSelect" required></select>
+                                    </div>
+                                    @*<div class="col-md-6 m-form__group-sub">
+                                    <div class="m-checkbox-list">
+                                    <label class="m-checkbox">
+                                    <input asp-for="ExonerateRegularStudentsFromPayment" class="form-control" type="checkbox" value="true" />   <label asp-for="ExonerateRegularStudentsFromPayment"></label>
+                                    <span></span>
+                                    </label>
+                                    </div>
+                                    </div>*@
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="RequireStudentInformation" class="form-control" type="checkbox" value="true" />   <label asp-for="RequireStudentInformation"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="ExonerateRegularStudentsFromPayment" class="form-control" type="checkbox" value="true" />   <label asp-for="ExonerateRegularStudentsFromPayment"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <input type="hidden" id="unbeatenProcedureId" value="@Model.UnbeatenStudentEnrollmentProcedure" />
+                                        <label asp-for="UnbeatenStudentEnrollmentProcedure"></label>
+                                        @if (Model.ExonerateRegularStudentsFromPayment)
+                                        {
+                                            <select asp-for="UnbeatenStudentEnrollmentProcedure" class="form-control m-select2" id="unbeatenProcedureSelect" required disabled></select>
+                                        }
+                                        else
+                                        {
+                                            <select asp-for="UnbeatenStudentEnrollmentProcedure" class="form-control m-select2" id="unbeatenProcedureSelect" required></select>
+                                        }
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label asp-for="TermCreditsModality"></label>
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.TermCreditsModality == 1)
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality1" value="1" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality1" value="1" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Cr&eacute;ditos seg&uacute;n plan de estudios
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        El m&aacute;ximo de cr&eacute;ditos ser&aacute; seg&uacute;n se indique en el plan de estudios (suma total de los cr&eacute;ditos de los cursos del ciclo que le corresponda al estudiante). En caso de los invictos se adicionar&aacute;n los cr&eacute;ditos indicados mas adelante
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.TermCreditsModality == 2)
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality2" value="2" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality2" value="2" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            M&aacute;ximo de cr&eacute;ditos igual para todo estudiante regular
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        <input asp-for="RegularMaximumCredits" class="form-control" type="number" step="1" min="1" />
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.TermCreditsModality == 3)
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality3" value="3" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality3" value="3" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Cr&eacute;ditos seg&uacute;n configuraci&oacute;n del plan
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        Ser&aacute; seg&uacute;n la asignaci&oacute;n de cr&eacute;ditos por cada ciclo en la gesti&oacute;n de planes de estudios. En caso de los invictos se adicionar&aacute;n los cr&eacute;ditos indicados mas adelante.
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.TermCreditsModality == 4)
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality4" value="4" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="TermCreditsModality" id="TermCreditsModality4" value="4" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            Distribuci&oacute;n de cr&eacute;ditos seg&uacute;n promedio ponderado
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        Distribuci&oacute;n de cr&eacute;ditos seg&uacute;n el promedio ponderado semestral del &uacute;ltimo semestre matriculado.
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="@( Model.TermCreditsModality == 4 ? "" : "m--hide" )" id="average-grade-credits-table-container">
+                                    <div class="text-right">
+                                        <button type="button" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#average-grade-credits-modal">
+                                            <span>
+                                                <i class="la la-plus"></i>
+                                                <span>Rango PPS</span>
+                                            </span>
+                                        </button>
+                                    </div>
+
+                                    <table class="table table-striped table-bordered" id="average-grade-credits-table"></table>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="ExtraCreditsModality" class="col-form-label"></label>
+                                        <select asp-for="ExtraCreditsModality" class="form-control m-select2" required>
+                                            @if (Model.ExtraCreditsModality == 1)
+                                            {
+                                                <option value="1" selected>Alumnos invictos</option>
+                                                <option value="2">Cuadro de mérito</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="1">Alumnos invictos</option>
+                                                <option value="2" selected>Cuadro de mérito</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div id="unbeaten-by-range-container" class="col-md-6 m-form__group-sub @(Model.ExtraCreditsModality == 1 ? "" : "m--hide")">
+                                        <label class="col-form-label">&nbsp;</label>
+
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="UnbeatenStudentsCreditsByRange" class="form-control" type="checkbox" value="true" autocomplete="off">
+                                                <label asp-for="UnbeatenStudentsCreditsByRange"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div id="unbeaten-credits-container" class="col-md-6 m-form__group-sub @(Model.ExtraCreditsModality == 1 && !Model.UnbeatenStudentsCreditsByRange ? "" : "m--hide")">
+
+                                        @if (Model.TermCreditsModality == 1)
+                                        {
+                                            <label id="unbeaten-student-credits-label" asp-for="UnbeatenStudentCredits">Cantidad de créditos adicionales para estudiantes invictos</label>
+                                        }
+                                        else
+                                        {
+                                            <label id="unbeaten-student-credits-label" asp-for="UnbeatenStudentCredits"></label>
+                                        }
+
+                                        <input asp-for="UnbeatenStudentCredits" class="form-control" type="number" min="0" max="250" />
+                                    </div>
+
+                                    <div id="unbeaten-credits-table-container" class="col-md-12 m-form__group-sub @(Model.ExtraCreditsModality == 1 && !Model.UnbeatenStudentsCreditsByRange ? "m--hide" : "")">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                @*<label>Pago por derecho de Matrícula para casos de Curso Desaprobado</label>*@
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-right">
+                                                    <button id="new-unbeaten-range" type="button" class="btn btn-sm btn-primary m-btn m-btn--icon @(Model.ExtraCreditsModality == 1 && Model.UnbeatenStudentsCreditsByRange ? "" : "m--hide")" data-toggle="modal" data-target="#unbeaten-credits-modal">
+                                                        <span>
+                                                            <i class="la la-plus"></i>
+                                                            <span>Rango de promedio invicto</span>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <table class="table table-striped table-bordered" id="extracredits-table"></table>
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="EnrollmentTurnOnlyForRegular" class="form-control" type="checkbox" value="true" />   <label asp-for="EnrollmentTurnOnlyForRegular"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="MinutesBetweenShifts"></label>
+                                        <input asp-for="MinutesBetweenShifts" class="form-control" type="number" min="0" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="EnableStudentGroupSelection" class="form-control" type="checkbox" value="true" />   <label asp-for="EnableStudentGroupSelection"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="AcademicYearDispersion"></label>
+                                        <input asp-for="AcademicYearDispersion" class="form-control" type="number" min="0" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="AcademicYearDispersionAdmin"></label>
+                                        <input asp-for="AcademicYearDispersionAdmin" class="form-control" type="number" min="0" />
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="RequireEnrollmentReception" class="form-control" type="checkbox" value="true" />   <label asp-for="RequireEnrollmentReception"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="ValidateOnlyCurrentPaymentsEnrollment" class="form-control" type="checkbox" value="true" />   <label asp-for="ValidateOnlyCurrentPaymentsEnrollment"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="LimitEnrollmentToStudentCampus" class="form-control" type="checkbox" value="true" />   <label asp-for="LimitEnrollmentToStudentCampus"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-12 m-form__group-sub">
+                                        <div class="row">
+                                            <div class="col-auto">
+                                                <span class="m-switch m-switch--icon">
+                                                    <label>
+                                                        <input type="checkbox" asp-for="EnableStudentStatusByGrade" value="true">
+                                                        <span></span>
+                                                    </label>
+                                                </span>
+                                            </div>
+                                            <div class="col">
+
+                                                <label asp-for="EnableStudentStatusByGrade" class="col-form-label"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="row">
+                                            <label asp-for="UnbeatenStudentLessThanGrade" class="col-md-9 col-form-label"></label>
+                                            <div class="col-md-3">
+                                                @if (Model.EnableStudentStatusByGrade)
+                                                {
+                                                    <input asp-for="UnbeatenStudentLessThanGrade" class="form-control" type="number" min="0" step="0.01" max="20" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="UnbeatenStudentLessThanGrade" class="form-control" type="number" min="0" step="0.01" max="20" disabled />
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="row">
+                                            <label asp-for="HighPerformanceStudentMinGrade" class="col-md-9 col-form-label"></label>
+                                            <div class="col-md-3">
+                                                @if (Model.EnableStudentStatusByGrade)
+                                                {
+                                                    <input asp-for="HighPerformanceStudentMinGrade" class="form-control" type="number" min="0" step="0.01" max="20" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="HighPerformanceStudentMinGrade" class="form-control" type="number" min="0" step="0.01" max="20" disabled />
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="row">
+                                            <label asp-for="RegularStudentMinGrade" class="col-md-9 col-form-label"></label>
+                                            <div class="col-md-3">
+                                                @if (Model.EnableStudentStatusByGrade)
+                                                {
+                                                    <input asp-for="RegularStudentMinGrade" class="form-control" type="number" min="0" step="0.01" max="20" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RegularStudentMinGrade" class="form-control" type="number" min="0" step="0.01" max="20" disabled />
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <div class="row">
+                                            <label asp-for="RepeaterStudentLessThanGrade" class="col-md-9 col-form-label"></label>
+                                            <div class="col-md-3">
+                                                @if (Model.EnableStudentStatusByGrade)
+                                                {
+                                                    <input asp-for="RepeaterStudentLessThanGrade" class="form-control" type="number" min="0" step="0.01" max="20" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepeaterStudentLessThanGrade" class="form-control" type="number" min="0" step="0.01" max="20" disabled />
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="m-form__section">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">6. Matrícula para estudiantes no regulares:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="DisapprovedCoursesLimit"></label>
+                                        @if (Model.EnableStudentStatusByGrade)
+                                        {
+                                            <input asp-for="DisapprovedCoursesLimit" class="form-control" type="number" min="1" disabled />
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="DisapprovedCoursesLimit" class="form-control" type="number" min="1" />
+                                        }
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="IrregularStudentTermLimit"></label>
+                                        <input asp-for="IrregularStudentTermLimit" class="form-control" type="number" min="1" max="250" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-12 m-form__group-sub">
+                                        @*<div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                        <input asp-for="EvaluationsByCompetence" class="form-control" type="checkbox" value="true" />   <label asp-for="EvaluationsByCompetence"></label>
+                                        <span></span>
+                                        </label>
+                                        </div>*@
+
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <label>Pago por derecho de Matrícula para casos de Curso Desaprobado</label>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-right">
+                                                    <button type="button" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#disapproved-modal">
+                                                        <span>
+                                                            <i class="la la-plus"></i>
+                                                            <span>Concepto por n° intento</span>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="table-container2">
+                                            <table class="table table-striped table-bordered" id="disapproved-table"></table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                @if (Model.EnableCreditsForLowGradeStudents)
+                                                {
+                                                    <input asp-for="EnableCreditsForLowGradeStudents" class="form-control" type="checkbox" value="true" checked />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="EnableCreditsForLowGradeStudents" class="form-control" type="checkbox" value="true" />
+                                                }
+                                                <label asp-for="EnableCreditsForLowGradeStudents"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label asp-for="LowGradeStudentsMaximumGrade"></label>
+                                        @if (Model.EnableCreditsForLowGradeStudents)
+                                        {
+                                            <input asp-for="LowGradeStudentsMaximumGrade" class="form-control" type="number" step="0.01" min="0" />
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="LowGradeStudentsMaximumGrade" class="form-control" type="number" step="0.01" min="0" disabled />
+                                        }
+                                    </div>
+
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label asp-for="LowGradeStudentsCredits"></label>
+                                        @if (Model.EnableCreditsForLowGradeStudents)
+                                        {
+                                            <input asp-for="LowGradeStudentsCredits" class="form-control" type="number" step="0.01" min="0" />
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="LowGradeStudentsCredits" class="form-control" type="number" step="0.01" min="0" disabled />
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="m-form__group form-group">
+                                    <label asp-for="SpecialEnrollmentModality"></label>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.SpecialEnrollmentModality == 1)
+                                                        {
+                                                            <input type="radio" asp-for="SpecialEnrollmentModality" id="SpecialEnrollmentModality1" value="1" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="SpecialEnrollmentModality" id="SpecialEnrollmentModality1" value="1" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            <label asp-for="SpecialEnrollmentProcedure"></label>
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        <input type="hidden" id="specialProcedureId1" value="@Model.SpecialEnrollmentProcedure" />
+                                                        El costo de la matr&iacute;cula especial ser&aacute; fija en base al siguiente trámite:
+                                                        <select class="form-control m-select2" asp-for="SpecialEnrollmentProcedure" id="specialProcedureSelect1"></select>
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        @if (Model.SpecialEnrollmentModality == 2)
+                                                        {
+                                                            <input type="radio" asp-for="SpecialEnrollmentModality" id="SpecialEnrollmentModality2" value="2" checked="" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="radio" asp-for="SpecialEnrollmentModality" id="SpecialEnrollmentModality2" value="2" />
+                                                        }
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">
+                                                            <label asp-for="CostPerSpecialEnrollmentCredit"></label>
+                                                        </span>
+                                                        <span class="m-option__focus">
+
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__body">
+                                                        El costo ser&aacute; por crédito matriculado
+                                                        <input asp-for="CostPerSpecialEnrollmentCredit" class="form-control" type="number" step="0.01" min="0" />
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        @*<div class="col-lg-4">
+                                        <label class="m-option">
+                                        <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                        @if (Model.SpecialDisaprovedCourseModality == 3)
+                                        {
+                                        <input type="radio" asp-for="SpecialDisaprovedCourseModality" value="3" checked="" />
+                                        }
+                                        else
+                                        {
+                                        <input type="radio" asp-for="SpecialDisaprovedCourseModality" value="3" />
+                                        }
+                                        <span></span>
+                                        </span>
+                                        </span>
+                                        <span class="m-option__label">
+                                        <span class="m-option__head">
+                                        <span class="m-option__title">
+                                        <label asp-for="SpecialDisaprovedCourseProcedure"></label>
+                                        </span>
+                                        <span class="m-option__focus">
+
+                                        </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                        <input type="hidden" id="specialProcedureId2" value="@Model.SpecialDisaprovedCourseProcedure" />
+                                        El costo será único y considerará todas las asignaturas
+                                        <select class="form-control m-select2" asp-for="SpecialDisaprovedCourseProcedure" id="specialProcedureSelect2" required></select>
+                                        </span>
+                                        </span>
+                                        </label>
+                                        </div>*@
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <input type="hidden" id="directedCourseConceptId" value="@Model.DirectedCourseCostConcept" />
+                                        <label asp-for="DirectedCourseCostConcept"></label>
+                                        <select asp-for="DirectedCourseCostConcept" class="form-control m-select2" id="directedCourseConceptSelect"></select>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label asp-for="SanctionedStudentTermsToStudy"></label>
+                                        <input asp-for="SanctionedStudentTermsToStudy" class="form-control" type="number" step="1" min="0" />
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group m-form__group row">
+
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                <input asp-for="EnablePaymentExtraAcademicYears" class="form-control" type="checkbox" value="true" />   <label asp-for="EnablePaymentExtraAcademicYears"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 m-form__group-sub">
+                                        <input type="hidden" id="extraPaymentProcedureId" value="@Model.PaymentExtraAcademicYearsConcept" />
+                                        <label asp-for="PaymentExtraAcademicYearsConcept"></label>
+                                        @if (Model.EnablePaymentExtraAcademicYears)
+                                        {
+                                            <select asp-for="PaymentExtraAcademicYearsConcept" class="form-control m-select2" id="extraPaymentProcedureSelect" required></select>
+                                        }
+                                        else
+                                        {
+                                            <select asp-for="PaymentExtraAcademicYearsConcept" class="form-control m-select2" id="extraPaymentProcedureSelect" required disabled></select>
+                                        }
+
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label asp-for="ExtraAcademicYearsGracePeriod"></label>
+                                        <input asp-for="ExtraAcademicYearsGracePeriod" class="form-control" type="number" step="1" min="0" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="m-form__section">
+
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">7. Matrícula extemporánea:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-7 m-form__group-sub">
+                                        <label asp-for="ExtemporaneousEnrollmentModality"></label>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="m-option">
+                                                    <span class="m-option__control">
+                                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                            @if (Model.ExtemporaneousEnrollmentModality == 1)
+                                                            {
+                                                                <input type="radio" asp-for="ExtemporaneousEnrollmentModality" id="ExtemporaneousEnrollmentModality1" value="1" checked="checked">
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" asp-for="ExtemporaneousEnrollmentModality" id="ExtemporaneousEnrollmentModality1" value="1">
+                                                            }
+                                                            <span></span>
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__label">
+                                                        <span class="m-option__head">
+                                                            <span class="m-option__title">
+                                                                Recargo adicional por Matrícula Extemporánea
+                                                            </span>
+                                                            <span class="m-option__focus">
+
+                                                            </span>
+                                                        </span>
+                                                        <span class="m-option__body">
+                                                            Se adicionará el costo indicado al total del pago de Matrícula Regular
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="m-option">
+                                                    <span class="m-option__control">
+                                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                            @if (Model.ExtemporaneousEnrollmentModality == 2)
+                                                            {
+                                                                <input type="radio" asp-for="ExtemporaneousEnrollmentModality" id="ExtemporaneousEnrollmentModality2" value="2" checked="checked">
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="radio" asp-for="ExtemporaneousEnrollmentModality" id="ExtemporaneousEnrollmentModality2" value="2">
+                                                            }
+                                                            <span></span>
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__label">
+                                                        <span class="m-option__head">
+                                                            <span class="m-option__title">
+                                                                Costo fijo por Matrícula Extemporánea
+                                                            </span>
+                                                            <span class="m-option__focus">
+
+                                                            </span>
+                                                        </span>
+                                                        <span class="m-option__body">
+                                                            El costo fijo reemplazará al concepto de matricula indicado en Matrícula Regular.
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-5 m-form__group-sub">
+                                        <label asp-for="ExtemporaneousEnrollmentSurchargeProcedure"></label>
+                                        <input type="hidden" id="extemporaneousProcedureId" value="@Model.ExtemporaneousEnrollmentSurchargeProcedure" />
+                                        <select class="form-control m-select2" asp-for="ExtemporaneousEnrollmentSurchargeProcedure" id="extemporaneousProcedureSelect"></select>
+                                    </div>
+                                </div>
+
+
+                                @*<div class="form-group m-form__group row">
+                                <div class="col-md-6 m-form__group-sub">
+                                <label asp-for="ExtemporaneousEnrollmentSurchargeProcedure"></label>
+                                <input type="hidden" id="extemporaneousProcedureId" value="@Model.ExtemporaneousEnrollmentSurchargeProcedure" />
+                                <select class="form-control m-select2" asp-for="ExtemporaneousEnrollmentSurchargeProcedure" id="extemporaneousProcedureSelect"></select>
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                </div>
+                                </div>*@
+                            </div>
+
+                            <div class="m-form__section m-form__section--last">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">8. Encuestas:</h3>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <div class="m-checkbox-list">
+                                            <label class="m-checkbox">
+                                                @if (Model.EnabledPreEnrollmentSurvey)
+                                                {
+                                                    <input asp-for="EnabledPreEnrollmentSurvey" class="form-control" type="checkbox" value="true" checked />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="EnabledPreEnrollmentSurvey" class="form-control" type="checkbox" value="true" />
+                                                }
+                                                <label asp-for="EnabledPreEnrollmentSurvey"></label>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label asp-for="PreEnrollmentSurvey"></label>
+                                        <input type="hidden" id="preEnrollmentSurvey_Id" value="@Model.PreEnrollmentSurvey" />
+                                        @if (Model.EnabledPreEnrollmentSurvey)
+                                        {
+                                            <select class="form-control m-select2" asp-for="PreEnrollmentSurvey"></select>
+                                        }
+                                        else
+                                        {
+                                            <select class="form-control m-select2" asp-for="PreEnrollmentSurvey" disabled></select>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                            <div class="m-form__actions m-form__actions--solid">
+                                <div class="row">
+                                    <div class="col-md-6 offset-md-6 m--align-right">
+                                        <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit">
+                                            <span>
+                                                <i class="la la-archive"></i>
+                                                <span>Guardar cambios</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="m_tabs_2" role="tabpanel">
+                    <div class="m-portlet__body">
+
+                        <div class="m-form--label-align-right m--margin-bottom-20">
+                            <div class="row align-items-center">
+                                <div class="col-xl-8 order-2 order-xl-1">
+                                    <div class="row">
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                    <button id="btn-new" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-manual-modal">
+                                        <span>
+                                            <i class="la la-plus"></i>
+                                            <span>Nuevo manual</span>
+                                        </span>
+                                    </button>
+                                    <div class="m-separator m-separator--dashed d-xl-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <table class="table table-striped table-bordered" id="manual-table"></table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Accesos rápidos a jobs de prueba
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th> </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Registro de nuevos postulantes</td>
+                            <td>Job encargado de generar el registro de nuevos postulantes al periodo de admisión actual. Puede incluirse <b>/{cantidad}</b> al final para especificar un número de postulantes.</td>
+                            <td>
+                                <a asp-action="CreatePostulants" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Finalizar periodo académico actual</td>
+                            <td>Simula el job encargado de finalizar el periodo académico activo cuando llega a su fecha fin. Realiza el calculo de los promedios finales de los estudiantes y el orden de mérito correspondiente. En caso de existir otro periodo de prueba lo iniciará.</td>
+                            <td>
+                                <a asp-action="FinishActiveTerm" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>Actualizar estado de periodos académicos y de admisión</td>
+                            <td>Actualiza el estado de los periodos académicos y de admisión en base a las fechas de inicio y fin de los mismos. Los estados disponibles son: Activo, Finalizado e Inactivo</td>
+                            <td>
+                                <a asp-action="UpdateTermStatus" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">4</th>
+                            <td>Pago de admisión de postulantes</td>
+                            <td>Actualiza el pago pendiente de los postulantes y los marca como pagados a todos</td>
+                            <td>
+                                <a asp-action="PostulantPayment" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">5</th>
+                            <td>Registro de nuevos estudiantes</td>
+                            <td>Job encargado de generar el registro de nuevos estudiantes al azar. Puede incluirse <b>/{cantidad}</b> al final para especificar un número de estudiantes.</td>
+                            <td>
+                                <a asp-action="CreateStudents" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">6</th>
+                            <td>Registro de secciones de prueba</td>
+                            <td>Job encargado de generar nuevas secciones de todos los cursos para el periodo académico actual.</td>
+                            <td>
+                                <a asp-action="CreateSections" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">7</th>
+                            <td>Registro de secciones de prueba</td>
+                            <td>Job encargado de actualizar notas finales de todos los estudiantes para el periodo académico actual.</td>
+                            <td>
+                                <a asp-action="UpdateFinalGradeByTerm" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="evaluation-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nuevo tipo de evaluaci&oacute;n
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="evaluation-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="Id" value="" hidden />
+
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Nombre</label>
+                        <input id="Name" name="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Tipo de Evaluaci&oacute;n</label>
+                        <select name="Type" class="form-control m-select2" id="type-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Porcentaje</label>
+                        <input id="Percentage" name="Percentage" type="number" class="form-control m-input" required min="1" max="100">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="disapproved-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Costo por curso desaprobado
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="disapprovedcourse-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="course-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="course_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="disapprovedCourseId" value="" hidden />
+
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Concepto asignado</label>
+                        <select id="concept-select" name="Concept" type="text" class="form-control m-select2" placeholder="Nombre" required></select>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-6 form-group m-form__group-sub">
+                            <label class="required-form-label">N° Intento</label>
+                            <input id="try" name="Try" type="number" class="form-control m-input" required min="2">
+                        </div>
+                        <div class="col-6 form-group m-form__group-sub">
+                            <div>&nbsp;</div>
+                            <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                    <input id="isCostPerCredit" class="form-control" type="checkbox" value="true" />   <label for="isCostPerCredit">¿El costo será por crédito?</label>
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label>Cobro específico para una modalidad de admisión</label>
+                            <select name="AdmissionTypeId" class="form-control m-select2" id="admission-type-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label>Cobro específico para una categoría de pago</label>
+                            <select name="PaymentCategoryId" class="form-control m-select2" id="payment-category-select"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="unbeaten-credits-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Rango de promedio para estudiantes invictos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="unbeaten-credits-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="unbeaten-credits-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="unbeaten-credits-msg-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="unbeatenId" value="" hidden />
+                    <input id="unbeatenIndex" value="" hidden />
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-6 form-group m-form__group-sub">
+                            <label class="required-form-label">Promedio inicial</label>
+                            <input id="gradeStart" name="gradeStart" type="number" class="form-control m-input" required min="0" max="20" step="0.01">
+                        </div>
+
+                        <div class="col-6 form-group m-form__group-sub">
+                            <label class="required-form-label">Promedio final</label>
+                            <input id="gradeEnd" name="gradeEnd" type="number" class="form-control m-input" required min="0" max="20" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-6 form-group m-form__group-sub">
+                            <label class="required-form-label">Cr&eacute;ditos adicionales</label>
+                            <input id="unbeatenCredits" name="unbeatenCredits" type="number" class="form-control m-input" required min="0" step="0.01">
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="merit-credits-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Cr&eacute;ditos adicionales por cuadro de m&eacute;rito
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="merit-credits-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="merit-credits-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="merit-credits-msg-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="meritId" value="" hidden />
+                    <input id="meritIndex" value="" hidden />
+                    <input id="meritType" value="" hidden />
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-6 form-group m-form__group-sub">
+                            <label class="required-form-label">M&eacute;rito</label>
+                            <input id="meritName" class="form-control m-input" disabled>
+                        </div>
+
+                        <div class="col-6 form-group m-form__group-sub">
+                            <label class="required-form-label">Cr&eacute;ditos adicionales</label>
+                            <input id="meritCredits" name="meritCredits" type="number" class="form-control m-input" required min="0" step="0.01">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="average-grade-credits-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Distribuci&oacute;n de creditaje del estudiante por PPS
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="average-grade-credits-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="average-grade-credits-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="average-grade-credits-msg-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="averageGradeId" value="" hidden />
+                    <input id="averageGradeIndex" value="" hidden />
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-4 form-group m-form__group-sub">
+                            <label class="required-form-label">Promedio inicial</label>
+                            <input id="averageGradeStart" name="averageGradeStart" type="number" class="form-control m-input" required min="0" max="20" step="0.01">
+
+                            <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                    <input class="form-control" type="checkbox" value="true" id="averageGradeGreaterThanOrEqual" name="averageGradeGreaterThanOrEqual">   <label for="averageGradeGreaterThanOrEqual">Mayor o igual</label>
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-4 form-group m-form__group-sub">
+                            <label class="required-form-label">&nbsp;</label>
+                            <div style="font-size: 25px; text-align: center; font-weight: 500;">
+                                <label id="gradeGreaterThan" style="color: red"><</label>
+                                x
+                                <label id="gradeLessThan" style="color: red"><</label>
+                            </div>
+                        </div>
+
+                        <div class="col-4 form-group m-form__group-sub">
+                            <label class="required-form-label">Promedio final</label>
+                            <input id="averageGradeEnd" name="averageGradeEnd" type="number" class="form-control m-input" required min="0" max="20" step="0.01">
+
+                            <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                    <input class="form-control" type="checkbox" value="true" id="averageGradeLessThanOrEqual" name="averageGradeLessThanOrEqual">   <label for="averageGradeLessThanOrEqual">Menor o igual</label>
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-12 form-group m-form__group-sub">
+                            <label class="required-form-label">Cr&eacute;ditos disponibles</label>
+                            <input id="averageGradeCredits" name="averageGradeCredits" type="number" class="form-control m-input" required min="0" step="0.01">
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="create-manual-modal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Habilitar turno por escuela</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-manual-form" asp-action="InsertManual">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-manual-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-manual-alert-text">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    @await Html.PartialForAsync(m => m.RoleManualFields, "_RoleManualFormFields.cshtml", "CreateManual")
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-manual-modal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar turno por escuela</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-manual-form" asp-action="UpdateManual">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-manual-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-manual-alert-text">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    @await Html.PartialForAsync(m => m.RoleManualFields, "_RoleManualFormFields.cshtml", "EditManual")                    
+                    <small>Descargue el manual actual <a id="EditManual_FileLink" href="#" target="_blank">aqu&iacute;</a></small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        var stringArray = [];
+
+        var extraCreditsModality = @Html.Raw(Model.ExtraCreditsModality);
+        var extraCreditsArray = @Html.Raw(Json.Serialize(Model.ExtraCreditConfigurations));
+        var gradeCreditsArray = @Html.Raw(Json.Serialize(Model.AverageGradeCredits));
+    </script>
+
+    <script src="~/js/areas/admin/configuration/configuration.js" asp-append-version="true"></script>
+    <script src="~/js/areas/admin/configuration/rolemanual.js" asp-append-version="true"></script>
+    }

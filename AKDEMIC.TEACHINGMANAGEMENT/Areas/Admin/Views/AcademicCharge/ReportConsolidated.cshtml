@@ -1,0 +1,166 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.AcademicChangeViewMdel.ReportConsolidatedViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+       thead {
+    display: table-row-group;
+}
+tr {
+    page-break-before: always;
+    page-break-after: always;
+    page-break-inside: avoid;
+}
+table {
+    word-wrap: break-word;
+}
+table td {
+    word-break: break-all;
+}
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr style="height:100px">
+                <th colspan="1" style="text-align: center; padding: 0px 20px; ">
+                    <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Image" />
+                    <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@Model.HeaderText</P>
+                </th>
+                <th colspan="13"></th>
+            </tr>
+            <tr>
+                <th colspan="13">
+                    <div class="unk-header" style="font-size:14px;">
+                        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+                        <p style="margin:0px;" class="negrita">CARGA ACADÉMICA</p>
+                        <p style="margin:0px;text-align:left" class="negrita">DEPARTAMENTO ACAD&Eacute;MICO:&emsp;@(string.IsNullOrEmpty(Model.AcademicDepartment) ? "Todas" : Model.AcademicDepartment)</p>
+                    </div>
+                </th>
+            </tr>
+            <tr>
+                <th style="background-color:lightgray" class="border">DOCENTE</th>
+                <th style="background-color:lightgray" class="border">CURSO</th>
+                <th style="background-color:lightgray" class="border">SECCIÓN</th>
+                <th style="background-color:lightgray" class="border">LUNES</th>
+                <th style="background-color:lightgray" class="border">MARTES</th>
+                <th style="background-color:lightgray" class="border">MÍERCOLES</th>
+                <th style="background-color:lightgray" class="border">JUEVES</th>
+                <th style="background-color:lightgray" class="border">VIERNES</th>
+                <th style="background-color:lightgray" class="border">SÁBADO</th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center;font-size:12px">
+            @for (int i = 0; i < Model.Consolidated.Count; i++)
+            {
+                <tr>
+                    <td rowspan="@Model.Consolidated[i].Details.Count()" class="border">@Model.Consolidated[i].Teacher</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Course</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Section</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Monday</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Tuesday</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Wednesday</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Thursday</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Friday</td>
+                    <td class="border">@Model.Consolidated[i].Details[0].Staurday</td>
+                </tr>
+
+                @foreach (var item in Model.Consolidated[i].Details.Skip(1))
+                {
+                    <tr>
+                        @*<td class="border">@item.Course</td>*@
+                        <td class="border">@item.Course</td>
+                        <td class="border">@item.Section</td>
+                        <td class="border">@item.Monday</td>
+                        <td class="border">@item.Tuesday</td>
+                        <td class="border">@item.Wednesday</td>
+                        <td class="border">@item.Thursday</td>
+                        <td class="border">@item.Friday</td>
+                        <td class="border">@item.Staurday</td>
+                    </tr>
+                }
+            }
+            @if (Model.Consolidated.Count == 0)
+            {
+                <tr>
+                    <td colspan="11" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

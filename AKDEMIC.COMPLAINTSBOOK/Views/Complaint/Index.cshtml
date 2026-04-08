@@ -1,0 +1,164 @@
+﻿@model AKDEMIC.COMPLAINTSBOOK.ViewModels.ComplaintViewModels.ComplaintViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Public/_Layout.cshtml";
+    ViewData["Title"] = "Libro de Reclamaciones";
+    ViewBag.Title = "Libro de Reclamaciones";
+    ViewBag.Description = "Conforme a lo establecido en el Código de Protección y Defensa del Consumidor esta institución cuenta con un Libro de Reclamaciones a tu disposición.";
+};
+
+<div class="container">
+</div>
+
+<div class="container">
+
+    <form class="m-form--fit m-form--label-align-right" id="main_form">
+
+        <h3 class="mb-4 mt-4" style="border-bottom:1px solid;">1. Identificación del consumidor reclamante</h3>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label asp-for="Name" class="required-form-label"></label>
+                <input asp-for="Name" type="text" class="form-control m-input" required>
+            </div>
+        </div>
+        <div class="form-group m-form__group row">
+            <div class="col-6 m-form__group-sub">
+                <label asp-for="PaternalSurname" class="required-form-label"></label>
+                <input asp-for="PaternalSurname" type="text" class="form-control m-input" required>
+            </div>
+            <div class="col-6 m-form__group-sub">
+                <label asp-for="MaternalSurname" class="required-form-label"></label>
+                <input asp-for="MaternalSurname" type="text" class="form-control m-input" required>
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label asp-for="Address" class="required-form-label"></label>
+                <input asp-for="Address" type="text" class="form-control m-input" required>
+            </div>
+        </div>
+        <div class="form-group m-form__group row">
+            <div class="col-4 m-form__group-sub">
+                <label asp-for="Document" class="required-form-label"></label>
+                <input asp-for="Document" type="text" class="form-control m-input" required>
+            </div>
+            <div class="col-4 m-form__group-sub">
+                <label asp-for="PhoneNumber" class="required-form-label"></label>
+                <input asp-for="PhoneNumber" type="text" class="form-control m-input" required>
+            </div>
+            <div class="col-4 m-form__group-sub">
+                <label asp-for="Email" class="required-form-label">Correo Electrónico</label>
+                <input asp-for="Email" type="text" class="form-control m-input" required>
+            </div>
+        </div>
+
+        <h3 class="mb-4 mt-4" style="border-bottom:1px solid;">2. Identificación del bien contratado</h3>
+
+        <div class="m-form__group form-group">
+            <div class="m-radio-inline">
+
+                @foreach (var item in ConstantHelpers.COMPLAINT_BOOK.HIRED_TYPE.INDICES)
+                {
+                    <label class="m-radio" style="color:black !important;">
+                        <input type="radio" asp-for="HiredType" value="@item.Key" required> @item.Value
+                        <span></span>
+                    </label>
+                }
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="ReclaimedAmount"></label>
+                <input asp-for="ReclaimedAmount" type="number" class="form-control m-input" required>
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="Description"></label>
+                <textarea asp-for="Description" type="text" class="form-control m-input" rows="5" required></textarea>
+            </div>
+        </div>
+
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="UnitName"></label>
+                <input asp-for="UnitName" type="text" class="form-control m-input" required>
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="DependencyId"></label>
+                <select asp-for="DependencyId" class="form-control m-select2" required></select>
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="CampusId"></label>
+                <select asp-for="CampusId" class="form-control m-select2" required></select>
+            </div>
+        </div>
+
+        <h3 class="mb-4 mt-4" style="border-bottom:1px solid;">3. Detalle de la reclamación</h3>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="ComplaintTypeId"></label>
+                <select asp-for="ComplaintTypeId" class="form-control m-select2" required></select>
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="Detail"></label>
+                <textarea asp-for="Detail" type="text" class="form-control m-input" rows="5" required></textarea>
+            </div>
+        </div>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="Request"></label>
+                <textarea asp-for="Request" type="text" class="form-control m-input" rows="5" required></textarea>
+            </div>
+        </div>
+
+        <h3 class="mb-4 mt-4" style="border-bottom:1px solid;">4. Este campo será llenado por el proveedor al momento de atender su queja o reclamo</h3>
+
+        <div class="form-group m-form__group row">
+            <div class="col-12 m-form__group-sub">
+                <label class="required-form-label" asp-for="UserResponse"></label>
+                <textarea asp-for="UserResponse" type="text" class="form-control m-input" rows="5" disabled></textarea>
+            </div>
+        </div>
+
+        <p>
+            Acciones adoptadas por el proveedor.
+        </p>
+
+        <p>
+            <strong>NOTA:</strong>
+            La respuesta a la presente queja o reclamo será brindada mediante comunicación electrónica enviada a la dirección que usted ha consignado en la presente Hoja de Reclamación. En caso de que usted desee que la respuesta le sea enviada a su domicilio deberá expresar ello en el detalle del reclamo o queja.
+        </p>
+        <p>
+            * CAMPOS OBLIGATORIOS
+        </p>
+
+        <div class="row m-5 d-flex justify-content-center">
+            <button type="submit" class="btn btn-primary m-btn m-btn--custom m-btn--icon btn-lg">
+                <span>
+                    <i class="la la-check"></i>
+                    <span>ENVIAR</span>
+                </span>
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts{
+    <script src="~/js/views/complaint/index.js" asp-append-version="true"></script>
+}

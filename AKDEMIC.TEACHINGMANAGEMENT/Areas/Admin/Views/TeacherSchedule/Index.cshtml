@@ -1,0 +1,133 @@
+﻿
+@{
+    ViewBag.Title = "Horario de Sesiones de aprendizaje";
+    ViewBag.SubTitle = "Horario de Sesiones de aprendizaje";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title, Controller = null, Action = null}
+};
+}
+
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" type="text/css" rel="stylesheet" />
+    <link href="~/css/areas/admin/teacherschedule/index.css" type="text/css" rel="stylesheet" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @if (!User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+            {
+                <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-3">
+                                    <label>Facultad</label>
+                                    <select id="faculties" class="form-control m-select2 select2-faculties">
+                                        <option value="@Guid.Empty" disabled selected>Seleccione facultad</option>
+                                    </select>
+                                </div>
+                                <div class="form-group m-form__group col-xl-3">
+                                    <label>Departamento Acad&eacute;mico</label>
+                                    <select id="academic_department" class="form-control m-select2 select2-academic-department">
+                                        <option value="@Guid.Empty" disabled selected>Seleccione departamento acad&eacute;mico</option>
+                                    </select>
+                                </div>
+                                <div class="form-group m-form__group col-xl-3">
+                                    <label>Seleccione un profesor</label>
+                                    <select class="form-control m-select2 select2-teachers"></select>
+                                </div>
+                                <div class="form-group m-form__group col-xl-3">
+                                    <label style="display:block">&emsp;</label>
+                                    <button id="btnQuery" class="btn btn-primary m-btn m-btn--icon"><span><i class="la la-search"></i><span>Consultar</span></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="m-calendar__container"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal-detail" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="modal-title">
+                    Detalle de Clase
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-12">
+                            <label class="form-control-label">Curso</label>
+                            <input id="DetailCourse" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Secci&oacute;n</label>
+                            <input id="DetailSection" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Fecha</label>
+                            <input id="DetailDate" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Empieza</label>
+                            <input id="DetailStart" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Termina</label>
+                            <input id="DetailEnd" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Sal&oacute;n</label>
+                            <input id="DetailClassroom" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Tipo</label>
+                            <input id="DetailType" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+    {
+        <script src="~/js/areas/admin/teacherschedule/teacher.js" asp-append-version="true"></script>
+    }
+    else
+    {
+        <script src="~/js/areas/admin/teacherschedule/index.js" asp-append-version="true"></script>
+    }
+}

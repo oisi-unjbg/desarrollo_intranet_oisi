@@ -1,0 +1,304 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ADMISSION.Areas.Admission.ViewModels.PostulantViewModels.Format2ViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <style>
+
+        body {
+            background: #fff;
+        }
+
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 15px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .table-border th, .table-border td {
+            border: 1px solid #000;
+        }
+
+        .table-border td
+        {
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+        <table>
+            <tr>
+                <td>
+                    <table class="table-border">
+                        <tr>
+                            <td colspan="5">
+                                <h2 style="text-align: center; margin: 0;">FICHA ESTADÍSTICA DE POSTULANTE A LA @ConstantHelpers.Institution.Abbreviations[ConstantHelpers.GENERAL.Institution.Value]</h2>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2" style="width: 150px; text-align: center; padding: 5px 0;">
+                                <img src="@Model.Image" style="height: 100px; max-width: 100%;" />
+                            </td>
+                            <td rowspan="2" style="padding: 5px; width: 380px;">
+                                <div>@ConstantHelpers.Institution.Names[ConstantHelpers.GENERAL.Institution.Value].ToUpper()</div>
+                                <div>VICERRECTORADO ACADÉMICO</div>
+                                <div>DIRECCIÓN DE ADMISIÓN (DA)</div>
+                                <div>FICHA DE INSCRIPCIÓN Y ESTADÍSTICA</div>
+
+                                <div>EXPEDIENTE N° </div>
+                            </td>
+                            <td style="text-align: center; height: 50px;"><b>AÑO</b></td>
+                            <td style="text-align: center; height: 50px;"><b>@Model.Year</b></td>
+                            <td rowspan="2" style="width: 150px; text-align: center; padding: 5px 0;">
+                                <img src="@Model.PostulantImage" style="height: 100px; max-width: 100%;" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;"><b>CÓDIGO</b></td>
+                            <td style="text-align: center;"><b>@Model.Code</b></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td style="height: 8px;"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table class="table-border" style="table-layout: fixed;">
+                        <tr>
+                            <td colspan="6" style="padding: 8px;">
+                                <b>A. IDENTIFICACIÓN DEL POSTULANTE</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                01. APELLIDO APTERNO
+                            </td>
+                            <td colspan="3">
+                                02. APELLIDO MATERNO
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: center;">
+                                @Model.PaternalSurname
+                            </td>
+                            <td colspan="3" style="text-align: center;">
+                                @Model.MaternalSurname
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">
+                                03. NOMBRES
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" style="text-align: center;">
+                                @Model.Name
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>04. GÉNERO</td>
+                            <td colspan="2">05. DATOS NACIMIENTO (Ubic. Geográfica)</td>
+                            <td colspan="2">06. FECHA NACIMIENTO</td>
+                            <td>07. EDAD</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">@Model.Sex</td>
+                            <td colspan="2" style="text-align: center;">@Model.BirthPlace</td>
+                            <td colspan="2" style="text-align: center;">@Model.BirthDate</td>
+                            <td style="text-align: center;">@Model.Age</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="3">08. DIRECCIÓN ACTUAL</td>
+                            <td colspan="3">09. UBICACIÓN GEOGRÁFICA</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: center;">@Model.Address</td>
+                            <td colspan="3" style="text-align: center;">@Model.GeographicPlace</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2">10. DOCUMENTO DE IDENTIDAD</td>
+                            <td colspan="2">11. N° DOCUMENTO</td>
+                            <td colspan="2">12. N° TELÉFONO</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center;">@Model.DocumentType</td>
+                            <td colspan="2" style="text-align: center;">@Model.Document</td>
+                            <td colspan="2" style="text-align: center;">@Model.Phonenumber</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="6">
+                                13. CORREO ELECTRÓNICO
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" style="text-align: center;">
+                                @Model.Email.ToUpper()
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+                        
+            <tr>
+                <td style="height: 8px;"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table class="table-border" style="table-layout: fixed;">
+                        <tr>
+                            <td colspan="12" style="padding: 8px;">
+                                <b>B. CARACTERÍSTICAS GENERALES DEL POSTULANTE</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">14. ESTADO CIVIL</td>
+                            <td colspan="5">15. DEPENDENCIA FAMILIAR</td>
+                            <td colspan="5">16. LIMITEACIÓN PERMANENTE (Discapacidad)</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center;">@Model.CivilStatus.ToUpper()</td>
+                            <td colspan="5" style="text-align: center;">@Model.Representative</td>
+                            <td colspan="5" style="text-align: center;">@Model.Discapacity</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">17. TRABAJA</td>
+                            <td colspan="4">18. ACTIVIDAD ECONÓMICA</td>
+                            <td colspan="3">19. TIPO TRABAJO</td>
+                            <td colspan="3">20. PERTENECE ÉTNIA</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center;">@Model.IsWorking</td>
+                            <td colspan="4" style="text-align: center;">@Model.WorkActivity</td>
+                            <td colspan="3" style="text-align: center;">@Model.WorkType</td>
+                            <td colspan="3" style="text-align: center;">@Model.RacialIndentity</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <tr>
+                <td style="height: 8px;"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table class="table-border" style="table-layout: fixed;">
+                        <tr>
+                            <td colspan="6" style="padding: 8px;">
+                                <b>C. CARACTERÍSTICAS EDUCATIVAS DEL POSTULANTE</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">21. NOMBRE DEL COLEGIO</td>
+                            <td colspan="2">22. TIPO DE COLEGIO</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="text-align: center;">@Model.School</td>
+                            <td colspan="2" style="text-align: center;">@Model.SchoolType</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2">23. TIPO DE ALUMNO POSTULANTE</td>
+                            <td colspan="4">24. UBICACIÓN GEOGRÁFICA DEL COLEGIO</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center;">@Model.SchoolFinished</td>
+                            <td colspan="4" style="text-align: center;">@Model.SchoolPlace</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <tr>
+                <td style="height: 8px;"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <table class="table-border" style="table-layout: fixed;">
+                        <tr>
+                            <td colspan="6" style="padding: 8px;">
+                                <b>D. CARACTERÍSTICAS DE LA ESCUELA PROFESIONAL A LA QUE POSTULA</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">28. PROGRAMA DE ESTUDIO AL QUE POSTULA</td>
+                            <td colspan="2">29. COD. DE ESCUELA</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="text-align: center;">@Model.School</td>
+                            <td colspan="2" style="text-align: center;">@Model.SchoolType</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2">30. MODALIDAD DE POSTULACIÓN</td>
+                            <td colspan="4">31. COD. DE MODALIDAD</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center;">@Model.AdmissionTypeName</td>
+                            <td colspan="4" style="text-align: center;">@Model.AdmissionTypeCode</td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2">32. VECES QUE POSTULA</td>
+                            <td colspan="2">33. TIEMPO DE PREPARACIÓN</td>
+                            <td colspan="2">34. TIPO DE PREPARACIÓN</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align: center;">@Model.PostulantTries</td>
+                            <td colspan="2" style="text-align: center;">@Model.PreparationTime</td>
+                            <td colspan="2" style="text-align: center;">@Model.PreparationType</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>            
+            <tr>
+                <td style="height: 8px;"></td>
+            </tr>
+            <tr>
+                <td>
+                    <table class="table-border">
+                        <tr>
+                            <td style="font-weight: bold; width: 500px;">COMPROMISO</td>
+                            <td style="font-weight: bold; text-align: center;">FECHA: @DateTime.UtcNow.ToDefaultTimeZone().ToString("dd-MM-yyyy")</td>
+                            <td rowspan="2" style="vertical-align: bottom;font-weight: bold; text-align: center;">HUELLA DEL POSTULANTE</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; padding: 10px 5px;">
+                                SOLICITO SE ME CONSIDERE POSTULANTE AL CONCURSO DE ADMISIÓN, DECLARANDO CONOCER TODAS LAS EXIGENCIAS REGLAMENTARIAS VIGENTES A LAS QUE ME SOMETO SIN RESERVAS, HACIENDO FORMAL PROMESA DE OBSERVARLAS EN TODOS SUS ASPECTOS.
+
+                            </td>
+                            <td style="vertical-align: bottom;font-weight: bold; text-align: center;">FIRMA DEL POSTULANTE</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+        </table>
+</body>
+</html>

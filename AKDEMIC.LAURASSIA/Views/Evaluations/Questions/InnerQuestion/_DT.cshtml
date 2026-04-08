@@ -1,0 +1,195 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    .drop-DDT {
+        height: 25px;
+        background-color: #ffecdc;
+        border-color: #ffecdc;
+        border-style: solid;
+        display: -webkit-inline-box;
+        padding: 0px 10px 0px 9px;
+        margin: 2px;
+    }
+
+        .drop-DDT:hover {
+            background-color: #ffd6b4;
+            border-color: #ffd6b4;
+        }
+
+    .drop {
+        width: 100px;
+        height: 25px;
+        background-color: #ffecdc;
+        border-color: #ffecdc;
+        border-style: solid;
+        display: -webkit-inline-box;
+        margin: 0px 4px -6px 0px;
+    }
+</style>
+<div ng-class="{result:!question.vistaprevia}" style="text-align:-webkit-center;" id="preview-DDT">
+    @* PRODUCCION *@
+    @*<div ng-repeat="frag in question.frags" style="display:inline-block">
+            <div ng-if="(frag.type=='text')" style="margin: 5px 1px;">
+                {{frag.data}}
+            </div>
+            <div ng-if="(frag.type=='group')">
+                <div class="dropzone drop"
+                     ondrop="dropDDT(event)"
+                     data="{{questionindex}}"
+                     name="dropDDT-{{$index+1}}"
+                     ondragover="allowDropDDT(event)"></div>
+            </div>
+        </div>*@
+    @* DESARROLLO *@
+    <div ng-repeat="frag in question.frags" style="display:inline-block">
+        <div ng-if="(frag.type=='text')" style="margin: 5px 1px;">
+            {{frag.data}}
+        </div>
+        @* si no hay seleccionada *@
+        <div class="dropzone drop"
+             data="{{questionindex}}"
+             name="dropDDT-{{$index+1}}"
+             ng-if="(frag.type=='group') && frag.choiceId==''"
+             ondrop="dropDDT(event)"
+             ondragover="allowDropDDT(event)"></div>
+        @* ---- *@
+        <div class="dropzone drop"
+             data="{{questionindex}}"
+             ng-if="(frag.type=='group') && frag.choiceId!=''"
+             name="dropDDT-{{$index+1}}"
+             ondrop="dropDDT(event)"
+             ondragover="allowDropDDT(event)"
+             style="display: inline; background-color: rgb(241, 242, 242); border-width: 0px;">
+            <div class="drop-DDT"
+                 ondragstart="dragStartDDT(this)"
+                 draggable="true"
+                 id="Question-{{questionindex}}-DDT-{{$index+1}}">
+                {{frag.data.choices[0].description}}
+            </div>
+        </div>
+    </div>
+    <br />
+    @* PRODUCCION *@
+    @*<div ondrop="dropBackDDT(event);" ondragover="allowDropDDT(event)" id="text-preview-drag" style="background-color: white;padding: 5px;text-align: center;min-height: 38px;margin: 10px 0px;">
+            <div ng-repeat="frag in question.frags" style="display: inline;">
+                <div ng-if="(frag.type=='group')" style="margin: 0px;display: inline;">
+                    <div class="drop-DDT" ondragstart="dragStartDDT(this)" draggable="true" id="Question-{{questionindex}}-DDT-{{$index+1}}">
+                        {{frag.data.choices[0].description}}
+                    </div>
+                </div>
+            </div>
+        </div>*@
+    @* DESARROLLO *@
+    <div ondrop="dropBackDDT(event);" ondragover="allowDropDDT(event)" id="text-preview-drag" style="background-color: white;padding: 5px;text-align: center;min-height: 38px;margin: 10px 0px;">
+        <div ng-repeat="frag in question.frags" style="display: inline;">
+            <div ng-if="(frag.type=='group') &&ShowFrag(question.questionId,$index)" style="margin: 0px;display: inline;">
+                <div class="drop-DDT"
+                     ondragstart="dragStartDDT(this)"
+                     draggable="true"
+                     id="Question-{{questionindex}}-DDT-{{$index+1}}">
+                    {{frag.data.choices[0].description}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.feedback)"></div>
+</div>
+<input type="hidden" id="questionId-DDT" value="{{question.questionId}}" />
+<input type="hidden" id="examId-DDT" value="{{Evaluation.examId}}" />
+<input type="hidden" id="questionIndex" value="{{questionindex}}" />
+<script>
+    function dragStartDDT(item) {
+        var id = $(item).attr("id");
+        event.dataTransfer.setData("Text", event.target.id);
+
+        var width = $("#" + id).width();
+        event.dataTransfer.setData("Width", width + 27);
+
+        var parent = document.getElementById(id).parentNode.getAttribute("name");
+        event.dataTransfer.setData("parent", parent);
+    }
+
+    function allowDropDDT(event) {
+        event.preventDefault();
+    }
+    //PRODUCCION
+    //function dropDDT(event) {
+    //    if (event.currentTarget.id.search("DDT") != -1)
+    //        return;
+    //    if (event.dataTransfer.getData("Text") == "undefined")
+    //        return;
+    //    if (document.getElementsByName(event.dataTransfer.getData("parent"))[0] == event.currentTarget)
+    //        return;
+    //    else if (event.currentTarget.innerHTML == "") {
+    //        if (event.dataTransfer.getData("parent") != "null") {
+    //            var dropP = document.getElementById(event.dataTransfer.getData("Text")).parentNode.getAttribute("name").split("-")[1];
+    //            document.getElementsByName(event.dataTransfer.getData("parent"))[0].style.width = "100px";
+    //            document.getElementsByName(event.dataTransfer.getData("parent"))[0].style.backgroundColor = "#ffecdc";
+    //            document.getElementsByName(event.dataTransfer.getData("parent"))[0].style.display = "-webkit-inline-box";
+    //            var scope = angular.element(document.getElementById('text-preview-drag')).scope();
+    //            questioni = event.target.getAttribute("data");
+    //            scope.changeDDT(dropP, 0);
+    //        }
+    //        event.preventDefault();
+    //        var data = event.dataTransfer.getData("Text");
+    //        var width = event.dataTransfer.getData("Width");
+    //        event.target.appendChild(document.getElementById(data));
+    //        event.target.style.display = "inline";
+    //        $(event.target).css('width', width);
+    //        $(event.target).css('background-color', '#F1F2F2');
+    //        $(event.target).css('border-width', '0px');
+
+    //        var dropId = event.target.getAttribute("name").split("-")[1];
+    //        var dragId = event.target.children[0].id.split("-")[3];
+    //        var scope = angular.element(document.getElementById('text-preview-drag')).scope();
+    //        questioni = event.target.getAttribute("data");
+    //        scope.changeDDT(dropId, dragId);
+    //    }
+    //}
+    //function dropBackDDT(event) {
+    //    event.preventDefault();
+
+    //    var scope = angular.element(document.getElementById('preview-DDT')).scope();
+    //    var data = event.dataTransfer.getData("Text");
+    //    var element = document.getElementById(data);
+    //    if (event.target.id != "text-preview-drag")
+    //        return;
+    //    if (data.search("DDT") == -1)
+    //        return;
+    //    if (element.parentElement == event.target)
+    //        return;
+    //    if (element.parentElement.parentElement == event.target)
+    //        return;
+    //    if (element.parentElement.parentElement.parentElement == event.target)
+    //        return;
+    //    if (element == null)
+    //        return;
+    //    if (event.dataTransfer.getData("Text") == "undefined")
+    //        return;
+    //    if (document.getElementsByName(event.dataTransfer.getData("parent"))[0] == event.currentTarget)
+    //        return;
+    //    document.getElementsByName(event.dataTransfer.getData("parent"))[0].style.width = "100px";
+    //    document.getElementsByName(event.dataTransfer.getData("parent"))[0].style.backgroundColor = "#ffecdc";
+    //    document.getElementsByName(event.dataTransfer.getData("parent"))[0].style.display = "-webkit-inline-box";
+    //    questioni = event.target.getAttribute("data");
+    //    scope.changeDDT(element.parentNode.getAttribute("name").split("-")[1], 0);
+    //    event.target.appendChild(element);
+    //    scope.SaveProgress($("#questionId-DDT").val(), $("#examId-DDT").val());
+    //}
+    //DESARROLO
+    function dropDDT(event) {
+        var scope = angular.element(document.getElementById('preview-DDT')).scope();
+        //
+        scope.DropDDT(event, $("#questionId-DDT").val());
+        scope.SaveProgress($("#questionId-DDT").val(), $("#examId-DDT").val());
+    }
+    function dropBackDDT(event) {
+        event.preventDefault();
+        var scope = angular.element(document.getElementById('text-preview-drag')).scope();
+
+        scope.DropBackDDT(event, $("#questionId-DDT").val());
+        scope.SaveProgress($("#questionId-DDT").val(), $("#examId-DDT").val());
+    }
+</script>

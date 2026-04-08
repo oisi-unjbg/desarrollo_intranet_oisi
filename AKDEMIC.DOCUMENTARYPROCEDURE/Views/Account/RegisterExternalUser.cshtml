@@ -1,0 +1,285 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.ViewModels.AccountViewModels.RegisterExternalUserViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Default/_CleanLayout.cshtml";
+    ViewData["Title"] = "¿Olvidó su contraseña?";
+}
+
+<div class="m-portlet">
+    <div class="m-portlet__head m--font-primary" style="
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 25px;
+">
+        REGISTRO DE USUARIO EXTERNO
+    </div>
+    <div class="m-portlet__body">
+               <div class="m-portlet__padding-x">
+                <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="flaticon-like"></i>
+                        <span></span>
+                    </div>
+                    <div class="m-alert__text">
+                        @Html.Raw(Model.Message)
+                    </div>
+                </div>
+            </div>
+
+        <div class="m-wizard m-wizard--2 m-wizard--primary" id="m_wizard">
+            <!--begin: Message container -->
+     
+
+            <!--end: Message container -->
+            <!--begin: Form Wizard Head -->
+            <div class="m-wizard__head m-portlet__padding-x">
+
+                <!--begin: Form Wizard Progress -->
+                <div class="m-wizard__progress">
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <!--end: Form Wizard Progress -->
+                <!--begin: Form Wizard Nav -->
+                <div class="m-wizard__nav">
+                    <div class="m-wizard__steps">
+                        <div class="m-wizard__step m-wizard__step--current" m-wizard-target="m_wizard_form_step_1">
+                            <a href="#" class="m-wizard__step-number">
+                                <span><i class="fa flaticon-location"></i></span>
+                            </a>
+                            <div class="m-wizard__step-info">
+                                <div class="m-wizard__step-title">
+                                    Datos de la Persona
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-wizard__step" m-wizard-target="m_wizard_form_step_2">
+                            <a href="#" class="m-wizard__step-number">
+                                <span><i class="fa flaticon-analytics"></i></span>
+                            </a>
+                            <div class="m-wizard__step-info">
+                                <div class="m-wizard__step-title">
+                                    Datos de Contacto
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-wizard__step" m-wizard-target="m_wizard_form_step_3">
+                            <a href="#" class="m-wizard__step-number">
+                                <span><i class="fa flaticon-folder-1"></i></span>
+                            </a>
+                            <div class="m-wizard__step-info">
+                                <div class="m-wizard__step-title">
+                                    Términos y Condiciones
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--end: Form Wizard Nav -->
+            </div>
+
+            <!--end: Form Wizard Head -->
+            <!--begin: Form Wizard Form-->
+            <div class="m-wizard__form">
+
+                <!--
+                1) Use m-form--label-align-left class to alight the form input lables to the right
+                2) Use m-form--state class to highlight input control borders on form validation
+                -->
+                <form class="m-form m-form--label-align-left- m-form--state-" id="m_form" novalidate="novalidate" asp-controller="Account" asp-action="RegisterExternalUser">
+
+                    <!--begin: Form Body -->
+                    <div class="m-portlet__body">
+
+                        <!--begin: Form Wizard Step 1-->
+                        <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1">
+                            <div class="m-form__section m-form__section--first">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title"></h3>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Tipo de Documento:</label>
+                                        <select class="form-control m-select input-select2" asp-for="DocumentType" required>
+                                            <option value="@ConstantHelpers.DOCUMENT_TYPES.DNI">@ConstantHelpers.DOCUMENT_TYPES.VALUES[ConstantHelpers.DOCUMENT_TYPES.DNI]</option>
+                                            @*   @foreach (var item in ConstantHelpers.DOCUMENT_TYPES.VALUES.Where(x=>x.Key == 2 || x.Key == 10))
+                                                {
+                                                <option value="@item.Key">@item.Value</option>
+                                                }*@
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Número de Documento:</label>
+                                        <input class="form-control" type="text" required autocomplete="off" placeholder="Ingrese su número de documento" asp-for="Document" maxlength="8" />
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Fecha de Nacimiento:</label>
+                                        <input class="form-control datepicker-input" type="text" required autocomplete="off" placeholder="Ingrese su fecha de nacimiento" asp-for="BirthDate" />
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Sexo:</label>
+                                        <select class="form-contro m-select input-select2" asp-for="Sex" required>
+                                            @foreach (var item in ConstantHelpers.SEX.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Usuario:</label>
+                                        <input class="form-control input-uppercase" type="text" required autocomplete="off" placeholder="Completar el campo número de documento" disabled id="UserName"/>
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Nombres:</label>
+                                        <input class="form-control input-uppercase" type="text" required autocomplete="off" placeholder="Ingrese su nombre" asp-for="Name" maxlength="50" />
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Apellido Paterno:</label>
+                                        <input class="form-control input-uppercase" type="text" required autocomplete="off" placeholder="Ingrese su apelido paterno" asp-for="PaternalSurname" maxlength="50" />
+                                    </div>
+                                    <div class="col-md-3 m-form__group-sub">
+                                        <label class="form-control-label">Apellido Materno:</label>
+                                        <input class="form-control input-uppercase" type="text" autocomplete="off" placeholder="Ingrese su apellido materno" asp-for="MaternalSurname" maxlength="50" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-12 m-form__group-sub">
+                                        <label class="form-control-label">Correo Electrónico:</label>
+                                        <input class="form-control" type="text" required autocomplete="off" placeholder="Ingrese correo electrónico" asp-for="Email" maxlength="100" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--end: Form Wizard Step 1-->
+                        <!--begin: Form Wizard Step 2-->
+                        <div class="m-wizard__form-step" id="m_wizard_form_step_2">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="m-form__section m-form__section--first">
+                                        <div class="m-form__heading">
+                                            <h3 class="m-form__heading-title"></h3>
+                                        </div>
+
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-6 m-form__group-sub">
+                                                <label class="form-control-label">Celular:</label>
+                                                <input class="form-control" type="text" required autocomplete="off" placeholder="Ingrese su celular" asp-for="PhoneNumber" maxlength="9" />
+                                            </div>
+                                            <div class="col-md-6 m-form__group-sub">
+                                                <label class="form-control-label">Dirección de Domicilio:</label>
+                                                <input class="form-control" type="text" required autocomplete="off" placeholder="Ingrese su domicilio" asp-for="Address" maxlength="100" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label class="form-control-label">Departamento:</label>
+                                                <select class="form-control m-select input-select2" asp-for="DepartmentId" required></select>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label class="form-control-label">Provincia:</label>
+                                                <select class="form-control m-select input-select2" asp-for="ProvinceId" required disabled></select>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label class="form-control-label">Distrito:</label>
+                                                <select class="form-control m-select input-select2" asp-for="DistrictId" required disabled></select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-6 m-form__group-sub">
+                                                <label class="form-control-label">Contraseña:</label>
+                                                <input class="form-control" type="password" required autocomplete="off" placeholder="Ingresar contraseña" asp-for="Password" />
+                                            </div>
+                                            <div class="col-md-6 m-form__group-sub">
+                                                <label class="form-control-label">Confirmar contraseña:</label>
+                                                <input class="form-control" type="password" required autocomplete="off" placeholder="Ingresar confirmación de contraseña" asp-for="ConfirmPassword" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--end: Form Wizard Step 2-->
+                        <!--begin: Form Wizard Step 3-->
+                        <div class="m-wizard__form-step" id="m_wizard_form_step_3">
+                            <div class="row">
+                                <div class="col-xl-8 offset-xl-2">
+
+                                    <div class="form-group m-form__group row">
+                                        @Html.Raw(Model.TermsAndConditionsDescription)
+                                    </div>
+
+                                    <!--end::Section-->
+                                    <!--end::Section-->
+                                    <div class="m-separator m-separator--dashed m-separator--lg"></div>
+                                    <div class="form-group m-form__group m-form__group--sm row">
+                                        <div class="col-xl-12">
+                                            <div class="m-checkbox-inline">
+                                                <label class="m-checkbox m-checkbox--solid m-checkbox--primary">
+                                                    <input type="checkbox" asp-for="TermsAndConditions" required>
+                                                    Acepto los términos y condiciones.
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--end: Form Wizard Step 3-->
+                    </div>
+
+                    <!--end: Form Body -->
+                    <!--begin: Form Actions -->
+                    <div class="m-portlet__foot m-portlet__foot--fit m--margin-top-40">
+                        <div class="m-form__actions">
+                            <div class="row">
+                                <div class="col-lg-2"></div>
+                                <div class="col-lg-4 m--align-left">
+                                    <a href="#" class="btn btn-secondary m-btn m-btn--custom m-btn--icon" data-wizard-action="prev">
+                                        <span>
+                                            <i class="la la-arrow-left"></i>&nbsp;&nbsp;
+                                            <span>Atrás</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="col-lg-4 m--align-right">
+                                    <a href="#" class="btn btn-primary m-btn m-btn--custom m-btn--icon btn-send" data-wizard-action="submit">
+                                        <span>
+                                            <i class="la la-check"></i>&nbsp;&nbsp;
+                                            <span>Guardar</span>
+                                        </span>
+                                    </a>
+                                    <a href="#" class="btn btn-primary m-btn m-btn--custom m-btn--icon" data-wizard-action="next">
+                                        <span>
+                                            <span>Siguiente</span>&nbsp;&nbsp;
+                                            <i class="la la-arrow-right"></i>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="col-lg-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--end: Form Actions -->
+                </form>
+            </div>
+
+            <!--end: Form Wizard Form-->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="/js/views/account/register_external_user.js" asp-append-version="true"></script>
+}

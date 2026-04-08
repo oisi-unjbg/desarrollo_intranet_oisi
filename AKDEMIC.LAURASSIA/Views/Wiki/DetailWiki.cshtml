@@ -1,0 +1,85 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.Wiki.AddEditWikiViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Wikis";
+}
+@section angular {
+    <script src="~/app/Controllers/WikiController.js"></script>
+}
+@section scripts {
+}
+@section styles{
+    <link href="~/css/views/wiki/wiki.css" rel="stylesheet" />
+}
+<div ng-controller="AddEditWikiController">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index","Wiki")?s={{SectionId}}">@SharedLocalizer["Wikis"]</a></li>
+            <li class="breadcrumb-active"><a href="#"> @SharedLocalizer["Detail"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display:flow-root;">
+                <img class="img-header" style="height:28px;" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-wikis.svg" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["Detail"]</span>
+                <div class="pull-right">
+                    <a class="btn btn-back btn-sm" href="@Url.Action("Index","Wiki")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="panel-bg padding-15">
+                    <form class="form-horizontal" method="post" id="SubmittingForm">
+                        @Html.HiddenFor(x => x.SectionId)
+                        @Html.HiddenFor(x => x.Id)
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Title"]</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-control-label">@Model.Title</label>
+                            </div>
+                            @if ((Model.isEditable || Model.IsOwner) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                            {
+                                <div class="pull-right">
+                                    <a href="@Url.Action("AddEditWiki", "Wiki")?s={{SectionId}}&w={{WikiId}}" title="@SharedLocalizer["Edit"]">
+                                        <i class="fa fa-edit fa-2x" style="padding-right:20px;font-size: 22px;"></i>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Description"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-control-label">@Model.Description</label>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["State"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <span class="label @(Model.State ? "label-success" : "label-default")">@(Model.State ? SharedLocalizer["Enabled"] : SharedLocalizer["Disabled"])</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="row panel-white">
+                    <div>@Html.Raw(Model.Text)</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>

@@ -1,0 +1,100 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admission.Models.ResultsViewModels
+@model ResultsViewModel
+@{
+    ViewData["Title"] = "Resultados de Admisión";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Admisión Regular" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Emisión de constancia de resultados de admisión @Model.Name
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form asp-action="Report" asp-controller="Results" asp-area="Admission" method="post">
+                <div class="m-form--label-align-right m--margin-bottom-30">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-4 col-md-6">
+                                    <label>Escuela Profesional:</label>
+                                    <select id="reportCareers" name="careerId" class="m-select2 career-list"></select>
+                                </div>
+                                <div class="form-group m-form__group col-xl-4 col-md-6">
+                                    <label>Modalidad:</label>
+                                    <select name="admissionTypeId" id="admissiontype_list" class="m-select2"></select>
+                                </div>
+                                <div class="form-group m-form__group col-xl-4 col-md-6">
+                                    <label class="d-none d-xl-block">&nbsp;</label>
+                                    @*<button class="btn btn-success m-btn d-md-block w-100 ">	la-cloud-download Emitir constancia</button>*@
+                                    <button type="submit" class="btn btn-success m-btn m-btn--icon m-btn--wide btn-block">
+                                        <span>
+                                            <i class="la la-cloud-download"></i>
+                                            <span>Emitir constancia</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right"></div>
+                    </div>
+                </div>
+            </form> 
+        </div>
+    </div>
+
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Resultados de admisión @Model.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a class="btn btn-sm btn-secondary m-btn" asp-action="Results" asp-controller="Results" target="_blank">Consultar resultados</a>&nbsp;
+                <button class="btn btn-sm btn-primary m-btn publish"> Publicar resultados de admisi&oacute;n </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Escuela Profesional:</label>
+                                <select id="career_list" class="m-select2 career-list"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right"></div>
+                </div>
+            </div>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admission/results/index.js"></script>
+}
+

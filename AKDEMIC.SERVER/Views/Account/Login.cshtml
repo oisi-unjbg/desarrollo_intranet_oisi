@@ -1,0 +1,135 @@
+﻿@model LoginViewModel
+@using AKDEMIC.CORE.Options
+@using Microsoft.Extensions.Options
+@inject SignInManager<ApplicationUser> SignInManager
+@inject IOptions<ReCaptchaCredentials> reCaptchaCredentials
+@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_OidcLayout.cshtml";
+    var application = Model.System;
+}
+
+<style>
+
+    .grecaptcha-badge {
+        z-index: 1000;
+    }
+
+    .wrapper:after {
+        background-image: url("/images/themes/akdemic/login.jpg?v=cTNKqZE38hZ1wZmJu9TAmFfX2p05ZFe2ZXNxXMjWOx8");
+    }
+</style>
+<div class="m-login__wrapper">
+    <input type="hidden" id="Temp_Error_Message" value="@TempData["ErrorMessage"]" />
+    <div class="form">
+        <div>
+            <a asp-controller="Home" asp-action="Index">
+                <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png">
+            </a>
+        </div>
+        <div style="margin:19px 2px;">
+            @if (application == "SISTEMA DE TRÁMITE DOCUMENTARIO")
+            {
+                <a class="forget-password-label float-right mt-2" href="@(AKDEMIC.CORE.Helpers.GeneralHelpers.GetApplicationRoute(AKDEMIC.CORE.Helpers.ConstantHelpers.Solution.DocumentaryProcedure, false))tramites/usuarios/buscar"><i class="fa fa-search"></i> Seguimiento de trámites</a>
+            }
+
+            <br class="space" /><br class="space" /><br class="space" /><br />
+            <h1>@application</h1><br />
+            <form asp-route-returnurl="@ViewData["ReturnUrl"]" asp-route-systemlogin="@ViewData["SystemLogin"]" id="main_form_login" method="post" class="m-login__form m-form">
+                <div asp-validation-summary="All" class="text-danger" style="font-weight: 500;"></div>
+                <div class="group">
+                    <input asp-for="UserName" placeholder="USUARIO" name="username" autocomplete="off" required />
+                    <img class="ico" src="~/images/login/user.svg" />
+                    <div class="bar"></div>
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+                <div class="group">
+                    <input asp-for="Password" type="password" placeholder="CONTRASEÑA" name="password" required />
+                    <i class="fa fa-eye"></i>
+                    <img class="ico" src="~/images/login/pass.svg" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                    <div class="bar"></div>
+                </div>
+                <input asp-for="Token" type="hidden" />
+                <input asp-for="System" type="hidden" />
+                <input asp-for="SystemLogin" type="hidden" />
+                <div class="m-login__form-action">
+                    <button id="m_login_signin_submit" class="btn m-btn m-login__btn m-login__btn--primary button-submit">
+                        INGRESAR
+                    </button>
+                    @if (ConstantHelpers.GENERAL.ExternalAuthentication.GOOGLE)
+                    {
+                        <a id="google" style="width:100%;margin-top:0px !important;padding: 10px;" class="btn btn-primary btn-lg button-submit" asp-action="ExternalLogin" asp-route-provider="Google" asp-route-returnurl="@ViewData["ReturnUrl"]">
+                            INGRESAR CON GOOGLE
+                        </a>
+                    }
+                    <a class="forget-password-label" asp-controller="Account" asp-action="ForgotPassword">¿Olvidaste tu contraseña?</a>
+
+                    @if (application == "SISTEMA DE INSERCIÓN LABORAL")
+                    {
+                        <div>
+                            <a href="@Url.Action("CompanyRegister", "Account")" target="_blank" class="forget-password-label">Regístrate como empresa</a>
+                        </div>
+                    }
+
+                    @if (application == "GRADOS y TÍTULOS")
+                    {
+                        <div>
+                            <a href="@(AKDEMIC.CORE.Helpers.GeneralHelpers.GetApplicationRoute(AKDEMIC.CORE.Helpers.ConstantHelpers.Solution.Degree, false))seguimiento-diploma" target="_blank" class="forget-password-label">Seguimiento del diploma</a>
+                        </div>
+                    }
+
+                    @if (application == "SISTEMA DE TRÁMITE DOCUMENTARIO")
+                    {
+                        var enableTupa = Boolean.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.DocumentaryProcedureManagement.ENABLE_TUPA));
+                        var tupaReadOnly = bool.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.DocumentaryProcedureManagement.TUPA_READONLY));
+
+                        @if (enableTupa && !tupaReadOnly)
+                        {
+                            <hr />
+                            <a class="forget-password-label" href="@(AKDEMIC.CORE.Helpers.GeneralHelpers.GetApplicationRoute(AKDEMIC.CORE.Helpers.ConstantHelpers.Solution.DocumentaryProcedure, false))registrar-usuario-externo">¿No cuenta con un usuario? Regístrate</a>
+                        }
+                        else
+                        {
+                            <hr />
+                            <a class="forget-password-label" href="@(AKDEMIC.CORE.Helpers.GeneralHelpers.GetApplicationRoute(AKDEMIC.CORE.Helpers.ConstantHelpers.Solution.DocumentaryProcedure, false))solicitud-tramite-externo">Iniciar trámite externo</a>
+                        }
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<partial name="Partials/_ModalBeginningAnnouncement" model="Model.BeginningAnnouncements" />
+
+@section Scripts {
+    <script>
+        $(".group>i").hide();
+        $(".group>i").click(function () {
+            var x = document.getElementById("Password");
+            if (x.type === "password") {
+                x.type = "text";
+                this.className = "fa fa-eye-slash";
+            }
+            else {
+                x.type = "password";
+                this.className = "fa fa-eye";
+            }
+        });
+        $("#Password").on("focus", function () {
+            $(".group>i").show();
+            $(".ico:eq(1)").hide();
+        }).on("blur", function () {
+            if (this.value != "") return;
+            $(".group>i").hide();
+            $(".ico:eq(1)").show();
+        });
+
+
+    </script>
+
+    <script src="~/js/views/account/beginningannouncements.js" asp-append-version="true"></script>
+    <script src="~/js/views/account/login.js" asp-append-version="true"></script>
+}

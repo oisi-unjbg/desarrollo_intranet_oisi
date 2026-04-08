@@ -1,0 +1,110 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstitutionalWelfareSurveyViewModels.QuestionnaireViewModel
+
+@{
+    ViewData["Title"] = $"Editar Ficha de Evaluación";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Gestión de Ficha", Area ="Admin" ,Controller = "InstitutionalWelfareSurvey",Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+<div class="m-content">
+    <input type="hidden" asp-for="Id" id="Id" />
+    <div class="m-portlet" id="new__portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @if (!Model.CanEdit)
+            {
+                <div class="mb-5 m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="flaticon-exclamation-1"></i>
+                        <span></span>
+                    </div>
+                    <div class="m-alert__text">
+                        La ficha est&aacute; inactiva o ha sido respondida por algún usuario y no puede ser editada.
+                    </div>
+                </div>
+            }
+
+            <form method="post" id="form-edit-record">
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-3">
+                        <label asp-for="TargetName"></label>
+                        <input asp-for="TargetName" class="form-control" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-3">
+                        <label asp-for="CanEdit" style="display:block"></label>
+                        <span class="m-switch m-switch--icon">
+                            <label>
+                                @if (Model.CanEdit)
+                                {
+                                    <input asp-for="CanEdit" type="checkbox" checked>
+                                }
+                                else
+                                {
+                                    <input asp-for="CanEdit" type="checkbox">
+                                }
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="form-group m-form__group col-lg-3">
+                        <label for="Name">Nivel de categorización:</label>
+                        <select id="CategorizationLevelHeaderId" name="CategorizationLevelHeaderId" class="form-control m-select2" required></select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-3">
+                        <label style="display:block">&emsp;</label>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="la la-save"></i>
+                            <span>Guardar </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="m-portlet" id="new__portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">Gestión de Secciones</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                @if (Model.CanEdit)
+                {
+                    <a id="new_section" class="btn btn-primary btn-sm m-btn m-btn--icon" style="color:white;" data-toggle="modal" data-target="#new_section_modal">
+                        <span>
+                            <i class="la la-plus"></i>
+                            <span>Nueva Sección</span>
+                        </span>
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="form-group">
+                <div id="section_container" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_AddSectionPartial")
+@await Html.PartialAsync("Partials/_EditSectionPartial")
+@await Html.PartialAsync("Partials/_EditQuestion")
+@await Html.PartialAsync("Partials/_AddQuestion")
+
+
+@section Scripts {
+    <script>
+        var categorizationLevelHeaderId = '@Model.CategorizationLevelHeaderId';
+    </script>
+    <script src="~/js/areas/admin/institutionalwelfaresurvey/edit.js"></script>
+}

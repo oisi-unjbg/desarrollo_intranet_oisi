@@ -1,0 +1,142 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels.RequestPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .request-info {
+            font-weight: bold;
+            text-transform: uppercase;
+            width: 100%;
+            height: 50px;
+            font-size: 22px;
+        }
+
+        .request-label {
+            width: 60%;
+            text-align: right;
+            float: left;
+            box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            padding-right: 10px;
+        }
+
+        .request-name {
+            width: 40%;
+            text-align: justify;
+            float: right;
+            box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header2.cshtml", GeneralHelpers.GetInstitutionName())
+    <div style="margin:0px 50px; height:1120px;">
+        <div style="font-size:20px;">
+            <label>CT-N° @Model.RecordTypeNumber</label><br />
+            <label>Rec N° @Model.RecNumber</label>
+        </div>
+        <div class="request-info">
+            <div class="request-label">SOLICITO:</div>
+            <div class="request-name">CONSTANCIA DE NO ADEUDO DE BIENES DE LA UNIVERSIDAD</div>
+        </div>
+        <div style="text-align:justify;">
+            <div class="content-text">
+                Se&ntilde;or
+                <br />
+                Responsable de la Unidad de Patrimonio de la Oficina de Logística
+                <br /><br />
+                @{
+                    var text = "Yo, ";
+                    var words = text.Split(" ");
+                    foreach (var item in words)
+                    {
+                        <div style="display:inline-block">@item</div>
+                    }
+                    text = $"{Model.StudentName},";
+                    words = text.Split(" ");
+                    foreach (var item in words)
+                    {
+                        <div class="upper-bold" style="display:inline-block">@item</div>
+                    }
+                    text = $"egresado (a) de la {GeneralHelpers.GetInstitutionName()}  con código de matrícula N°";
+                    words = text.Split(" ");
+                    foreach (var item in words)
+                    {
+                        <div style="display:inline-block">@item</div>
+                    }
+                    <div class="upper-bold" style="display:inline-block">@Model.StudentCode</div>
+                    <div style="display:inline-block">de la Escuela Profesional de</div>
+                    text = $"{Model.CareerName},";
+                    words = text.Split(" ");
+                    foreach (var item in words)
+                    {
+                        <div class="upper-bold" style="display:inline-block">@item</div>
+                    }
+                    <div style="display:inline-block">con DNI N°</div>
+                    <div class="upper-bold" style="display:inline-block">@Model.StudentDni,</div>
+                    <div style="display:inline-block">domiciliado en</div>
+                    @if (!string.IsNullOrEmpty(Model.DistrictName))
+                    {
+                        <text>
+                            Departamento de <span class="uppercase underline">@Model.DepartmentName</span>, Provincia de <span class="uppercase underline">@Model.DistrictName</span>, Distrito de <span class="uppercase underline">@Model.DistrictName</span> y
+                        </text>
+                    }
+                    <div style="display:inline-block">Dirección</div>
+                    <span class="uppercase underline">@Model.Address.</span>
+                }
+            </div>
+            <br />
+            <div class="content-text">
+                A usted respetuosamente me presento y expongo:
+                <p>
+                    Que, por motivo de cumplir con los requerimientos para el tr&aacute;mite de @(Model.IsBachellor ? "título profesional" : "graduación") solicito la expedici&oacute;n de la Constancia de No Adeudo de Bienes a la Universidad, para lo cual adjunto el recibo de pago correspondiente.
+                </p>
+                <p>
+                    Por lo tanto, pido a Usted, acceda a mi solicitud por ser de justicia.
+                </p>
+            </div>
+            <div style="float:right;margin-top:70px;font-size:19px; text-rendering:geometricPrecision;">
+                @GeneralHelpers.GetInstitutionLocation(), ____ de __________________ del 20__
+            </div>
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <div style="text-align:center;font-size: 21px;">
+                <div class="details-firm">
+                    __________________________
+                    <br />
+                    FIRMA
+                    <br />
+                    <table style="text-align:left;width:70%;margin-left:15%">
+                        <tbody>
+                            <tr>
+                                <td>Nombre y Apellidos</td>
+                                <td>:</td>
+                                <td>@Model.StudentName.ToUpper()</td>
+                            </tr>
+                            <tr>
+                                <td>N° DNI</td>
+                                <td>:</td>
+                                <td>@Model.StudentDni</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

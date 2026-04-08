@@ -1,0 +1,434 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+
+@{
+    var institutionName = GeneralHelpers.GetInstitutionName();
+    var showTiebreakModalityOption = int.Parse(await _configurationService.GetValueByKey(ConstantHelpers.Configuration.AdmissionManagement.ADMISSION_TIEBREAKER_MODALITY)) == 2;
+    var enableChannelForPostulantOption = bool.Parse(await _configurationService.GetValueByKey(ConstantHelpers.Configuration.Enrollment.ENABLE_CHANNEL_POSTULANT_INSCRIPTION));
+
+}
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-area="" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ADMISSION_ADMIN))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-share"></i>
+                <span class="m-menu__link-text">
+                    Gesti&oacute;n
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__link-text">
+                                Gesti&oacute;n
+                            </span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ApplicationTerm">
+                        <a asp-action="Index" asp-controller="ApplicationTerm" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Procesos de Admisi&oacute;n
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmissionType">
+                        <a asp-controller="AdmissionType" asp-action="Index" asp-area="Admin" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Modalidades de Admisi&oacute;n
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Vacant">
+                        <a asp-action="Index" asp-controller="Vacant" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Vacantes por Escuela
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Vacant">
+                        <a asp-action="Index" asp-controller="Prospect" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Prospectos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="School">
+                        <a asp-action="Index" asp-controller="School" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Gesti&oacute;n de Colegios
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        if (enableChannelForPostulantOption)
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Channel" asp-action="Index" asp-area="Admin">
+                <a asp-controller="Channel" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                    <i class="m-menu__link-icon la la-adn"></i>
+                    <span class="m-menu__link-text">
+                        Gestión de Canales
+                    </span>
+                </a>
+            </li>
+        }
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="VocationalTest" asp-action="Index" asp-area="Admin">
+            <a asp-controller="VocationalTest" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon la la-adn"></i>
+                <span class="m-menu__link-text">
+                    Test Vocacional
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UploadImages" asp-action="Index" asp-area="Admin">
+            <a asp-controller="UploadImages" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon la la-archive"></i>
+                <span class="m-menu__link-text">
+                    Subida de imágenes
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ADMISSION_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.VALIDATE_ADMISSION) || User.IsInRole(ConstantHelpers.ROLES.CHECKER_ADMISSION))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Admisi&oacute;n
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__link-text">
+                                Admisi&oacute;n
+                            </span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Admission">
+                        <a asp-controller="Postulant" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Postulantes Inscritos
+                            </span>
+                        </a>
+                    </li>
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ADMISSION_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="OrdinaryAdmission" asp-area="Admission">
+                            <a asp-controller="OrdinaryAdmission" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Cargar Resultados
+                                </span>
+                            </a>
+                        </li>
+                        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="NonOrdinaryAdmission" asp-area="Admission">
+                <a asp-controller="NonOrdinaryAdmission" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Admisi&oacute;n No Ordinaria
+                </span>
+                </a>
+                </li>*@
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Results" asp-area="Admission">
+                            <a asp-controller="Results" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Resultados Admisión
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SanctionedPostulant" asp-area="Admin">
+                            <a asp-controller="SanctionedPostulant" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Personas Sancionadas
+                                </span>
+                            </a>
+                        </li>
+
+                        @if (showTiebreakModalityOption)
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Tiebreak" asp-area="Admission">
+                                <a asp-controller="Tiebreak" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Desempate en Resultados
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Admitted" asp-area="Admission">
+                            <a asp-controller="Admitted" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gestión de Admitidos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmittedCertificateDelivery" asp-area="Admission">
+                            <a asp-controller="AdmittedCertificateDelivery" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Entrega de Constancias
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.ADMISSION_PRINCIPAL_OFFICE))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmittedCertificateDelivery" asp-area="Admission">
+            <a asp-controller="AdmittedCertificateDelivery" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Entrega de Constancias
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Admission">
+            <a asp-controller="Postulant" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Postulantes Inscritos
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ADMISSION_ADMIN))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-share"></i>
+                <span class="m-menu__link-text">
+                    Ex&aacute;men de Admisi&oacute;n
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__link-text">
+                                Ex&aacute;men de Admisi&oacute;n
+                            </span>
+                        </span>
+                    </li>
+                    @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmissionSubject" asp-area="Admin">
+                <a asp-controller="AdmissionSubject" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Asignaturas
+                </span>
+                </a>
+                </li>
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmissionQuestion" asp-area="Admin">
+                <a asp-controller="AdmissionQuestion" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Banco de Preguntas
+                </span>
+                </a>
+                </li>
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmissionExamArea" asp-area="Admin">
+                <a asp-controller="AdmissionExamArea" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                &Aacute;reas Examen
+                </span>
+                </a>
+                </li>*@
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmissionExam" asp-area="Admin">
+                        <a asp-controller="AdmissionExam" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Gestión de Exámenes
+                            </span>
+                        </a>
+                    </li>
+                    @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CalificationCriteria" asp-area="Admission">
+                <a asp-controller="CalificationCriteria" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Criterios Calificaci&oacute;n
+                </span>
+                </a>
+                </li>*@
+                </ul>
+            </div>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Reporte
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Report">
+                        <a asp-action="Index" asp-controller="Postulant" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Postulantes
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Report">
+                        <a asp-action="PostulantConsolidated" asp-controller="Postulant" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Consolidado de Postulantes
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Incoming" asp-area="Report">
+                        <a asp-action="Index" asp-controller="Incoming" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Ingresantes
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Report">
+                        <a asp-action="PostulantAdmitted" asp-controller="Postulant" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Postulantes / ingresantes
+                            </span>
+                        </a>
+                    </li>
+                    @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AdmissionFolder" asp-area="Report">
+                <a asp-action="Index" asp-controller="AdmissionFolder" asp-area="Report" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Reporte de Carpetas de Admisi&oacute;n
+                </span>
+                </a>
+                </li>*@
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Report">
+                        <a asp-action="VocationalTest" asp-controller="Postulant" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Test Vocacional
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Postulant" asp-area="Report">
+                        <a asp-action="VocationalTestByCareer" asp-controller="Postulant" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Test Vocacional por escuela
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Student" asp-area="Report">
+                        <a asp-action="Index" asp-controller="Student" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Listado de Ingresantes
+                            </span>
+                        </a>
+                    </li>
+
+@*                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="AccessSystemReport">
+                        <a asp-area="Report" asp-controller="AccessSystemReport" asp-action="Index" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de accesos al sistema
+                            </span>
+                        </a>
+                    </li>*@
+
+                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="Assistance" asp-action="Index" asp-area="Report">
+                        <a asp-area="Report" asp-controller="Assistance" asp-action="Index" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Asistencia Consolidado
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="Assistance" asp-action="ExamReport" asp-area="Report">
+                        <a asp-area="Report" asp-controller="Assistance" asp-action="ExamReport" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Asistencia Detallado
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="PostulantPayment">
+                        <a asp-area="Report" asp-controller="PostulantPayment" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Pagos Realizados
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ADMISSION_ADMIN))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AssistControl" asp-area="Admission">
+            <a asp-controller="AssistControl" asp-action="Index" asp-area="Admission" class="m-menu__link ">
+                <i class="m-menu__link-icon la la-home"></i>
+                <span class="m-menu__link-text">
+                    Control Asistencia
+                </span>
+            </a>
+        </li>
+    }
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ADMISSION_ADMIN))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Assistance"  asp-area="Teacher">
+            <a asp-controller="Assistance" asp-action="Index" asp-area="Teacher" class="m-menu__link ">
+                <i class="m-menu__link-icon la la-home"></i>
+                <span class="m-menu__link-text">
+                    Asistencia Examen
+                </span>
+            </a>
+        </li>
+    }
+</ul>

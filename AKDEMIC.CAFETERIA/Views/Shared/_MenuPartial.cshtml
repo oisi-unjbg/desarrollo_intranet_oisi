@@ -1,0 +1,261 @@
+﻿<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+    @if (User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ServiceTerm" asp-area="Student">
+            <a asp-controller="ServiceTerm" asp-action="Index" asp-route-area="student" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-dashboard"></i>
+                <span class="m-menu__link-text">
+                    Solicitudes de tramite beca comedor
+                </span>
+            </a>
+        </li>
+    }
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.CAFETERIA_ADMIN))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ServiceTerm" asp-area="Admin">
+            <a asp-controller="ServiceTerm" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-dashboard"></i>
+                <span class="m-menu__link-text">
+                    Gestión tramite de beca
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="CafeteriaManagement" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-tea-cup"></i>
+                <span class="m-menu__link-text">
+                    Gestionar Comensales
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+@*                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaManagement" asp-area="Admin" asp-action="Students">
+                        <a asp-action="Students" asp-controller="CafeteriaManagement" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Trámite de Beca Comedor
+                            </span>
+                        </a>
+                    </li>*@
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaManagement" asp-area="Admin" asp-action="StudentWithService">
+                        <a asp-action="StudentWithService" asp-controller="CafeteriaManagement" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Listado de Alumnos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaManagement" asp-area="Admin" asp-action="Assistance">
+                        <a asp-action="Assistance" asp-controller="CafeteriaManagement" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Asistencia de comensales
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="RegisterAssistance" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="RegisterAssistance" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Registrar Asistencia
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="HistoricAssistance" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="HistoricAssistance" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Historial de Asistencia
+                            </span>
+                        </a>
+                    </li>
+@*                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaManagement" asp-area="Admin" asp-action="HistoricAssistance">
+                        <a asp-action="HistoricAssistance" asp-controller="CafeteriaManagement" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Historial de Asistencia
+                            </span>
+                        </a>
+                    </li>*@
+                    @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="MenuPlate" asp-area="Admin" asp-action="Index">
+                <a asp-action="Index" asp-controller="MenuPlate" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Men&uacute; del Comedor
+                </span>
+                </a>
+                </li>*@
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Equipment" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                <span class="m-menu__link-text">
+                    Administrar
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Provider" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="Provider" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Proveedores
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Supply" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="Supply" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Insumos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Supply" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="UnitMeasurement" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Unidades de medidas
+                            </span>
+                        </a>
+                    </li>
+@*                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaServiceSchedule" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="CafeteriaServiceSchedule" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Semana del Comedor
+                            </span>
+                        </a>
+                    </li>*@
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Kardex" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="Kardex" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Kardex
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplyPackage" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="SupplyPackage" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Paquetes de insumos
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PurchaseOrder" asp-area="Admin">
+            <a asp-controller="PurchaseOrder" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-route"></i>
+                <span class="m-menu__link-text">
+                    Órdenes de compra
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplyOrder" asp-area="Admin">
+            <a asp-controller="SupplyOrder" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-background"></i>
+                <span class="m-menu__link-text">
+                    Solicitud de insumos
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-pie-chart"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="Index" asp-controller="Report" asp-area="Admin">
+                        <a asp-action="Index" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte por Insumos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="Provider" asp-controller="Report" asp-area="Admin">
+                        <a asp-action="Provider" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte por Proveedores
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplyPackage" asp-area="Admin">
+    <a asp-controller="SupplyPackage" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+    <i class="m-menu__link-icon flaticon-background"></i>
+    <span class="m-menu__link-text">
+    Paquetes de insumos
+    </span>
+    </a>
+    </li>*@
+    }
+    @if ((User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)) || User.IsInRole(ConstantHelpers.ROLES.CAFETERIA_ADMIN) || ((User.IsInRole(ConstantHelpers.ROLES.CAFETERIA_WAREHOUSE))))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaStock" asp-area="">
+            <a asp-controller="CafeteriaStock" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface"></i>
+                <span class="m-menu__link-text">
+                    Stock de insumos
+                </span>
+            </a>
+        </li>
+    }
+    @if (User.IsInRole(ConstantHelpers.ROLES.CAFETERIA_PROVIDER))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplyOrder" asp-area="Admin">
+            <a asp-controller="SupplyOrder" asp-action="Index" asp-route-area="Provider" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-background"></i>
+                <span class="m-menu__link-text">
+                    Gestión de Insumos
+                </span>
+            </a>
+        </li>
+    }
+    @if (User.IsInRole(ConstantHelpers.ROLES.CAFETERIA_WAREHOUSE))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplyOrder" asp-area="Warehouse">
+            <a asp-controller="SupplyOrder" asp-action="Index" asp-route-area="Warehouse" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-background"></i>
+                <span class="m-menu__link-text">
+                    Solicitud de insumos
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CafeteriaOutput" asp-area="Warehouse">
+            <a asp-controller="CafeteriaOutput" asp-action="Index" asp-route-area="Warehouse" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-background"></i>
+                <span class="m-menu__link-text">
+                    Registro de Salidas
+                </span>
+            </a>
+        </li>
+    }
+</ul>

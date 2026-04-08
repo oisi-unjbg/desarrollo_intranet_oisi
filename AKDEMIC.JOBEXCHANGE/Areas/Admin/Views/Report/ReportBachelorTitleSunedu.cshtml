@@ -1,0 +1,138 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Admin.ViewModels.ReportViewModel.CuantityReportViewModel
+@{
+    ViewData["Title"] = "Reporte de cantidad de bachilleres y titulados (SUNEDU)";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes" },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+<style>
+    td input {
+        margin: 7px 0px;
+        padding: 6px;
+    }
+
+    .page-link {
+        border-radius: 0px !important;
+    }
+
+    tr th {
+        background: #f4f3f8;
+    }
+
+    tr th, tr td {
+        padding: 16px 10px !important;
+    }
+
+    .dataTables_filter {
+        display: none;
+    }
+</style>
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text"><i class="flaticon-search"></i>&nbsp;@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="panel">
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="nav-tabs-horizontal">
+                                    <ul class="nav nav-tabs no-border" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active">BACHILLER</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link">TÍTULO</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <br />
+                                <div class="table-responsive">
+                                    <div>
+                                        <table class="table table-hover nowrap dataTable no-footer dtr-inline" style="width: 100%;" role="grid" id="bachiller">
+                                            <thead>
+                                                <tr>
+                                                    @for (var i = 0; i < Model.Bachiller.Header.Count; i++)
+                                                    {
+                                                        <th class="sorting_disabled" rowspan="1" colspan="1">@Model.Bachiller.Header[i]</th>
+                                                    }
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @for (var i = 0; i < Model.Bachiller.Content.Count; i++)
+                                                {
+                                                    <tr role="row" class="odd">
+                                                        @for (var j = 0; j < Model.Bachiller.Content[i].Count; j++)
+                                                        {
+                                                            <td>@Model.Bachiller.Content[i][j]</td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    @for (var i = 0; i < Model.Bachiller.Footer.Count; i++)
+                                                    {
+                                                        <th>@Model.Bachiller.Footer[i]</th>
+                                                    }
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div style="display:none;">
+                                        <table class="table table-hover nowrap dataTable no-footer dtr-inline" style="width: 100%;" role="grid" id="titulo">
+                                            <thead>
+                                                <tr>
+                                                    @for (var i = 0; i < Model.Titulo.Header.Count; i++)
+                                                    {
+                                                        <th class="sorting_disabled" rowspan="1" colspan="1">@Model.Titulo.Header[i]</th>
+                                                    }
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @for (var i = 0; i < Model.Titulo.Content.Count; i++)
+                                                {
+                                                    <tr role="row" class="odd">
+                                                        @for (var j = 0; j < Model.Titulo.Content[i].Count; j++)
+                                                        {
+                                                            <td>@Model.Titulo.Content[i][j]</td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    @for (var i = 0; i < Model.Titulo.Footer.Count; i++)
+                                                    {
+                                                        <th>@Model.Titulo.Footer[i]</th>
+                                                    }
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel" style="background-color:transparent; border-color:transparent">
+                        <div class="panel-body" style="padding: 14px;">
+                            <div id="result" class="row">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>const url = `${location.origin}/images/themes/${'@GeneralHelpers.GetInstitutionAbbreviation()'}/logo-alt.png`;</script>
+    <script src="~/js/areas/admin/report/reportBachelorTitleSunedu.js"></script>
+}

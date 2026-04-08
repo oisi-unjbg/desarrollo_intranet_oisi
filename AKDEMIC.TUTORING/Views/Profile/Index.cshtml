@@ -1,0 +1,302 @@
+﻿@using AKDEMIC.TUTORING.ViewModels.ProfileViewModels
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Perfil";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData {Name="Perfil", Controller=null, Action=null}
+    };
+}
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-3 col-lg-4">
+            <div class="m-portlet m-portlet--full-height  ">
+                <div class="m-portlet__body">
+                    <div class="m-card-profile">
+                        <div class="m-card-profile__title m--hide">
+                            Tu Perfil
+                        </div>
+                        <div class="m-card-profile__pic">
+                            <div class="m-card-profile__pic-wrapper">
+                                <img id="current-picture" src="/imagenes/@(string.IsNullOrEmpty(Model.UrlPicture) ? "/images/demo/user.png" : Model.UrlPicture)" alt="" />
+                            </div>
+                        </div>
+                        <div class="m-card-profile__details">
+                            <span class="m-card-profile__name">
+                                @User.GetFullName()
+                            </span>
+                            <span href="" class="m-card-profile__email ">
+                                @Model.Dni
+                            </span>
+                        </div>
+                    </div>
+                    <ul class="nav nav-tabs m-nav m-nav--hover-bg m-portlet-fit--sides" role="tablist">
+                        <li class="m-nav__item">
+                            <a href="#tab_1" class="nav-link m-nav__link active" data-toggle="tab" role="tab">
+                                <i class="m-nav__link-icon flaticon-avatar"></i>
+                                <span class="m-nav__link-text">
+                                    Datos Personales
+                                </span>
+                            </a>
+                        </li>
+                        @*<li class="m-nav__item">
+                            <a href="#tab_2" class="nav-link m-nav__link" data-toggle="tab" role="tab">
+                                <i class="m-nav__link-icon flaticon-mark"></i>
+                                <span class="m-nav__link-text">
+                                    Cambio de contraseña
+                                </span>
+                            </a>
+                        </li>*@
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-9 col-lg-8">
+            <!---->
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_1" role="tabpanel">
+                    <div class="m-portlet m-portlet--full-height m-portlet--tab">
+                        <form class="form m-form m-form--fit m-form--state m-form--label-align-right" id="profile_form" asp-controller="Profile" asp-action="Edit" method="post" enctype="multipart/form-data">
+                            <div class="m-portlet__body">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-10 ml-auto">
+                                        <h3 class="m-form__section">
+                                            Datos Personales
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Name" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Name" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="PaternalSurname" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="PaternalSurname" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="MaternalSurname" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="MaternalSurname" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="UserName" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="UserName" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Email" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Email" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Dni" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Dni" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Sex" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Sex" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="BirthDate" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="BirthDate" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="PersonalEmail" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" type="email" asp-for="PersonalEmail" required />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="PhoneNumber" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="PhoneNumber" class="form-control m-input" required />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="CivilStatus" class="col-2 col-form-label"></label>
+                                    <div class="col-7 m-form__group-sub">
+                                        <select asp-for="CivilStatus" class="form-control m-input m-select2 select2-civilstatus" required>
+                                            @foreach (var item in ConstantHelpers.CIVIL_STATUS.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Department" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Department" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Province" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Province" class="form-control m-input" disabled="disabled" />
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="District" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="District" class="form-control m-input" disabled="disabled">
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label asp-for="Address" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <input asp-for="Address" class="form-control m-input" required />
+                                    </div>
+                                </div>
+                                @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS) || User.IsInRole(ConstantHelpers.ROLES.TUTORING_COORDINATOR))
+                                {
+                                    <div class="form-group m-form__group row">
+                                        <label asp-for="CareerName" class="col-2 col-form-label"></label>
+                                        <div class="col-7">
+                                            <input class="form-control m-input" asp-for="CareerName" disabled="disabled" />
+                                        </div>
+                                    </div>
+                                }
+                                @if (User.IsInRole(ConstantHelpers.ROLES.SUPPORT_OFFICE_USER))
+                                {
+                                    <div class="form-group m-form__group row">
+                                        <label asp-for="Area" class="col-2 col-form-label"></label>
+                                        <div class="col-7">
+                                            <input class="form-control m-input" asp-for="Area" disabled="disabled" />
+                                        </div>
+                                    </div>
+                                }
+                                @*<div class="form-group m-form__group row">
+                                    <label asp-for="Picture" class="col-2 col-form-label"></label>
+                                    <div class="col-7">
+                                        <div class="custom-file">
+                                            <input asp-for="Picture" class="form-control m-input custom-file-input" placeholder="Foto" accept="image/*" type="file" />
+                                            <label class="custom-file-label selected" for="PhotoUrl">
+                                                @if (Model != null)
+                                                {
+                                                    @(string.IsNullOrEmpty(Model.UrlPicture) ? "Selecciona una Imagen" : "Reemplace la imagen")
+                                                }
+                                                else
+                                                {
+                                                    @("Selecciona una Imagen")
+                                                }
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>*@
+                                <div class="m-alert alert-dismissible alert alert-danger m--hide col-md-11 mx-auto" role="alert" id="createAlert">
+                                    <div class="m-alert__text" id="createAlertText">
+                                        Oh rayos! Ocurri&oacute; un error en el servidor
+                                    </div>
+                                    <div class="m-alert__close">
+                                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                    </div>
+                                </div>
+                                @*<div class="form-group m-form__group row">
+            <label asp-for="UrlPicture" class="col-2 col-form-label"></label>
+            <div class="col-7 m-form__group-sub">
+                <input asp-for="UrlPicture" class="form-control m-input">
+            </div>
+        </div>*@
+                                <div class="m-portlet__foot m-portlet__foot--fit">
+                                    <div class="m-form__actions">
+                                        <div class="row">
+                                            <div class="col-2"></div>
+                                            <div class="col-10">
+                                                <button type="submit" class="btn btn-primary btn-submit">
+                                                    Guardar Cambios
+                                                </button>
+                                                &nbsp;&nbsp;
+                                                <button id="btnCancel" type="reset" class="btn btn-secondary">
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                @*<div class="tab-pane" id="tab_2" role="tabpanel">
+                    <div class="m-portlet m-portlet--full-height m-portlet--tab">
+                        <form class="m-form m-form--fit m-form--label-align-right" id="form-password-change" data-ajax="true" data-ajax-method="POST" action="@Url.Action("ChangePassword","Profile")" method="post" autocomplete="off">
+                            <div class="m-portlet__body">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-10 ml-auto">
+                                        <h3 class="m-form__section">
+                                            Cambio de contraseña
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Contraseña Actual
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" id="CurrentPassword" name="CurrentPassword" type="password" autocomplete="off" required minlength="6" maxlength="50">
+                                    </div>
+                                    <div class="col-2">
+                                        <button type="button" data-id="show" class="btn btn-default" id="CurrentPasswordEye"><i class="la la-eye"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Nueva Contraseña
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" name="NewPassword" type="password" autocomplete="off" required minlength="6" maxlength="50">
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group row">
+                                    <label for="example-text-input" class="col-2 col-form-label">
+                                        Repetir Contraseña
+                                    </label>
+                                    <div class="col-7">
+                                        <input class="form-control m-input" name="RepeatPassword" type="password" autocomplete="off" required minlength="6" maxlength="50">
+                                    </div>
+                                </div>
+                                <div class="m-portlet__foot m-portlet__foot--fit">
+                                    <div class="m-form__actions">
+                                        <div class="row">
+                                            <div class="col-2"></div>
+                                            <div class="col-10">
+                                                <button type="submit" class="btn btn-primary">
+                                                    Guardar Cambios
+                                                </button>
+                                                &nbsp;&nbsp;
+                                                <button type="reset" class="btn btn-secondary">
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="tab-pane" id="m_user_profile_tab_2"></div>
+                        <div class="tab-pane" id="m_user_profile_tab_3"></div>
+                    </div>
+                </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/views/profile/index.js"></script>
+}

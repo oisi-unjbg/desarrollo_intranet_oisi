@@ -1,0 +1,217 @@
+﻿@using AKDEMIC.COMPUTERSMANAGEMENT.Areas.Admin.Models.Computer
+@model SoftwareViewModel
+@{
+    ViewData["Title"] = "Gestión de Equipos Informáticos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "Computer", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Registrar Software" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Computer", new { area = "Admin" });
+
+    var Id = ViewBag.Id;
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Registro de Inventario de Software
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button id="addSoftware" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar Software</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<!--Create Modal Equip-->
+<div id="addModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nuevo Software
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" class="m-form m-form--label-align-right m-form--state" asp-action="SetComputerSoftware" asp-area="Admin" asp-controller="Computer" method="post">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="computers-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="Id" value="@Id" type="hidden" />
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Name" class="required-form-label">Nombre</label>
+                            <input asp-for="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Year">Año</label>
+                            <input asp-for="Year" class="form-control m-input" placeholder="Año" type="number" required min="1900" max="3000" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Serie" class="required-form-label">Serie</label>
+                            <input asp-for="Serie" type="text" class="form-control m-input" placeholder="Serie" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Version" class="required-form-label">Versión</label>
+                            <input asp-for="Version" type="text" class="form-control m-input" placeholder="Versión" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="TypeId" class="required-form-label">Tipo de Software</label>
+                            <select id="addSoftwareType" asp-for="TypeId" class="form-control m-input m-select2 computerState-select2" required>
+                                <option value="0" selected disabled>Seleccionar Tipo de Software</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="SubTypeId" class="required-form-label">Sub Tipo de Software</label>
+                            <select disabled id="addSoftwareSubType" asp-for="SubTypeId" class="form-control m-input m-select2 computerState-select2" required>
+                                <option value="0" selected disabled>Seleccionar Sub Tipo de Software</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="TypeLicense" class="required-form-label">Tipo de Licencia</label>
+                            <input asp-for="TypeLicense" type="text" class="form-control m-input" placeholder="Tipo de Licencia">
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Features" class="required-form-label">Características</label>
+                            <input asp-for="Features" type="text" class="form-control m-input" placeholder="Características">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--Edit Modal Equip-->
+<div id="editModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar Software
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" class="m-form m-form--label-align-right m-form--state" asp-action="EditComputerSoftware" asp-area="Admin" asp-controller="Computer" method="post">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="computers-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="SoftwareId" type="hidden" class="form-control m-input">
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Name" class="required-form-label">Nombre</label>
+                            <input asp-for="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Year">Año</label>
+                            <input asp-for="Year" class="form-control m-input" placeholder="Año" type="number" required min="1900" max="3000" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Serie" class="required-form-label">Serie</label>
+                            <input asp-for="Serie" type="text" class="form-control m-input" placeholder="Serie" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Version" class="required-form-label">Versión</label>
+                            <input asp-for="Version" type="text" class="form-control m-input" placeholder="Versión" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="TypeId" class="required-form-label">Tipo de Software</label>
+                            <select id="editSoftwareType" asp-for="TypeId" class="form-control m-input m-select2 computerState-select2" required>
+                                <option value="0" selected disabled>Seleccionar Tipo de Software</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="SubTypeId" class="required-form-label">Sub Tipo de Software</label>
+                            <select id="editSoftwareSubType" asp-for="SubTypeId" class="form-control m-input m-select2 computerState-select2" required>
+                                <option value="0" selected disabled>Seleccionar Sub Tipo de Software</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="TypeLicense" class="required-form-label">Tipo de Licencia</label>
+                            <input asp-for="TypeLicense" type="text" class="form-control m-input" placeholder="Tipo de Licencia">
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Features" class="required-form-label">Características</label>
+                            <input asp-for="Features" type="text" class="form-control m-input" placeholder="Características">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/computer/software.js"></script>
+}
+

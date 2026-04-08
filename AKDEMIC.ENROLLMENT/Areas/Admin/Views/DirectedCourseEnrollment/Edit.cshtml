@@ -1,0 +1,119 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.DirectedCourseEnrollmentViewModels.EditViewModel 
+
+@{
+    ViewData["Title"] = "Cursos Dirigidos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"], Action = "Index", Controller = "DirectedCourseEnrollment", Area = "Admin" },
+new BreadcrumbViewData { Name = "Editar Matrícula" }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @Model.Course - Estudiantes matriculados
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                @*<div class="col-md-6">
+                    <label><strong>DOCENTE ASIGNADO:</strong> &nbsp; @Model.Teachers.ToUpper()</label>
+                </div>*@
+
+                <div class="col-md-6">
+                    <label><strong>PROGRAMA ACAD&Eacute;MICO:</strong> &nbsp; @Model.AcademicProgram.ToUpper()</label>
+                </div>
+                @*<div class="col-md-6">
+            <label>CURSO: @Model.Course</label>
+        </div>*@
+            </div>
+
+            <br />
+
+            <form asp-action="CreateStudentSection" asp-controller="DirectedCourseEnrollment" asp-area="Admin" id="create-form" asp-route-id="@Model." enctype="multipart/form-data">
+
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-form-alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create-form-alert-txt">
+                        Por favor, corrija los errores pertinentes
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <input asp-for="CourseId" hidden />
+
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-1 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-md-4">
+                                    <label>Seleccione un estudiante</label>
+                                    <select type="text" class="form-control m-select2" id="search" name="StudentId" required>
+                                        <option></option>
+                                    </select>
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="m-form__section m-form__section--last">
+                    <div class="m-form__heading">
+                        <h6 class="m-form__heading-title">Resoluci&oacute;n adjunta (opcional)</h6>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Resolution" class="form-control-label">N° Resolución</label>
+                            <input asp-for="Resolution" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="Resolution" class="form-control-feedback"></span>
+                        </div>
+
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="ResolutionFile" class="form-control-label">Resolucíón adjunta</label>
+                            <div></div>
+                            <div class="custom-file">
+                                <input asp-for="ResolutionFile" class="custom-file-input" accept="application/pdf" lang="es" />
+                                <label class="custom-file-label" for="ResolutionFile">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+                <div class="row">
+                    <div class="form-group m-form__group col-md-4">
+                        <button class="btn btn-primary m-btn m-btn--icon" id="btn-search">
+                            <span><i class="fa fa-arrow-alt-circle-right"></i><span>Agregar</span></span>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+
+
+           
+
+
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/directedcourseenrollment/edit.js"></script>
+}

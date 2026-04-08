@@ -1,0 +1,173 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Store.ViewModels
+@model OrderDeliveryViewModel
+@{
+    ViewBag.Title = "Listado de órdenes por entregar";
+    ViewBag.SubTitle = "Listado de órdenes por entregar";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4" style="margin-top: 25px;">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <table class="table table-striped table-bordered" id="datatable">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Título</th>
+                        <th>Fecha inicio</th>
+                        <th>Fecha fin</th>
+                        <th>Estado</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="confirm-delivery-modal" tabindex="-1000" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Confirmación de entrega
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="confirm-delivery-form">
+                <div class="modal-body">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="createAlert">
+                        <div class="m-alert__text" id="createAlertText">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="OrderId" id="cdOrderId" type="hidden" class="form-control m-input" />
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Estado Actual:</label>
+                            <select asp-for="Status" id="cdStatus" class="form-control m-input select2-status" required>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row internado">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">N&uacute;mero Pecosa:</label>
+                            <input asp-for="NumberFreckle" id="cdNumberFreckle" class="form-control m-input" required />
+                        </div>
+                    </div>
+
+                    <div class="row internado">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Fecha:</label>
+                            <input asp-for="Datetime" id="cdDatetime" class="form-control m-input" required />
+                        </div>
+                    </div>
+
+                    <div class="row internado">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">N&uacute;mero de Gu&iacute;a:</label>
+                            <input asp-for="NumberGuide" id="cdNumberGuide" class="form-control m-input" required />
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Observaciones:</label>
+                            <textarea asp-for="Observations" id="cdObservation" class="form-control m-input" style="resize:none;height:150px;overflow-y: scroll;" required></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Archivo:</label>
+                            <div class="custom-file">
+                                <input id="poDocumentFile" type="file" name="DocumentFile" class="custom-file-input" lang="es" required />
+                                <label class="custom-file-label" for="DocumentFile">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="m--margin-top-20"></div>
+
+                        <div class="form-group m-form__group col-md-12">
+                            <table class="table table-hover table-striped table-bordered items-datatable">
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!--begin::Modal-->
+<div class="modal fade" id="history-delivery-modal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Historial de la Orden
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m--margin-top-20"></div>
+                <table class="table table-hover table-striped table-bordered history-datatable">
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+@section Scripts {
+    <script src="~/js/areas/store/order/index-no-delivery.js"></script>
+}

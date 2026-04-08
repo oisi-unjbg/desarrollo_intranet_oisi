@@ -1,0 +1,129 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PettyCashViewModels
+@model PettyCashViewModel
+@{
+    ViewData["Title"] = "Caja";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Caja" }
+};
+}
+
+@section Styles {
+<style>
+    textarea.invalid {
+        border-color: #dc3545;
+    }
+
+    .custom-file.invalid {
+        border: 1px solid #dc3545;
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 14px;
+        line-height: 21px;
+        margin-top: 4px;
+        text-align: left;
+        display: block;
+    }
+</style>
+}
+<input type="hidden" asp-for="CanEditTicket" />
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Información inicial de la caja
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="m--align-center"><label>Monto inicial</label></div>
+                    <div class="m--align-center"><label>S/. @Model.InitialAmount</label></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="m--align-center"><label>Fecha</label></div>
+                    <div class="m--align-center"><label>@Model.Date.ToString("dd/MM/yyyy")</label></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="m--align-center"><label>Nro. de recibos</label></div>
+                    <div class="m--align-center"><label>@Model.Invoices</label></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de recibos generados
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button id="simulator" type="button" class="btn btn-sm btn-secondary"> Simular cierre </button>
+                    </li>
+                    <li class="m-portlet__nav-item">
+                        <button id="close" type="button" class="btn btn-sm btn-primary"> Cerrar caja </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="form-group m-form__group row align-items-center">
+                            <div class="col-md-4">
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                    </div>
+                </div>
+            </div>
+            <div class="m-datatable" id="invoice_table"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="detail_modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Detalle del recibo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="detail_table"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/areas/cashier/pettycash/index.js" asp-append-version="true"></script>
+}

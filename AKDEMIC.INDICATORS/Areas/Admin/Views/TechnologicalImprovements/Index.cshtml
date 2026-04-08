@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Mejoras tecnológicas implementadas para la gestión";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a href="/admin/indicadores/mejoras-tecnologicas-implementadas/gestion" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-cogs"></i>
+                        <span>Gestionar</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="form-group m-form__group col-4">
+                        <label>Procesos:</label>
+                        <select id="processes_select" class="m-select2"></select>
+                    </div>
+                    <div class="form-group m-form__group col-4">
+                        <label>Años:</label>
+                        <select id="years_select" class="m-select2" multiple>
+                            @for (int i = DateTime.UtcNow.Year; i >= (DateTime.UtcNow.Year - 20); i--)
+                            {
+                                <option value="@i">@i</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="container_result"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/technologicalimprovement/index.js" asp-append-version="true"></script>
+}
+

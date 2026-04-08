@@ -1,0 +1,100 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Doctor.Models.HistorialDoctorViewModels.HistoricalDoctorPdfViewModel
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        .sm-margin {
+            margin-top: 8px;
+        }
+
+        .md-margin {
+            margin-top: 16px;
+        }
+
+        .lg-margin {
+            margin-top: 24px;
+        }
+
+        .xl-margin {
+            margin-top: 32px;
+        }
+
+        .xxl-margin {
+            margin-top: 74px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>
+            @GeneralHelpers.GetInstitutionName()
+        </h1>
+    </div>
+    <div class="sm-margin">
+        <h3>VICEPRESIDENCIA ACADÉMICA</h3>
+    </div>
+    <div class="sm-margin">
+        <h3>DIRECCIÓN DE BIENESTAR UNIVERSITARIO</h3>
+    </div>
+    <div class="xl-margin">
+        @Model.YearInformation
+    </div>
+    <div class="xl-margin">
+        <h1>
+            CONSTANCIA DE ATENCIÓN DEL SERVICIO DE @Model.Specialty.ToUpper()
+        </h1>
+    </div>
+    @if (Model.Role == ConstantHelpers.ROLES.INFIRMARY)
+    {
+        <div class="lg-margin">
+            El que suscribe, el Servicio de Salud de la @GeneralHelpers.GetInstitutionName()
+        </div>
+    }
+    else
+    {
+        <div class="lg-margin">
+            El que suscribe, el @Model.PersonSpecialty  <strong>@Model.Doctor.ToUpper() </strong>  de la @GeneralHelpers.GetInstitutionName()
+        </div>
+    }
+
+    <div class="md-margin">
+        <h1>
+            HACE CONSTAR QUE:
+        </h1>
+    </div>
+    <div class="sm-margin">
+
+        @(Model.UserType == ConstantHelpers.USER_TYPES.STUDENT ? "El estudiante" : Model.UserType == ConstantHelpers.USER_TYPES.TEACHER ? "El docente" : Model.UserType == ConstantHelpers.USER_TYPES.ADMINISTRATIVE ? "El usuario" : "El usuario" )
+        
+        <strong> @Model.UserFullName.ToUpper()</strong> obtuvo su atenci&oacute;n @Model.AttendSpecialty el @Model.Date.
+    </div>
+    <div class="sm-margin">
+        Se expide la presente constancia a solicitud del interesado para los fines pertinentes.
+    </div>
+    @if (Model.Role == ConstantHelpers.ROLES.INFIRMARY)
+    {
+        <div class="lg-margin">
+            @GeneralHelpers.GetInstitutionLocation() C.U. @ConstantHelpers.MONTHS.VALUES[DateTime.UtcNow.ToDefaultTimeZone().Month] del @DateTime.UtcNow.ToDefaultTimeZone().Year
+        </div>
+    }
+    else
+    {
+        <div class="lg-margin" style="text-align:end; margin-right:250px">
+            @GeneralHelpers.GetInstitutionLocation() __ @ConstantHelpers.MONTHS.VALUES[DateTime.UtcNow.ToDefaultTimeZone().Month] del @DateTime.UtcNow.ToDefaultTimeZone().Year
+        </div>
+    }
+
+    <div class="xxl-margin">
+        @Model.Doctor
+    </div>
+</body>
+</html>

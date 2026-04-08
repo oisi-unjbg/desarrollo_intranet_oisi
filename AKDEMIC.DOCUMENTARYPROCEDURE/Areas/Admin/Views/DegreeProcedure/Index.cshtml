@@ -1,0 +1,222 @@
+﻿
+@{
+    ViewBag.Title = "Trámites para grados académicos y títulos profesionales";
+    ViewBag.SubTitle = "Listado de trámites por Grados Académicos y títulos profesionales";
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--air m-btn--icon btn-add">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo trámite</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group col-lg-4 row">
+                <label>Grado académico o título profesional</label>
+                <select id="DegreeId" name="DegreeId" class="m-form m-select2 DegreeId"> </select>
+            </div>
+
+            <div class="m-datatable"></div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="add_degree_procedure_modal" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Agregar trámite
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="add-form">
+                <div class="modal-body">
+
+
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Grado académico o título profesional </label>
+                        <select id="DegreeId-1" name="DegreeId" class="m-form m-select2 DegreeId">
+                            <option></option>
+                        </select>
+                    </div>
+                    @*<div class="form-group m-form__group col-lg-12 row">
+
+                            <div class="col-md-6 m-form__group-sub">
+                                <label> Facultad </label>
+                                <select id="FacultyId" name="FacultyId" class="m-form m-select2">
+                                    <option></option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 m-form__group-sub">
+                                <label> Carrera </label>
+                                <select id="CareerId" name="CareerId" class="m-form m-select2">
+                                    <option></option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 m-form__group-sub">
+                                <label> Estudiantes </label>
+                                <select id="StudentId" name="StudentId" class="m-form m-select2">
+                                    <option></option>
+                                </select>
+                            </div>
+
+                        </div>*@
+
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Nombre: </label>
+                        <input id="Name" name="Name" type="text" class="form-control m-input" placeholder="Nombre" required />
+                    </div>
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Duración(días): </label>
+                        <input id="Duration" name="Duration" type="text" class="form-control m-input" placeholder="Duración" required />
+                    </div>
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Costo(soles): </label>
+                        <input id="Cost" name="Cost" type="number" step="any" class="form-control m-input" placeholder="Costo" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <input type="submit" class="btn btn-primary ladda-button" value="Guardar" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="edit_degree_procedure_modal" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Editar trámite
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-form">
+                <div class="modal-body">
+
+                    <input type="hidden" name="Id" id="Id" />
+                    <input type="hidden" name="did" id="did" />
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Grado académico o título profesional </label>
+                        <select id="DegreeId-2" name="DegreeId" class="m-form m-select2 DegreeId">
+                            <option></option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Requisito TUPA </label>
+                        <select id="ProcedureId-2" name="ProcedureId" class="m-form m-select2 ProcedureId">
+                            <option></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Descripción </label>
+                        <input id="Name" name="Name" class="form-control m-input" placeholder="Descripción" required />
+                    </div>
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <label> Código </label>
+                        <input id="Code" name="Code" class="form-control m-input" placeholder="Código" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <input type="submit" class="btn btn-primary ladda-button" value="Guardar" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="asign_degree_procedure_modal" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg-x2" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Asignar Estudiante
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="asign-form">
+                <div class="modal-body">
+                    <input id="Id" name="Id" type="hidden" />
+                    <div class="form-group m-form__group col-lg-12 row">
+                        <div class="col-md-4 m-form__group-sub">
+                            <label> Facultad </label>
+                            <select id="FacultyId" name="FacultyId" class="m-form m-input m-select2" required></select>
+                        </div>
+
+                        <div class="col-md-4 m-form__group-sub">
+                            <label> Carrera </label>
+                            <select id="CareerId" name="CareerId" class="m-form m-input m-select2" required></select>
+                        </div>
+
+                        <div class="col-md-4 m-form__group-sub">
+                            <label> Estudiante </label>
+                            <select id="StudentId" name="StudentId" class="m-form m-input m-select2" required></select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <input type="submit" class="btn btn-primary ladda-button" value="Guardar" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+
+    <script src="~/js/areas/admin/degree_procedures/index.js"></script>
+    
+}

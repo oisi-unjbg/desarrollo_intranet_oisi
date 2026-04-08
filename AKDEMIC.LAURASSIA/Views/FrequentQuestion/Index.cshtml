@@ -1,0 +1,222 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Support.FrequentQuestionViewModel
+@using System.Globalization
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Title = "ListQuestionsManage";
+    ViewBag.Section = "Support";
+}
+@{
+//String currentCultureName = CultureInfo.CurrentCulture.Name;
+//var format = "";
+//if (currentCultureName == "es")
+//{
+//    format = "DD/MM/YYYY";
+//}
+//else if (currentCultureName == "en")
+//{
+//    format = "MM/DD/YYYY";
+//}
+//else if (currentCultureName == "pt")
+//{
+//    format = "DD/MM/YYYY";
+//}
+}
+@section angular{
+    <script src="~/app/admin/frequent-question/index.js"></script>
+}
+@section scripts{
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+    <style>
+        .popover {
+            display: none;
+        }
+
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 75%;
+        }
+    </style>
+}
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["SupportIndexQuestionsTitle"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a class="btn btn-custom btn-sm" data-toggle="modal" data-target="#add">@SharedLocalizer["Create"]</a>
+            </div>
+            <h3>@SharedLocalizer["SupportIndexQuestionsTitle"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <table id="AnnouncementTable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["Title"]</th>
+                                <th>@SharedLocalizer["State"]</th>
+                                <th>@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.lstFrequentQuestion)
+                            {
+                                <tr>
+                                    <td>@item.Title</td>
+                                    <td>
+                                        @if (item.State.Equals(true))
+                                        {
+                                            <label class="label label-success">@SharedLocalizer["Enabled"]</label>
+                                        }
+                                        else
+                                        {
+                                            <label class="label label-danger">@SharedLocalizer["Disabled"]</label>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("EditQuestion","FrequentQuestion", new { FrequentQuestionId = item.Id })" title="@SharedLocalizer["Edit"]"><i class="fa fa-2x fa-edit" style="font-size:18px"></i></a>
+                                        <a href="#" class="delete-element" data-answer="@SharedLocalizer["DeleteAnswer"]" data-subtitle="@SharedLocalizer["DeleteSubtitle"]" data-title="@SharedLocalizer["DeleteTitle"]" data-url="@Url.Action("DeleteQuestion","FrequentQuestion", new { FrequentQuestionId = item.Id })" title="@SharedLocalizer["Delete"]"><i class="fa fa-2x fa-trash" style="font-size:18px"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<div ng-controller="index" class="modal fade modal-size-large" id="add" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" ng-submit="submit();">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel" style="color: #FFF"><i class="icmn-plus2"></i>&nbsp;&nbsp;@SharedLocalizer["AddQuestion"]</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]*</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" ng-model="form.title" ng-change="validate();" class="form-control" placeholder="@SharedLocalizer["AddHomeworkWriteTitle"]" ng-class="{'input-validation-error' : form.title == ''}" maxlength="200" required />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["AddAnnouncementDescription"]*</label>
+                        </div>
+                        <div class="col-md-10">
+                            <textarea ng-model="form.description" ng-change="validate();" class="form-control" placeholder="@SharedLocalizer["AddHomeworkWriteDescription"]" rows="5" ng-class="{'input-validation-error' : form.description == ''}" maxlength="1200" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["AddAnnouncementState"]*</label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input ng-model="form.state" type="checkbox">@SharedLocalizer["AddHomeworkEnabled"]
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="pull">
+                            <input type="button" class="btn btn-sm btn-primary" ng-click="AddLink();" value="@SharedLocalizer["AddUrl"]">
+                        </div>
+                    </div>
+                    <div class="form-group row" ng-repeat="link in form.links">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["AddUrlValid"]*</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" ng-model="link.url" ng-change="validate();" class="form-control" placeholder="@SharedLocalizer["AddUrlValid"]" ng-class="{'input-validation-error' : link.url == ''}" required />
+                        </div>
+                        <div class="col-md-2">
+                            <a ng-if="form.links.length>0" style="float: right;margin-right: 10px; cursor: pointer;">
+                                <i style="font-size:22px;" ng-click="DeleteUrl($index);" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                    <button type="submit" class="btn btn-custom" ng-disabled="invalid">@SharedLocalizer["ScheduleIndexSave"]</button>
+                </div>
+            </div>
+        </form>
+        <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+            <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+        </div>
+    </div>
+</div>
+<script>
+    $('#AnnouncementTable').DataTable({
+        responsive: true,
+        "paging": true,
+        "language": {
+            "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+            "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_",
+            "sSearch": "@SharedLocalizer["Search"]:",
+            "infoEmpty": "@SharedLocalizer["Nodata"]",
+            "emptyTable": "@SharedLocalizer["TableNoData"]",
+            "infoFiltered": "(filtered from _MAX_ total records)",
+            "paginate": {
+                "previous": "@SharedLocalizer["Previous"]",
+                "next": "@SharedLocalizer["Next"]"
+            }
+        }
+    });
+
+    $('.delete-element').click(function () {
+        var url = $(this).data('url')
+        var title = $(this).data('title')
+        var subtitle = $(this).data('subtitle')
+        var answer = $(this).data('answer')
+        swal({
+            title: title,
+            text: subtitle,
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: answer,
+            closeOnConfirm: false,
+            showLoaderOnConfirm: true
+        },function (isconfirm) {
+            if (isconfirm) {
+                document.location.href = url
+            }
+        });
+    });
+
+</script>

@@ -1,0 +1,127 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.ReportStudentAdmittedViewModels.StudentAdmittedViewModel
+@{
+    Layout = null;
+    string xd = ViewBag.logo_UNICA;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+
+    <div>
+        <img style="width:100px; float: left;" src="@Model.Logo" />
+        <p style="font-family: Georgia, serif;
+         font-size: 17px;
+         letter-spacing: -0.8px;
+         word-spacing: 0.8px;
+         font-weight: 700;
+         text-decoration: none;
+         font-variant: normal;
+         font-size:20px;
+         text-align:center; padding-bottom: 0">
+            UNIVERSIDAD NACIONAL "SAN LUIS GONZAGA" DE ICA
+        </p>
+        
+        <p style="font-family: Georgia, serif;
+        font-size: 17px;
+        letter-spacing: -0.8px;
+        word-spacing: 0.8px;
+        font-weight: 700;
+        text-decoration: none;
+        font-variant: normal;
+        font-size:16px;
+        text-align:center; padding-top: 0">
+            OFICINA DE ADMINISION
+        </p>
+    </div>
+
+
+    <div style="text-align:center;">
+        <p style="font-family: Georgia, serif;
+           font-size: 17px;
+           letter-spacing: -0.8px;
+           word-spacing: 0.8px;
+           color: #000000;
+           font-weight: 700;
+           /*text-decoration: underline;*/
+           font-style: normal;
+           font-variant: normal;
+           text-transform: uppercase;
+           font-size:18px;">
+            REPORTE DE ALUMNOS ESTUDIANTES
+        </p>
+
+        
+        <p style="font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-variant: normal;
+            font-size:16px;
+            text-align:center;">
+            AÑO ACADEMICO @Model.TermName - 1ER. SEM.
+        </p>
+    </div>
+    
+<p style="display:inline-block; margin-right:140px; font-family:Georgia,serif; font-style: normal; margin-top:20px"> Facultad : @Model.Career.Faculty.Name</p> 
+<p style="display:inline-block; margin-right:140px; font-family:Georgia,serif; font-style: normal; margin-top:20px"> @Model.Career.Name </p>
+
+<table class="minimalistBlack" style="width: 100%">
+
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Apellidos y Nombres</th>
+                <th>Año</th>
+                <th>Ciclo</th>
+                <th>Curso</th>
+                <th>Seccion</th>
+                <th>Nombre del Curso</th>
+                <th style="text-align: center">Cred.</th>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model.ListStudentCourses.GroupBy(x => new { x.Code }))
+        {
+          
+            @foreach (var item1 in Model.ListStudentCourses.Where(x => x.Code == item.Key.Code))
+            {
+
+                <tbody>
+                    <tr>
+                        <td>@item1.Code</td>
+                        <td style="text-align:left">@item1.FullName</td>
+                        <td>@item1.Year</td>
+                        <td>@item1.Cicle</td>
+                        <td>@item1.Course</td>
+                        <td>@item1.Section</td>
+                        <td>@item1.NameCourse</td>
+                        <td style="text-align: right">@item1.Credits</td>
+                    </tr>
+                </tbody>
+            }
+            <tr>
+                <td style="font-size:15px; font-family: Arial, Helvetica, sans-serif; font-weight: bold; text-align:right; padding-left: 155px; width: 100%" colspan="8"> Total Créditos @Model.ListStudentCourses.Where(x => x.Code == item.Key.Code).Sum(x => x.Credits)</td>
+            </tr>
+
+        }
+    </table>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

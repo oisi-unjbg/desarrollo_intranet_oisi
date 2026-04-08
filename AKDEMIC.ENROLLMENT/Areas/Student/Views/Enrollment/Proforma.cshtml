@@ -1,0 +1,136 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Student.Models.EnrollmentViewModels
+@model ProformaViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    @*<link href="~/css/pages/pdf/enrollmentreport.css" type="text/css" rel="stylesheet" />*@
+</head>
+<body>
+    <table style="width:100%;margin: 0 auto;  border: 1px solid transparent; border-color: transparent; border-bottom: 1px solid black">
+        <tr>
+            <td style="text-align:left; width:80px">
+                <img src="@Model.InstitutionLogo" style="width: 70px; margin-bottom: 5px" />
+            </td>
+            <td>
+                <div class="" style="text-transform: uppercase; text-align: left; font-size:22px; "> @GeneralHelpers.GetInstitutionName()</div>
+            </td>
+        </tr>
+
+    </table>
+    <br />
+    <table class="mainTable" style="table-layout: fixed;">
+        @*<tr>
+            <td colspan="1">
+            <img src="@Model.InstitutionLogo" style="width: 45px" />
+            </td>
+            <td colspan="2">
+            <div class="" style="text-transform: uppercase; text-align: left"> @GeneralHelpers.GetInstitutionName()</div>
+            </td>
+            </tr>*@
+        <tr>
+            <td colspan="9">
+                <div class="title">@Model.TitleText</div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <p><span class="boldWord">NOMBRE : </span> @Model.StudentName</p>
+            </td>
+            <td colspan="2">
+                <p><span class="boldWord">CODIGO : </span> @Model.StudentCode</p>
+            </td>
+            <td colspan="2">
+                <p><span class="boldWord">SEM. INGRESO : </span> @Model.AdmissionTerm</p>
+            </td>
+        </tr>
+        <tr style="vertical-align: top;">
+            <td colspan="4">
+                <p><span class="boldWord">ESCUELA : </span> @Model.SchoolName</p>
+            </td>
+            <td colspan="2">
+                <p><span class="boldWord">SEMESTRE : </span> @Model.Semester</p>
+            </td>
+            <td colspan="3">
+                <p><span class="boldWord">FECHA : </span> @Model.PrintingDate</p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="9"></td>
+        </tr>
+        <tr>
+            <td colspan="9">
+                <p>ASIGNATURAS REGISTRADAS</p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="9">
+                <table class="firstChildTable">
+                    <tr>
+                        <td>CICLO</td>
+                        <td>CODIGO</td>
+                        <td>ASIGNATURA</td>
+                        <td>SECCION</td>
+                        <td>CREDITOS</td>
+                        <td>VEZ</td>
+                    </tr>
+                    @foreach (var item in Model.Courses)
+                    {
+                        <tr>
+                            <td align="center">@item.Cicle</td>
+                            <td>@item.CourseCode</td>
+                            <td>@item.CourseName</td>
+                            <td>@item.Section</td>
+                            <td align="center">@item.Credits</td>
+                            <td align="center">@item.Times</td>
+                        </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="9">
+                <p>PAGO DE MATRICÚLA</p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="9">
+                <table class="firstChildTable">
+                    <tr>
+                        <td>NOMBRE</td>
+                        <td>COSTO</td>
+                    </tr>
+                    @foreach (var item in Model.Procedures)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td align="right">S/.@item.Cost</td>
+                        </tr>
+                    }
+                    <tr>
+                        <td align="right">TOTAL A PAGAR</td>
+                        <td align="right">S/.@Model.Procedures.Sum(x => x.Cost)</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="9"></td>
+        </tr>
+    </table>
+
+    <hr style="width:100%"/>
+    <div class="cited-text">
+        @*NOTA: Este documento no tiene validez sin la firma y el sello del personal académico encargado de la universidad.*@
+        @Html.Raw(Model.FooterText)
+    </div>
+
+</body>
+</html>

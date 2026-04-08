@@ -1,0 +1,76 @@
+﻿@inject AKDEMIC.SERVICE.Services.Server.Interfaces.IGeneralLinkService _generalLinkService;
+
+@{
+    var options = await _generalLinkService.GetAll(ConstantHelpers.CAMPUS_GENERAL_LINK.TYPE.TOPBAR);
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Virtual - @ViewData["Title"]</title>
+    <link href="~/images/themes/@GeneralHelpers.GetTheme()/favicon.ico" rel="icon">
+
+    <environment include="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link href="~/lib/line-awesome/1.3.0/css/line-awesome.css" rel="stylesheet" type="text/css" />
+        @*<link rel="stylesheet" href="~/css/site.css" />*@
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link href="~/lib/line-awesome/1.3.0/css/line-awesome.min.css" rel="stylesheet" type="text/css" />
+        @*<link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />*@
+    </environment>
+    <link href="~/css/themes/@GeneralHelpers.GetTheme()/campus.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" style="z-index:2;">
+        <img class="m-brand__logo--desktop" alt="" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-alt.png" style="margin-top: 10px; height: 45px;">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                @foreach (var item in options)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" style="font-weight:bold !important;" href="@item.Link">@item.Description</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-ak-container">
+        <div class="ak-container" style="background-image: url(/images/campus/background.png)">
+            <div class="middle-ak-container">
+                <div class="p-0">
+                    <div class="ak-row">
+                        @RenderBody()
+                    </div>
+                    <div class="footer">
+                        <a href="http://enchufate.pe/" target="_blank">
+                            <img class="img-footer" src="~/images/campus/footer.svg">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <environment include="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+    </environment>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

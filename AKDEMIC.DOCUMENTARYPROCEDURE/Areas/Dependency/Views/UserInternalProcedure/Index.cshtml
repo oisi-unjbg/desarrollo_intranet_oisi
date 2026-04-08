@@ -1,0 +1,610 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserInternalProcedureViewModels
+@model UserInternalProcedureViewModel
+@{
+    ViewData["Title"] = "Trámites de Usuarios";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Trámites de Usuarios" }
+};
+}
+
+<style type="text/css">
+    .m-datatable__table {
+        overflow: visible !important;
+    }
+
+    .legend {
+        list-style: none;
+    }
+
+        .legend li {
+            float: left;
+            margin-right: 20px;
+        }
+
+        .legend span {
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            float: left;
+            width: 12px;
+            height: 12px;
+            margin: 2px;
+        }
+        /* your colors */
+        .legend .greem {
+            background-color: #1c6f3c;
+        }
+
+        .legend .yellow {
+            background-color: #c8af25;
+        }
+
+        .legend .red {
+            background-color: #9b1b1b;
+        }
+
+    .not-applicable {
+        background-color: #ffdddd !important;
+    }
+
+        .not-applicable td {
+            background-color: #ffdddd !important;
+        }
+</style>
+
+<input type="hidden" id="us-tab-value" value="@Model.Tab" />
+
+<div class="m-content" style="padding-bottom:0;">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Resumen de mis Trámites
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body  m-portlet__body--no-padding">
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-md-12 col-lg-4 col-xl-2">
+                    <a href="/dependencia/tramites/internos/usuarios?tab=1">
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.DocumentaryPendiing
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Entrada
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-tool" style="color:#e1bf03;font-size: 1.73em;"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-2">
+                    <a>
+                        <!--begin::Total Profit-->
+                        <div class="m-widget24 mb-5">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.DocumentaryPass
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Vencidos
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-tabs" style="color:#ba0202;font-size: 1.73em;"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::Total Profit-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-2">
+                    <a href="/dependencia/tramites/internos/usuarios?tab=2">
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.DocumentaryDerived
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Pendientes
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-paper-plane" style="color:#019614;font-size: 1.73em;"></i>
+                                </span>
+
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-2">
+                    <a href="/dependencia/tramites/internos/usuarios?tab=4">
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.DocumentaryArchived
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Has Archivado
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-search" style="color:#ba0202;font-size: 1.73em;"></i>
+                                </span>
+
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-2">
+                    <a href="/dependencia/tramites/internos/usuarios?tab=4">
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.DocumentaryFinalized
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Has Finalizado
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-logout" style="font-size: 1.73em;"></i>
+                                </span>
+
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-2">
+                    <a>
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.DocumentaryTotality
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Total
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-layers" style="color:#00479d;font-size: 1.73em;"></i>
+                                </span>
+
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="m-content" style="padding-top:0;">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Trámites de Usuarios
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-1" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-1" role="tab">
+                            <i class="flaticon-email"></i> Entrada
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-2" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-2" role="tab">
+                            <i class="flaticon-suitcase"></i> Pendientes
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-3" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-3" role="tab">
+                            <i class="flaticon-mail"></i> Salida
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-4" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-4" role="tab">
+                            <i class="flaticon-folder"></i> Archivo
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a id="us-tab-5" class="nav-link m-tabs__link" data-toggle="tab" href="#user-internal-procedure-tab-5" role="tab">
+                            <i class="flaticon-edit-1"></i> Borradores
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body" style="padding-top:0;">
+            <div class="tab-content">
+                <div class="tab-pane" id="user-internal-procedure-tab-1" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-recieved-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="Status">Estado</label>
+                                        <select id="status" name="Status" class="form-control m-input m-select2 status-select2">
+                                            <option>Todos</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.DISPATCHED">Pendiente</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.ACCEPTED">Aceptado</option>
+                                            @*<option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.NOT_APPLICABLE">No Procede</option>*@
+                                        </select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <button type="button" id="btn_accept_block" class="d-none btn btn-primary m-btn m-btn--icon">
+                                            <span>
+                                                <i class="la la-check"></i>
+                                                <span>Aceptar Seleccionados</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button class="btn btn-primary m-btn m-btn--icon" onclick="internalProcedure.modal.load.create(this, event)">
+                            <span>
+                            <i class="la la-plus"></i>
+                            <span>Nuevo Trámite Interno</span>
+                            </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>*@
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <a asp-action="AddUserProcedureType" asp-controller="UserInternalProcedure" asp-area="Dependency" class="btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nuevo</span>
+                                    </span>
+                                </a>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div id="user-internal-procedure-recieved-datatable-get" class="table-responsive"></div>*@
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-recieved-datatable-get"></table>
+
+                    <div class="mt-5">
+                        <span style="font-weight:bold;margin-top:20px;margin-bottom:10px;">Leyenda:</span>
+                        <ul class="legend mt-2">
+                            <li><span class="greem mr-2"></span> Fecha Temprana</li>
+                            <li><span class="yellow mr-2"></span> Fecha por Expirar</li>
+                            <li><span class="red mr-2"></span> Fecha Expirada</li>
+                        </ul>
+                    </div>
+
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-2" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-dispatched-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-2">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-dispatched-datatable-get"></table>
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-3" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-sent-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-3">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-sent-datatable-get"></table>
+
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-4" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-archived-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="Status">Archivadores</label>
+                                        <select id="folders-archived" class="form-control m-input m-select2"></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="Status">Estado</label>
+                                        <select id="status-archived" name="Status" class="form-control m-input m-select2 status-select2">
+                                            <option>Todos</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.ARCHIVED">Archivado</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.FINALIZED">Finalizado</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.NOT_APPLICABLE">No Procede</option>
+                                        </select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-4">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="user-internal-procedure-archived-datatable-get"></table>
+                </div>
+                <div class="tab-pane" id="user-internal-procedure-tab-5" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-draft-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-5">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="internal-procedure-draft-datatable-get"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*@await Html.PartialAsync("Index/_InternalProcedureModalCreate", new InternalProcedureViewModel())*@
+@await Html.PartialAsync("Index/_InternalProcedureModalReply", new InternalProcedureViewModel())
+@await Html.PartialAsync("Index/_InternalProcedureModalResend", new InternalProcedureViewModel())
+@await Html.PartialAsync("Index/_UserInternalProcedureModalAccept")
+@await Html.PartialAsync("Index/_UserInternalProcedureModalArchive")
+@await Html.PartialAsync("Index/_UserInternalProcedureModalDeny")
+@await Html.PartialAsync("Index/_UserInternalProcedureModalRestore")
+@await Html.PartialAsync("Index/_UserInternalProcedureModalFinish")
+
+
+<div id="internal-procedure-modal-detailDate" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Detalle de Fechas
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="internal-procedure-modal-create-form-alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create_msg_txt">
+                        Por favor, corrija los errores pertinentes
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <span id="passDay" style="font-weight:bold;" class="required-form-label"></span>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Fecha de Derivaci&oacute;n</label>
+                    <input id="parsedCreatedAt" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Fecha de Recepci&oacute;n</label>
+                    <input id="updateAt" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Duraci&oacute;n (en días)</label>
+                    <input id="duration" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Fecha l&iacute;mite</label>
+                    <input id="finishAt" class="form-control m-input" disabled />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Observaci&oacute;n</label>
+                    <input id="observation" class="form-control m-input" disabled />
+                </div>
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="internal-procedure-modal-denyobservation" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Observación
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="internal-procedure-modal-create-form-alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create_msg_txt">
+                        Por favor, corrija los errores pertinentes
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="required-form-label">Observación</label>
+                    <textarea id="observationdeny" class="form-control m-input disable-resize" disabled rows="5"></textarea>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="internal-procedure-modal-archive" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="internal-procedure-modal-archive-title">
+                    Archivar el trámite
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="internal-procedure-archive-form" asp-action="ArchiveUserInternalProcedure" asp-controller="UserInternalProcedure" asp-area="Dependency">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="internal-procedure-modal-archive-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="user-procedure-id" name="UserProcedureId" hidden />
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label class="required-form-label">Seleccione un archivador</label>
+                        <select id="folder-select" name="FolderId" class="m-select2" required></select>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Archivar
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" id="roadmap_modal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Hoja de Ruta
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-6">
+                                    <label>Fecha Inicio</label>
+                                    <input id="RoadMap_StartStringDate" class="form-control m-input datepicker-input" autocomplete="off" placeholder="Seleccione fecha inicio" readonly />
+                                </div>
+                                <div class="form-group m-form__group col-xl-6">
+                                    <label>Fecha Fin</label>
+                                    <input id="RoadMap_EndStringDate" class="form-control m-input datepicker-input" autocomplete="off" placeholder="Seleccione fecha fin" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-datatable" id="roadmap_datatable"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        var internalProcedurePrioritiesValues = JSON.parse('@Json.Serialize(Model.InternalProcedurePriorityValues)');
+        var userInternalProceduresStatusIndices = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusIndices)');
+        var userInternalProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusValues)');
+        var userInternalProcedureTypeAnswerValues = JSON.parse('@Json.Serialize(Model.UserInternalProcedureTypeAnswerValues)');
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/areas/dependency/userinternalprocedure/index.js" asp-append-version="true"></script>
+    }

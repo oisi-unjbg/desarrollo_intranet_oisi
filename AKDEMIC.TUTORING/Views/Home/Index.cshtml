@@ -1,0 +1,86 @@
+﻿@model IEnumerable<AKDEMIC.TUTORING.ViewModels.HomeViewModels.AnnouncementViewModel>
+    <div class="m-content">
+        <div class="text-center">
+        <h1>BIENVENIDO AL SISTEMA DE TUTORÍA</h1>
+        </div>
+    </div>
+@if (Model != null)
+{
+    @if (Model.Count() > 0)
+    {
+        <div class="m-content">
+            <div class="m-portlet m-portlet--accent m-portlet--head-solid-bg m-portlet--head-sm m--margin-top-20" m-portlet="true" id="m_portlet_tools_1">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <span class="m-portlet__head-icon">
+                                <i class="flaticon-bell"></i>
+                            </span>
+                            <h3 class="m-portlet__head-text">
+                                Comunicados
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <a href="#" m-portlet-tool="toggle" class="m-portlet__nav-link m-portlet__nav-link--icon"><i class="la la-angle-down"></i></a>
+                            </li>
+                            <li class="m-portlet__nav-item">
+                                <a href="#" m-portlet-tool="fullscreen" class="m-portlet__nav-link m-portlet__nav-link--icon"><i class="la la-expand"></i></a>
+                            </li>
+                            <li class="m-portlet__nav-item">
+                                <a href="#" m-portlet-tool="remove" class="m-portlet__nav-link m-portlet__nav-link--icon"><i class="la la-close"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="m-widget3">
+                        @foreach (var item in Model)
+                        {
+                            <div class="m-widget3__item">
+                                <div class="m-widget3__header" style="display: flex;">
+                                    <div class="m-widget3__user-img">
+                                        <img class="m-widget3__img" src="~/images/demo/user.png" alt="">
+                                    </div>
+                                    <div class="m-widget3__info" style="width: auto;">
+                                        <span class="m-widget3__username">
+                                            @item.Title
+                                        </span><br>
+                                        <span class="m-widget3__time">
+                                            Para los roles: <span class="m--font-accent">@Html.Raw(item.AllRoles || !item.Roles.Any() ? "Todos" : item.Roles.Count() > 1 ? string.Join("</span> y <span class='m--font-accent'>", string.Join("</span>, <span class='m--font-accent'>", item.Roles.Take(item.Roles.Count() - 1)), item.Roles.Last()) : item.Roles.First())</span>.
+                                            Para las escuelas: <span class="m--font-info">@Html.Raw(item.AllCareers || !item.Careers.Any() ? "Todos" : item.Careers.Count() > 1 ? string.Join("</span> y <span class='m--font-info'>", string.Join("</span>, <span class='m--font-info'>", item.Careers.Take(item.Careers.Count() - 1)), item.Careers.Last()) : item.Careers.First())</span>.
+                                        </span>
+                                    </div>
+                                    @if (item.HasFile)
+                                    {
+                                        <div class="m-widget3__info" style="width: auto;">
+                                            <button data-id="@item.Id" class="btn btn-sm btn-success btn-download"><i class="fa fa-download"></i></button>
+                                        </div>
+                                    }
+                                    <div class="m-widget3__info" style="width: auto;">
+
+                                    </div>
+                                    <span class="m-widget3__status m--font-info" style="margin-left: auto; margin-right: 0; padding-top: 0;">
+                                        @item.DisplayTime.ToLocalDateTimeFormat() @(!string.IsNullOrEmpty(item.DisplayTime.ElapsedTime()) ? $"({(item.DisplayTime.ElapsedTime().Contains(" ") ? $"hace {item.DisplayTime.ElapsedTime()}" : item.DisplayTime.ElapsedTime())})" : "")
+                                    </span>
+                                </div>
+                                <div class="m-widget3__body" contenteditable="true">
+                                    <p class="m-widget3__text">
+                                        @item.Message
+                                    </p>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@section Scripts{
+    <script src="~/js/views/home/index.js"></script>
+}

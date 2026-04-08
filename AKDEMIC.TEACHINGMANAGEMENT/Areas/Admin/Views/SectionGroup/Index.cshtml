@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Gestión de Grupos para Secciones";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-fill m-tabs-line m-tabs-line--primary m-tabs-line--2x" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" href="#tab_1" data-toggle="tab" role="tab">
+                            <i class="fa fa-users"></i>
+                            Asignacion de Estudiantes
+                        </a>
+                    </li>
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR))
+                    {
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link" href="#tab_2" data-toggle="tab" role="tab">
+                                <i class="la la-info-circle"></i>
+                                Grupos
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body" style="padding-bottom:40px">
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_1" role="tabpanel">
+                    <h5>Secciones Habilitadas para Asignación</h5>
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <label>Escuela Profesional</label>
+                                        <select class="m-select2" id="select2_careerId">
+                                            <option value="0">Todos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <label>Programa de Estudios</label>
+                                        <select class="m-select2" id="select2_academicProgramId"></select>
+                                    </div>
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <label></label>
+                                        <div class="m-input m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid m-input--pill" placeholder="Buscar..." id="search_section">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="section_datatable"></table>
+                </div>
+                <div class="tab-pane" id="tab_2" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <label></label>
+                                        <div class="m-input m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid m-input--pill" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button id="add_group" class="btn btn-primary m-btn m-btn--air m-btn--icon">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nuevo Grupo</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="group_datatable"></table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_SectionGroupPartialView")
+
+@section Scripts {
+    <script src="~/js/areas/admin/sectiongroup/index.js"></script>
+}
+

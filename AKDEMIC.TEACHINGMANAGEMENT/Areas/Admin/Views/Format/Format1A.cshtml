@@ -1,0 +1,400 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.FormatViewModel.Format1AViewModel
+@{
+    Layout = null;
+}
+
+@{
+    Layout = null;
+    var scheduleParameters = new List<(TimeSpan, TimeSpan, string)>() {
+(new TimeSpan(0, 07, 50, 0, 0), new TimeSpan(0, 08, 35, 0, 0), "07.50 - 08.35"),
+(new TimeSpan(0, 08, 35, 0, 0), new TimeSpan(0, 09, 20, 0, 0), "08.35 - 09.20"),
+(new TimeSpan(0, 09, 20, 0, 0), new TimeSpan(0, 10, 05, 0, 0), "09.20 - 10.05"),
+(new TimeSpan(0, 10, 05, 0, 0), new TimeSpan(0, 10, 50, 0, 0), "10.05 - 10.50"),
+(new TimeSpan(0, 10, 50, 0, 0), new TimeSpan(0, 11, 35, 0, 0), "10.50 - 11.35"),
+(new TimeSpan(0, 11, 35, 0, 0), new TimeSpan(0, 12, 20, 0, 0), "11.35 - 12.20"),
+(new TimeSpan(0, 13, 00, 0, 0), new TimeSpan(0, 13, 45, 0, 0), "13.00 - 13.45"),
+(new TimeSpan(0, 13, 45, 0, 0), new TimeSpan(0, 14, 30, 0, 0), "13.45 - 14.30"),
+(new TimeSpan(0, 14, 30, 0, 0), new TimeSpan(0, 15, 15, 0, 0), "14.30 - 15.15"),
+(new TimeSpan(0, 15, 15, 0, 0), new TimeSpan(0, 16, 00, 0, 0), "15.15 - 16.00"),
+(new TimeSpan(0, 16, 00, 0, 0), new TimeSpan(0, 16, 45, 0, 0), "16.00 - 16.45"),
+(new TimeSpan(0, 16, 45, 0, 0), new TimeSpan(0, 17, 30, 0, 0), "16.45 - 17.30"),
+(new TimeSpan(0, 17, 50, 0, 0), new TimeSpan(0, 18, 35, 0, 0), "17.50 - 18.35"),
+(new TimeSpan(0, 18, 35, 0, 0), new TimeSpan(0, 19, 20, 0, 0), "18.35 - 19.20"),
+(new TimeSpan(0, 19, 20, 0, 0), new TimeSpan(0, 20, 05, 0, 0), "19.20 - 20.05"),
+(new TimeSpan(0, 20, 05, 0, 0), new TimeSpan(0, 20, 50, 0, 0), "20.05 - 20.50"),
+(new TimeSpan(0, 20, 50, 0, 0), new TimeSpan(0, 21, 35, 0, 0), "20.50 - 21.35"),
+(new TimeSpan(0, 21, 35, 0, 0), new TimeSpan(0, 22, 20, 0, 0), "21.35 - 22.20")
+};
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: Calibri;
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .filled {
+            background-color: darkgray;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:80px" src="@Model.Image" />
+        <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;"></P>
+
+    </div>
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;font-size:23px;margin-bottom: 6px" class="negrita">@GeneralHelpers.GetInstitutionName().ToUpper()</p>
+        <p style="margin:0px;font-size:14px;" class="negrita">VICEPRECIDENCIA ACADÉMICA</p>
+        <p style="margin:0px;font-size:14px;margin-bottom: 8px" class="negrita">DIRECCIÓN DE ACTIVIDADES Y SERVICIOS ACADÉMICOS</p>
+        <p style="margin:0px;font-size:11px;margin-bottom: 8px">RACIONALIZACIÓN ACADÉMICA</p>
+        <p style="margin:0px;font-size:11px;">CARGA ACADÉMICA LECTIVA Y NO LECTIVA - FORMATO 1-A</p>
+    </div>
+
+    <table style="table-layout: fixed; width: 100%">
+        <thead>
+            <tr>
+                <th style="text-align:right;font-size:13px">SEMESTRE ACADÉMICO: @Model.Term </th>
+            </tr>
+        </thead>
+    </table>
+
+    <br />
+
+    <table style="width: 100%;text-align:left">
+        <thead>
+            <tr>
+                <th style="width:20%" colspan="1" class="border filled">&nbsp;ESCUELA PROFECIONAL</th>
+                <th style="width:80%" colspan="3" class="border">&nbsp;@Model.Faculty</th>
+            </tr>
+            <tr>
+                <th style="width:20%" colspan="1" class="border filled">&nbsp;NOMBRES DEL DOCENTE</th>
+                <th style="width:80%" colspan="3" class="border">&nbsp;@Model.Teacher</th>
+            </tr>
+            <tr>
+                <th class="border filled">&nbsp;CONDICIÓN</th>
+                <th style="width:30%" class="border">&nbsp;@Model.Condition</th>
+                <th style="width:20%" class="border filled">&nbsp;CATEGORÍA/ DEDICACIÓN</th>
+                <th style="width:30%" class="border">&nbsp;@Model.Dedication</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <br />
+    <table style="font-size:7px; width: 100%; font-weight:bold">
+        <thead>
+            <tr>
+                <th rowspan="3" class="border filled">HORA</th>
+                <th colspan="10" class="border filled">HORARIO DE CLASES</th>
+            </tr>
+
+            <tr>
+                <th colspan="2" class="border filled">LUNES</th>
+                <th colspan="2" class="border filled">MARTES</th>
+                <th colspan="2" class="border filled">MIERCOLES</th>
+                <th colspan="2" class="border filled">JUEVES</th>
+                <th colspan="2" class="border filled">VIERNES</th>
+            </tr>
+
+            <tr>
+                <th class="border filled">Ubicación</th>
+                <th class="border filled">Asignatura/Actividad</th>
+                <th class="border filled">Ubicación</th>
+                <th class="border filled">Asignatura/Actividad</th>
+                <th class="border filled">Ubicación</th>
+                <th class="border filled">Asignatura/Actividad</th>
+                <th class="border filled">Ubicación</th>
+                <th class="border filled">Asignatura/Actividad</th>
+                <th class="border filled">Ubicación</th>
+                <th class="border filled">Asignatura/Actividad</th>
+            </tr>
+
+        </thead>
+        <tbody>
+            @for (int i = 0; i < scheduleParameters.Count; i++)
+            {
+                    <tr>
+                        @{
+                            var prequery = Model.List.Where(x => ((x.StartTime.ToLocalTimeSpanUtc() >= scheduleParameters[i].Item1
+                     && x.StartTime.ToLocalTimeSpanUtc() <= scheduleParameters[i].Item2) ||
+                     (scheduleParameters[i].Item1 >= x.StartTime.ToLocalTimeSpanUtc()
+                     && scheduleParameters[i].Item2 <= x.EndTime.ToLocalTimeSpanUtc()) ||
+                     (x.EndTime.ToLocalTimeSpanUtc() >= scheduleParameters[i].Item1
+                     && x.EndTime.ToLocalTimeSpanUtc() <= scheduleParameters[i].Item2)));
+                        }
+                        @{
+                            var resultMo = prequery.FirstOrDefault(x => x.NumberWeekDay == AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.MONDAY);
+                            var resultTu = prequery.FirstOrDefault(x => x.NumberWeekDay == AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.TUESDAY);
+                            var resultWe = prequery.FirstOrDefault(x => x.NumberWeekDay == AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.WEDNESDAY);
+                            var resultTh = prequery.FirstOrDefault(x => x.NumberWeekDay == AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.THURSDAY);
+                            var resultFr = prequery.FirstOrDefault(x => x.NumberWeekDay == AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.FRIDAY);
+                        }
+
+                        @if(resultMo == null && resultTu == null && resultWe == null && resultTh == null && resultFr == null)
+                        {
+                            continue;
+                        }
+
+                        <th class="border">
+                            <p style="font-size: 8px !important; line-height: 8px !important;">@scheduleParameters[i].Item3</p>
+                        </th>
+                        <th class="border">
+
+                            @if (resultMo != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultMo.Ubicacion</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @if (resultMo != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultMo.Actividad</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @{
+                                
+                            }
+                            @if (resultTu != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultTu.Ubicacion</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @if (resultTu != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultTu.Actividad</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @{
+                                
+                            }
+                            @if (resultWe != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultWe.Ubicacion</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @if (resultWe != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultWe.Actividad</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @{
+                                
+                            }
+                            @if (resultTh != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultTh.Ubicacion</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @if (resultTh != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultTh.Actividad</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @{
+                                
+                            }
+                            @if (resultFr != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultFr.Ubicacion</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                        <th class="border">
+                            @if (resultFr != null)
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px; margin: 0px; padding: 0px;">@resultFr.Actividad</p>
+                            }
+                            else
+                            {
+                                <p style="font-size: 8px !important; line-height: 8px;">-</p>
+                            }
+                        </th>
+                    </tr>
+            }
+        </tbody>
+    </table>
+
+    <table style="width: 100%">
+        <thead>
+
+        </thead>
+    </table>
+
+    <br /><br />
+    <table style=" width: 15%; font-size: 8px;margin-bottom:10px;margin-left:15px">
+        <thead>
+            <tr>
+                <th style="float:left">Total de Horas Lectivas</th>
+                <th>@(Math.Round(Model.TL) / 4.00 + Math.Round(Model.TL)) Horas</th>
+            </tr>
+            <tr>
+                <th style="float:left">Total de Horas No Lectivas</th>
+                <th>0  Horas</th>
+            </tr>
+            <tr>
+                <th style="float:left">Total de Horas</th>
+                <th>@(Math.Round(Model.TL) / 4.00 + Math.Round(Model.TL))  Horas</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <p style="font-size: 8px">
+        ACTIVIDADES LECTIVAS <br />
+        - Desarrollo de Asignaturas (indicar asignatura) <br />
+        - preparación de Clases (máximo 50% del total de horas de asignatura) <br />
+        ACTIVIDADES NO LECTIVAS <br />
+        - Investigación <br />
+        - Extensión y Proyección Social <br />
+        - Tutoría y/o Consejería <br />
+        - Asesoría de Tesis y de Prácticas Pre Profesionales <br />
+        - Administración Universitaria <br />
+        - Producción Intelectual <br />
+        - Comisiones <br />
+    </p>
+
+    <br /><br /><br /><br /><br />
+    <div style="width: 100%;">
+        <div style="width: 33%; text-align: center;  display: inline-block">
+            <label style="border-top: 1px solid black; width: 200px; display: inline-block;font-size:9px">
+                Firma del Docente
+            </label>
+        </div>
+        <div style="width: 33%; text-align: center;  display: inline-block">
+            <label style="border-top: 1px solid black; width: 200px; display: inline-block;font-size:9px">
+                Director de Escuela Profesional
+            </label>
+        </div>
+        <div style="width: 33%; text-align: center;  display: inline-block">
+            <label style="border-top: 1px solid black; width: 200px; display: inline-block;font-size:9px">
+                Vicepresidencia Académica
+            </label>
+        </div>
+    </div>
+    <br /><br /><br /><br />
+    <div style="float: right;margin-top: -10px;margin-right: 20px;font-size:15px">
+        @{
+            var nowDateUtc = DateTime.UtcNow;
+            var nowDate = nowDateUtc.ToDefaultTimeZone();
+        }
+        @AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.VALUES[Model.WeekDay], @nowDate.Day de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[nowDate.Month] del 2018
+    </div>
+</body>
+</html>

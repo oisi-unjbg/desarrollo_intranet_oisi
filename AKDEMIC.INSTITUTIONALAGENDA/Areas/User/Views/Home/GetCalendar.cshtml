@@ -1,0 +1,183 @@
+﻿@model Tuple<int, int, List<Tuple<int, int>>>
+
+@{
+    var year = Model.Item1;
+    var month = Model.Item2;
+    var date = new DateTime(year, month, 1);
+
+    var firstDayOfWeek = date.DayOfWeek; //6
+    var monthDays = DateTime.DaysInMonth(year, month); //30
+    var monthName = ConstantHelpers.MONTHS.VALUES[month];
+
+    // Semanas al mes
+    var days = 1;
+    var firstweek = true;
+    Tuple<int, int> currentTuple1 = null;
+}
+
+<div class="a-calendar-header row">
+    <div class="col-1">
+        <a href="javascript:;" class="a-calendar-header-button" data-year="@(month == 1 ? year - 1 : year)" data-month="@(month == 1 ? 12 : month - 1)">
+            <
+        </a>
+    </div>
+    <div class="a-calendar-header-title col">
+        <p>@monthName @year</p>
+    </div>
+    <div class="col-1">
+        <a href="javascript:;" class="a-calendar-header-button" data-year="@(month == 12 ? year + 1 : year)" data-month="@(month == 12 ? 1 : month + 1)">
+            >
+        </a>
+    </div>
+</div>
+<div class="a-calendar-body row">
+    <div class="col-12">
+        <div class="row a-week-days">
+            <div class="col">
+                <p>Domingo</p>
+            </div>
+            <div class="col">
+                <p>Lunes</p>
+            </div>
+            <div class="col">
+                <p>Martes</p>
+            </div>
+            <div class="col">
+                <p>Miercoles</p>
+            </div>
+            <div class="col">
+                <p>Jueves</p>
+            </div>
+            <div class="col">
+                <p>Viernes</p>
+            </div>
+            <div class="col">
+                <p>Sabado</p>
+            </div>
+        </div>
+        @while (days <= monthDays)
+        {
+            if (firstweek)
+            {
+                <div class="row a-solo-days">
+                    @for (int i = 0; i < 7; i++)
+                    {
+                        if (i == (int)firstDayOfWeek)
+                        {
+                            do
+                            {
+                                {
+                                    currentTuple1 = Model.Item3.FirstOrDefault(x => x.Item2 == days);
+                                }
+                                <div class="col yes-info @(currentTuple1 == null ? "" : "has-events")" data-year="@year" data-month="@month" data-day="@days">
+                                    <div class="row a-first-one-row">
+                                        <div class="col-12 day-number">
+                                            <p>@($"{days:00}")</p>
+                                        </div>
+                                    </div>
+                                    <div class="row a-second-one-row">
+                                        <div class="col-12 day-events-quantity">
+                                            <span>
+                                                @(currentTuple1 == null ? "" : $"{currentTuple1.Item1}")
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                { i++; days++; currentTuple1 = null; }
+                            } while (i < 7);
+                        }
+                        else
+                        {
+                            <div class="col no-info">
+                                <p>--</p>
+                            </div>
+                        }
+                    }
+                </div>
+                { firstweek = false; }
+            }
+
+            <div class="row a-solo-days">
+                @for (int i = 0; i < 7; i++)
+                {
+                    if (days < monthDays)
+                    {
+                        {
+                            currentTuple1 = Model.Item3.FirstOrDefault(x => x.Item2 == days);
+                        }
+                        <div class="col yes-info @(currentTuple1 == null ? "" : "has-events")" data-year="@year" data-month="@month" data-day="@days">
+                            <div class="row a-first-one-row">
+                                <div class="col-12 day-number">
+                                    <p>@($"{days:00}")</p>
+                                </div>
+                            </div>
+                            <div class="row a-second-one-row">
+                                <div class="col-12 day-events-quantity">
+                                    <span>
+                                        @(currentTuple1 == null ? "" : $"{currentTuple1.Item1}")
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        { days++; currentTuple1 = null; }
+                    }
+                    else
+                    {
+                        do
+                        {
+                            @if (days <= monthDays)
+                            {
+                                {
+                                    currentTuple1 = Model.Item3.FirstOrDefault(x => x.Item2 == days);
+                                }
+                                <div class="col yes-info @(currentTuple1 == null ? "" : "has-events")" data-year="@year" data-month="@month" data-day="@days">
+                                    <div class="row a-first-one-row">
+                                        <div class="col-12 day-number">
+                                            <p>@($"{days:00}")</p>
+                                        </div>
+                                    </div>
+                                    <div class="row a-second-one-row">
+                                        <div class="col-12 day-events-quantity">
+                                            <span>
+                                                @(currentTuple1 == null ? "" : $"{currentTuple1.Item1}")
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col no-info">
+                                    <p>--</p>
+                                </div>
+                            }
+                            { i++; days++; currentTuple1 = null; }
+                        } while (i < 7);
+                    }
+                }
+            </div>
+
+        }
+    </div>
+</div>
+
+<script>
+
+    $(".a-calendar-header-button").click(function () {
+        var year = $(this).data("year");
+        var month = $(this).data("month");
+
+        mApp.block(".calendar-content");
+
+        $.ajax({
+            url: `/calendario?mes=${month}&anio=${year}`
+        }).done(function (data) {
+            $(".calendar-content").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock(".calendar-content");
+        });
+    });
+
+</script>

@@ -1,0 +1,150 @@
+﻿@using AKDEMIC.JOBEXCHANGE.ViewModels.JobOfferViewModels
+@using AKDEMIC.JOBEXCHANGE.Models
+
+@model PaginatedList<JobOfferViewModel>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+@if (Model.Count == 0)
+{
+    <div id="info-message" class="m-alert m-alert--icon alert alert-info" role="alert">
+        <div class="m-alert__icon">
+            <i class="la la-warning"></i>
+        </div>
+        <div id="error-text" class="m-alert__text">
+            No hay ofertas laborales disponibles
+        </div>
+    </div>
+}
+
+@foreach (var item in Model)
+{
+    <div class="joboffer-container">
+        <div class="remaining-days text-center @( item.TimeLeft > 5 ? "bg-success" : item.TimeLeft >= 0 ? "bg-warning" : "bg-danger" )">
+            @if (item.TimeLeft < 0)
+            {
+                <span>VENCIDO</span>
+            }
+            else
+            {
+                <span>
+                    @(item.TimeLeft == 0  ? "" : item.TimeLeft.ToString())  @(item.TimeLeft == 0 ? "HOY" : item.TimeLeft == 1 ? "DÍA" : "DÍAS")
+                </span>
+            }
+        </div>
+        <div class="row">
+            <div class="col-12 col-sm-auto text-center">
+                <img src="@( item.CompanyImage)" />
+            </div>
+            <div class="col">
+                <h4>@item.Position</h4>
+                <hr />
+                <h5 style="font-weight:400">@item.Company</h5>
+
+                <div class="publish-date"><i class="la la-calendar mr-1"></i> @item.PublishDate</div>
+
+                <p class="joboffer-functions">@item.Functions</p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        @if (item.Salary > 0)
+                        {
+                            <div class="detalle-oferta"><i class="la la-money mr-1"></i> S/. @item.Salary</div>
+                        }
+                        else
+                        {
+                            <div class="detalle-oferta"><i class="la la-money mr-1"></i> Sueldo a tratar</div>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-right">
+                            @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOB_EXCHANGE_ADMIN))
+                            {
+                                <a asp-action="Applications" asp-controller="JobOffer" asp-route-id="@item.Id" class="btn btn-brand btn-sm"><i class="fa fa-users mr-1"></i> Postulantes</a>
+                            }
+                            @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.STUDENTS) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.ENTERPRISE) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOB_EXCHANGE_ADMIN) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOBEXCHANGE_COORDINATOR))
+                            {
+                                <a asp-action="Detail" asp-controller="JobOffer" asp-route-id="@item.Id" class="btn btn-primary btn-sm"><i class="fa fa-list"></i> M&aacute;s informaci&oacute;n</a>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+}
+
+<div class="text-center">
+    <a id="prev" data-url="@Url.Action("_JobOfferList", "JobOffer")" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-url="@Url.Action("_JobOfferList", "JobOffer")" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>
+
+<script>
+    $("#prev").click(function () {
+        var _this = $(this);
+        var prevPage = _this.data('id') - 1;
+
+        mApp.block("#joboffer-list");
+        var obj = new Array();
+
+        $('#select-careers-1 option:selected').each(function (i) {
+            obj.push($(this).val());
+        });
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            type: "post",
+            dataType: "html",
+            contextType: "application/json",
+            data: {
+                page: prevPage,
+                careers: obj
+            },
+        })
+            .done(function (data) {
+                $("#joboffer-list").html(data);
+            }).fail(function () {
+                toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+            })
+            .always(function () {
+                mApp.unblock("#joboffer-list");
+            });
+    });
+
+    $("#next").click(function () {
+        var _this = $(this);
+        var nextPage = _this.data('id') + 1;
+
+        mApp.block("#joboffer-list");
+        var obj = new Array();
+
+        $('#select-careers-1 option:selected').each(function (i) {
+            obj.push($(this).val());
+        });
+
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            type: "post",
+            dataType: "html",
+            contextType: "application/json",
+            data: {
+                page: nextPage,
+                careers: obj
+            }
+        }).done(function (data) {
+            $("#joboffer-list").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#joboffer-list");
+        });
+    });
+</script>

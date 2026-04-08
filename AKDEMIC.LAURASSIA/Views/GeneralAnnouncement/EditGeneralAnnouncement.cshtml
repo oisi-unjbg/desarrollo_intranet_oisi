@@ -1,0 +1,305 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.GeneralAnnouncementViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@using System.Globalization
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Title = "EditGeneralAnnouncement";
+    ViewBag.Section = "Announcements";
+}
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    var format = "";
+    if (currentCultureName == "es")
+    {
+        format = "DD/MM/YYYY HH:mm";
+    }
+    else if (currentCultureName == "en")
+    {
+        format = "MM/DD/YYYY HH:mm";
+    }
+}
+@section scripts{
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('.datepicker-init').datetimepicker({
+                widgetPositioning: {
+                    horizontal: 'left'
+                },
+                icons: {
+                    time: "fa fa-clock-o",
+                    date: "fa fa-calendar",
+                    up: "fa fa-arrow-up",
+                    down: "fa fa-arrow-down"
+                },
+                format: '@format',
+            });
+            $('.datepicker-init').click(function () {
+                var input = $('.datepicker-init');
+                input.trigger('input'); // Use for Chrome/Firefox/Edge
+                input.trigger('change'); // Use for Chrome/Firefox/Edge + IE11
+            });
+            switch ("@Model.Type")
+            {
+                case "@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER":
+                    $("#Type").val("@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER");
+                    break;
+                case "@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT":
+                    $("#Type").val("@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT");
+                    break;
+                case "@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_ALL":
+                    $("#Type").val("@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_ALL");
+                    break;
+            }
+        });
+    </script>
+    <script>
+        $("#DateBegin").on("dp.change", function (e) {
+            $('#DateEnd').data("DateTimePicker").minDate($('#DateBegin').data("DateTimePicker").date());
+        });
+    </script>
+}
+@section styles{
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+<script src="~/app/Controllers/AnnouncementController.js"></script>
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index", "GeneralAnnouncement")">@SharedLocalizer["GeneralAnnouncement"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["EditGeneralAnnouncement"]</a></li>
+    </ul>
+</div>
+<script src="~/app/Controllers/AnnouncementController.js"></script>
+<div ng-app="myApp" class="page-content-inner">
+    <section ng-controller="AddAnnouncementController" class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a class="btn btn-back btn-sm" href="@Url.Action("Index", "GeneralAnnouncement")">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["EditGeneralAnnouncement"]</h3>
+        </div>
+        <div class="panel-body">
+            <div id="example1" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                <div role="document">
+                    <form action="@Url.Action("EditGeneralAnnouncement", "GeneralAnnouncement")" class="form-horizontal" method="post" id="editAnnouncement">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <div>
+                                @Html.HiddenFor(x => x.GeneralAnnouncementId, new { @class = "form-control" })
+                                @* ////////////////////// *@
+                                @*@Model.Title*@
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <input ng-click="TitleTouched=true"
+                                               ng-model="Title"
+                                               ng-init="TitleTouched=true;Title='@Model.Title';"
+                                               name="Title"
+                                               id="Title"
+                                               class="form-control"
+                                               placeholder="@SharedLocalizer["AddHomeworkWriteTitle"]"
+                                               ng-class="{'input-validation-error' : TitleTouched &&!getstateTitle()}" />
+                                    </div>
+                                </div>
+                                <div ng-if="TitleTouched &&!getstateTitle()" class="form-group row">
+                                    <div class="col-md-2">
+                                        @* <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]</label>*@
+                                    </div>
+                                    <div style="color:red; display: inline-block;" class="col-md-10">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddAnnouncementDescription"]</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <textarea ng-click="ContentTouched=true"
+                                                  ng-model="Content"
+                                                  ng-init="ContentTouched=true;Content='@Model.Content';"
+                                                  name="Content"
+                                                  id="Content"
+                                                  class="form-control"
+                                                  placeholder="@SharedLocalizer["AddHomeworkWriteTitle"]"
+                                                  rows="5"
+                                                  ng-class="{'input-validation-error' : ContentTouched &&!getstateContent()}"></textarea>
+                                        @*@Html.TextAreaFor(x => x.Content, new { @class = "form-control", @placeholder = SharedLocalizer["AddHomeworkWriteDescription"].Value })*@
+                                        @Html.ValidationMessageFor(x => x.Content, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div ng-if="ContentTouched &&!getstateContent()" class="form-group row">
+                                    <div class="col-md-2">
+                                        @* <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]</label>*@
+                                    </div>
+                                    <div style="color:red; display: inline-block;" class="col-md-10">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["RangeDate"]</label>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <input ng-click="DateBeginTouched=true"
+                                               ng-class="{'input-validation-error' : (DateBeginTouched||DateEndTouched) &&(!stateDates()||!stateDatesempty())}"
+                                               type="text"
+                                               ng-init="DateBeginTouched=true;DateBegin='@Model.DateBegin';"
+                                               name="DateBegin"
+                                               id="DateBegin"
+                                               ng-model="DateBegin"
+                                               class="form-control datepicker-init"
+                                               placeholder=@SharedLocalizer["AddHomeworkStart"].Value
+                                               datepicker />
+                                    </div>
+                                    <div class="col-md-5">
+                                        <input ng-click="DateEndTouched=true"
+                                               ng-class="{'input-validation-error' : (DateEndTouched||DateBeginTouched) && (!stateDates||!stateDatesempty())}"
+                                               type="text"
+                                               ng-init="DateEndTouched=true;DateEnd='@Model.DateEnd'"
+                                               name="DateEnd"
+                                               ng-model="DateEnd"
+                                               id="DateEnd"
+                                               class="form-control datepicker-init"
+                                               placeholder=@SharedLocalizer["AddHomeworkEnd"].Value
+                                               datepicker />
+                                    </div>
+                                </div>
+                                <div ng-if="(DateEndTouched||DateBeginTouched) &&(!stateDates()||!stateDatesempty())" class="form-group row">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div style="color:red; display: inline-block;" class="col-md-10">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddManualType"]</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <select ng-click="TypeTouched=true"
+                                                ng-init="TypeTouched=true;Type='@Model.Type'"
+                                                ng-class="{'input-validation-error' : TypeTouched &&!getstateType()}"
+                                                class="form-control"
+                                                name="Type"
+                                                id="Type"
+                                                ng-model="Type" required>
+                                            <option value="">-- @SharedLocalizer["AddReadingSelectType"] --</option>
+                                            <option value="Alumnos">@SharedLocalizer["AddStudent"]</option>
+                                            <option value="Docentes">@SharedLocalizer["AddProfessor"]</option>
+                                            <option value="ALL">@SharedLocalizer["AddEverybody"]</option>
+                                        </select>
+                                        @Html.ValidationMessageFor(x => x.Type, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div ng-if="TypeTouched && !getstateType()" class="form-group row">
+                                    <div class="col-md-2">
+                                        @* <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]</label>*@
+                                    </div>
+                                    <div style="color:red; display: inline-block;" class="col-md-10">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddAnnouncementState"]</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @*<label class="checkbox-inline">
+                                            <input name="State" type="checkbox" value="@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ESTADO_ACTIVO">&nbsp;@SharedLocalizer["AddHomeworkEnabled"]&nbsp;
+                                        </label>*@
+
+
+                                        <label class="checkbox-inline">
+                                            @Html.CheckBoxFor(x => x.State)
+                                            &nbsp;@SharedLocalizer["EditAnnouncementEnabled"]&nbsp;
+                                        </label>
+                                    </div>
+                                </div>
+                                @* ///////////////////////// *@
+                                @*<div class="form-group row">
+                                        <div class="col-md-2">
+                                            <label class="form-control-label">@SharedLocalizer["EditAnnouncementTitle"]</label>
+                                        </div>
+                                        <div class="col-md-10">
+                                            @Html.TextBoxFor(x => x.Title, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(x => x.Title, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-md-2">
+                                            <label class="form-control-label">@SharedLocalizer["EditAnnouncementDescription"]</label>
+                                        </div>
+                                        <div class="col-md-10">
+                                            @Html.TextAreaFor(x => x.Content, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(x => x.Content, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-md-2">
+                                            <label class="form-control-label">@SharedLocalizer["AddHomeworkDate"]*</label>
+                                        </div>
+                                        <div class="col-md-5">
+                                            @Html.TextBoxFor(x => x.DateBegin, new { @class = "form-control datepicker-init" })
+                                        </div>
+                                        <div class="col-md-5">
+                                            @Html.TextBoxFor(x => x.DateEnd, new { @class = "form-control datepicker-init" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-md-2">
+                                            <label class="form-control-label">@SharedLocalizer["AddReadingType"]*</label>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <select class="form-control" name="Type" id="Type" required>
+                                                <option value="@ConstantHelpers.ROLE_STUDENT">@SharedLocalizer["AddStudent"]</option>
+                                                <option value="@ConstantHelpers.ROLE_TEACHER">@SharedLocalizer["AddProfessor"]</option>
+                                                <option value="@ConstantHelpers.ROLE_ALL">@SharedLocalizer["AddEverybody"]</option>
+                                            </select>
+                                            @Html.ValidationMessageFor(x => x.Type, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-md-2">
+                                            <label class="form-control-label">@SharedLocalizer["EditAnnouncementState"]*</label>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <label class="checkbox-inline">
+                                                @Html.CheckBoxFor(x => x.State)
+                                                &nbsp;@SharedLocalizer["EditAnnouncementEnabled"]&nbsp;
+                                            </label>
+                                        </div>
+                                    </div>*@
+                            </div>
+                            <div>
+                                <button ng-disabled="!addAnnouncementSate()"
+                                        type="submit" class="btn btn-custom btn-sm">
+                                    @SharedLocalizer["ScheduleIndexSave"]
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+            <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+        </div>
+    </section>
+</div>
+<script>
+        $('#editAnnouncement').submit(function () {
+            var loader = document.getElementById("loader");
+            loader.style.height = loader.parentNode.getBoundingClientRect().height + "px";
+            loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+            loader.style.marginTop = "-" + loader.parentNode.getBoundingClientRect().height + "px";
+            loader.style.display = "block";
+            return true;
+        });
+</script>

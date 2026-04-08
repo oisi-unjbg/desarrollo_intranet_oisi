@@ -1,0 +1,135 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.InstitutionalActivityViewModels.ActivityViewModel
+
+@{
+    ViewData["Title"] = "Actividades del Plan Institucional";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "InstitutionalActivity", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Editar actividad" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "InstitutionalActivity", new { area = "Admin" });
+}
+
+<div class="m-content">
+    <input id="financialId" value="@Model.Id" hidden />
+
+    <div class="m-portlet">
+        <form id="editForm" class="m-form m-form--state m-form--fit m-form--label-align-right" asp-action="Edit" asp-controller="InstitutionalActivity" asp-area="Admin">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Información de la actividad
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <button type="submit" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>Guardar</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <input asp-for="Id" hidden />
+                <div class="form-group m-form__group m-form__group--first">
+                    <label asp-for="Title" class="form-control-label"></label>
+                    <input asp-for="Title" class="form-control" required />
+                </div>
+
+                <div class="form-group m-form__group m-form__group--last">
+                    <label asp-for="@Model.Content" class="form-control-label"></label>
+                    <textarea asp-for="@Model.Content" class="summernote mv_summernote"></textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div id="m_portlet_years" class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Archivos adjuntos
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button data-toggle="modal" data-target="#createModal" class="m-portlet__nav-link btn btn-sm btn-primary m-btn">
+                    Nuevo archivo
+                </button>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="createModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nuevo archivo adjunto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="createForm" asp-area="Admin" asp-controller="InstitutionalActivity" asp-action="CreateFile"  class="m-form m-form--state" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="createAlert">
+                        <div class="m-alert__text" id="createAlertText">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input id="InstitutionalActivityId" name="Id" value="@Model.Id" hidden />
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Nombre</label>
+                        <input name="Name" class="form-control m-input" placeholder="Ingrese un nombre" required autocomplete="off">
+                    </div>
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="type_filter" checked value="1"> Archivo Adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" name="type_filter" value="2"> Enlace Externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group d-none" id="div_url">
+                        <label>Url</label>
+                        <input name="Url" class="form-control m-input" placeholder="Enlace" autocomplete="off">
+                    </div>
+                    <div class="form-group m-form__group" id="div_file">
+                        <label class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input name="File" type="file" class="custom-file-input" lang="es" />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/institutionalactivity/edit.js" asp-append-version="true"></script>
+}

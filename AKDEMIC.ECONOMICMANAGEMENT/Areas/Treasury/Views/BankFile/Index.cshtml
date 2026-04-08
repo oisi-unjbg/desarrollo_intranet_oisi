@@ -1,0 +1,95 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.CashierViewModels
+@model DependencyViewModel
+@{
+    ViewData["Title"] = "Importar datos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Importar datos" }
+};
+}
+<div class="m-content">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="m-portlet">
+                <form id="file-form">
+                    <div class="m-portlet__body">
+                        <label>Importar archivo batch del Banco de la Naci&oacute;n</label>
+                        <div class="row">
+                            <div class="form-group m-form__group col">
+                                <div></div>
+                                <div class="custom-file">
+                                    <input id="input_file" type="file" name="file" class="custom-file-input" accept="text/plain" lang="es" required />
+                                    <label class="custom-file-label" for="file">
+                                        Seleccione un archivo
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-auto m--align-right">
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Añadir</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="m-portlet" id="table_sec_portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">Listado de Archivos</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <button id="process_data" class="btn btn-primary m-btn m-btn--air m-btn--icon">
+                            <span>
+                                <i class="la la-archive"></i>
+                                <span>Procesar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <table class="table table-striped table-bordered" id="table_files">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="payments-portlet" class="m-portlet m--hide">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de pagos a procesar
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="process-form" asp-action="ProcessBatch" asp-controller="BankFile" asp-area="Treasury">
+            <div class="m-portlet__body">
+                <table class="table table-striped table-bordered" id="data-table"></table>                
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-8 offset-md-2">
+                        <button class="btn btn-primary btn-block" id="btn-report">Procesar documentos de pago</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/treasury/bankfile/index.js"></script>
+}

@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<script src="~/js/Mathjs/math-3.20.1.min.js"></script>
+<div>
+    <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.descriptionC)"></text></label>
+    @*Single*@
+    <input ng-if="question.alternativesCalculated.length==1" ng-model="question.answer" class="form-control" type="number" />
+    @*multiple*@
+    <div ng-if="question.alternativesCalculated.length > 1">
+        <div ng-repeat="option in question.alternativesCalculated">
+            <label class="checkbox-inline" style="cursor: pointer;margin: 5px 0px;">
+                <input type="radio" name="{{question.questionId}}" style="margin-right: 3px;"
+                       ng-checked="question.detail.option==option.alternativeCalculatedId"
+                       disabled>{{option.value}}<label ng-if="option.error!='0'" style="margin: 0px;">&#177;{{option.error}}</label>
+            </label>
+        </div>
+    </div>
+</div>
+<div ng-if="question.detail.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.detail.feedback)"></div>
+</div>

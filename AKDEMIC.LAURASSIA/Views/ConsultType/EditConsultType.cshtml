@@ -1,0 +1,76 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.Support.ConsultTypeViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Support";
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","ConsultType")">@SharedLocalizer["ConsultTypeTitle"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["EditConsultType"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a class="btn btn-back btn-sm" href="@Url.Action("Index", "ConsultType")">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["EditConsultType"]</h3>
+        </div>
+        <div class="panel-body">
+            <div id="example1" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                <div role="document">
+                    <form action="@Url.Action("EditConsultType","ConsultType")" class="form-horizontal" method="post" id="editConsult">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <div>
+                                @Html.HiddenFor(x => x.ConsultTypeId, new { @class = "form-control" })
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label" style="margin-bottom: 5px;margin-left: -10px;">@SharedLocalizer["Description"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(x => x.Description, new { @class = "form-control", @placeholder = SharedLocalizer["AddHomeworkStart"].Value, @oninput = "Validate()" })
+                                        <span class="field-validation-error text-danger" id="Description-error" style="display:none">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <button type="submit" class="btn btn-custom btn-sm" id="edit-con">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+            <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+        </div>
+    </section>
+</div>
+<script>
+    $('#editConsult').submit(function () {
+        var loader = document.getElementById("loader");
+        loader.style.height = loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+        loader.style.marginTop = "-" + loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.display = "block";
+        return true;
+    });
+    function Validate() {
+        document.getElementById("edit-con").disabled = true;
+        if ($("#Description").val() == "")
+            return;
+        document.getElementById("edit-con").disabled = false;
+    }
+    $('#Description').on('input', function () {
+        if ($("#Description").val() == "")
+            document.getElementById("Description-error").style.display = "block";
+        else
+            document.getElementById("Description-error").style.display = "none";
+    });
+</script>

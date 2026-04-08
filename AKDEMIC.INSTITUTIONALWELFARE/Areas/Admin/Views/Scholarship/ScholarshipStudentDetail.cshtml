@@ -1,0 +1,83 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.ScholarshipViewModels.ScholarshipStudentViewModel
+
+<input type="hidden" name="ScholarshipStudentId" value="@Model.Id" />
+
+<div class="form-group row">
+    <div class="form-group m-form__group col-lg-12">
+        <label class="m--font-boldest2">Usuario - Nombre</label>
+        <input class="form-control" readonly value="@Model.UserName - @Model.FullName" />
+    </div>
+</div>
+<div class="form-group row">
+    <div class="form-group m-form__group col-lg-6">
+        <label class="m--font-boldest2">Correo</label>
+        <input class="form-control" readonly value="@Model.Email" />
+    </div>
+    <div class="form-group m-form__group col-lg-6">
+        <label class="m--font-boldest2">Teléfono</label>
+        <input class="form-control" readonly value="@Model.PhoneNumber" />
+    </div>
+</div>
+
+<div class="form-group row">
+    <div class="form-group m-form__group col-lg-12">
+        <label class="m--font-boldest2">Estado de la solicitud</label>
+        <input class="form-control" readonly value="@ConstantHelpers.INSTITUTIONAL_WELFARE_SCHOLARSHIP.STUDENT_STATUS.VALUES[Model.Status]" />
+    </div>
+</div>
+
+<h5 class="m--font-boldest2 mb-4">Requerimientos Adjuntos</h5>
+
+
+<table class="table table-bordered m-table m-table--border-primary m-table--head-bg-primary">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var requirement in Model.Requirements)
+        {
+            <tr>
+                <td>@requirement.Name</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(requirement.StudentRequirementFilePath))
+                    {
+                        <a target="_blank" href="/file/@requirement.StudentRequirementFilePath" class="btn btn-primary m-btn m-btn--icon btn-sm m-btn--icon-only">
+                            <i class="la la-download"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        Html.Raw("No adjuntado");
+                    }
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+@if (Model.Status == ConstantHelpers.INSTITUTIONAL_WELFARE_SCHOLARSHIP.STUDENT_STATUS.UNANSWERED)
+{
+    <div class="row mt-5">
+        <div class="col-6 text-right">
+            <button class="accept_scholarshipstudent btn btn-primary m-btn m-btn--icon m-btn--pill">
+                <span>
+                    <i class="la la-check"></i>
+                    <span>Aprobar</span>
+                </span>
+            </button>
+        </div>
+        <div class="col-6">
+            <button class="deny_scholarshipstudent btn btn-danger m-btn m-btn--icon m-btn--pill">
+                <span>
+                    <i class="la la-close"></i>
+                    <span>Denegar</span>
+                </span>
+            </button>
+        </div>
+    </div>
+}
+

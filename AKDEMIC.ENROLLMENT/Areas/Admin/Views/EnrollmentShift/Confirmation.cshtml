@@ -1,0 +1,55 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.EnrollmentShiftViewModels.EnrollmentShiftViewModel
+@{
+    ViewData["Title"] = $"Turno de matrícula {Model.Term}";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Turno de matrícula" }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet m-form">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de escuelas
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <input asp-for="EnrollmentShiftId" hidden/>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+        <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+            <div class="m-form__actions m-form__actions--solid">
+                <div class="row">
+                    <div class="col-6">
+                        <a asp-action="Edit" asp-controller="EnrollmentShift" class="btn btn-secondary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-reply"></i>
+                                <span>Modificar fechas</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="col-6 m--align-right">
+                        <form id="confirmForm" asp-action="GenerateTurns" asp-controller="EnrollmentShift">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Confirmar y generar turnos del alumnado</span>
+                                </span>
+                            </button>
+                        </form>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/enrollmentshift/confirmation.js"></script>
+}
+

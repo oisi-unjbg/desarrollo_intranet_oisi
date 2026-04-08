@@ -1,0 +1,81 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.Areas.Postulant.Models.Questionnaire
+@model List<SectionViewModel>
+
+@for (int i = 0; i < Model.Count; i++)
+{
+    <div class="m-form__section" style="margin-bottom:0px !important;">
+        <div class="m-form__heading">
+            <input type="hidden" name="Sections[@i].Id" value="@Model[i].Id" />
+            <h3 class="m-form__heading-title">@(i + 1).&emsp;@Model[i].Title </h3>
+        </div>
+        <div class="row">
+            @for (int j = 0; j < Model[i].Questions.Count; j++)
+            {
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                    <div class="col-12">
+                        <input id="Sections_@i.ToString()_Questions_@j.ToString()_Id" name="Sections[@i].Questions[@j].Id" value="@Model[i].Questions[j].Id" hidden />
+                        <div class="p-3 row">
+                            @(j + 1).&emsp;@Model[i].Questions[j].Description
+                        </div>
+                        <div id="Sections[@i].Questions[@j].Selection-error" class="form-control-feedback" style="color: red; display: none;"></div>
+                        <div class="p-2 row">
+                            <input id="Sections_@i.ToString()_Questions_@j.ToString()_Type" name="Sections[@i].Questions[@j].Type" value="@Model[i].Questions[j].Type" hidden />
+                            @switch (Model[i].Questions[j].Type)
+                            {
+                                case AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.QUESTIONNAIRE.TEXT_QUESTION:
+                                    <input id="Sections_@i.ToString()_Questions_@j.ToString()_Description" data-inputtype="@Model[i].Questions[j].DescriptionType" name="Sections[@i].Questions[@j].Description" class="form-control form-text-input" value="@(Model[i].Questions[j].DefaultTextValue)" disabled="@(!string.IsNullOrEmpty(Model[i].Questions[j].DefaultTextValue))" maxlength="100" />
+                                    break;
+                                case AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.QUESTIONNAIRE.MULTIPLE_SELECTION_QUESTION:
+                                    <fieldset id="group1">
+                                        @for (int k = 0; k < Model[i].Questions[j].Answers.Count; k++)
+                                        {
+                                            <label class="option">
+                                                <input type="checkbox" class="form-checkbox-input" id="Sections_@i.ToString()_Questions_@j.ToString()_Selection_@k.ToString()_Id" name="Sections[@i].Questions[@j].Selection" value="@Model[i].Questions[j].Answers[k].Id">@Model[i].Questions[j].Answers[k].Description
+                                            </label>@:&emsp;
+                                        }
+                                    </fieldset>
+                                    break;
+                                case AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.QUESTIONNAIRE.UNIQUE_SELECTION_QUESTION:
+                                    for (int k = 0; k < Model[i].Questions[j].Answers.Count; k++)
+                                    {
+                                        <label class="option">
+                                            <input type="radio" class="form-radio-input" id="Sections_@i.ToString()_Questions_@j.ToString()_Selection_@k.ToString()_Id" name="Sections[@i].Questions[@j].Selection" value="@Model[i].Questions[j].Answers[k].Id">@Model[i].Questions[j].Answers[k].Description
+                                        </label> @:&emsp;
+                                    }
+                                    break;
+                                case AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.QUESTIONNAIRE.ESCALE_SELECTION_QUESTION:
+                                    for (int k = 0; k < 5; k++)
+                                    {
+                                        <label class="option">
+                                            <input type="radio" class="form-radio-input" name="Sections[@i].Questions[@j].Description" value="@(k+1)" />@(k + 1)
+                                        </label> @:&emsp;
+                                    }
+                                    break;
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <br />
+}
+<script>
+    $("input[type=checkbox]").change(function () {
+        console.log("click checkbox");
+        if ($(this).prop("checked")) {
+            $(this).parent().attr("class", "option bg-selected");
+        }
+        else {
+            $(this).parent().attr("class", "option");
+        }
+
+    });
+    $("input[type=radio]").click(function () {
+        $(this).parent().parent().children().attr("class", "option")
+        if ($(this).prop("checked"))
+            $(this).parent().attr("class", "option bg-selected");
+        else
+            $(this).parent().attr("class", "option");
+    });
+</script>

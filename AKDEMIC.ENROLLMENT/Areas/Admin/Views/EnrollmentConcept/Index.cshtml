@@ -1,0 +1,329 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.EnrollmentConceptViewModels.IndexViewModel
+@{
+    ViewData["Title"] = "Conceptos Adicionales de Matrícula";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Conceptos Adicionales" }
+};
+}
+
+@{ 
+    var selectList = new SelectList(ConstantHelpers.EnrollmentConcept.Type.VALUES.Where(x => x.Key <= 2).OrderBy(x => x.Value), "Key", "Value");
+    var selectList2 = new SelectList(ConstantHelpers.EnrollmentConcept.Type.VALUES.Where(x => x.Key >= 3 && x.Key <= 9).OrderBy(x => x.Value), "Key", "Value");
+    var selectList3 = new SelectList(ConstantHelpers.EnrollmentConcept.Type.VALUES.Where(x => x.Key == 10 || x.Key == 11).OrderBy(x => x.Value), "Key", "Value");
+}
+<div class="m-content">
+
+    <div class="m-portlet" id="configuration-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Costo fijo de matrícula para casos especiales
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-enrollment-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Asignar</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="enrollment-table"></table>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de conceptos adicionales en matrícula
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @if (Model.ActiveTermExist && Model.ShowGenerateButton)
+                        {
+                            <button id="btn-generate" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-money"></i>
+                                    <span>Generar pagos matrícula</span>
+                                </span>
+                            </button>
+                        }
+
+                        <button class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Asignar</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @if (Model.ActiveTermExist)
+            {
+                <div class="m-form__group form-group row">
+                    <label class="col-4 col-form-label">Activar cobro de conceptos durante la matrícula en el <b>periodo @Model.Term</b></label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--icon m-switch--info">
+                            <label>
+                                @if (Model.ApplyConcepts)
+                                {
+                                    <input type="checkbox" id="apply-concepts" checked="checked">
+                                }
+                                else
+                                {
+                                    <input type="checkbox" id="apply-concepts">
+                                }
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            }
+
+            <h6>Conceptos adicionales INGRESANTES</h6>
+            <table class="table table-striped table-bordered" id="admission-table"></table>
+
+            <br />
+
+            <h6>Conceptos adicionales ESTUDIANTES</h6>
+            <table class="table table-striped table-bordered" id="regular-table"></table>
+        </div>
+    </div>
+
+    
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de conceptos adicionales reemplazados por escuela
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-replace-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Asignar</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <h6>Conceptos adicionales INGRESANTES</h6>
+            <table class="table table-striped table-bordered" id="admission-replace-table"></table>
+
+            <br />
+
+            <h6>Conceptos adicionales ESTUDIANTES</h6>
+            <table class="table table-striped table-bordered" id="regular-replace-table"></table>
+        </div>
+    </div>
+</div>
+
+<div id="create-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Asignar concepto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-action="Create" asp-area="Admin" asp-controller="EnrollmentConcept">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="createAlert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="createAlertText">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ConceptId" class="required-form-label"></label>
+                        <select asp-for="ConceptId"  id="concept-select" class="form-control m-select2 concept-select" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Type" class="required-form-label"></label>
+                        <select asp-for="Type" id="type-select" asp-items="selectList" class="form-control m-select2 type-select" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Condition" class="required-form-label"></label>
+                        <select asp-for="Condition" id="condition-select" class="form-control m-select2 type-select" required>
+                            <option value="0">Todas</option>
+                            @foreach (var item in ConstantHelpers.Student.Condition.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="create-enrollment-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Asignar concepto de matrícula especial
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-enrollment-form" asp-action="Create" asp-area="Admin" asp-controller="EnrollmentConcept">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-enrollment-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-enrollment-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ConceptId" class="required-form-label"></label>
+                        <select asp-for="ConceptId" id="concept-select-2" class="form-control m-select2 concept-select" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Type" class="required-form-label"></label>
+                        <select asp-for="Type" id="type-select-2" asp-items="selectList2" class="form-control m-select2 type-select" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="CareerId" class="required-form-label"></label>
+                        <select asp-for="CareerId" class="form-control m-select2" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="AdmissionTypeId" class="required-form-label"></label>
+                        <select asp-for="AdmissionTypeId" class="form-control m-select2" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Condition" class="required-form-label"></label>
+                        <select asp-for="Condition" id="condition-select-2" class="form-control m-select2 type-select" required>
+                            <option value="0">Todas</option>
+                            @foreach (var item in ConstantHelpers.Student.Condition.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="create-replace-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Reemplazar concepto adicional
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-replace-form" asp-action="Create" asp-area="Admin" asp-controller="EnrollmentConcept">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-replace-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-replace-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Type" class="required-form-label"></label>
+                        <select asp-for="Type" id="type-select-3" asp-items="selectList3" class="form-control m-select2 type-select" required></select>
+                    </div>
+                    
+                    <div class="form-group m-form__group">
+                        <label asp-for="ConceptToReplaceId" class="required-form-label">Concepto a ser reemplazado</label>
+                        <select asp-for="ConceptToReplaceId"  id="concept-type-select" class="form-control m-select2 concept-type-select" required></select>
+                    </div>
+
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ConceptId" class="required-form-label">Nuevo concepto</label>
+                        <select asp-for="ConceptId"  id="concept-select-3" class="form-control m-select2 concept-select" required></select>
+                    </div>
+                    
+                    <div class="form-group m-form__group">
+                        <label asp-for="CareerId" class="required-form-label"></label>
+                        <select asp-for="CareerId" id="career-select-2" class="form-control m-select2 career-select" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn3">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/enrollmentconcept/index.js" asp-append-version="true"></script>
+}

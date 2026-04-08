@@ -1,0 +1,69 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='PA' && !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_PA_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["EvaluationAddQuestionsLabelPairing"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-PAIR-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div>
+        <div id="questions-PAIR" ng-repeat="sub in question.subQuestions">
+            <div class="form-group row ">
+                <div class="col-md-4">
+                    <label style="float: right;" class="form-control-label">@SharedLocalizer["EvaluationsAddQuestionsLabelQuestion"] {{$index +1}}</label>
+                </div>
+                <div class="col-md-8">
+                    <textarea style="width:90%;" ng-model="sub.description" ng-class="{'input-validation-error':sub.description==''}" rows="2" class="form-control" maxlength="500"></textarea>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <div class="col-md-4">
+                    <label style="float: right;" class="form-control-label">@SharedLocalizer["IsDistractor"]</label>
+                </div>
+                <div class="col-md-8">
+                    <input name="isDistractor" type="checkbox" style="margin-top:13px" ng-init="CheckDistractor($index,sub.isDistractor)" ng-click="DistractorChecked($index);" ng-checked="sub.isDistractor">
+                </div>
+            </div>
+            <div class="form-group row" ng-show="!HasDistractor($index)">
+                <div class="col-md-4">
+                    <label style="float: right;" class="form-control-label">
+                        @SharedLocalizer["ForumAnswer"] {{$index +1}}
+                    </label>
+                </div>
+                <div class="col-md-8">
+                    <textarea style="width:90%;" ng-model="sub.answer" ng-class="{'input-validation-error':(sub.answer==''||sub.answer==' ') && !HasDistractor($index)}" rows="2" class="form-control" maxlength="500"></textarea>
+                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                    {
+                        <a ng-if="question.subQuestions.length>2" style="position: absolute;top: -8px;right: -7px;padding: 1px 5px 2px 6px;margin-right: 10px;cursor: pointer;">
+                            <i style="font-size:22px;" ng-click="DeleteSubQuestion($index);" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+        {
+            <div class="col-md-8 col-md-offset-4">
+                <input type="button" class="btn btn-sm btn-def" ng-click="AddSubQuestion();" value="@SharedLocalizer["AddAlternative"]">
+            </div>
+        }
+    </div>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,291 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Intranet.Templates.EvaluationReport.EvaluationReportInformationTemplate
+@using Microsoft.AspNetCore.Hosting;
+@using AKDEMIC.CORE.Helpers
+@using AKDEMIC.CORE.Extensions;
+@inject IWebHostEnvironment _webHostEnvironment
+@{
+    Layout = null;
+    Model.Course.Section.Students = Model.Course.Section.Students.Where(x => x.Status != ConstantHelpers.STUDENT_SECTION_STATES.WITHDRAWN).ToList();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>ACTA DE EVALUACIÓN FINAL</title>
+    <link href="@(System.IO.Path.Combine(_webHostEnvironment.WebRootPath, @"css/views/evaluation_report/evaluation_report_fonts.css"))" rel="stylesheet" type="text/css" />
+
+    <style>
+        .bold {
+            font-weight: bold;
+        }
+
+        .red {
+            color: red;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        body {
+            font-family: "DejaVu Sans Condensed";
+        }
+
+        .main-table {
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .footer-table {
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        table > tbody > tr {
+            page-break-inside: avoid !important;
+        }
+
+        .header-univ-logo {
+            float: left;
+        }
+
+            .header-univ-logo img {
+                height: 100px !important;
+            }
+
+
+        .header {
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+
+            .header .university-title {
+                font-size: 25px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+            }
+
+            .header .university-title2 {
+                font-size: 25px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+                font-weight: normal !important;
+            }
+
+            .header .resolution-title {
+                font-size: 15px !important;
+                font-weight: normal !important;
+                margin: 0px !important;
+                padding: 0px !important;
+                padding-top: 5px !important;
+            }
+
+            .header .office-title {
+                font-size: 11px !important;
+            }
+
+            .header .date-title {
+                font-size: 11px !important;
+                font-weight: normal !important;
+            }
+
+            .header .header-title {
+                font-size: 18px !important;
+                margin: 0px !important;
+                padding: 0px !important;
+                padding-top: 10px !important;
+                padding-bottom: 10px !important;
+            }
+
+
+        .table-general-detail {
+            width: 100%;
+            text-align: left;
+            font-weight: normal;
+            font-size: 13px !important;
+        }
+
+            .table-general-detail td {
+                padding: 0px !important;
+                padding-top: 3px !important;
+                padding-bottom: 0px !important;
+                margin: 0px !important;
+            }
+
+
+        .report-name {
+            font-size: 19px !important;
+            /*color: red;*/
+            font-weight: bold;
+            height: 50px !important;
+        }
+
+        .act-number {
+            font-weight: bold;
+            font-size: 14px !important;
+        }
+
+        .bordered-header {
+            padding: 2px !important;
+            font-size: 13px !important;
+            font-weight: bold;
+            border: 1px solid;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .bordered-detail {
+            font-size: 12px !important;
+            height: 20px !important;
+            border: 1px solid black;
+        }
+
+        .bordered-detail-empty {
+            height: 20px !important;
+            border-top: 2px solid transparent;
+            border-bottom: 2px solid transparent;
+            background-color: white;
+        }
+
+        .borderder-detail-empty-header {
+            border-top: 2px solid white;
+        }
+
+        .border-none {
+            border: 0px !important;
+            background-color: white;
+        }
+
+        .no-signature {
+            width: 5%;
+            border: 4px solid white;
+        }
+
+        .signature {
+            /*color: red;*/
+            font-size: 11px !important;
+            height: 30px !important;
+            border-top: 1px solid black;
+        }
+
+        .td-qr {
+            text-align: center;
+            height: 70px !important;
+        }
+
+            .td-qr img {
+                max-height: 40px;
+                width: 250px;
+            }
+
+        .table-statistics {
+            margin-top: 10px !important;
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+            .table-statistics td {
+                font-size: 14px !important;
+                border: 1px solid black;
+                padding: 6px !important;
+            }
+
+            .table-statistics .header-stat {
+                background-color: lightgray;
+            }
+
+        html, body {
+            height: 100%;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+    <table class="main-table footer">
+        <tbody>
+            <tr style="border-top:1px solid black;">
+                @{
+                    var lastGradeRegistrationDateLocal = Model.BasicInformation.LastGradeRegistration.ToDefaultTimeZone();
+                    var lastGradeRegistrationDay = ConstantHelpers.WEEKDAY.ENUM_TO_STRING(lastGradeRegistrationDateLocal.Value.DayOfWeek);
+                    var lastGradeRegistrationMonth = ConstantHelpers.MONTHS.VALUES[lastGradeRegistrationDateLocal.Value.Month];
+                }
+                <td colspan="3">FECHA DEL PROMEDIO FINAL :
+                    @if (Model.BasicInformation.LastGradeRegistration.HasValue)
+                    {
+                        @($"{lastGradeRegistrationDay} {lastGradeRegistrationDateLocal.Value.Day} {lastGradeRegistrationMonth} {lastGradeRegistrationDateLocal.Value.Year}")
+                    }
+                    else
+                    {
+                        Html.Raw("-");
+                    }
+                    </td>
+            </tr>
+            <tr>
+                <td width="30%" class="bold" >RESUMEN FINAL (en letras)</td>
+                <td width="35%" rowspan="2" style="border:1px solid black;">
+                    
+                </td>
+                <td width="35%" rowspan="2" style="border:1px solid black;">
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table style="width:50%; font-size:11px !important;">
+                        <tr>
+                            <td style="text-align:right !important;">APROBADOS:</td>
+                            <td>@Model.Course.Section.Students.Where(x=>x.Status == ConstantHelpers.STUDENT_SECTION_STATES.APPROVED).Count()</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:right !important;">DESAPROBADOS:</td>
+                            <td>@Model.Course.Section.Students.Where(x=>x.Status == ConstantHelpers.STUDENT_SECTION_STATES.DISAPPROVED).Count()</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:right !important;">TOTAL:</td>
+                            <td>@Model.Course.Section.Students.Count()</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size:11px !important">OBSERVACIONES:</td>
+                <td width="35%" rowspan="2" style="border:1px solid black; text-align:center !important; font-size:12px !important;">
+                    <span class="bold">DOCENTE</span><br />
+                    @Model.Course.Section.Teacher
+                </td>
+                <td width="35%" rowspan="2" style="border:1px solid black; text-align:center !important; font-size:12px !important;">
+                    <span class="bold">VºBº Decano</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size:11px !important">
+                    * En mérito a la Resolución N° 7058-CU-2020 no se considera asistencia
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

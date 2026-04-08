@@ -1,0 +1,47 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using AKDEMIC.ENTITIES.Models.Generals;
+@model LoginViewModel
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject SignInManager<ApplicationUser> SignInManager
+@{
+    ViewData["Section"] = "Log in";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    var currentCultureName = CultureInfo.CurrentCulture.Name;
+    var IsLockedOut = Convert.ToInt32(ViewBag.IsLockedOut);
+    var lockedOutReason = ViewBag.LockedOutReason;
+}
+@section Scripts{
+    <script src="~/js/beginningannouncements.js"></script>
+}
+@section angular {
+    <script src="~/app/Controllers/account-controller.js" asp-append-version="true"></script>
+}
+<input id="IsLockedOut" value="@IsLockedOut" hidden />
+<input id="Reason" value="@lockedOutReason" hidden />
+<div class="m-login__wrapper" ng-controller="login">
+    <form class="form">
+        <a href="#">
+            <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png" draggable="false">
+        </a>
+        <h1>@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Project.NAME.ToUpper()</h1>
+        <div ng-if="message != ''" class="text-danger" style="font-weight: 500;" ng-bind-html="message"></div>
+        <div class="group">
+            <input ng-model="username" placeholder="USUARIO" autocomplete="off" />
+            <img class="ico" src="~/images/login/user.svg" />
+            <div class="bar"></div>
+        </div>
+        <div class="group">
+            <input ng-model="password" type="password" placeholder="CONTRASEÑA" />
+            <i ng-if="password != '' && password != null" class="fa" ng-class="{'fa-eye' : show, 'fa-eye-slash' : !show}" ng-click="swap();"></i>
+            <img ng-if="password == '' || password == null" class="ico" src="~/images/login/pass.svg" />
+            <div class="bar"></div>
+        </div>
+        <div class="group">
+            <button id="m_login_signin_submit" class="btn button-submit">
+                INGRESAR
+            </button>         
+            <a class="forget-password-label" asp-controller="Account" asp-action="ForgotPassword">¿Olvidaste tu contraseña?</a>
+        </div>
+    </form>
+</div>
+<partial name="Partials/_ModalBeginningAnnouncement" model="Model.BeginningAnnouncements" />

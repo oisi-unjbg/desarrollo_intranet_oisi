@@ -1,0 +1,66 @@
+﻿@using AKDEMIC.ENTITIES.Models.InstitutionalAgenda
+@using AKDEMIC.INSTITUTIONALAGENDA.Models
+@model PaginatedList<AgendaEvent>
+@{
+    Layout = null;
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+<div class="tab-content mt-3">
+    <div class="tab-pane active" id="m_widget5_tab1_content" aria-expanded="true">
+        <div class="m-widget5">
+            @foreach (var item in Model)
+            {
+                <div class="m-widget5__item">
+                    <div class="m-widget5__content">
+                        <div class="m-widget5__pic">
+                            <img class="m-widget7__img" src="@($"/imagenes/{item.Pic}")" alt="">
+                        </div>
+                        <div class="m-widget5__section">
+                            <h4 class="m-widget5__title">
+                                @item.Name
+                            </h4>
+                            <span class="m-widget5__desc">
+                                @item.Description.Substring(0, item.Description.Length > 60 ? 60 : item.Description.Length) ...
+                            </span>
+                            @if (item.Type == ConstantHelpers.Agenda.AgendaEvent.Type.Event)
+                            {
+                                <div class="m-widget5__info">
+                                    <span class="m-widget5__author">
+                                        Registro:
+                                    </span>
+                                    <span class="m-widget5__info-label">
+                                        @item.InscriptionStartDate.ToLocalDateTimeFormat() al @item.InscriptionEndDate.ToLocalDateTimeFormat()
+                                    </span>
+                                </div>
+                            }
+                            <div class="m-widget5__info">
+                                <span class="m-widget5__author">
+                                    Fecha:
+                                </span>
+                                <span class="m-widget5__info-label">
+                                    @item.StartDate.ToLocalDateTimeFormat() al @item.EndDate.ToLocalDateTimeFormat()
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-widget5__content">
+                        <div class="m-widget5__stats2">
+                            <a href="@($"/portal/{item.MenuOption.ValidUrl}/detalle/{item.Id}")" class="btn btn-sm btn-primary">
+                                VER MÁS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="text-center">
+    <a id="prev" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>

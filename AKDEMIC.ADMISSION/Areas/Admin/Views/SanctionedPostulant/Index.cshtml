@@ -1,0 +1,166 @@
+﻿@{
+    ViewData["Title"] = "Listado de personas sancionadas";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Personas Sancionadas" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a class="btn btn-brand btn-sm m-btn  m-btn m-btn--icon" href="~/files/Formato - Personas sancionadas.xlsx">
+                    <span>
+                        <i class="la la-file"></i>
+                        <span>Descargar formato</span>
+                    </span>
+                </a>
+
+                <button class="btn btn-primary btn-sm m-btn m-btn m-btn--icon" data-toggle="modal" data-target="#upload_modal">
+                    <span>
+                        <i class="la la-upload"></i>
+                        <span>Subir archivo</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon" id="btn_add">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="sanctioned_postulant_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar postulante sancionado</h5>
+            </div>
+            <form method="post" id="sanctioned_postulant_form">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label for="DNI">Documento</label>
+                            <input name="DNI" class="form-control" required />
+                        </div>
+                        <div class="col-md-6 m-form__group-sub row">
+                            <label for="Name">Nombre</label>
+                            <input name="Name" class="form-control" maxlength="150" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label for="PaternalSurname">Apellido Paterno</label>
+                            <input name="PaternalSurname" class="form-control" maxlength="150" required />
+                        </div>
+                        <div class="col-md-6 m-form__group-sub row">
+                            <label for="MaternalSurname">Apellido Materno</label>
+                            <input name="MaternalSurname" class="form-control" maxlength="150" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label for="ApplicationTermId">Periodo de Admisión</label>
+                            <select name="ApplicationTermId" class="m-select2 select2-applicationterm"></select>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub row">
+
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--last">
+                        <label for="Reason">Motivo de Sanción</label>
+                        <textarea class="form-control" name="Reason" rows="5" required style="resize: none;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-add" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="upload_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Cargar formato de personas sancionadas
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="uploadForm" asp-action="UploadFormat" asp-controller="SanctionedPostulant" asp-area="Admin" class="m-form m-form--state" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="upload-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="upload-alert-text">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Archivo</label>
+                        <div class="custom-file">
+                            <input type="file" name="file" class="custom-file-input" id="file" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                            <label class="custom-file-label" for="customFile" id="fileLabel">Buscar archivo...</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Cargar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/sanctionedpostulant/index.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,342 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Homework.HomeworkViewModel
+@{
+    ViewBag.Title = "listHomeworskUpLoad";
+    ViewBag.Section = "Qualifications";
+}
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/HomeworkController.js"></script>
+}
+@section styles{
+    <style>
+        a:focus, a:hover, a:active {
+            color: #000 !important;
+        }
+
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 95%;
+        }
+
+        .rubric-info {
+            font-size: 11px;
+            line-height: 14px;
+        }
+
+        .rubric-detail {
+            border: 1px black solid;
+            padding: 0.3vw;
+            /*margin: 0 0.1vw;*/
+            cursor: pointer;
+            transition: 0.5s;
+            text-align: justify;
+            font-size: 11px;
+            line-height: 14px;
+        }
+
+        .detail-selected {
+            background-color: #dedede;
+        }
+
+        .tab {
+            padding: 4px 6px;
+            background-color: white;
+            transition: 0.5s;
+            cursor: pointer;
+            margin: 4px 0px 0px 4px;
+            border-radius: 4px 4px 0 0;
+            filter: opacity(0.5);
+        }
+
+        .tab-selected {
+            font-weight: bold;
+            filter: opacity(1);
+        }
+    </style>
+    <link asp-append-version="true" rel="stylesheet" type="text/css" href="~/css/views/homework/homework.css" />
+    <link href="~/assets/common/css/source/upload/uploadbutton.css" rel="stylesheet" />
+    <link href="~/assets/common/css/source/upload/jquery.fileupload.css" rel="stylesheet" />
+}
+<div ng-controller="ListHomeworkUploadController">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("IndexProfessor", "Qualification")?s={{SectionId}}">@SharedLocalizer["BreadCrumpQualification"] </a></li>
+            <li class="breadcrumb-active"><a href="#" ng-if="homework">{{homework.title}}</a><img src="~/images/loadingText.svg" ng-if="!homework" class="loader-text" style="width:17px;" /></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-tareas.svg" style="height:28px" />
+                <span class="title-header">&nbsp; @SharedLocalizer["HomeworkUploadTitle"]</span>
+                <div class="btn-group pull-right">
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+                    {
+                        <button ng-show="view == 0" ng-click="downloadAll();" id="download-all" style="margin-right:5px !important;" class="btn btn-back btn-sm">
+                            <i id="download-icon" class="fa fa-download" style="margin-right:  7px"></i>
+                            <img id="download-gif" src="~/images/loadingText.svg" style="max-height: 19px;display:none;margin-left: -4.3px;margin-right: 4px;" />
+                            @SharedLocalizer["DownloadAll"]
+                        </button>
+                    }
+                    <a ng-show="view == 0" class="btn btn-back btn-sm" href="@Url.Action("IndexProfessor", "Qualification")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+                    <button ng-show="view == 1" class="btn btn-back btn-sm" ng-click="view = 0">@SharedLocalizer["Back"]</button>
+                    <button ng-show="view == 2" class="btn btn-back btn-sm" ng-click="view = 1;fileviewing = false">@SharedLocalizer["Back"]</button>
+                </div>
+            </div>
+            <div ng-show="view == 0" class="col-lg-12">
+                <table class="table table-hover">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center">#</th>
+                            <th class="text-center">@SharedLocalizer["QualificationCode"]</th>
+                            <th class="text-center">@SharedLocalizer["QualificationName"]</th>
+                            <th class="text-center">@SharedLocalizer["State"]</th>
+                            <th class="text-center">@SharedLocalizer["QualificationScore"]</th>
+                            <th class="text-center">@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listHomeworksUpLoad">
+                            <td class="text-center">{{$index+1}}</td>
+                            <td class="text-center">{{item.code}}</td>
+                            <td class="text-center">{{item.name}}</td>
+                            <td class="text-center">
+                                <div ng-if="item.state == '@SharedLocalizer["Rated"]'" class="color-success">{{item.state}}</div>
+                                <div ng-if="item.state == '@SharedLocalizer["NotTaken"]'" class="color-danger">{{item.state}}</div>
+                                <div ng-if="item.state == '@SharedLocalizer["NotRated"]'">{{item.state}}</div>
+                                <div ng-if="item.state == 'Y'" class="color-success">@SharedLocalizer["Rated"]</div>
+                            </td>
+                            <td class="text-center">
+                                <div>{{item.qualification}}</div>
+                            </td>
+                            <td class="text-center">
+                                <div ng-if="item.state == '@SharedLocalizer["NotTaken"]'">-</div>
+                                <div ng-if="item.state != '@SharedLocalizer["NotTaken"]'">
+                                    <i ng-if="item.qualification==''" class="fa fa-eye icon-def" style="opacity:0.5;"></i>
+                                    <i ng-if="item.qualification!=''" class="fa fa-eye icon-def" ng-click="loadScores($index);"></i>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="text-center" ng-if="!listHomeworksUpLoad"><img src="~/images/loading.gif" /></div>
+                <p style="padding-left:15px;font-size:20px;color:#a9a9a9;text-align:center" ng-if="listHomeworksUpLoad.length == 0">@SharedLocalizer["NoHomeworkUploaded"]</p>
+            </div>
+            <div ng-show="view == 1">
+                <div class="col-lg-12 ng-binding background-def" style=" color: white; text-align: center; padding: 7px;font-size:17px;">
+                    <span style="float:left" ng-if="studentIndex > 0">
+                        <i class="fa fa-chevron-left" style="cursor:pointer;" ng-click="prevStudent();"></i>
+                    </span>
+                    <span>
+                        {{studentIndex+1}}/{{listHomeworksUpLoad.length}} &emsp; {{student}}
+                    </span>
+                    <span style="float:right;" ng-if="studentIndex < listHomeworksUpLoad.length -1">
+                        <i class="fa fa-chevron-right" style="cursor:pointer;" ng-click="nextStudent();"></i>
+                    </span>
+                </div>
+
+                <table class="table table-hover">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center">@SharedLocalizer["Intent"]</th>
+                            <th class="text-center">@SharedLocalizer["ScheduleIndexDateTime"]</th>
+                            <th class="text-center">@SharedLocalizer["ScoreLabel"]</th>
+                            <th class="text-center">@SharedLocalizer["Tarea subida"]</th>
+                            <th class="text-center" colspan="2">@SharedLocalizer["Feedback"]</th>
+                            <th class="text-center">@SharedLocalizer["Options"]</th>
+                            <th ng-if="homework.turnitin" class="text-center">@SharedLocalizer["Turnitin"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="hs in homeworkStudents">
+                            <td class="text-center">{{$index+1}}</td>
+                            <td class="text-center">{{hs.date}}</td>
+                            <td class="text-center">{{hs.score}}</td>
+                            <td class="text-center"><a href="/web/homework/alumno/descarga/{{hs.id}}" target="_blank"><i class="icmn-download" style="font-size:25px"></i></a></td>
+                            <td class="text-center"><a ng-if="hs.homeworkFeedbackFile != null" href="/web/homework/alumno/descarga-sustento/{{hs.homeworkFeedbackFile}}" target="_blank"><i class="fa fa-download" style="font-size:25px"></i></a></td>
+                            <td class="text-center" style="overflow-wrap:anywhere;word-break:break-all">
+                                <div>{{hs.feedback}}</div>
+                            </td>
+                            <td class="text-center">
+                                @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                                {
+                                    <a href="" title="@SharedLocalizer["Rate"]" ng-click="select($index);"><i class="fa fa-2x fa-edit" style="font-size:25px"></i></a>
+                                }
+                                else
+                                {
+                                    <a ng-click="select($index);"><i class="fa fa-2x fa-eye" style="font-size:25px"></i></a>
+                                }
+                            </td>
+
+
+                            <td ng-if="homework.turnitin" class="text-center">
+                                <a ng-if="hs.submissionStatus == 2" href="/web/homework/turnitin/url/{{hs.id}}" target="_blank"><i class="icmn-search" style="font-size:25px"></i></a>
+                                <i ng-if="hs.submissionStatus != 2" class="icmn-hour-glass" style="font-size:25px"></i>
+                            </td>
+
+                        </tr>
+                        <tr ng-if="!homeworkStudents">
+                            <td class="text-center" colspan="7"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                        </tr>
+                        <tr ng-if="homeworkStudents.length == 0">
+                            <td class="text-center" colspan="7">@SharedLocalizer["NoHomeworkUploaded"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+    <div id="qualification" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 style="margin:0;color: white !important;">{{student}}: @SharedLocalizer["Intent"] {{homeworkStudentIndex+1}}</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="col-xl-5">
+                            <div ng-if="homework.rubricType == 0" class="form-group row">
+                                <div class="col-md-8">
+                                    <label>@SharedLocalizer["AddAnnouncementDescription"]:</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]:</label>
+                                </div>
+                            </div>
+                            <div ng-if="homework.rubricType == 0" ng-repeat="item in homework.rubrics">
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label style="margin-top: 9px;">{{item.description}}</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input class="form-control" min="0.0" max="{{item.score}}" ng-model="item.qualification" step="0.5" type="number" ng-class="{'input-validation-error':item.qualification == undefined}" style="text-align: center;"
+                                               @{
+                                            if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPER) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER)) {
+                                            @: disabled="disabled"
+                                               }
+ } />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label style="margin-top: 9px;">/ {{item.score}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-if="homework.rubricType == 1" ng-repeat="rubric in homework.rubrics">
+                                <div class="form-group row">
+                                    <div class="col-md-2 rubric-info">
+                                        <b>{{rubric.description}}</b>
+                                    </div>
+                                    <div class="col-md-10" @{
+                                        if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPER) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER)) {
+                                        @: style="pointer-events:none;"
+                                         }
+ }>
+                                        <div style="display:flex;">
+                                            <div ng-repeat="detail in rubric.details | orderBy:'score'" ng-style="{'width': rubric.details.length < 1 ? '100%' : (100/rubric.details.length) + '%'}" class="rubric-detail" ng-class="{'detail-selected' : rubric.detailId == detail.id}" ng-click="rubric.detailId = detail.id;rubric.qualification = detail.score">
+                                                {{detail.description}}
+                                                <div ng-if="detail.score > 0" style="display:flex;color:green;">
+                                                    <b>{{detail.score}}&ensp;@SharedLocalizer["IndexEvaluationPoints"]&ensp;</b>
+                                                </div>
+                                                <div ng-if="detail.score <= 0" style="display:flex;color:red;">
+                                                    <b>{{detail.score}}&ensp;@SharedLocalizer["IndexEvaluationPoints"]&ensp;</b>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <b style="font-size:17px;">Total: {{rubricScore()}}</b>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <b>@SharedLocalizer["Feedback"]:</b>
+                                </div>
+                                <div class="col-md-12">
+                                    <textarea class="form-control" ng-model="feedback" rows="3"
+                                              @{
+                                        if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPER) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER)) {
+                                        @: disabled="disabled"
+                                              }
+ }></textarea>
+                                </div>
+                                <div class="col-md-12">
+                                    @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                                    {
+                                        <span class="btn btn-success fileinput-button" style="float: initial; margin: 0 0 5px 0;">
+                                            <i class="fa fa-plus" style="margin-right: 7px;"></i>
+                                            <span>@SharedLocalizer["AddFile"]</span>
+                                            <input id="file" type="file">
+                                        </span>
+                                        <small>{{file.name}}</small>
+                                        <a ng-if="file != undefined" ng-click="deleteFile();" class="fa fa-times"></a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-7">
+                            <div class="background-def">
+                                <label ng-repeat="file in homeworkStudent.files" ng-click="preview(file.id, file.name, file.url, $index);" class="tab" ng-class="{'tab-selected':fileIndex == $index }">
+                                    {{file.name}}
+                                </label>
+                            </div>
+                            <div style="width:100%;position: relative;height:500px;">
+                                <img id="fileviewerImg" src="#" style="max-height: 100%;max-width: 100%;width:auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;display:none;" />
+                                <iframe id="officeViewer" src="" style="overflow:auto;height: 100%;width: 100%;position: absolute;right: 0;top: 0;display:none;"></iframe>
+                                <iframe id="pdfViewer" src="" frameborder="0" width="100%" height="100%" marginheight="0" marginwidth="0" style="display:none;"></iframe>
+                                <div id="noViewer" src="" style="overflow:auto;height: 100%;width: 100%;position: absolute;right: 0;top: 0;display:none;text-align:center;">
+                                    <br />@SharedLocalizer["NoPreview"]<br /><br />
+                                    <a class="btn btn-def btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" href="/web/homework/alumno/descarga-uno/{{homeworkStudent.files[fileIndex].id}}" target="_blank">
+                                        @SharedLocalizer["Download"]
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+                    {
+                        <button class="btn btn-def btn-sm" style="margin: 0px 5px !important;border-radius: 5px;" ng-click="qualify();" data-dismiss="modal">
+                            @SharedLocalizer["Save"]
+                        </button>
+                    }
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;border-radius: 5px;" ng-click="view = 1;fileviewing = false" data-dismiss="modal">
+                        @SharedLocalizer["Cancel"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

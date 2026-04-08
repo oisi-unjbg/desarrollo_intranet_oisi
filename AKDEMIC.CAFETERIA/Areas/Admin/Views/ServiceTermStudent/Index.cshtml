@@ -1,0 +1,112 @@
+﻿@using AKDEMIC.CAFETERIA.Areas.Admin.Models.ServiceTermStudent
+@model ServiceTermStudentViewModel
+@{
+    ViewBag.Title = "Cafeteria";
+    ViewBag.SubTitle = "Listado de Alumnos";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null },
+new BreadcrumbViewData { Name = "Gestion de Tramite de Beca", Controller = "ServiceTerm", Action = "Index", Area="Admin" }
+};
+}
+
+
+<input id="ServiceTermId" name="ServiceTermId" value="@Model.Id" hidden/>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-1 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Periodo</label>
+                                <input value="@Model.Name" class="form-control m-input" readonly>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Inicio</label>
+                                <input value="@Model.Begin" class="form-control m-input" readonly>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Fin</label>
+                                <input value="@Model.End" class="form-control m-input" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="detail-modal-label">
+                Detalle de registro
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="form-group col-lg-6">
+                        <label class="form-control-label">Código</label>
+                        <input id="detail-userName" class="form-control" disabled />
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="form-control-label">Nombre</label>
+                        <input id="detail-fullName" class="form-control" disabled />
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="form-control-label">Ciclo</label>
+                        <input id="detail-currentAcademicYear" class="form-control" disabled />
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="form-control-label">Carrera</label>
+                        <input id="detail-careerName" class="form-control" disabled />
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="form-control-label">Telefono</label>
+                        <input id="detail-phoneNumber" class="form-control" disabled />
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label class="form-control-label">Correo</label>
+                        <input id="detail-email" class="form-control" disabled />
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/service-term-student/index.js"></script>
+}

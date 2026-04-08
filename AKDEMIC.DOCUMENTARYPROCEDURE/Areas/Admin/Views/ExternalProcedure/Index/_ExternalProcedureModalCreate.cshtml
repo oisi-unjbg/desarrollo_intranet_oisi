@@ -1,0 +1,89 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.ExternalProcedureViewModels
+@model ExternalProcedureViewModel
+
+<div id="external-procedure-modal-create" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nuevo Trámite Externo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="external-procedure-modal-create-form" class="m-form m-form--label-align-right m-form--state" asp-action="CreateExternalProcedure" asp-area="Admin" asp-controller="ExternalProcedure" method="post">
+                <div class="modal-body modal-lg">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="external-procedure-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Name" class="required-form-label">Nombre</label>
+                            <input name="Name" type="text" class="form-control m-input" placeholder="Nombre del Trámite" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Code">Código</label>
+                            <input name="Code" type="text" class="form-control m-input" placeholder="Código del Trámite">
+                            <span class="m-form__help">Ingrese un código para el trámite</span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="ClassifierId">Clasificador</label>
+                            <select name="ClassifierId" class="form-control m-input m-select2 classifier-select2"></select>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="DependencyId" class="required-form-label">Dependencia</label>
+                            <select name="DependencyId" class="form-control m-input m-select2 dependency-select2" required></select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        @if (Model.HasConcept)
+                        {
+                            <div class="col-lg-5 m-form__group-sub">
+                                <label asp-for="ConceptId">Concepto</label>
+                                <select id="contepId" name="ConceptId" class="form-control m-input m-select2 concept-select2"></select>
+                            </div>
+                        }
+
+                        <div class="col-lg-3 m-form__group-sub">
+                            <label asp-for="Cost" class="required-form-label">Costo</label>
+                            <input name="Cost" type="number" class="form-control m-input cost" placeholder="Costo del Trámite" min="0" step="0.01" required>
+                        </div>
+                        <div class="col-lg-3 m-form__group-sub">
+                            <label asp-for="IsTransparency">&nbsp;</label>
+                            <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                    <input name="IsTransparency" type="checkbox"> ¿Es Transparencia?
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="Comment">Sustento</label>
+                        <textarea name="Comment" class="form-control m-input disable-resize" placeholder="Sustento del Trámite" rows="5"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@model CommonReportServiceModel<SurveyReportViewModel>
+    @{
+        ViewBag.Title = Model.SystemName;
+        ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+    new BreadcrumbViewData { Name = Model.SystemName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}"},
+    new BreadcrumbViewData { Name = Model.ReportName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}/{Model.ReportUrl}"},
+};
+
+        var reportModel = Model.ReportModel;
+    }
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Reporte</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <label>Grupo de Interés:</label>
+                            <select id="interestGroupId" data-select2-id="interestGroupId" class="form-control select2-hidden-accessible" asp-items="@Model.ReportModel.CareerSelectList"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label style="display:block">&emsp;</label>
+                            <button id="apply" class="btn btn-primary ladda-button" data-style="slide-down" autocomplete="off">
+                                <span class="ladda-label">Aplicar</span>
+                                <span class="ladda-spinner"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="table-container">
+                        <div id="highchard-container" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="questions" style="width:100%;"></div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/report/interestgroup/charts.css" rel="stylesheet" />
+}
+
+@section Scripts{
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>
+    <script src="~/js/views/informationsystems/report/interestgroup/surveryReport.js"></script>
+}

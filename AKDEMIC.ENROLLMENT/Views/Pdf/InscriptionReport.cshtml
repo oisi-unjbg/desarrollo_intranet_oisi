@@ -1,0 +1,402 @@
+﻿@model AKDEMIC.ENROLLMENT.ViewModels.PdfViewModels.InscriptionReportViewModel
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/css/pages/pdf/inscriptionreport.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+    <div class="main-header">
+        <p class="institution-title">
+            @GeneralHelpers.GetInstitutionName().ToUpper()
+        </p>
+        <div class="title-logo-container">
+            <div class="title-container">
+                <p class="area-title">
+                    DIRECCION GENERAL DE MATRICULA, REGISTRO Y ESTADISTICA <br />
+                    DIRECCION DE MATRICULA Y REGISTRO
+                </p>
+                <p class="title">
+                    DOCUMENTOS, DATOS PERSONALES E INFORMACION SOBRE EL INGRESO E INSCRIPCION DEL INGRESANTE
+                </p>
+            </div>
+            <div class="logo-container">
+                <img src="@Model.ImagePathLogo" alt="logo" />
+            </div>
+        </div>
+    </div>
+    <div class="report">
+        <table class="main-table">
+            <tr>
+                <td></td>
+                <td></td>
+                <td colspan="8" class="fit normal-padding bold label center highlight">C&Oacute;DIGO DE ESTUDIANTE</td>
+            </tr>
+            <tr>
+                <td class="sub-title fit">
+                    DATOS DE INSCRIPCI&Oacute;N
+                </td>
+                <td></td>
+                @{
+                    var nameChar = Model.Code.ToCharArray();
+                }
+                @for (var i = 0; i < nameChar.Length; ++i)
+                {
+                    <td class="sm-label fit center small-padding highlight">
+                        @nameChar[i]
+                    </td>
+                }
+            </tr>
+        </table>
+        <table class="main-table" style="margin-top: 5px;">
+            <tr>
+                <td class="label fit" colspan="3">FECHA DE INSCRIPCI&Oacute;N</td>
+                <td></td>
+                <td class="label fit">N° LIBRO REGISTRO</td>
+                <td></td>
+                <td class="label fit">FOLIO N°</td>
+            </tr>
+            <tr>
+                <td class="sm-label normal-padding center fit highlight">@Model.TestDate.Day</td>
+                <td class="sm-label normal-padding center fit highlight">@Model.TestDate.Month</td>
+                <td class="sm-label normal-padding center fit highlight">@Model.TestDate.Year</td>
+                <td></td>
+                <td class="sm-label normal-padding center highlight">@Model.BookRegisterNumber</td>
+                <td></td>
+                <td class="sm-label normal-padding center fit highlight">@Model.FolderNumber</td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">DATOS DEL REGISTRO</p>
+        <table class="main-table">
+            <tr>
+                <td class="label fit">INGRESO DE FACULTAD DE</td>
+                <td class="label fit small-padding">:</td>
+                <td class="sm-label small-padding highlight" colspan="4">@Model.FacultyName</td>
+            </tr>
+            <tr>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="label fit">ESPECIALIDAD/ESCUELA</td>
+                <td class="label fit small-padding">:</td>
+                <td class="sm-label small-padding highlight" colspan="4">@Model.CareerName</td>
+            </tr>
+            <tr>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="sm-label">FECHA DE EXAMEN</td>
+                <td class="label fit small-padding">:</td>
+                <td class="sm-label fit small-padding highlight">@Model.TestDate.Day</td>
+                <td class="sm-label fit small-padding highlight">@Model.TestDate.Month</td>
+                <td class="sm-label fit small-padding highlight">@Model.TestDate.Year</td>
+                <td></td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">MODALIDAD DE INGRESO</p>
+        <table class="main-table">
+            <tr>
+                <td style="vertical-align: top;">
+                    <table class="main-table">
+                        <colgroup>
+                            <col class="outlined" />
+                        </colgroup>
+                        @for (var i = 0; i < Model.AdmissionTypesMiddlePoint; ++i)
+                        {
+                            <tr>
+                                <td class="small-padding">
+                                    <div class="rectangle">
+                                        @if (Model.AdmissionTypes.ElementAtOrDefault(i)?.Item1 == Model.PostulantType)
+                                        {
+                                            <p>X</p>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="sm-label small-padding highlight">@Model.AdmissionTypes.ElementAtOrDefault(i)?.Item2</td>
+                            </tr>
+                        }
+                    </table>
+                </td>
+                <td class="small-padding"></td>
+                <td style="vertical-align: top;">
+                    <table class="main-table">
+                        <colgroup>
+                            <col class="outlined" />
+                        </colgroup>
+                        @for (var i = Model.AdmissionTypesMiddlePoint; i < Model.AdmissionTypesCount; ++i)
+                        {
+                            <tr>
+                                <td class="small-padding">
+                                    <div class="rectangle">
+                                        @if (Model.AdmissionTypes.ElementAtOrDefault(i)?.Item1 == Model.PostulantType)
+                                        {
+                                            <text>X</text>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="sm-label small-padding highlight">@Model.AdmissionTypes.ElementAtOrDefault(i)?.Item2</td>
+                            </tr>
+                        }
+                    </table>
+                </td>
+                <td class="small-padding"></td>
+                <td>
+                    <table class="main-table">
+                        <tr>
+                            <td class="label">OME</td>
+                            <td colspan="3" class="sm-label highlight small-padding"></td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding"></td>
+                        </tr>
+                        <tr>
+                            <td class="label">OMG</td>
+                            <td colspan="3" class="sm-label highlight small-padding"></td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding"></td>
+                        </tr>
+                        <tr>
+                            <td class="label">CONSTANCIA INGRESO N°</td>
+                            <td colspan="3" class="sm-label highlight small-padding">4150</td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding"></td>
+                        </tr>
+                        <tr>
+                            <td class="label">FECHA CONSTANCIA</td>
+                            <td class="sm-label highlight small-padding">@Model.ProofDate.Day</td>
+                            <td class="sm-label highlight small-padding">@Model.ProofDate.Month</td>
+                            <td class="sm-label highlight small-padding">@Model.ProofDate.Year</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">DATOS PERSONALES</p>
+        <table class="main-table">
+            <tr>
+                <td class="label center" style="width: 33%;">APELLIDO PATERNO</td>
+                <td class="label center" style="width: 33%;">APELLIDO MATERNO</td>
+                <td class="label center" style="width: 34%;">NOMBRES</td>
+            </tr>
+            <tr>
+                <td class="bold highlight small-padding">@Model.PaternalSurname</td>
+                <td class="bold highlight small-padding">@Model.MaternalSurname</td>
+                <td class="bold highlight small-padding">@Model.Name</td>
+            </tr>
+        </table>
+        <table class="main-table" style="margin-top: 10px;">
+            <tr>
+                <td class="label">SEXO</td>
+                <td></td>
+                <td class="label">ESTADO CIVIL</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>
+                    <table class="main-table" style="border: solid 1px black;">
+                        @foreach (var sex in ConstantHelpers.SEX.VALUES)
+                        {
+                            <tr>
+                                <td class="small-padding">
+                                    <p class="rectangle">
+                                        @if (sex.Key == Model.Sex)
+                                        {
+                                            <text>X</text>
+                                        }
+                                    </p>
+                                </td>
+                                <td class="small-padding sm-label">@sex.Value.ToUpper()</td>
+                            </tr>
+                        }
+                    </table>
+                </td>
+                <td class="small-padding"></td>
+                <td>
+                    <table class="main-table" style="border: solid 1px black;">
+                        <tr>
+                            <td class="highlight">
+                                <table class="main-table">
+                                    @for (var i = 0; i < Model.MaritalStatusMiddlePoint; ++i)
+                                    {
+                                        <tr>
+                                            <td class="small-padding">
+                                                <p class="rectangle">
+                                                    @if (AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.MARITAL_STATUS.VALUES.ElementAtOrDefault(i).Key == Model.MaritalStatus)
+                                                    {
+                                                        <text>X</text>
+                                                    }
+                                                </p>
+                                            </td>
+                                            <td class="small-padding sm-label">@AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.MARITAL_STATUS.VALUES.ElementAtOrDefault(i).Value.ToUpper()</td>
+                                        </tr>
+                                    }
+                                </table>
+                            </td>
+                            <td class="highlight">
+                                <table class="main-table">
+                                    @for (var i = Model.MaritalStatusMiddlePoint; i < Model.MaritalStatusCount; ++i)
+                                    {
+                                        <tr>
+                                            <td class="small-padding">
+                                                <p class="rectangle">
+                                                    @if (AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.MARITAL_STATUS.VALUES.ElementAtOrDefault(i).Key == Model.MaritalStatus)
+                                                    {
+                                                        <text>X</text>
+                                                    }
+                                                </p>
+                                            </td>
+                                            <td class="small-padding sm-label">@AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.MARITAL_STATUS.VALUES.ElementAtOrDefault(i).Value.ToUpper()</td>
+                                        </tr>
+                                    }
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="small-padding"></td>
+                <td class="label normal-padding highlight">
+                    LIBRETA MILITAR N° @Model.MilitarCardNumber
+                </td>
+            </tr>
+            <tr>
+                <td class="small-padding"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td rowspan="3" class="highlight"></td>
+            </tr>
+            <tr>
+                <td class="label">FECHA DE NACIMIENTO</td>
+                <td></td>
+                <td class="label">LUGAR DE NACIMIENTO</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <table class="main-table">
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">DIA</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthDate.Day</td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">MES</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthDate.Month</td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">A&Ntilde;O</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthDate.Year</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="small-padding"></td>
+                <td>
+                    <table class="main-table">
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">PA&Iacute;S</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthCountryName</td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">DEPARTAMENTO</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthDepartmentName</td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">PROVINCIA</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthProvinceName</td>
+                        </tr>
+                        <tr>
+                            <td class="small-padding sm-label fit highlight">DISTRITO</td>
+                            <td class="small-padding sm-label center highlight">@Model.BirthDistrictName</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="small-padding"></td>
+            </tr>
+        </table>
+        <table class="main-table" style="margin-top: 10px;">
+            <tr>
+                <td class="label">DOMICILIO LEGAL</td>
+            </tr>
+            <tr>
+                <td rowspan="2" class="small-padding sm-label center fit highlight">Av./Jr./Mzna/Calle</td>
+                <td class="small-padding sm-label highlight">@Model.Address</td>
+                <td class="small-padding sm-label center highlight">DEPARTAMENTO</td>
+                <td class="small-padding sm-label center highlight">PROVINCIA</td>
+                <td class="small-padding sm-label center highlight">DISTRITO</td>
+                <td class="small-padding sm-label center highlight">TELEFONO</td>
+            </tr>
+            <tr>
+                <td class="small-padding sm-label highlight"></td>
+                <td class="small-padding sm-label center highlight">@Model.DepartmentName</td>
+                <td class="small-padding sm-label center highlight">@Model.ProvinceName</td>
+                <td class="small-padding sm-label center highlight">@Model.DistrictName</td>
+                <td class="small-padding sm-label center highlight">@Model.PhoneNumber</td>
+            </tr>
+        </table>
+    <table class="main-table" style="margin-top: 10px;">
+        <tr>
+            <td colspan="8" class="label">NOMBRE DEL COLEGIO EN QUE TERMIN&Oacute; (AR&Aacute;)</td>
+        </tr>
+        <tr>
+            <td colspan="8" class="small-padding sm-label highlight">@Model.SecondaryEducationName</td>
+            <td class="small-padding"></td>
+            <td class="small-padding label highlight">DEPARTAMENTO</td>
+            <td class="small-padding sm-label highlight">@Model.DepartmentName</td>
+        </tr>
+        <tr style="border-left: solid 1px black;">
+            @for (var i=0; i< AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES.Count; ++i)
+            {
+                <td class="small-padding">
+                    <p class="rectangle">
+                        @if (AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES.ElementAt(i).Key == Model.SecondaryEducationType)
+                        {
+                            <text>X</text>
+                        }
+                    </p>
+                </td>
+                if (i == AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES.Count - 1)
+                {
+                    <td class="small-padding sm-label" style="border-right: solid 1px black;">@AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES.ElementAt(i).Value.ToUpper()</td>
+                }
+                else
+                {
+                    <td class="small-padding sm-label">@AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES.ElementAt(i).Value.ToUpper()</td>
+                }
+            }
+            <td class="small-padding"></td>
+            <td class="small-padding label highlight">PROVINCIA</td>
+            <td class="small-padding sm-label highlight">@Model.ProvinceName</td>
+        </tr>
+        <tr>
+            <td colspan="6" class="small-padding sm-label highlight">A&Ntilde;O EN QUE TERMIN&Oacute; O TERMINAR&Aacute; SECUNDARIA</td>
+            <td colspan="2" class="small-padding label highlight">@Model.SecondaryEducationEndsYear</td>
+            <td class="small-padding"></td>
+            <td class="small-padding label highlight">DISTRITO</td>
+            <td class="small-padding sm-label highlight">@Model.DistrictName</td>
+        </tr>
+    </table>
+    <table class="main-table" style="margin-top: 20px;">
+        <tr>
+            <td></td>
+            <td class="small-padding"></td>
+            <td rowspan="2" class="highlight"></td>
+            <td colspan="4" style="text-align: right;">@GeneralHelpers.GetInstitutionLocation(), <i>@Model.CurrentDate.Day</i> de <i>@ConstantHelpers.MONTHS.VALUES[Model.CurrentDate.Month].ToUpper()</i> del <i>@Model.CurrentDate.Year</i></td>
+        </tr>
+        <tr style="height: 100px;">
+        </tr>
+        <tr>
+            <td class="sm-text center" style="border-top: solid 1px black;">Ingresante</td>
+            <td class="small-padding"></td>
+            <td class="sm-text center">Huella</td>
+            <td class="normal-padding"></td>
+            <td class="sm-text center" style="border-top: solid 1px black;">Registrador</td>
+            <td class="small-padding"></td>
+            <td class="sm-text center" style="border-top: solid 1px black;">Director(a) de la O.M.R.</td>
+        </tr>
+    </table>
+    </div>
+</body>
+</html>

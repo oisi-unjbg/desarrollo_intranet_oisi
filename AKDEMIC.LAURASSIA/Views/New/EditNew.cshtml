@@ -1,0 +1,146 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Home.NewViewModel
+@{
+    ViewBag.Title = "EditNew";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "News";
+}
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","New")">@SharedLocalizer["NewTitle"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["EditNew"]</a></li>
+    </ul>
+</div>
+
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff" id="panel">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a class="btn btn-back btn-sm" href="@Url.Action("Index", "New")">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["EditNew"]</h3>
+        </div>
+
+        <div class="panel-body">
+            <div id="example1" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                <div role="document">
+                    <form action="@Url.Action("EditNew","New")" class="form-horizontal" method="post" enctype="multipart/form-data" id="editnew">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <div>
+                                @Html.HiddenFor(x => x.NewId, new { @class = "form-control" })
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["Title"]</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(x => x.Name, new { @class = "form-control", @placeholder = SharedLocalizer["AddHomeworkWriteTitle"].Value })
+                                        @Html.ValidationMessageFor(x => x.Name, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["Alt"]</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(x => x.Alt, new { @class = "form-control", @placeholder = SharedLocalizer["Alt"].Value })
+                                        @Html.ValidationMessageFor(x => x.Alt, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["File"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <span class="btn btn-success fileinput-button">
+                                            <i class="fa fa-plus" style="margin-right:7px;"></i>
+                                            <span>@SharedLocalizer["AddFile"]</span>
+                                            <input id="example" type="file" name="URL" accept=".jpg,.png" data-title="@SharedLocalizer["AlertUploadLargeFile"]" data-subtitle="@String.Format(SharedLocalizer["FileSizeMaximun"].Value,3)" data-answer="@SharedLocalizer["ButtonOkMessageAlert"]">
+                                        </span>
+                                        <small id="blah"></small><br />
+                                        @Html.ValidationMessageFor(x => x.URL, "", new { @class = "text-danger" })
+                                        <small>@SharedLocalizer["TypeFile"] .jpg, .png</small><br />
+                                        <small>@string.Format(SharedLocalizer["FileSizeMaximun"].Value, AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB_NEWS)</small>
+                                        <small>Tamaño sugerido 890x400 píxeles</small>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["EditAnnouncementState"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <label class="checkbox-inline">
+                                            @Html.CheckBoxFor(x => x.State)
+                                            &nbsp;@SharedLocalizer["EditAnnouncementEnabled"]&nbsp;
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <button id="editNewButton" type="submit" class="btn btn-custom btn-sm">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+            <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+        </div>
+    </section>
+</div>
+
+@section styles{
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+}
+<script>
+
+    $('#editnew').submit(function () {
+        if ($('#editnew').valid()) {
+            var loader = document.getElementById("loader");
+            loader.style.height = loader.parentNode.getBoundingClientRect().height + "px";
+            loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+            loader.style.marginTop = "-" + loader.parentNode.getBoundingClientRect().height + "px";
+            loader.style.display = "block";
+            return true;
+        }
+        return false;
+    });
+
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var filename = $('#example').val();
+                $('#blah').html(filename);
+            }
+        }
+    }
+    $("#example").change(function () {
+        var filename = $("#example").val()
+        $('#blah').text(filename);
+    });
+</script>
+
+<script>
+    $('#example').bind('change', function () {
+        if (this.files.length > 0 && this.files[0].size / 1000000 > 3) {
+            document.getElementById("example").value = "";
+            $('#blah').html("");
+            swal({
+                title: $(this).data('title'),
+                text: $(this).data('subtitle'),
+                type: "warning",
+                showCancelButton: false,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: $(this).data('answer'),
+                closeOnConfirm: false,
+                showLoaderOnConfirm: true
+            });
+        }
+    });
+</script>

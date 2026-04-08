@@ -1,0 +1,106 @@
+﻿@*@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.RequirementViewModel
+    @model RequirementViewModel*@
+@{
+    ViewBag.Title = "Observaciones de Ejecución del Proyecto";
+    ViewBag.SubTitle = "Observaciones de Ejecución del Proyecto";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Home" },
+new BreadcrumbViewData { Name = "Listado de requerimientos de usuario", Action ="Index", Area = "Admin",Controller ="UserRequirement" },
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <form id="edit-execution-observation-form" enctype="multipart/form-data">
+
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="msg_txt">
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input id="IsSelectionProcessUnit" type="hidden" value="@ViewBag.IsSelectionProcessUnit" />
+                    <input id="UserRequirementId" name="UserRequirementId" type="hidden" class="form-control m-input" value="@ViewBag.UserRequirementId" />
+                    <input id="EndDateOrder" name="EndDateOrder" type="hidden" class="form-control m-input" value="@ViewBag.EndTime" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Tipo:</label>
+                            <select id="type" name="type" class="form-control m-input .select2-type" required></select>
+                        </div>
+
+                        <div id="optionDiv" class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Días:</label>
+                            <input id="daysTerm" name="daysTerm" class="form-control m-input" type="number" required />
+                        </div>
+                        <div id="optionDiv2" class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Fecha Fin:</label>
+                            <input id="endDatetime" name="endDatetime" class="form-control m-input" type="datetime" disabled />
+                            <input id="endDatetimeSet" name="endDatetimeSet" class="form-control m-input" type="hidden" />
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripción:</label>
+                            <textarea id="description" name="description" class="form-control m-input" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row" id="fileDiv">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Archivo:</label>
+                            <div class="custom-file">
+                                <input id="file" name="file" type="file" class="custom-file-input" placeholder="Documentos" accept="application/*">
+                                <label class="custom-file-label" for="SignatureFile">Seleccione archivos</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <table class="table table-striped table-bordered" id="tbl-files-execute">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre de Archivo</th>
+                                        <th>Opción</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/requerimentuser/executionobservation.js"></script>
+}

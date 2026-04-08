@@ -1,0 +1,110 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels;
+@model UpperThirdViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        table, th, td {
+            margin: 0 auto;
+            width: 100%;
+            border: 1px solid black;
+        }
+
+        table {
+            border: 1px solid black;
+        }
+
+            table tr {
+                height: 30px;
+            }
+
+        .td-ciclo {
+            background-color: black;
+            color: white;
+        }
+
+        .number-ciclo {
+            text-align: center;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header1.cshtml", Model.ImagePathLogo)
+    <div style="margin:0px 50px; height:1120px;">
+        <br>
+        <div style="text-align:center;">
+            <div class="first-title">
+                <b>CONSTANCIA DE TERCIO SUPERIOR</b>
+            </div>
+            <label class="cts-number">
+                @Model.CTNumber
+            </label>
+        </div>
+        <br />
+        <br />
+        <label class="content-text uppercase">
+            La dirección de actividades y servicios académicos de la @Model.UniversityName hace constar que:
+        </label>
+        <br />
+        <br />
+        <div style="text-align:center;">
+            @await Html.PartialAsync("_impact.cshtml", Model.FullName)
+            <br />
+            <label class="code-student">
+                Con código N° @Model.StudentCode
+            </label>
+        </div>
+        <br />
+        <br />
+        <div style="text-align:justify">
+            <label class="content-text">
+                Estudiante de la Escuela Profesional de &nbsp;<span class="uppercase">@Model.Career;</span> &nbsp;se ubicó en el siguiente orden de mérito, en los siguientes Ciclos Académicos
+                cursados en la casa superior de estudios:
+            </label>
+        </div>
+        <br />
+        <br />
+        <table border="1" style="border: 1px solid white;margin-left:5%;width:90%;">
+            <thead style="border: 1px solid white">
+                <tr style="background-color: dimgrey; border-color: white">
+                    <th colspan="5" style="color:white;font-family:f-calibri">
+                        TERCIO SUPERIOR
+                    </th>
+                </tr>
+                <tr style="border: 1px solid white;font-family:f-calibri">
+                    <th style="background-color: dimgrey; color: white; width: 8% !important;">Ciclo</th>
+                    <th style="background-color: darkgrey; width: 23%;">Semestre<br />Académico</th>
+                    <th style="background-color: darkgrey; width: 23%;">Orden de<br />Mérito</th>
+                    <th style="background-color: darkgrey; width: 23%;">Promedio<br />Ponderado</th>
+                    <th style="background-color: darkgrey; width: 23%;">Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 1; i <= Model.AcademicYear; i++)
+                {
+                    <tr style="border: 1px solid white">
+                        <td style="background-color: dimgrey; color: white;  width: 8% !important"> <label class="number-ciclo" style="width: 10px !important;font-size:14px">@((i).ToString("00")) °</label></td>
+                        <td style="background-color: lightgray; width: 23%;"> </td>
+                        <td style="background-color: lightgray; width: 23%;"> </td>
+                        <td style="background-color: lightgray; width: 23%;"> </td>
+                        <td style="background-color: lightgray; width: 23%;"> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <label class="content-text">
+            Se expide la presente a solicitud del interesado, para los fines que
+            considere conveniente.
+        </label>
+        <br />
+        <br />
+        <label class="content-text" style="float:right;">@Model.Date.</label>
+    </div>
+    @await Html.PartialAsync("_footer.cshtml", Model.AddressCampus)
+</body>
+</html>

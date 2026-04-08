@@ -1,0 +1,192 @@
+﻿@{
+    ViewData["Title"] = "Horario de citas programadas";
+    ViewData["SubTitle"] = "Horario";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewData["SubTitle"].ToString() }
+};
+}
+
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" type="text/css" rel="stylesheet" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button data-toggle="modal" data-target="#add-modal" class="btn btn-primary m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-plus"></i>
+                        <span>Programar Nueva Cita</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button type="button" class="btn btn-primary m-btn m-btn--icon" data-target="#exportModal" data-toggle="modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Exportar Cronograma</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-calendar__container">
+            </div>
+            <div class="col-sm-12 col-md-10 offset-md-1">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="add-modal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">Programar cita </h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <form class="m-form m-form--state" id="add-form" asp-area="Doctor" asp-controller="WeekMedicalAppointment" asp-action="AddMedicalAppointment" method="post">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Tipo de usuario:</label>
+                        <select class="m-select2 userTypeSelect">
+                            <option value="-1" selected disabled>Seleccione un tipo de usuario</option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Usuario:</label>
+                        <select class="m-select2" name="UserId" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Fecha de la cita médica :</label>
+                        <input id="DateMedicalCare" name="DateMedicalCare" class="form-control m-input" autocomplete="off" placeholder="Fecha" required />
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Horario de Inicio :</label>
+                        <input class="form-control m-input" id="StartTimeMedicalCare" name="StartTimeMedicalCare" placeholder="Selecciona la hora" type="text" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Horario de Fin :</label>
+                        <input class="form-control m-input" id="EndTimeMedicalCare" name="EndTimeMedicalCare" placeholder="Selecciona la hora" type="text" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                    <button id="btnSave" type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-modal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">Cita</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <form class="m-form m-form--state" id="edit-form" asp-area="Doctor" asp-controller="WeekMedicalAppointment" asp-action="EditMedicalAppointment" method="post">
+                <input type="hidden" name="Id" id="Id" />
+                <input type="hidden" id="userIdDefault" />
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Tipo de usuario:</label>
+                        <select class="m-select2 userTypeSelect">
+                            <option value="-1" selected disabled>Seleccione un tipo de usuario</option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Usuario:</label>
+                        <select class="m-select2" name="UserId" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Fecha de la cita médica :</label>
+                        <input id="DateMedicalCare2" name="DateMedicalCare" class="form-control m-input datemedical" autocomplete="off" placeholder="Fecha" required />
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Horario de Inicio :</label>
+                        <input class="form-control m-input timemedical" id="StartTimeMedicalCare2" name="StartTimeMedicalCare" placeholder="Selecciona la hora" type="text" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Horario de Fin :</label>
+                        <input class="form-control m-input timemedical" id="EndTimeMedicalCare2" name="EndTimeMedicalCare" placeholder="Selecciona la hora" type="text" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnDelete" type="button" class="btn btn-danger m-btn--icon m-btn--icon-left"><i class="la la-trash"></i></button>
+                    <button id="btnUpdate" type="submit" class="btn btn-primary">Guardar</button>
+                    <button id="btnAttend" type="button" class="btn btn-primary" style="display:none">Atender</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!--Exportar Modal-->
+<div class="modal fade" id="exportModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Exportar Cronograma de Citas
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label class="required-form-label">Fecha y Hora de Inicio</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input name="SearchDateTimeInit" class="form-control datepicker-input" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label class="required-form-label">Fecha y Hora de Fin</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input name="SearchDateTimeEnd" class="form-control datepicker-input" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="text-align:right;">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button id="btnExportExcel" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+    <script src="~/js/areas/doctor/weekmedicalappointment/index.js" asp-append-version="true"></script>
+}

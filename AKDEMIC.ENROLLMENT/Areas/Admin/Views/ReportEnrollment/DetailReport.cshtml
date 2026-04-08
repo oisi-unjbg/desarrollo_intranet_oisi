@@ -1,0 +1,137 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.ReportEnrollmentViewModels
+@model ReportViewModel
+@{
+    var institutionName = GeneralHelpers.GetInstitutionName();
+    var count = 0;
+
+    //var fac = Model.Faculties.FirstOrDefault();
+    //    var car = fac.CareersViewModel.FirstOrDefault();
+
+    var rowforpage = 13;
+    var fac = 0;
+    var car = 0;
+    var temp = 0;
+    var rowsRestantes = 0;
+    bool exceso = false;
+
+    var extraRows = 2;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="~/css/areas/admin/reportenrollment/detailReport.css" rel="stylesheet" type="text/css" />
+</head>
+
+
+<body>
+
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <h3 style="text-align: center">ESTAD&Iacute;STICA DE ESTUDIANTES MATRICULADOS</h3>
+    <h3 style="text-align: center">@Model.Term</h3>
+
+    <div style="width: 21cm;height: 29.7cm; margin:0 auto;">
+        <table width="100%" border="1">
+            <thead class="header">
+                <tr class="th-report">
+
+                    <th colspan="2" style="border-right: none; width: 180px">
+                        <label class="td-label" style="display:inline-block;">Facultad</label>
+                    </th>
+                    <th style="border-right: none;border-left: none;">
+                        <label class="td-label" style="display:inline-block;">Escuela Profesional</label>
+                    </th>
+                    <th style="border-left: none;"> <label class="td-label" style="display:inline-block;">Total</label></th>
+                </tr>
+            </thead>
+            <tbody style="page-break-inside:avoid">
+                @for (var j = fac; j < Model.Faculties.Count(); j++)
+                {
+                    var totalFaculty = 0;
+                    var rowspan = Model.Faculties[j].CareersViewModel.Count() + extraRows;
+                    @*@if (rows + rowspan - 1 > rowforpage)
+                        {
+                            rowspan = rowforpage + extraRows - rows;
+                        }*@
+                    @if (Model.Faculties[j].CareersViewModel.Count() == 0)
+                    {
+                        rowspan = extraRows;
+                    }
+                    @if (rowsRestantes > 0)
+                    {
+                        rowspan = rowsRestantes + extraRows;
+                        rowsRestantes = 0;
+                    }
+                    <tr style="page-break-inside:avoid">
+                        <td rowspan="@rowspan" colspan="2" width="50px"><label class="td-label" style="">@Model.Faculties[j].Faculty</label></td>
+                    </tr>
+
+                    @for (var k = car; k < Model.Faculties[j].CareersViewModel.Count(); k++)
+                    {
+                        car = 0;
+                        totalFaculty += Model.Faculties[j].CareersViewModel[k].Total;
+
+                        @*if (rows == rowforpage)
+                            {
+                                <tr style="page-break-inside:avoid">
+                                    <td height="50" style="border:none;"><label class="td-label">@Model.Faculties[j].CareersViewModel[k].Career</label></td>
+                                    <td height="50" style="border:none;"><label class="td-label">@Model.Faculties[j].CareersViewModel[k].Total</label></td>
+                                </tr>
+                            }
+                            else
+                            {
+
+                            }*@
+
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">@Model.Faculties[j].CareersViewModel[k].Career</label></td>
+                            <td height="50" style="border:none;"><label class="td-label">@Model.Faculties[j].CareersViewModel[k].Total</label></td>
+                        </tr>
+                        count++;
+                        //rows++;
+                    }
+
+                    //if (rows > rowforpage)
+                    //{
+                    //    fac = j;
+
+                    //    //if (!exceso)
+                    //    //{
+                    //    //    fac++;
+                    //    //}
+                    //    break;
+                    //}
+                    <tr style="page-break-inside:avoid">
+                        <td height="50" style="text-align:right;border-top:none;border-right:none;"><b style="margin-right:20px;">Total Facultad: </b></td>
+                        <td class="sub-row" style="border-left:none;"><label class="td-label">@totalFaculty</label></td>
+                    </tr>
+                    count++;
+                    //rows++;
+                    //if (rows > rowforpage)
+                    //{
+                    //    fac = j;
+                    //    if (!exceso)
+                    //    {
+                    //        fac++;
+                    //    }
+                    //    break;
+                    //}
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</body>
+</html>

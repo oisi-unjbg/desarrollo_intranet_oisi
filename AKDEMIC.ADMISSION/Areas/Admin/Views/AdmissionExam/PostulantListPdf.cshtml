@@ -1,0 +1,127 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.AdmissionExamViewModels
+@model PostulantListPdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <style>
+        body {
+            font-family: "Calibri";
+            font-size: 13px;
+        }
+
+        h1 {
+            margin: 0px !important;
+            /*font-size: 28px;*/
+        }
+
+        h2 {
+            margin: 0px;
+            /*font-size: 18px;*/
+        }
+
+        img {
+            top: 0;
+            left: 0;
+            max-height: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 0px;
+            font-weight: normal;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+
+        th {
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            padding: 3px 3px !important;
+        }
+
+        th {
+            font-weight: normal;
+            text-align: left;
+        }
+
+        .header-text {
+            background-color: lightgray;
+            /*color: white;*/
+            text-align: center;
+            border: 1px solid black;
+        }
+        .border{
+             border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <table class="">
+        <thead>
+            <tr>
+                <td colspan="4">
+                    <div style="margin-bottom: 10px;">
+                        <div style="display: inline-block; vertical-align:top">
+                            <img src="@Model.Image" style="height:100px" />
+                        </div>
+                        <div style="display: inline-block; vertical-align: top ">
+                            <h1 class="bold">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</h1>
+                            <h2 class="bold">LISTADO DE POSTULANTES</h2>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="header-text">
+                    DOCUMENTO
+                </td>
+                <td class="header-text">
+                    NOMBRES
+                </td>
+                <td class="header-text">
+                    CAMPUS
+                </td>
+                <td class="header-text">
+                    AULA
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Postulants)
+            {
+               <tr class="border">
+                   <td class="border">
+                       &emsp;@item.Document
+                   </td>
+                   <td class="border">
+                       &emsp;@item.FullName
+                   </td>
+                   <td class="border">
+                       &emsp;@item.Campus
+                   </td>
+                   <td class="border">
+                       &emsp;@item.Classroom
+                   </td>
+               </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td class="header-text" colspan="4" style="">TOTAL POSTULANTES: @Model.Postulants.Count</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

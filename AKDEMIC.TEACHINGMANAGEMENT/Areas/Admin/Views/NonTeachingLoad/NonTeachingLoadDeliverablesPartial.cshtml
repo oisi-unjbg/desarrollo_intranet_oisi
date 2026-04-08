@@ -1,0 +1,78 @@
+﻿@model List<AKDEMIC.ENTITIES.Models.TeachingManagement.NonTeachingLoadDeliverable>
+
+@if (Model.Any())
+{
+    <ul class="nav nav-tabs m-tabs-line m-tabs-line--primary" role="tablist">
+        @for (var i = 0; i < Model.Count(); i++)
+        {
+            <li class="nav-item m-tabs__item">
+                <a class="nav-link m-tabs__link @(i==0?"active" :"")" data-toggle="tab" href="#m_tabs_deliverable_@i" role="tab"><i class="fa fa-cloud-upload"></i> @Model[i].Name</a>
+            </li>
+        }
+    </ul>
+
+    <div class="tab-content">
+
+        @for (var i = 0; i < Model.Count(); i++)
+        {
+            <div class="tab-pane @(i==0?"active" :"")" id="m_tabs_deliverable_@i" role="tabpanel">
+                <div class="text-center mt-5 mb-3">
+                    <a href="/documentos/@Model[i].FileUrl" target="_blank" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-download"></i>
+                            <span>Descargar</span>
+                        </span>
+                    </a>
+
+                    @if (Model[i].Status == ConstantHelpers.NON_TEACHING_LOAD_DELIVERABLE.STATUS.PENDING)
+                    {
+                        <button data-id="@Model[i].Id" type="button" class="btn-approved-deliverable btn btn-success btn-sm m-btn  m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-check"></i>
+                                <span>Aprobar</span>
+                            </span>
+                        </button>
+                        <button data-id="@Model[i].Id" type="button" class="btn-reject-deliverable btn btn-danger btn-sm m-btn  m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-close"></i>
+                                <span>Denegar</span>
+                            </span>
+                        </button>
+                    }
+
+                    <br>
+                    <br>
+
+                    @if (Model[i].Status == ConstantHelpers.NON_TEACHING_LOAD_DELIVERABLE.STATUS.PENDING)
+                    {
+                        <span class="m-badge m-badge--metal m-badge--wide">Pendiente</span>
+                    }
+                    else if (Model[i].Status == ConstantHelpers.NON_TEACHING_LOAD_DELIVERABLE.STATUS.APPROVED)
+                    {
+                        <span class="m-badge m-badge--success m-badge--wide">Aprobado</span>
+                    }
+                    else if (Model[i].Status == ConstantHelpers.NON_TEACHING_LOAD_DELIVERABLE.STATUS.REJECTED)
+                    {
+                        <span class="m-badge m-badge--danger m-badge--wide">Rechazado</span>
+                    }
+
+                </div>
+
+                @if (System.IO.Path.GetExtension(Model[i].FileUrl) == ".pdf")
+                {
+                    <embed style="width:100%" src="/documentos/@Model[i].FileUrl" height="700" type="application/pdf">
+                }
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="m-alert m-alert--square alert alert-primary alert-dismissible fade show" role="alert">
+        <strong>No se encontraron entregables disponibles.</strong>
+    </div>
+}
+
+
+
+

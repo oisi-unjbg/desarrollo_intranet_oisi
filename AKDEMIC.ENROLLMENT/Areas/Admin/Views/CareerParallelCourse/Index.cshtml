@@ -1,0 +1,205 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.CareerParallelCourseViewModels
+@model ParallelCourseViewModel
+@{
+    ViewData["Title"] = "Gestión de Cursos Paralelos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Cursos Paralelos" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de cursos paralelos habilitados por escuela
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Facultad:</label>
+                                <select id="faculty_select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Escuela Profesional:</label>
+                                <select id="career_select" class="m-select2" disabled="disabled">
+                                    <option></option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&nbsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div id="create-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Asignar cursos paralelos por ciclo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-action="Create" asp-area="Admin" asp-controller="CareerParallelCourse">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-form-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="CareerId"></label>
+                        <select asp-for="CareerId" id="cCareer" class="m-select2"></select>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="AcademicYear"></label>
+                            <input asp-for="AcademicYear" id="cAcademicYear" class="form-control m-input" placeholder="Ciclo" required min="1" max="15">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Quantity"></label>
+                            <input asp-for="Quantity" id="cQuantity" class="form-control m-input" placeholder="Cantidad" required min="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label class="m-checkbox">
+                                <input asp-for="AppliesForAdmin" class="form-control" type="checkbox" value="true" />   <label asp-for="AppliesForAdmin"></label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label class="m-checkbox">
+                                <input asp-for="AppliesForStudents" class="form-control" type="checkbox" value="true" />   <label asp-for="AppliesForStudents"></label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar cursos paralelos por ciclo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-action="Update" asp-area="Admin" asp-controller="CareerParallelCourse">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-form-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="Id" id="eId" hidden />
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="CareerId"></label>
+                        <select asp-for="CareerId" id="eCareer" class="m-select2"></select>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="AcademicYear"></label>
+                            <input asp-for="AcademicYear" id="eAcademicYear" class="form-control m-input" placeholder="Ciclo" required min="1" max="15">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Quantity"></label>
+                            <input asp-for="Quantity" id="eQuantity" class="form-control m-input" placeholder="Cantidad" required min="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label class="m-checkbox">
+                                <input asp-for="AppliesForAdmin" id="eAppliesForAdmin" class="form-control" type="checkbox" value="true" />   <label asp-for="AppliesForAdmin" for="eAppliesForAdmin"></label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label class="m-checkbox">
+                                <input asp-for="AppliesForStudents" id="eAppliesForStudents" class="form-control" type="checkbox" value="true" />   <label asp-for="AppliesForStudents" for="eAppliesForStudents"></label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/careerparallelcourse/index.js" asp-append-version="true"></script>
+}

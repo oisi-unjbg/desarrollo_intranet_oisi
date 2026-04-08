@@ -1,0 +1,109 @@
+﻿@model List<AKDEMIC.ENTITIES.Models.Portal.TransparencyResearchProject>
+@using Microsoft.AspNetCore.Html
+@{
+    ViewData["Title"] = "Proyectos de Investigación";
+
+    var years = Model.GroupBy(x => x.Year).Select(x => x.Key).ToList();
+}
+
+@section Styles
+{
+<link href="~/css/areas/admission/index.css" rel="stylesheet" type="text/css" />
+<link href="~/css/areas/portal/sidebar.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+
+<div class="m-subheader mb-3">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title ">@ViewData["Title"]</h3>
+        </div>
+    </div>
+</div>
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet " id="m_portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption mx-auto">
+                        <div class="m-portlet__head-title">
+                            <h3>
+                                @ViewData["Title"]
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div>
+                        <ul class="nav nav-tabs  m-tabs-line m-tabs-line--2x m-tabs-line--primary<" role="tablist">
+                            @for (var i = 0; i < years.Count(); i++)
+                            {
+                                <li class="nav-item m-tabs__item">
+                                    <a class="nav-link m-tabs__link @(i==0?"active show" : "")" data-toggle="tab" href="#m_tabs_@years[i]" role="tab" aria-selected="true">@years[i]</a>
+                                </li>
+                            }
+
+                        </ul>
+                        <div class="tab-content">
+
+                            @for (var i = 0; i < years.Count(); i++)
+                            {
+                                <div class="tab-pane @(i==0?"active show" : "")" id="m_tabs_@years[i]" role="tabpanel">
+
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            @foreach (var item in Model.Where(y=>y.Year == years[i]).ToList())
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @if (!string.IsNullOrEmpty(item.ExternalUrl))
+                                                        {
+                                                            <a class="m-link m--font-bold m-link--primary" href="@item.ExternalUrl" target="_blank">@item.Title</a>   
+                                                        }
+                                                        else
+                                                        {
+                                                            @item.Title
+                                                        }
+                                                        
+                                                    </td>
+                                                    <td>
+                                                        <a href="/transparencia/proyectos-investigacion/@item.Slug" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+															<span>
+																<i class="la la-search"></i>
+																<span>Detalles</span>
+															</span>
+														</a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    @*      @if (!string.IsNullOrEmpty(Model.Content))
+                        {
+                        @(new HtmlString(Model.Content))
+                        }
+
+                        @if (Model.WithHyperlink)
+                        {
+                        <div class="col-12 text-center">
+                        <a href="@Model.Hyperlink" target="_blank" class="h4 m--font-primary m-link m--font-boldest">Ir al enlace</a>
+                        </div>
+                        }
+
+                        @if (Model.Files.Any())
+                        {
+                        <div class="row">
+                        <div class="col-md-8 offset-md-2">
+
+                        </div>
+                        </div>
+                        }*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

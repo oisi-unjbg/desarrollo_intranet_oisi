@@ -1,0 +1,338 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Courses";
+}
+
+@section angular {
+    <script src="~/app/Controllers/CourseController.js" asp-append-version="true"></script>
+}
+@section styles{
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+}
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .form-control {
+        padding: 5px 15px;
+        margin: 5px;
+    }
+
+    #courseTable_processing {
+        background-color: #000000BB;
+        color: white;
+    }
+</style>
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["LayoutCourses"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner" ng-controller="CourseController">
+    <section class="panel" style="background:#fff">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["LayoutCourses"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <table cellpadding="3" cellspacing="0" border="0" style="width: 67%; margin: 0 auto 2em auto;">
+                        <tbody>
+                            <tr id="filter_col1" data-column="0">
+                                <td>@SharedLocalizer["Code"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col0_filter"></td>
+                            </tr>
+                            <tr id="filter_col2" data-column="1">
+                                <td>@SharedLocalizer["Cycle"]</td>
+                                <td align="center">
+                                    <select class="column_filter form-control" id="col1_filter">
+                                        <option value=""> -- @SharedLocalizer["SelectCycle"] -- </option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr id="filter_col4" data-column="3">
+                                <td>@SharedLocalizer["Career"]</td>
+                                <td align="center">
+                                    <select class="column_filter form-control" id="col3_filter">
+                                        <option value=""> -- @SharedLocalizer["SelectCareer"] -- </option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr id="filter_col5" data-column="3">
+                                <td>@SharedLocalizer["Curriculum"]</td>
+                                <td align="center">
+                                    <select class="column_filter form-control" id="col5_filter">
+                                        <option value=""> -- @SharedLocalizer["SelectStudyPlan"] -- </option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr id="filter_col3" data-column="2">
+                                <td>@SharedLocalizer["Course"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col2_filter"></td>
+                            </tr>
+                            <tr id="filter_col4" data-column="4">
+                                <td>@SharedLocalizer["LayoutAcademicPeriod"]</td>
+                                <td align="center">
+                                    <select class="column_filter form-control" id="col4_filter">
+                                        <option value=""> -- @SharedLocalizer["SelectTerm"] -- </option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="courseTable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["Code"]</th>
+                                <th>@SharedLocalizer["Cycle"]</th>
+                                <th>@SharedLocalizer["Name"]</th>
+                                <th>@SharedLocalizer["Deparment"]</th>
+                                <th>@SharedLocalizer["Sections"]</th>
+                                <th>@SharedLocalizer["State"]</th>
+                                <th>@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade modal-size-large" id="sections-list" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <form id="CalendarForm" name="CalendarForm" class="form-horizontal">
+                <div class="modal-content">
+                    <div class="modal-header background-def" style="">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="myModalLabel" style="color: #FFF">
+                            <i class="icmn-display"></i>
+                            <span id="courseName"></span>
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-hover" style="background: white;">
+                            <thead>
+                                <tr class="title-def" style="font-size: 15px;">
+                                    <th class="text-center">Grupo</th>
+                                    <th class="text-center">Vacantes</th>
+                                    <th class="text-center">Profesor(es)</th>
+                                    <th class="text-center">Alumnos</th>
+                                    <th class="text-center">@SharedLocalizer["Options"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in listsections">
+                                    <td class="text-center">{{item.sectionCode}}</td>
+                                    <td class="text-center">{{item.vacancies}}</td>
+                                    <td class="text-center">{{item.teachers}}</td>
+                                    <td class="text-center">{{item.students}}</td>
+                                    <td>
+                                        <a ng-href="{{'/web/course?s=' + item.id}}" class="btn btn-sm btn-success" target="_blank"><i class="fa fa-eye"></i></a>
+                                        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                                        {
+                                            <a ng-href="{{'/web/section/manage/student?s=' + item.id}}" class="btn btn-success fileinput-button btn-sm" target="_blank">@SharedLocalizer["Student"]</a>
+                                            <a ng-href="{{'/web/section/manage/teacher?s=' + item.id}}" class="btn btn-success fileinput-button btn-sm" target="_blank">@SharedLocalizer["AddProfessor"]</a>
+                                        }
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade modal-size-large" id="course-photo" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <form id="CalendarForm" name="CalendarForm" class="form-horizontal">
+                <div class="modal-content">
+                    <div class="modal-header background-def" style="">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" style="color: #FFF">
+                            <i class="icmn-display"></i>
+                            <span></span>
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <span class="btn btn-success fileinput-button">
+                            <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                            <span>@SharedLocalizer["AddFile"]</span>
+                            <input id="file" type="file" accept=".jpg,.jpeg,.png">
+                        </span>
+                        <small id="photo-name"></small><br />
+                        <img ng-href="{{url}}" />
+                        <small>@SharedLocalizer["TypeFile"] .jpg, .jpeg, .png</small><br />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="button" class="btn btn-custom" ng-click="savePhoto();">@SharedLocalizer["ScheduleIndexSave"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+     function openmodaldata(id) {
+        angular.element(document.getElementById('sections-list')).scope().list(id);
+    };
+
+    function loadPhotoModal(data, name, photo) {
+        angular.element(document.getElementById('sections-list')).scope().loadPhoto(data, name, photo);
+
+
+
+        //angular.element(document.getElementById('sections-list')).scope().list(id);
+    };
+
+    function filterColumn(i) {
+        datatabe.ajax.reload();
+    };
+
+    var datatabe = $('#courseTable').DataTable({
+        sPaginationType: "full_numbers",
+        ordering: true,
+        responsive: true,
+        paging: true,
+        processing: true,
+        serverSide: true,
+        language: {
+            "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+            "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_MAX_ de " + "_TOTAL_ " + "@SharedLocalizer["Filer2"]",
+            "sSearch": "@SharedLocalizer["Search"]:",
+            "infoEmpty": "@SharedLocalizer["Nodata"]",
+            "emptyTable": "@SharedLocalizer["TableNoData"]",
+            "infoFiltered": "",// "@SharedLocalizer["Filter1"]" + " _MAX_ " + "@SharedLocalizer["Filer2"]",
+            "paginate": {
+                "first": "@SharedLocalizer["First"]",
+                "last": "@SharedLocalizer["Last"]",
+                "previous": "@SharedLocalizer["Previous"]",
+                "next": "@SharedLocalizer["Next"]"
+            }
+        },
+        "bProcessing": true,
+        ajax: {
+            "url": "../course/listCourses",
+            data: function (values) {
+                values.careerId = $("#col3_filter").val();
+                values.curriculumId = $("#col5_filter").val();
+                values.cycle = $("#col1_filter").val();
+                values.code = $("#col0_filter").val();
+                values.name = $("#col2_filter").val();
+                values.termId = $("#col4_filter").val();
+            }
+        },
+        columns: [
+            { data: "code" },
+            { data: "cycle" },
+            { data: "name" },
+            { data: "deparment" },
+            { 
+                data: "sections",
+                orderable: false
+            },
+            {
+                "mData": "state",
+                orderable: false,
+                "mRender": function (data) {
+                    if (data == "ACT")
+                        return "<label class=\"label label-success\">@SharedLocalizer["Enabled"]</label>";
+                    else
+                        return "<label class=\"label label-danger\">@SharedLocalizer["Disabled"]</label>";
+                }
+            },
+            {
+                "mData": "courseId",
+                orderable: false,
+                "mRender": function (data,row,info,a) {
+                    var template = "";
+                    template += `<a href="#"><i onclick="openmodaldata('${info.courseId}');" class="fa fa-bars" style="cursor: pointer;font-size:18px;margin-right: 5px;"></i></a>`;
+                    template += `<a href="/web/course/actividades/${info.courseId}" target="_blank"><i class="fa fa-sticky-note" style="cursor: pointer;font-size:18px;margin-right: 5px;"></i></a>`;
+                    template += `<a href="#"><i onclick="loadPhotoModal('${info.courseId}','${info.code} - ${info.name}','${info.photo}')" class="fa fa-photo" style="cursor: pointer;font-size:18px;margin-right: 5px;"></i></a>`;
+                    return template;
+                }
+            }
+        ],
+        "lengthMenu": [[10, 25, 50, 100], [10, 25, 50, 100]]
+    });
+
+    const validCodes = [8, 46, 81, 87, 69, 82, 84, 89, 85, 73, 79, 80, 65, 83, 68, 70, 71, 72, 74, 75, 76, 192, 90, 88, 67, 86, 66, 78, 77, 32, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 220, 219, 221, 186, 187, 222, 191, 97, 98, 99, 100, 101, 102, 103, 104, 105, 96, 110, 111, 106, 109, 107];
+
+    $('input.column_filter').on('keyup', function (e) {
+        if (validCodes.includes(e.keyCode)) {
+            filterColumn($(this).parents('tr').attr('data-column'));
+        }
+    });
+    $('select.column_filter').on('change', function () {
+        filterColumn($(this).parents('tr').attr('data-column'));
+    });
+    $('#col3_filter').on('change', function () {
+        var id = $(this).val();
+        $("#col5_filter").html('<option value=""> -- Seleccionar Plan de estudio -- </option>');
+        $.ajax({
+            url: "/plan-estudio?id="+id,
+            type: "get",
+            success: (data) => {
+                let cyclesOptions = "";
+                $.each(data, (i1, val1) => {
+                    cyclesOptions += `<option value="${val1.id}">${val1.text}</option>`;
+                });
+                $("#col5_filter").append(cyclesOptions);
+            },
+            error: (jqXhr) => {
+            }
+        });
+    });
+    $.ajax({
+        url: "/web/course/listCyclesAndDepartments",
+        type: "get",
+        success: (data) => {
+            let cyclesOptions = "";
+            $.each(data.cycles, (i1, val1) => {
+                cyclesOptions += `<option value="${val1.text}">${val1.value}</option>`;
+            });
+            $("#col1_filter").append(cyclesOptions);
+
+
+            let departmentsOptions = "";
+            $.each(data.departments, (i2, val2) => {
+                if (val2.deparment !== null && val2.deparment !== "null") {
+                    departmentsOptions += `<option value="${val2.id}">${val2.deparment}</option>`;
+                }
+            });
+            $("#col3_filter").append(departmentsOptions);
+        },
+        error: (jqXhr) => {
+        }
+    });
+
+
+    $.ajax({
+        url: "/web/course/listTerms",
+        type: "get",
+        success: (data) => {
+            let options = "";
+            for (var i = 0; i < data.length;i++)
+            {
+                options += `<option value="${data[i].id}">${data[i].name}</option>`;
+            }
+            $("#col4_filter").append(options);
+        }
+    });
+</script>

@@ -1,0 +1,88 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admission.ViewModels.AdmittedViewModels
+@model ReportViewModel
+@{
+    var student = 0;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Reporte de Admitidos</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <td width="104px">
+                <img src="@Model.ImagePathLogo" alt="logo" style="height:55px" />
+            </td>
+            <td style="text-align:center">
+                <div class="title" style="text-transform:uppercase; font-size:25px; font-weight:bold;">
+                    <label class="title" style=" text-transform:uppercase;font-size:25px;font-weight:bold;">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName() </label>
+                    <br />
+                    @{
+                        <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold;">OFICINA GENERAL DE MATR&Iacute;CULA, REGISTRO Y ESTAD&Iacute;STICA</label>
+                    }
+
+                    <br />
+                    <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">LISTA DE INGRESANTES @Model.Term </label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2"> &nbsp;</td>
+        </tr>
+        <tr>
+            <td colspan="2" height="100px">
+                <table>
+                    <tr>
+                        <td class="subtitle" style="width: 90px"><label>FACULTAD</label></td>
+                        <td class="subtitle-text" colspan="5"><label>@Model.Faculty</label></td>
+                    </tr>
+                    <tr>
+                        <td class="subtitle"><label>ESCUELA</label></td>
+                        <td class="subtitle-text" colspan="5"><label>@Model.Career</label></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    @for (var i = 0; i < Model.Pages; i++)
+    {
+        var rows = 0;
+        <div style="width: 21cm;height: 29.7cm; margin:0 auto;">
+            <table width="100%" border="0">
+                <thead class="header" style="border-top:1px solid;border-bottom:1px solid;">
+                    <tr class="th-report">
+                        <th>N°</th>
+                        <th>CODIGO</th>
+                        <th>APELLIDOS Y NOMBRES</th>
+                        <th>MODALIDAD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var j = student; j < Model.AdmittedList.Count(); j++)
+                    {
+                        var n = j + 1;
+                        if (rows > Model.RowForPage)
+                        {
+                            student = j;
+                            break;
+                        }
+                        <tr>
+                            <td height="50"><label class="td-label">@n</label></td>
+                            <td height="50"><label class="td-label">@Model.AdmittedList[j].Username</label></td>
+                            <td height="50"><label class="td-label">@Model.AdmittedList[j].FullName</label></td>
+                            <td style="text-align:center" height="50"><label class="td-label">@Model.AdmittedList[j].Modality</label></td>
+                        </tr>
+                        rows++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</body>
+</html>

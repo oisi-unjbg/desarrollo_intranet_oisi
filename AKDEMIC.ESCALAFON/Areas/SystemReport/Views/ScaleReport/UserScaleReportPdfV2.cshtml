@@ -1,0 +1,1330 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.ScaleReport.UserScaleReportPdfViewModelV2
+
+@{
+    Layout = null;
+    var EmptyText = "No Especificado";
+    int index = 1;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body:after {
+            font-size: 15em;
+            color: rgba(52, 166, 214, 0.4);
+            opacity: 0.2;
+            filter: alpha(opacity=25);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 300px;
+            right: 0;
+            bottom: 0;
+            left: 250px;
+            -webkit-pointer-events: none;
+            -moz-pointer-events: none;
+            -ms-pointer-events: none;
+            -o-pointer-events: none;
+            pointer-events: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -o-user-select: none;
+            user-select: none;
+            transform: translate(10px);
+        }
+
+        table.minimalistBlack {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+            table.minimalistBlack td, table.minimalistBlack th {
+                border: 1px solid #000000;
+                padding: 5px 4px;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            table.minimalistBlack thead {
+            }
+
+                table.minimalistBlack thead th {
+                    font-size: 15px;
+                    font-weight: bold;
+                    color: #000000;
+                    text-align: center;
+                    font-family: Arial, Helvetica, sans-serif;
+                }
+
+            table.minimalistBlack tfoot td {
+                font-size: 14px;
+            }
+
+        .created-font {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            font-style: italic;
+            font-variant: normal;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .sign-name-span {
+            border-top: 1px solid #000000;
+            color: #000000;
+            width: 95%;
+            display: block;
+            margin: auto;
+            padding: 2px 0;
+            text-align: center;
+            margin-left: auto;
+        }
+
+        .sign-name-title {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-variant: normal;
+            font-size: 25px;
+            text-align: center;
+        }
+
+        .sign-name-subtitle {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: underline;
+            font-style: italic;
+            font-variant: normal;
+            text-transform: uppercase;
+            font-size: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <img style="width:100px; float: left;" src="@Model.ImagePathLogo" />
+        <p class="sign-name-title" style="text-transform: uppercase">
+            @GeneralHelpers.GetInstitutionName()
+        </p>
+    </div>
+
+    <div style="text-align:center;">
+        <p class="sign-name-subtitle">
+            @Model.Title
+        </p>
+    </div>
+
+    <table style="padding-top: 20px;">
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">ASUNTO</td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="80%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                Informe del Trabajador
+            </td>
+        </tr>
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">DIRIGIDO A </td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="80%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @(!string.IsNullOrEmpty(Model.Name) ? Model.Name : "No Especificado")
+            </td>
+        </tr>
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">CARGO</td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="80%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @(!string.IsNullOrEmpty(Model.Charge) ? Model.Charge : "No Especificado")
+            </td>
+        </tr>
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">DESTINO</td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="80%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @(!string.IsNullOrEmpty(Model.Destiny) ? Model.Destiny : "No Especificado")
+            </td>
+        </tr>
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">FECHA</td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="85%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @GeneralHelpers.GetInstitutionLocation() , @(!string.IsNullOrEmpty(Model.Today) ? Model.Today : "")
+            </td>
+        </tr>
+    </table>
+    <hr />
+
+
+    @if (Model.PERSONALINFO)
+    {
+        <table>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">DATOS PERSONALES</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).1</td>
+                <td width="30%" style="padding-left: 20px">APELLIDOS Y NOMBRES</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.FullName) ? Model.FullName : "")
+                </td>
+            </tr>
+        </table>
+
+        index++;
+    }
+
+    @if (Model.STUDY)
+    {
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">ESTUDIOS</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+            @*Tecnico*@
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px ; vertical-align:top">@(index).1</td>
+                <td width="30%" style="padding-left: 20px;  vertical-align:top">TÉCNICO</td>
+                <td width="10%" style=" vertical-align:top">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;  vertical-align:top">
+                    @if (Model.TechnicalStudies.Count == 0)
+                    {
+                        <div>NO PRESENTA ESTUDIOS TECNICOS</div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.TechnicalStudies)
+                        {
+                            <div>@item.Specialty</div>
+                            <div>@item.Institution, de fecha: @item.ExpeditionDate</div>
+                        }
+                    }
+                </td>
+            </tr>
+
+            @*Bachiller*@
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px ; vertical-align:top">@(index).2</td>
+                <td width="30%" style="padding-left: 20px;  vertical-align:top">BACHILLER</td>
+                <td width="10%" style=" vertical-align:top">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;  vertical-align:top">
+                    @if (Model.BachelorDegrees.Count == 0)
+                    {
+                        <div>NO PRESENTA BACHILLER</div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.BachelorDegrees)
+                        {
+                            <div>@item.Specialty</div>
+                            <div>@item.Institution, de fecha: @item.ExpeditionDate</div>
+                        }
+                    }
+                </td>
+            </tr>
+
+            @*Titulo Profesional*@
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px ; vertical-align:top">@(index).3</td>
+                <td width="30%" style="padding-left: 20px;  vertical-align:top">TÍTULO</td>
+                <td width="10%" style=" vertical-align:top">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;  vertical-align:top">
+                    @if (Model.ProfessionalTitles.Count == 0)
+                    {
+                        <div>NO PRESENTA TITULOS PROFESIONALES</div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.ProfessionalTitles)
+                        {
+                            <div>@item.Specialty</div>
+                            <div>@item.Institution, de fecha: @item.ExpeditionDate</div>
+                        }
+                    }
+                </td>
+            </tr>
+            @*Segunda Especialidad*@
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px ; vertical-align:top">@(index).4</td>
+                <td width="30%" style="padding-left: 20px;  vertical-align:top">SEGUNDA ESPECIALIDAD</td>
+                <td width="10%" style=" vertical-align:top">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;  vertical-align:top">
+                    @if (Model.SecondSpecialties.Count == 0)
+                    {
+                        <div>NO PRESENTA SEGUNDA ESPECIALIDAD</div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.SecondSpecialties)
+                        {
+                            <div>@item.Specialty</div>
+                            <div>@item.Institution, de fecha: @item.ExpeditionDate</div>
+                        }
+                    }
+                </td>
+            </tr>
+            @*Maestria*@
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px ; vertical-align:top">@(index).5</td>
+                <td width="30%" style="padding-left: 20px;  vertical-align:top">MAESTRIA</td>
+                <td width="10%" style=" vertical-align:top">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;  vertical-align:top">
+                    @if (Model.MasterDegrees.Count == 0)
+                    {
+                        <div>NO PRESENTA MAESTRIAS</div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.MasterDegrees)
+                        {
+                            <div>@item.Specialty</div>
+                            <div>@item.Institution, de fecha: @item.ExpeditionDate</div>
+                        }
+                    }
+                </td>
+            </tr>
+            @*Doctorado*@
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px ; vertical-align:top">@(index).6</td>
+                <td width="30%" style="padding-left: 20px;  vertical-align:top">DOCTORADO</td>
+                <td width="10%" style=" vertical-align:top">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;  vertical-align:top">
+                    @if (Model.DoctoralDegrees.Count == 0)
+                    {
+                        <div>NO PRESENTA DOCTORADO</div>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DoctoralDegrees)
+                        {
+                            <div>@item.Specialty</div>
+                            <div>@item.Institution, de fecha: @item.ExpeditionDate</div>
+                        }
+                    }
+                </td>
+            </tr>
+        </table>
+
+        index++;
+    }
+
+    @if (Model.WORKEXPERIENCE)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">TRAYECTORIA LABORAL</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.ExperienciasLaborales.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                        <th>INSTITUCIÓN.</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.ExperienciasLaborales)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                            <td>@item.Institution</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+
+    @if (Model.WORKSITUATION)
+    {
+        <table>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">SITUACIÓN LABORAL EN LA UNIVERSIDAD</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).1</td>
+                <td width="30%" style="padding-left: 20px">FECHA DE INGRESO A LA UNIV.:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.JoinDate) ? Model.JoinDate : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).2</td>
+                <td width="30%" style="padding-left: 20px">CONDICIÓN:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.TeacherCondition) ? Model.TeacherCondition : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).3</td>
+                <td width="30%" style="padding-left: 20px">CARGO:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.Position) ? Model.Position : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).4</td>
+                <td width="30%" style="padding-left: 20px">DESIGNACIÓN:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.PositionIssueAgency) ? Model.PositionIssueAgency : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).5</td>
+                <td width="30%" style="padding-left: 20px">CATEGORÍA:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.Category) ? Model.Category : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).6</td>
+                <td width="30%" style="padding-left: 20px">RÉGIMEN/DEDICACIÓN:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.Regime) ? Model.Regime : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).7</td>
+                <td width="30%" style="padding-left: 20px">RÉGIMEN LABORAL:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.RegimeLegalRegulation) ? Model.RegimeLegalRegulation : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).8</td>
+                <td width="30%" style="padding-left: 20px">RÉGIMEN DE PENSIONES:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.RetirementSystemName) ? Model.RetirementSystemName : "No Especificado")
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">@(index).9</td>
+                <td width="30%" style="padding-left: 20px">FACULTAD:</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @(!string.IsNullOrEmpty(Model.Faculty) ? Model.Faculty : "No Especificado")
+                </td>
+            </tr>
+        </table>
+        index++;
+    }
+
+    @if (Model.CONTRACT)
+    {
+        <!--Todos los contratos-->
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">CONTRATOS CON LA UNIVERSIDAD</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Contratos.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>CARGO</th>
+                        <th>DEDICACIÓN</th>
+                        <th>CATEGORIA</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Contratos)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.Position</td>
+                            <td>@item.TeacherDedication</td>
+                            <td>@item.Category</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                            <td>@item.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.NOMINATION)
+    {
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">INGRESO Y NOMBRAMIENTO</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Nombramientos.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>CARGO</th>
+                        <th>DEDICACIÓN</th>
+                        <th>CATEGORIA</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Nombramientos)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.Position</td>
+                            <td>@item.TeacherDedication</td>
+                            <td>@item.Category</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                            <td>@item.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.PROMOTION)
+    {
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">ASCENSOS Y/O PROMOCIONES</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Ascensos.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>CARGO</th>
+                        <th>DEDICACIÓN</th>
+                        <th>CATEGORIA</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Ascensos)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.Position</td>
+                            <td>@item.TeacherDedication</td>
+                            <td>@item.Category</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                            <td>@item.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+
+    @if (Model.DISPLACEMENT)
+    {
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">DESPLAZAMIENTO</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Desplazamientos.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>MOTIVO</th>
+                        <th>DESDE</th>
+                        <th>HASTA</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Desplazamientos)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.Reason</td>
+                            <td>@item.FromDependency</td>
+                            <td>@item.ToDependency</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.CHARGE)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">ENCARGATURAS</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Encargaturas.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>CARGO</th>
+                        <th>U.OPERATIVA</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Encargaturas)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.Position</td>
+                            <td>@item.Dependency</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.MERITDEMERIT)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">MERITOS Y DEMERITOS</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.MeritosDemeritos.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>U.OPERATIVA</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.MeritosDemeritos)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.Dependency</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.PAYEDLICENSE)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">LICENCIAS CON GOCE DE HABER</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.LicenciasConGoze.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                        <th>DURACIÓN</th>
+                        <th>OBSERVACIÓN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.LicenciasConGoze)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                            <td>@item.Duration</td>
+                            <td>@item.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+
+    @if (Model.LICENSE)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">LICENCIAS SIN GOCE DE HABER</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.LicenciasSinGoze.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>INICIO</th>
+                        <th>FIN</th>
+                        <th>DURACIÓN</th>
+                        <th>OBSERVACIÓN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.LicenciasSinGoze)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.BeginDate</td>
+                            <td>@item.EndDate</td>
+                            <td>@item.Duration</td>
+                            <td>@item.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.COMMISSION)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">COMISIONES</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Comisiones.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>MOTIVO</th>
+                        <th>INSTITUCIÓN</th>
+                        <th>DURACIÓN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Comisiones)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.Reason</td>
+                            <td>@item.IssueAgency</td>
+                            <td>@item.Duration</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.ADMBORROWING)
+    {
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">PRESTAMOS ADMINISTRATIVOS</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        <table class="minimalistBlack">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td style="text-align: center; font-weight: 200; text-transform: none;">
+                    No existen registros
+                </td>
+            </tr>
+
+        </table>
+        index++;
+    }
+
+    @if (Model.FAMILYBONO)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">REMUNERACIÓN FAMILIAR</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.RemuneracionesFamiliares.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.RemuneracionesFamiliares)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+
+    @if (Model.OTHERBONO)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">OTRAS BONIFICACIONES</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        <table class="minimalistBlack">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td style="text-align: center; font-weight: 200; text-transform: none;">
+                    No existen registros
+                </td>
+            </tr>
+
+        </table>
+        index++;
+    }
+
+    @if (Model.SCHOLARSHIP)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">BECAS Y/O CAPACITACIÓN</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        <table class="minimalistBlack">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td style="text-align: center; font-weight: 200; text-transform: none;">
+                    No existen registros
+                </td>
+            </tr>
+
+        </table>
+        index++;
+    }
+
+
+    @if (Model.CESSATION)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">CESES</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Ceses.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>MOTIVO</th>
+                        <th>VIGENCIA</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Ceses)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.Reason</td>
+                            <td>@item.Vigency</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+
+    @if (Model.INVESTIGATION)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">PROYECTO E INVESTIGACIONES</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Investigaciones.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>TIPO</th>
+                        <th>PARTICIPACIÓN</th>
+                        <th>TÍTULO</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Investigaciones)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.Type</td>
+                            <td>@item.ParticipationType</td>
+                            <td>@item.Title</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+    @if (Model.QUINQUENIUM)
+    {
+        <table style="padding-top: 20px">
+
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@(index).</td>
+                <td width="30%" style="padding-left: 20px; text-decoration: underline;">BONIFICACIÓN PERSONAL (QUINQUENIOS)</td>
+                <td width="10%"></td>
+                <td width="55%" style="text-align: justify;"></td>
+            </tr>
+        </table>
+        @if (Model.Quinquenios.Count > 0)
+        {
+            <table class="minimalistBlack">
+
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>RESOLUCIÓN</th>
+                        <th>EXPEDICIÓN</th>
+                        <th>U.OPERATIVA</th>
+                        <th>QUINQUENIO</th>
+                        <th>VIGENCIA</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Quinquenios)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@item.ResolutionNumber</td>
+                            <td>@item.ExpeditionDate</td>
+                            <td>@item.IssueAgency</td>
+                            <td>@item.Amount</td>
+                            <td>@item.Vigency</td>
+                            <td>@item.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <table class="minimalistBlack">
+
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200; text-transform: none;">
+                        No existen registros
+                    </td>
+                </tr>
+
+            </table>
+        }
+        index++;
+    }
+
+
+
+
+    <table style="padding-top: 10px">
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="5%" style="padding-left: 20px">@(index).</td>
+            <td width="30%" style="padding-left: 20px; text-decoration: underline;">TIEMPO DE SERVICIO</td>
+            <td width="10%"></td>
+            <td width="55%" style="text-align: justify;font-weight: 200; text-transform: none;">
+                @("Son " + Model.TotalYears + " años, " + Model.TotalMonths + " meses y " + Model.RemainingDays + " días de servicios prestados a la institución como servidor al " + Model.Today + ".")
+            </td>
+        </tr>
+    </table>
+
+
+    <table style="padding-top: 20px">
+
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="5%" style="padding-left: 20px; text-decoration: underline;">NOTA:</td>
+            <td width="95%" style="padding-left: 20px; text-align: justify; font-weight: 200; text-transform: none;">
+                El presente Informe Escalafonario, se emite en base a las Resoluciones Rectorales que obran en los archivos
+                de Escalafón; por lo que al no coincidir con las Constancias de haberes, se toman en cuenta solo como
+                Reconocimiento de Años de Servicios mas no como Aportación al Sistema de Pensiones al que corresponde por no
+                figurar pago de Remuneraciones.
+            </td>
+        </tr>
+
+    </table>
+
+    <table style="padding-top: 20px">
+
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="55%"></td>
+            <td width="45%" style="text-align: right; font-weight: 200; text-transform: none;">
+                Es cuanto informo a Ud. para los fines convenientes.
+            </td>
+        </tr>
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="55%"></td>
+            <td width="45%" style="text-align: justify; font-weight: 200; text-transform: none; text-align: right;">
+                Atentamente,
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

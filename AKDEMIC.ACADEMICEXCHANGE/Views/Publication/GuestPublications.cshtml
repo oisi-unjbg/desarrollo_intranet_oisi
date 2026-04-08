@@ -1,0 +1,186 @@
+﻿@model AKDEMIC.ACADEMICEXCHANGE.ViewModels.ScholarshipViewModels.ScholarshipViewModel
+@Html.AntiForgeryToken()
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Publicaciones", Controller = "Publication", Action = "Guest" },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+@section Styles{
+    <style>
+        .col-md-6 {
+            margin-bottom: 20px;
+        }
+
+        .item {
+            margin: 0vh 2vw;
+            box-shadow: 0px 0px 10px 3px rgba(0, 0, 0, 0.2);
+        }
+
+            .item > div {
+                padding: 0px;
+            }
+
+            .item h5 {
+                text-align: center;
+                padding: 1rem;
+                margin-bottom: 0px;
+                background-color: #ebedf2;
+            }
+
+            .item img {
+                max-width: 100%;
+                max-height: 500px;
+                position: relative;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .item .text {
+                padding: 4vh 6vw;
+                display: inline-block;
+            }
+
+            .item .image {
+                padding: 4vh 6vw;
+                text-align: center;
+            }
+
+            .item i {
+                font-size: 15px;
+            }
+
+        .form-control-feedback {
+            color: red;
+        }
+    </style>
+
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row item">
+                <input type="hidden" value="@Model.Id" id="Id" />
+                <div class="col-12">
+                    <h5>@Model.Name.ToUpper()</h5>
+                </div>
+                @if (Model.UrlBanner != null)
+                {
+                    <div class="col-lg-12 image">
+                        <img src="/imagenes/@Model.UrlBanner" alt="Imagen" />
+                    </div>
+                }
+                <div class="row col-12">
+                    <div class="col-lg-6 text">
+                        <p><b><i class="la la-archive"></i> Beca:&emsp;</b> @Model.Name </p>
+                        <p><b><i class="la la-calendar"></i> Inicio:&emsp;</b> @Model.StartDate</p>
+                        <p><b><i class="la la-calendar"></i> Fin:&emsp;</b> @Model.EndDate</p>
+                        <p><b><i class="la la-calendar"></i> Periodo:&emsp;</b> @Model.Term</p>
+                        <p><b><i class="la la-file"></i> Requerimientos:&emsp;</b> @Model.Requirements</p>
+                        <p><b><i class="la la-user"></i> Dirigido:&emsp;</b>@Model.Target</p>
+                        <p><b><i class="la la-feed"></i> Programas:&emsp;</b>@Model.Programs</p>
+                    </div>
+                    <div class="col-lg-6 text">
+                        <p><b><i class="la la-archive"></i> Documentos de Requsitios:&emsp;</b></p>
+                        <ul>
+                            @for (int i = 0; i < Model.Files.Count(); i++)
+                            {
+                                <li>@Model.Files[i].Name : <a href="/descargar/becas/documentos/@Model.Files[i].Id">Descargar Aquí</a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="row col-12">
+                    <div class="col-12 text">
+                        <div style="text-align:center;">
+                            <a href="/publicaciones" class="btn btn-sm btn-secondary">
+                                REGRESAR
+                            </a>&emsp;
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                @if (!User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN)||!User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.ACADEMIC_EXCHANGE_ADMIN))
+                                {
+                                    <a href="/postulante/formulario/@Model.Id" class="btn btn-sm btn-primary">
+                                        INSCRIBIRME
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="/admin/becas/detalles/@Model.Id" class="btn btn-sm btn-primary">
+                                        INSCRIBIRME
+                                    </a>
+                                }
+
+                            }
+                            else
+                            {
+                                <a href="javascript:;" id="enroll" class="btn btn-sm btn-primary">
+                                    INSCRIBIRME
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_login" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><strong>Postula a nuestras becas</strong></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6 col-sm-12 border-right">
+                        <form id="form_login" asp-action="LoginExternal" asp-controller="Account" method="post" autocomplete="off">
+                            <h4>Postular como @Model.Target.Remove(Model.Target.Length-1)  @GeneralHelpers.GetInstitutionAbbreviation()</h4>
+                            <br />
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <label for="UserName" class="form-control-label">Cod. @Model.Target.Remove(Model.Target.Length - 1) :</label>
+                                <input type="text" class="form-control" name="UserName">
+                            </div>
+                            <div class="form-group">
+                                <label for="Password" class="form-control-label">Contraseña:</label>
+                                <input type="password" class="form-control" name="Password">
+                            </div>
+                            <div class="form-group pt-4" style="display:grid !important; ">
+                                <button type="submit" id="btnLogin" class="btn btn-primary m-btn--md">Ingresar</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <form id="form_external" method="post" autocomplete="off">
+                            <h4>Postular como @Model.Target.Remove(Model.Target.Length - 1) externo </h4>
+                            <br />
+                            @Html.AntiForgeryToken()
+                            <div class="form-group" style="display:grid !important;">
+                                <button type="button" id="btnAsGuest" class="btn btn-primary m-btn--md">Llenar Formulario</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/views/publication/publication.js"></script>
+}

@@ -1,0 +1,59 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CourseViewModels
+@model ClassScheduleViewModel
+<!--begin::Modal-->
+<div class="modal fade" id="class_schedule_modal" role="dialog">
+    <div class="modal-dialog modal-lg-x2" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <p id="course_title" hidden>@ViewData["Title"]</p>
+                <p id="course_code" hidden>@ViewData["CourseCode"]</p>
+                <p id="course_name" hidden>@ViewData["CourseName"]</p>
+                <p id="term_name" hidden>@ViewData["TermName"]</p>
+                <h5 class="modal-title text-primary font-weight-bold" id="modal-class-schedule-label">
+                    @ViewData["Title"]
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="ModalSectionId" hidden></p>
+
+                <form id="class-schedule-form" asp-controller="TeachingHours" asp-action="classschedule.action" data-ajax="true" data-ajax-method="POST" data-ajax-begin="ClassSchedule.Form.begin" data-ajax-complete="ClassSchedule.Form.complete" data-ajax-success="ClassSchedule.Form.success" data-ajax-failure="ClassSchedule.Form.failure">
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR_GENERAL))
+                    {
+                        <input asp-for="IgnoredTeacherIds" type="hidden" />
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="form_class_msg">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="form_class_msg_txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <input asp-for="ClassScheduleId" hidden />
+                        @await Html.PartialForAsync(m => m.Fields, "_ClassScheduleEntryForm", nameof(Model.Fields))
+
+                        <div class="row">
+                            <div class="form-group m-form__group col-lg-6 text-left">
+                                <strong>Tiempo por hora pedagógica : <span id="pedagogical_hours">0</span></strong>
+                            </div>
+                            <div class="form-group m-form__group col-lg-6 text-right">
+                                <button id="btnCancelEdit" type="button" class="btn btn-secondary m-btn--icon m-btn--icon-left"><span><i class="la la-close"></i><span>Cancelar Edici&oacute;n</span></span></button>
+                                <button id="btnSaveClassSchedule" type="submit" class="btn btn-primary m-btn m-btn--air m-btn--icon m-btn--icon-left"><span><i class="la la-plus"></i><span>Agregar Horario</span></span></button>
+                            </div>
+                        </div>
+                    }
+
+                </form>
+
+                <br />
+                <div class="m-datatable-class" id="class-datatable"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->

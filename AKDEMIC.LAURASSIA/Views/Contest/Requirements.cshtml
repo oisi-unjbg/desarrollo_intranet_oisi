@@ -1,0 +1,195 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@using System.Globalization
+@{
+    ViewBag.Title = "Requirements";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Contest";
+    var currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+@section angular{
+    <script src="~/app/Controllers/ContestController.js"></script>
+}
+
+@section scripts{
+    <script src="~/js/shared/shared-functions.js"></script>
+
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-es-ES.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-pt-BR.js"></script>
+    }
+}
+@section styles{
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+    <style>
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 75%;
+        }
+
+        table.dataTable.nowrap th, table.dataTable.nowrap td {
+            white-space: pre-line;
+        }
+
+        .note-popover .popover-content, .panel-heading.note-toolbar {
+            padding: 0 0 5px 5px !important;
+        }
+    </style>
+}
+<div ng-controller="requirements">
+    <div class="row" style="padding:5px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index","Contest")">@SharedLocalizer["ContestTitle"]</a></li>
+            <li class="breadcrumb-active"><a class="text-def" href="#">{{contestName}}</a></li>
+        </ul>
+    </div>
+    <div class="page-content-inner">
+        <section class="panel" style="background:#ffffff">
+            <div class="panel-heading">
+                <div class="pull-right">
+                    <a class="btn btn-custom btn-sm" data-toggle="modal" data-target="#add">@SharedLocalizer["Create"]</a>
+                </div>
+                <h3>Requerimientos del concurso: {{contestName}}</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="table-responsive">
+                        <table id="data" class="table table-hover nowrap" style="width:100% !important">
+                            <thead>
+                                <tr>
+                                    <th>@SharedLocalizer["Name"]</th>
+                                    <th class="text-center">@SharedLocalizer["Options"]</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="modal fade modal-size-large" id="add" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" ng-submit="submit();">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 ng-if="form.id == ''" class="modal-title" style="color: #FFF"><i class="icmn-plus2"></i>&nbsp;&nbsp;Agregar Requerimiento</h4>
+                        <h4 ng-if="form.id != ''" class="modal-title" style="color: #FFF"><i class="icmn-plus2"></i>&nbsp;&nbsp;Agregar Requerimiento</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">Nombre*</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input type="text" ng-model="form.name" ng-change="validate();" maxlength="150" class="form-control" placeholder="Nombre" ng-class="{'input-validation-error' : form.name == undefined}" required />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">Descripción*</label>
+                            </div>
+                            <div class="col-md-10">
+                                <textarea class="form-control" placeholder="Descripción" rows="5" id="Description" maxlength="140" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["File"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <span class="btn btn-success fileinput-button">
+                                    <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                                    <span>@SharedLocalizer["AddFile"]</span>
+                                    <input id="URL" ng-model="form.URL" ng-change="validate();" type="file" accept=".jpg,.jpeg,.png" data-title="@SharedLocalizer["AlertUploadLargeFile"]" data-subtitle="@String.Format(SharedLocalizer["FileSizeMaximun"].Value,20)" data-answer="@SharedLocalizer["ButtonOkMessageAlert"]">
+                                </span>
+                                <small id="blah"></small><br />
+                                <small>@SharedLocalizer["TypeFile"] .jpg, .jpeg, .png</small><br />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="submit" class="btn btn-custom" ng-disabled="invalid">@SharedLocalizer["ScheduleIndexSave"]</button>
+                    </div>
+                </div>
+                <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+                    <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    var lang = {
+        "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+        "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]",
+        "sSearch": "@SharedLocalizer["Search"]:",
+        "infoEmpty": "@SharedLocalizer["Nodata"]",
+        "emptyTable": "@SharedLocalizer["TableNoData"]",
+        "infoFiltered": "",
+        "paginate": {
+            "first": "<<",
+            "last": ">>",
+            "previous": "<",
+            "next": ">"
+        }
+    };
+
+    $('#Description').summernote({
+        popover: {
+            image: [],
+            link: [],
+            air: []
+        },
+        toolbar: [
+            ['style', ['bold', 'italic', 'underline', 'clear']],
+            ['font', ['strikethrough', 'superscript', 'subscript']],
+            ['fontsize', ['fontsize']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['insert', ['table', 'picture', 'link', 'video']],
+            ['view', ['fullscreen', 'codeview']],
+        ],
+        onChange: function () { }, height: 150,
+        maximumImageFileSize: 2 * 1024 * 1024, // 2 MB
+        callbacks: {
+            onImageUploadError: function (msg) {
+                swal({
+                    title: "Información",
+                    text: "La imagen debe pesar menos de 2MB",
+                    type: "info",
+                    showCancelButton: false,
+                    confirmButtonColor: "#EF5350",
+                    confirmButtonText: "Aceptar",
+                    closeOnConfirm: false
+                });
+            }
+        },
+    });
+</script>

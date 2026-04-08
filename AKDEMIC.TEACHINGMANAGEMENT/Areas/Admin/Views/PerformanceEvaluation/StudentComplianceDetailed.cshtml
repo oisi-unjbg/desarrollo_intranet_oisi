@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Estudiantes con evaluaciones pendientes";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name="Reporte de evaluación de desempeño", Url = $"/admin/evaluacion-desempenio/reporte-cumplimiento"},
+new BreadcrumbViewData { Name="Cumplimiento de Estudiantes", Url = $"/admin/evaluacion-desempenio/reporte-cumplimiento/{ViewBag.EvaluationId}/estudiantes"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+{
+<input type="hidden" id="evaluationId" value="@ViewBag.EvaluationId" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="btn btn-primary m-btn m-btn--icon btn-sm" id="generate_debts">
+                    <span>
+                        <i class="la la-money"></i>
+                        <span>Generar Deuda</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-1 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-5">
+                                <label>Escuela Profesional</label>
+                                <select class="m-select2" id="career_select"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h4 class="detailed_json float-right"></h4>
+            <table id="students-datatable" class="table table-striped"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/performance-evaluation/compliance_report/studentcompliancedetailed.js" asp-append-version="true"></script>
+    }

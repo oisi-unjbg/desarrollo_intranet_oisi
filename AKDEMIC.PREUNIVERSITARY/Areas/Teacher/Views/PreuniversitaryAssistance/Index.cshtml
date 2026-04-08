@@ -1,0 +1,61 @@
+﻿@model AKDEMIC.PREUNIVERSITARY.Areas.Teacher.ViewModels.PreuniversitaryAssistanceViewModels.PreuniversitaryClassViewModel
+@{
+    ViewBag.Title = "Asistencia";
+    ViewBag.SubTitle = $"Asistencia para la clase del {Model.DateTime}. Grupo: {Model.Group} Curso: {Model.Course}";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Asistencia" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="assistance-form" asp-controller="PreuniversitaryAssistance" asp-action="Assistance" method="post">
+            <div class="m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="form_msg">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="form_msg_txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="m-form--label-align-right m--margin-bottom-20">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <label>Tema de Clase</label>
+                                    <select id="model_TemaryId" name="model.TemaryId" class="form-control m-input m-select2 select2-temary" required></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-hover table-striped table-bordered students-datatable"></table>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row align-items-center">
+                    <div class="col-lg-12 m--align-right">
+                        <button id="btnAssists" type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit"><span><i class="la la-save"></i><span>Guardar Asistencia</span></span></button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/teacher/assistance/index.js" asp-append-version="true"></script>
+}

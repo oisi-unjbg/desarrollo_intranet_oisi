@@ -1,0 +1,360 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.ConfigurationViewModels.ConfigurationViewModel
+@{
+    ViewData["Title"] = "Configuraciones";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Configuraciones del Sistema
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="form_configuration">
+            <div class="m-portlet__body">
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Configuración del Sistema</h5>
+
+                <div class="row col-12">
+                    <div class="col-md-12 m-form__group-sub">
+                        <label asp-for="LoginBackgroundImage"></label>
+                        <div class="custom-file">
+                            <input asp-for="LoginBackgroundImage" class="custom-file-input" accept="image/*" lang="es" type="file" autocomplete="off">
+                            <label class="custom-file-label" for="DocumentLogoPath">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.LoginBackgroundImagePath))
+                        {
+                            <span class="m-form__help">Descargue la imagen actual <a asp-action="DownloadImage" asp-controller="Home" asp-area="" asp-route-path="@Model.LoginBackgroundImagePath" target="_blank">aqu&iacute;</a></span>
+                        }
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Gesti&oacute;n de Turnos</h5>
+                <div class="row col-12">
+                    <div class="form-group m-form__group col-4">
+                        <label asp-for="EarlyShiftEnd">Fin del Turno Mañana</label>
+                        <input asp-for="EarlyShiftEnd" class="form-control m-input timepicker" />
+                    </div>
+                    <div class="form-group m-form__group col-4">
+                        <label asp-for="LateShiftEnd">Fin del Turno Tarde</label>
+                        <input asp-for="LateShiftEnd" class="form-control m-input timepicker" />
+                    </div>
+                    <div class="form-group m-form__group col-4">
+                        <label asp-for="NightShiftEnd">Fin del Turno Noche</label>
+                        <input asp-for="NightShiftEnd" class="form-control m-input timepicker" />
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Gesti&oacute;n de Evaluaciones</h5>
+                <div class="m-form__group form-group row col-12">
+                    <label class="col-3 col-form-label">Evaluaciones por Unidades</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="EvaluationByUnits">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                    <label class="col-3 col-form-label">Evaluaciones por Competencia</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="EvaluationsByCompetence">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="m-form__group form-group row col-12">
+                    <label class="col-3 col-form-label">Subir notas en bloque</label>
+                    <div class="col-3">
+                        @if (Model.EvaluationByUnits)
+                        {
+                            <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                                <label>
+                                    <input type="checkbox" asp-for="EnableBulkSaveGrades">
+                                    <span></span>
+                                </label>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                                <label>
+                                    <input type="checkbox" asp-for="EnableBulkSaveGrades" disabled>
+                                    <span></span>
+                                </label>
+                            </span>
+                        }
+
+                    </div>
+                    <div class="col-6 @( Model.EvaluationsByCompetence ? "" : "d-none" )" id="table-container">
+                        <div>
+                            <div class="text-right">
+
+                                @if (!Model.EvaluationByUnits)
+                                {
+                                    <a target="_blank" href="/admin/configuracion/generar-evaluaciones-competencia" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                                        <span>
+                                            <i class="la la-cogs"></i>
+                                            <span>Generar Evaluaciones</span>
+                                        </span>
+                                    </a>
+                                }
+
+                                <button type="button" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#evaluation-modal">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Evaluaci&oacute;n</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <table class="table table-striped table-bordered" id="evaluation-table"></table>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Evaluaci&oacute;n de Desempeño</h5>
+                <div class="row col-12">
+                    <div class="form-group m-form__group col-6">
+                        <label asp-for="ConceptPerformanceEvaluation">Concepto por mora</label>
+                        <select asp-for="ConceptPerformanceEvaluation" class="m-select2"></select>
+                        <input type="hidden" value="@Model.ConceptPerformanceEvaluation" id="concept_performance_evaluation_input" />
+                    </div>
+                    <div class="m-form__group form-group row col-6 mt-4">
+                        <label class="col-6 col-form-label">Evaluaci&oacute;n de Desempeño Obligatoria</label>
+                        <div class="col-6">
+                            <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                                <label>
+                                    <input type="checkbox" asp-for="PerformanceEvaluationRequired">
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Gesti&oacute;n de Planes de Estudio</h5>
+                <div class="m-form__group form-group row col-12">
+                    <label class="col-3 col-form-label">Competencias por Curso</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="EnabledCurriculumCompetencie">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Gesti&oacute;n de Asistencia</h5>
+                <div class="m-form__group form-group row col-12">
+                    <label class="col-3 col-form-label">Gesti&oacute;n de Asistencia por Videoconferencia</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="ConferenceAttendanceManagement">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+
+                      <label class="col-3 col-form-label">¿Permitir actualizar clase dictada?</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="EnableUpdateClass">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Rol Director de Escuela General</h5>
+                <div class="m-form__group form-group row col-12">
+                    <div class="row col-12">
+                        <div class="form-group m-form__group col-4">
+                            <label asp-for="CareerDirectorGeneralAcademicYear">Ciclo General</label>
+                            <input asp-for="CareerDirectorGeneralAcademicYear" type="number" min="0" max="100" class="form-control m-input" />
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Gesti&oacute;n de S&iacute;labos</h5>
+                <div class="m-form__group form-group row col-12">
+                    <label class="col-3 col-form-label">Habilitar Validaci&oacute;n de S&iacute;labos</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="EnabledSyllabusValidation">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Configuración de Carga no Lectiva </h5>
+                <div class="m-form__group form-group row col-12">
+                    <label class="col-3 col-form-label">¿El docente podrá subir su carga no lectiva?</label>
+                    <div class="col-3">
+                        <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                            <label>
+                                <input type="checkbox" asp-for="EnableTeacherUploadNonTeachingLoad">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 ml-3 mb-4 mt-4">Gesti&oacute;n de Directores de Escuela General</h5>
+                <div class="form-group m-form__group col-12">
+                    <label asp-for="CareerDirectorGeneralsIds">Usuarios Asignados</label>
+                    <select asp-for="CareerDirectorGeneralsIds" class="m-select2"></select>
+                    <input type="hidden" value="@(Newtonsoft.Json.JsonConvert.SerializeObject(Model.CareerDirectorGenerals))" id="career_director_generals_input" />
+                </div>
+
+            </div>
+            <div class="m-portlet__foot">
+                <div class="col-lg-12 text-right">
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Accesos rápidos
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th> </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Asignar Docentes Responsables</td>
+                            <td>Job encargado de asignar docentes responsables a cursos habilitados para el periodo actual.</td>
+                            <td>
+                                <a asp-action="AssignCourseCoordinator" asp-controller="Configuration" asp-area="Admin" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Asignar Docentes Principales</td>
+                            <td>Job encargado de asignar docentes principales a cursos habilitados para el periodo actual.</td>
+                            <td>
+                                <a asp-action="AssignPrincipalTeacher" asp-controller="Configuration" asp-area="Admin" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>Asignar Horario a Docentes</td>
+                            <td>Job encargado de asignar horarios a los docentes de cursos habilitados en el periodo actual.</td>
+                            <td>
+                                <a asp-action="AssignPrincipalTeacher" asp-controller="Configuration" asp-area="Admin" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="evaluation-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nuevo tipo de evaluaci&oacute;n
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="evaluation-form">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="Id" value="" hidden />
+
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Nombre</label>
+                        <input id="Name" name="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Tipo de Evaluaci&oacute;n</label>
+                        <select name="Type" class="form-control m-select2" id="type-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Porcentaje</label>
+                        <input id="Percentage" name="Percentage" type="number" class="form-control m-input" required min="1" max="100">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+<script>
+    var EvaluationsArray = @Html.Raw(Json.Serialize(Model.Evaluations));
+</script>
+<script src="~/js/areas/admin/configuration/index.js" asp-append-version="true"></script>
+}

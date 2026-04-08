@@ -1,0 +1,211 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Teacher.ViewModels.AssistanceViewModels
+@model AdmissionExamAssistancePdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <style>
+        body {
+            font-family: "Calibri";
+            font-size: 13px;
+        }
+
+        h1 {
+            margin-bottom: 5px !important;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin: 0px;
+            font-size: 18px;
+        }
+
+        img {
+            top: 0;
+            left: 0;
+            max-height: 60px;
+        }
+
+        header {
+            width: 100%;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 0px;
+            font-weight: normal;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+
+        th {
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            padding: 3px 3px !important;
+        }
+
+        th {
+            font-weight: normal;
+            text-align: left;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .header-text {
+            background-color: lightgray;
+            color: white;
+            text-align: center;
+            border: 1px solid black;
+        }
+
+        .header-text-signature, .header-text-digital-print {
+            width: 20%;
+        }
+
+        .row-postulant-top {
+            height: 40px;
+            border-bottom: 0px;
+            border-top: 1px solid black;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+        }
+
+        .row-postulant-bottom {
+            height: 40px;
+            border-top: 0px;
+            border-bottom: 1px solid black;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+        }
+
+        .row-postulant-top .signature, .row-postulant-top .digital-print {
+            border: 1px solid black;
+        }
+
+        .row-postulant-top .signature {
+            padding: 15px !important;
+            height: 30px;
+        }
+
+            .row-postulant-top .signature div {
+                border-bottom: 1px solid black;
+                height: inherit;
+            }
+
+        .border-right {
+            border-right: 1px solid black;
+            width: 25%;
+        }
+
+        .border {
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+            width: 25%;
+        }
+
+        .no-padding {
+            padding: 0px !important;
+        }
+
+        .row-postulant-top .signature, .row-postulant-top .digital-print {
+            width: 20%
+        }
+
+        .postulant-image {
+            width: 10%;
+            border: 1px solid black;
+            text-align:center;
+        }
+
+            .postulant-image > img {
+                max-height: 60px;
+                max-width: 60px;
+            }
+    </style>
+</head>
+<body>
+    <table class="">
+        <thead>
+            <tr>
+                <td colspan="4">
+                    <div>
+                        <div style="text-align: center; float:left; padding: 20px 20px;">
+                            <img src="@Model.Logo" />
+                        </div>
+                        <header>
+                            <h1 class="bold">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</h1>
+                            <h2 class="bold">EXAMEN @Model.Details.Exam.ToUpper()</h2>
+                            <h2 class="bold">@Model.Details.Classroom.ToUpper()</h2>
+                            <h2 class="bold">ASISTENCIA DE POSTULANTES</h2>
+                        </header>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="header-text" style="width: 60%">
+                    DATOS DEL POSTULANTE
+                </td>
+                <td class="header-text header-text-signature">
+                    FIRMA
+                </td>
+                <td class="header-text header-text-digital-print">
+                    HUELLA
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Postulants)
+            {
+                <tr class="no-padding">
+                    <td colspan="4" class="no-padding">
+                        <table class="no-padding" style="width:100%">
+                            <tr class="row-postulant-top">
+                                <td rowspan="2" class="postulant-image">
+                                    <img src="@item.Picture" alt="Alternate Text" />
+                                </td>
+                                <td class="border-right">
+                                    Documento
+                                </td>
+                                <td class="border">
+                                    @item.Document
+                                </td>
+                                <td rowspan="2" class="signature">
+                                    <div>
+
+                                    </div>
+                                </td>
+                                <td rowspan="2" class="digital-print">
+                                </td>
+                            </tr>
+                            <tr class="row-postulant-bottom">
+                                <td class="border-right">
+                                    Nombres
+                                </td>
+                                <td class="border">
+                                    @item.Name
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

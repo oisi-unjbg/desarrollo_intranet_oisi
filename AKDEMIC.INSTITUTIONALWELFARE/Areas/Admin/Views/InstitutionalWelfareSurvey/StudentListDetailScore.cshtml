@@ -1,0 +1,158 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstitutionalWelfareSurveyViewModels
+@model List<SectionViewModel>
+@{
+    ViewData["Title"] = "Detalle de la ficha de estudiante";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Fichas de evaluación socioeconómica", Area ="Admin" ,Controller = "InstitutionalWelfareSurvey",Action ="Index"},
+        new BreadcrumbViewData { Name = "Listado de estudiantes", Url = Url.Action("StudentListDetail","InstitutionalWelfareSurvey", new { recordId = ViewData["RecordId"]})  },
+        new BreadcrumbViewData { Name = "Detalle de la ficha de estudiante" },
+    };
+    var count = 1;
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @foreach (var item in Model)
+            {
+                <div class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-year-portlet">
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-caption">
+                            <div class="m-portlet__head-title">
+                                <span class="m-portlet__head-icon">
+                                    <i class="flaticon-folder"></i>
+                                </span>
+                                <h3 class="m-portlet__head-text">
+                                    @item.Title (@item.MaxScore pts.)
+                                </h3>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="m-portlet__body">
+                        <div class="row">
+                            @foreach (var question in item.Questions)
+                            {
+                                <div class="col-md-6">
+                                    <div class="form-group m-form__group m--margin-bottom-25">
+                                        <label>@count .-  @question.Description (@question.Score pts.)</label>
+                                        @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.TEXT_QUESTION)
+                                        {
+                                            <input class="form-control m-input col-md-12" value="@question.AnswerDirectly" disabled="disabled">
+                                        }
+
+                                        @foreach (var answers in question.Answers)
+                                        {
+
+                                            @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.MULTIPLE_SELECTION_QUESTION)
+                                            {
+                                                if (answers.SelectedAnswer.HasValue)
+                                                {
+                                                    <div class="m-radio-inline">
+                                                        <label class="m-checkbox">
+                                                            <input type="checkbox" checked disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="m-radio-inline">
+                                                        <label class="m-checkbox">
+                                                            <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                }
+
+                                            }
+
+                                        }
+                                        @if (question.Type == AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.UNIQUE_SELECTION_QUESTION)
+                                        {
+                                            if (question.Answers.Count < 6)
+                                            {
+                                                <div class="m-radio-inline">
+
+                                                    @foreach (var answers in question.Answers)
+                                                    {
+                                                        if (answers.SelectedAnswer.HasValue)
+                                                        {
+                                                            <label class="m-checkbox">
+                                                                <input type="checkbox" checked disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                                <span></span>
+                                                            </label>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="m-checkbox">
+                                                                <input type="checkbox" disabled="disabled"> @answers.Description (@answers.Score pts.)
+                                                                <span></span>
+                                                            </label>
+                                                        }
+
+                                                    }
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <select class="form-control m-input m-input--square" disabled>
+                                                    @foreach (var answers in question.Answers)
+                                                    {
+                                                        if (answers.SelectedAnswer.HasValue)
+                                                        {
+                                                            <option value="@answers.Id" selected>@answers.Description (@answers.Score pts.)</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@answers.Id">@answers.Description (@answers.Score pts.)</option>
+                                                        }
+
+                                                    }
+
+                                                </select>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                                count++;
+                            }
+                        </div>
+                    </div>
+                </div>
+                count = 1;
+            }
+        </div>
+    </div>
+</div>
+
+
+
+@*<script>
+        $("input[type=checkbox]").change(function () {
+            console.log("click checkbox");
+            if ($(this).prop("checked")) {
+                $(this).parent().attr("class", "option bg-selected");
+            }
+            else {
+                $(this).parent().attr("class", "option");
+            }
+
+        });
+        $("input[type=radio]").click(function () {
+            $(this).parent().parent().children().attr("class", "option")
+            if ($(this).prop("checked"))
+                $(this).parent().attr("class", "option bg-selected");
+            else
+                $(this).parent().attr("class", "option");
+        });
+
+    </script>*@

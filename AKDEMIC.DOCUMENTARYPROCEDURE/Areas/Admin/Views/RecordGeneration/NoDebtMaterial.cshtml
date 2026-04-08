@@ -1,0 +1,90 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels;
+@model NoDebtMaterialViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .cuadrado {
+            padding: 5px;
+            margin: 5px;
+            background-color: #D7D7D7;
+            border: solid 1px #D7D7D7;
+            color: black;
+        }
+
+        .cuadrado-con-borde {
+            padding: 5px;
+            margin: 5px;
+            background-color: #D7D7D7;
+            border: solid 1px #D7D7D7;
+            color: black;
+            border-radius: 14px 14px 14px 14px;
+            -moz-border-radius: 14px 14px 14px 14px;
+            -webkit-border-radius: 14px 14px 14px 14px;
+            border: 0px solid #000000;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header2.cshtml", GeneralHelpers.GetInstitutionName())
+    <div style="margin:0px 50px; height:1120px;">
+        <div style="font-size:20px;">
+            <div style="font-size:18px;margin-left:20px;">@Model.CTNumber</div>
+            <div style="font-size:18px;margin-left:20px;">Rec. N° @Model.RecNumber</div>
+            <div style="text-align:center;margin-top:35px;font-size:21px;">
+                <div>
+                    <u><b>CONSTANCIA</b></u>
+                    <br />
+                    <div style="height:15px;"></div>
+                    <u><b>DE NO ADEUDO DE MATERIAL BIBLIOGRÁFICO</b></u>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="content-text">
+                <label>La Unidad de Biblioteca de la Dirección de Actividades y Servicios Académicos de la @GeneralHelpers.GetInstitutionName()</label>
+                <br />
+                <label>Hace constar que:</label>
+            </div>
+            <div style="margin-top:20px;margin-bottom:0px;text-align:center;font-size:21px;">
+                El Sr(ta):<span class="upper-bold"> @Model.FullName.ToUpper()</span>
+            </div>
+            <div class="content-text" style="margin:25px 0px;">
+                <div>
+                    @{
+                        var t1 = "Con código de matrícula N°";
+                        var _t1 = t1.Split(" ");
+                        foreach (var item in _t1)
+                        {
+                            <div style="display:inline-block">@item</div>
+                        }
+                        <div class="upper-bold" style="display:inline-block">@Model.UserName,</div>
+                        var t2 = "Bachiller de la Escuela Profesional de";
+                        var _t2 = t2.Split(" ");
+                        foreach (var item in _t2)
+                        {
+                            <div style="display:inline-block">@item</div>
+                        }
+                        var t3 = $"{Model.Career.ToUpper()}, NO ADEUDA MATERIAL BIBLIOGRÁFICO";
+                        var _t3 = t3.Split(" ");
+                        foreach (var item in _t3)
+                        {
+                            <div class="upper-bold" style="display:inline-block">@item</div>
+                        }
+                        <div style="display:inline-block">al sistema bibliotecario de la @GeneralHelpers.GetInstitutionName().</div>
+                    }
+                    <br />
+                    <br />
+                    <div style="margin-top:10px;">Por lo que, a solicitud del interesado, se expide la presente para los fines que considere pertinente.</div>
+                </div>
+            </div>
+            <div style="float:right;margin-top:70px;font-size:19px;text-rendering:geometricPrecision;">
+                @GeneralHelpers.GetInstitutionLocation(), ____ de __________________ del 20__
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+﻿@model AKDEMIC.TUTORING.Areas.Admin.ViewModels.TutoringStatsViewModels.TutoringStatsSchoolViewModel
+@{
+    ViewBag.Title = $"Escuela {Model.Name}";
+    ViewBag.SubTitle1 = $"Estadísticas de Tutores de la Escuela {Model.Name} (Período {Model.TermName})";
+    ViewBag.SubTitle2 = $"Estadísticas de Problemas Identificados (Período {Model.TermName})";
+    ViewBag.SubTitle3 = $"Estadísticas de Tutorados por Oficina de Soporte (Período {Model.TermName})";
+
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Estadísticas", Area = "Admin", Controller = "TutoringStats", Action = "Index" },
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+}
+
+<input type="hidden" id="quantitySessionGroup" value="@ViewBag.QuantitySession" />
+<div class="m-content">
+    <input asp-for="Id" hidden />
+    <input asp-for="TermId" hidden />
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle1
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="col-4">
+                <label>&emsp;</label>
+                <div class="m-input m-input-icon m-input-icon--left">
+                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search-op1">
+                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                        <span><i class="la la-search"></i></span>
+                    </span>
+                </div>
+            </div>
+            <div class="col-12 text-right">
+                <a id="pdfTutorStats" href="tutorStats" class="btn btn-primary btn-sm m-btn m-btn--custom m-btn--icon m-btn--air" target="_blank">
+                    <span>
+                        <i class="la la-download"></i>
+                        <span>Descargar Reporte en PDF</span>
+                    </span>
+                </a>
+            </div>
+            <table class="table table-hover table-striped table-bordered tutor-stats-datatable">
+                <tfoot>
+                    <tr>
+                        <th style="text-align:right;">Total:</th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle2
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="form-group m-form__group">
+                <label>Categor&iacute;a</label>
+                <select id="category-filter" class="m-select2 select2-categories">
+                    <option>Todos</option>
+                    @foreach (var item in ConstantHelpers.TUTORING.PROBLEM_CATEGORIES.VALUES)
+                    {
+                        <option value="@item.Key">@item.Value</option>
+                    }
+                </select>
+            </div>
+            <div class="col-4">
+                <label>&emsp;</label>
+                <div class="m-input m-input-icon m-input-icon--left">
+                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search-op2">
+                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                        <span><i class="la la-search"></i></span>
+                    </span>
+                </div>
+            </div>
+            <div class="col-12 text-right">
+                <a id="pdfProblemStats" href="problemStats" class="btn btn-primary btn-sm m-btn m-btn--custom m-btn--icon m-btn--air" target="_blank">
+                    <span>
+                        <i class="la la-download"></i>
+                        <span>Descargar Reporte en PDF</span>
+                    </span>
+                </a>
+            </div>
+            <table class="table table-hover table-striped table-bordered problem-stats-datatable">
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th style="text-align:right;">Total:</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle3
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-hover table-striped table-bordered office-stats-datatable">
+                <tfoot>
+                    <tr>
+                        <th style="text-align:right;">Total:</th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/tutoring-stats/schoolStats.js" asp-append-version="true"></script>
+}
+

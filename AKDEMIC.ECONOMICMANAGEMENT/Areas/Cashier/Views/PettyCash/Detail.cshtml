@@ -1,0 +1,103 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PettyCashViewModels.ClosedPettyCashViewModel
+@{
+    ViewData["Title"] = "Cierre de caja";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Caja", Controller = "PettyCash", Action = "Index", Area = "Cashier" },
+new BreadcrumbViewData { Name = "Cierre de caja" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "PettyCash", new { area = "Cashier" });
+}
+
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--square alert m--margin-bottom-30" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation m--font-brand"></i>
+        </div>
+        <div class="m-alert__text">
+            A continuaci&oacute;n se muestra el detalle de los montos calculados de la caja y la lista de pagos realizados.
+            <br />
+            La informaci&oacute;n mostrada ya no puede ser modificada.
+        </div>
+    </div>
+
+    <div class="m-portlet m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm" style="max-width: 400px; margin-left: auto; margin-right: auto">
+        @*<div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <span class="m-portlet__head-icon">
+                            <i class="flaticon-placeholder-2"></i>
+                        </span>
+                        <h3 class="m-portlet__head-text">
+                            Detalle del cierre de caja
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools"></div>
+            </div>*@
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-6 m--align-left">
+                    <label>Monto inicial de caja</label>
+                </div>
+                <div class="col-md-6 m--align-right">
+                    <label>S/. @Model.InitialAmount</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 m--align-left">
+                    <label>Monto recaudado</label>
+                </div>
+                <div class="col-md-6 m--align-right">
+                    <label>S/. @Model.AmountCollected</label>
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-md-6 m--align-left">
+                    <label>Monto total</label>
+                </div>
+                <div class="col-md-6 m--align-right">
+                    <label class="m-badge m-badge--success m-badge--wide">S/. @Model.TotalAmount</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 m--align-left">
+                    <label>Monto declarado</label>
+                </div>
+                <div class="col-md-6 m--align-right">
+                    <label>S/. @Model.DeclaredAmount</label>
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-md-6 m--align-left">
+                    <label>Monto faltante</label>
+                </div>
+                <div class="col-md-6 m--align-right">
+                    <label class="@( Model.MissingAmount > 0 ? "m-badge m-badge--danger m-badge--wide" : "" )">S/. @Model.MissingAmount</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 m--align-left">
+                    <label>Monto sobrante</label>
+                </div>
+                <div class="col-md-6 m--align-right">
+                    <label class="@( Model.SurplusAmount > 0 ? "m-badge m-badge--danger m-badge--wide" : "" )">S/. @Model.SurplusAmount</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__body">
+            <input id="pettycash" value="@Model.Id" hidden />
+            <table class="table table-striped table-bordered" id="data-table"></table>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/cashier/pettycash/closepettycash.js"></script>
+}

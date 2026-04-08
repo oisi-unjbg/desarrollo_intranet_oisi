@@ -1,0 +1,186 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CareerViewModel
+@model NewCareerViewModel
+@{
+    ViewBag.Title = "Historial";
+    ViewBag.SubTitle = "Listado de acreditaciones";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = "Gestión de acreditaciones y licenciamientos" , Controller="CareerAccreditation", Area="Admin", Action = "Index"},
+    new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+}
+<div class="m-content">
+    <input type="hidden" value="@ViewBag.CareerId" id="CareerId" />
+
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.CareerName
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs m-tabs-line   m-tabs-line--right m-tabs-line-danger" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_portlet_tab_1_1" role="tab">
+                            <i class="flaticon-settings"></i>
+                            Acreditaciones
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_tab_1_2" role="tab">
+                            <i class="flaticon-edit"></i>
+                            Licenciamientos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="m_portlet_tab_1_1">
+
+                    <div class="text-right mt-3">
+                        <button class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#accreditation_modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <table class="table table-hover table-striped table-bordered" id="data-table"></table>
+
+
+                </div>
+                <div class="tab-pane" id="m_portlet_tab_1_2">
+
+                    <div class="text-right mt-3">
+                        <button class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#licensure_modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <table class="table table-hover table-striped table-bordered" id="data-table-licensure"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="accreditation_modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Acreditación</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="accreditation_form">
+                <div class="modal-body">
+                    <input type="hidden" value="@ViewBag.CareerId" name="CareerId" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-6">
+                            <label for="StartDate" class="required-form-label">Fec. Inicio</label>
+                            <input name="StartDate" class="form-control input-datepicker" required />
+                        </div>
+                        <div class="form-group m-form__group col-6">
+                            <label for="EndDate" class="required-form-label">Fec. Fin</label>
+                            <input name="EndDate" class="form-control input-datepicker" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-12">
+                            <label for="StartDate" class="required-form-label">Descripci&oacute;n</label>
+                            <textarea class="form-control" name="Description" rows="3" maxlength="150" required></textarea>
+                        </div>
+                    </div>
+                    <div class="row div_file">
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="ResolutionFile">Resoluci&oacute;n</label>
+                            <div class="custom-file">
+                                <input name="File" type="file" class="custom-file-input" lang="es" readonly required />
+                                <label class="custom-file-label" for="File">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                            <div class="invalid-feedback">Campo Obligatorio</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="licensure_modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Licenciamiento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="licensure_form">
+                <div class="modal-body">
+                    <input type="hidden" value="@ViewBag.CareerId" name="CareerId" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-6">
+                            <label for="StartDate" class="required-form-label">Fec. Inicio</label>
+                            <input name="StartDate" class="form-control input-datepicker" required />
+                        </div>
+                        <div class="form-group m-form__group col-6">
+                            <label for="EndDate" class="required-form-label">Fec. Fin</label>
+                            <input name="EndDate" class="form-control input-datepicker" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-12">
+                            <label for="StartDate" class="required-form-label">Descripci&oacute;n</label>
+                            <textarea class="form-control" name="Description" rows="3" maxlength="150" required></textarea>
+                        </div>
+                    </div>
+                    <div class="row div_file">
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="ResolutionFile">Resoluci&oacute;n</label>
+                            <div class="custom-file">
+                                <input name="File" type="file" class="custom-file-input" lang="es" readonly required />
+                                <label class="custom-file-label" for="File">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                            <div class="invalid-feedback">Campo Obligatorio</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/careeraccreditation/careeraccreditation.js" asp-append-version="true"></script>
+}
+

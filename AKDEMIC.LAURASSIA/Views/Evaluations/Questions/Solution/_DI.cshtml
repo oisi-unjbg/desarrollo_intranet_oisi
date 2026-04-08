@@ -1,0 +1,66 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    .drop-DDI {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        background-color: darkgray;
+        opacity: 0.5;
+    }
+
+        .drop-DDI[drop-active=true] {
+            background-color: black;
+            border: white dashed 2px;
+            opacity: 0.5;
+        }
+
+    .images-drag[drop-active=true] {
+        background-color: black;
+        opacity: 0.5;
+    }
+
+    .drag-DDI {
+        position: absolute;
+        cursor: pointer;
+    }
+
+        .drag-DDI:hover {
+            opacity: 0.5;
+        }
+</style>
+<div>
+    <div style="background-color: #F1F2F2;padding-bottom: 0px;">
+        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+        <div class="form-group" id="preview" on-size-changed="AutoSize()">
+            <div id="images-drop" ng-style="{width : question.w*constant + 'px',height : question.h*constant + 'px'}" style="position: relative;">
+                <img id="photo" ng-src="{{question.imageRoute}}" style="position:absolute;width:100%" />
+                <div ng-repeat="subimg in question.subImagens">
+                    <div ng-if="question.detail.elements[$index].option==''" 
+                         class="drop-DDI" style="user-select: none;"
+                         ng-style="{width : subimg.w*constant + 'px',height : subimg.h*constant + 'px','position':'absolute','transform':'translate(' + subimg.x*constant + 'px,' + subimg.y*constant + 'px)'}"></div>
+                    <div ng-if="question.detail.elements[$index].option!=''" 
+                         class="drag-DDI" style="background-color:white;user-select: none;"
+                         ng-style="{width : subimg.w*constant + 'px',height : subimg.h*constant + 'px','position':'absolute','transform':'translate(' + subimg.x*constant + 'px,' + subimg.y*constant + 'px)'}">
+                        <img ng-src="{{question.detail.elements[$index].src}}" 
+                             style="max-height: 90%;max-width: 90%;width: auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;pointer-events:none;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div ng-if="question.detail.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.detail.feedback)"></div>
+</div>
+<script>
+    $(window).resize(function () {
+        try {
+            var scope = angular.element(document.getElementById('preview')).scope();
+            var width = document.getElementById("preview").getBoundingClientRect().width;
+            if (width > 0)
+                scope.AutoSize(width);
+        }
+        catch (err) { }
+    });
+</script>

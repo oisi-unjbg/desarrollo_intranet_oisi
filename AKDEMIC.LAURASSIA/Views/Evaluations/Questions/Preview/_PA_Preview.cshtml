@@ -1,0 +1,83 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div id="div-modal-PAIR-Preview" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div>
+            <div class="col-xs-12 background-def" Style="border-top: 5px;">
+                <h4 style="margin:15px;color: white !important;">@SharedLocalizer["PreviewQuestion"]</h4>
+            </div>
+            <div class="modal-body" style="padding: 20px !important;background-color: #FFF">
+                <div ng-if="preview.state<3" class="form-group">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["EvaluationsAddQuestionQuestionLabel"]</h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]: {{preview.value}}</label>
+                    </div>
+                    @*Preview*@
+                    <div ng-if="(preview.state==1)" class="col-md-9" style="background-color: #F1F2F2;padding: 20px;">
+                        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_Image_Preview.cshtml")
+                        <div class="row" ng-repeat='sub in question.subQuestions' style="padding: 10px 0px;">
+                            <div class="col-md-2" style="font-weight:bold;text-align: center;">{{$index+1}}.</div>
+                            <div class="col-md-4">{{sub.description}}</div>
+                            <div class="col-md-2" style="text-align: center;" ng-if="!preview.subquestions[$index].isDistractor">
+                                <select ng-model="preview.subquestions[$index].selected">
+                                    <option></option>
+                                    <option ng-repeat="o in preview.options" value="{{o+1}}">{{o+1}}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">{{preview.subquestions[$index].Answer}}</div>
+                        </div>
+                    </div>
+                    @*Answers*@
+                    <div ng-if="(preview.state==2)" class="col-md-9" style="pointer-events: none;background-color: #F1F2F2;padding: 20px;">
+                        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_Image_Preview.cshtml")
+                        <div class="row" ng-repeat='sub in question.subQuestions' style="padding: 10px 0px;">
+                            <div class="col-md-2" style="font-weight:bold;text-align: center;">{{$index+1}}.</div>
+                            <div class="col-md-4">{{sub.description}}</div>
+                            <div class="col-md-2" style="text-align: center;" ng-if="!preview.subquestions[$index].isDistractor">
+                                <select disabled>
+                                    <option>{{preview.subquestions[$index].index+1}}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">{{preview.subquestions[$index].Answer}}</div>
+                        </div>
+                    </div>
+                </div>
+                @*Reply*@
+                <div ng-if="preview.state==3" class="form-group">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["Results"] </h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["ScoreLabel"]: {{preview.score}}</label>
+                    </div>
+                    <div class="col-md-9" style="background-color: #F1F2F2;padding: 20px;">
+                        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_Image_Preview.cshtml")
+                        <div class="row" ng-repeat='sub in question.subQuestions' style="padding: 10px 0px;">
+                            <div class="col-md-2" style="font-weight:bold;text-align: center;">{{$index+1}}.</div>
+                            <div class="col-md-4">{{sub.description}}</div>
+                            <div class="col-md-2" style="text-align: center;" ng-if="!preview.subquestions[$index].isDistractor">
+                                <select ng-model="preview.subquestions[$index].selected" disabled>
+                                    <option ng-repeat="o in preview.options" value="{{o+1}}">{{o+1}}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">{{preview.subquestions[$index].Answer}}</div>
+                        </div>
+                        <div style="display:inline-block;font-weight: bold;">@SharedLocalizer["AddFeedBack"]: <text ng-bind-html="html(preview.feedback)"></text></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                <span>
+                    <button ng-hide="(preview.state!=1)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=3);VerifyPA();">@SharedLocalizer["Reply"]</button>
+                    <button ng-hide="(preview.state!=2)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=1)">@SharedLocalizer["StopSeeingAnswers"]</button>
+                    <button ng-hide="(preview.state!=1)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=2)">@SharedLocalizer["ForumIndexAnswersLabel"]</button>
+                </span>
+                <span>
+                    <button ng-hide="(preview.state!=3)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=1)">@SharedLocalizer["Back"]</button>
+                </span>
+                <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="(preview.state=0)">@SharedLocalizer["Cancel"]</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,349 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.ViewModels.ComplaintsBookViewModels
+@model ComplaintsBookViewModel
+@{
+    var institutionName = GeneralHelpers.GetInstitutionName();
+    var projectName = AKDEMIC.DOCUMENTARYPROCEDURE.Helpers.ConstantHelpers.Project.NAME;
+    Layout = null;// "~/Views/Shared/Templates/Default/_CleanLayout.cshtml";
+    ViewData["Title"] = "Libro de Reclamaciones";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Libro de Reclamaciones" }
+};
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@institutionName | @projectName</title>
+    <meta name="description" content="@institutionName - @projectName">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="~/images/themes/@GeneralHelpers.GetTheme()/favicon.ico" />
+    <link href="~/css/complaintsBook.css" rel="stylesheet" />
+    <!--begin::Web font -->
+    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
+    <script>
+        WebFont.load({
+            google: { "families": ["Poppins:300,400,500,600,700", "Roboto:300,400,500,600,700"] },
+            active: function () {
+                sessionStorage.fonts = true;
+            }
+        });
+    </script>
+    <!--end::Web font -->
+    <!--begin::Base Styles -->
+    <environment include="Development">
+        <link href="~/assets/css/vendors.clean.bundle.css" rel="stylesheet" type="text/css" />
+        <link href="~/assets/css/style.clean.bundle.css" rel="stylesheet" type="text/css" />
+        <link href="~/assets/plugins/datatables/datatables.bundle.css" rel="stylesheet" type="text/css" />
+        <link href="~/css/custom.css" rel="stylesheet" type="text/css" />
+        <link href="~/css/themes/@GeneralHelpers.GetTheme()/clean.css" rel="stylesheet" type="text/css" />
+    </environment>
+    <environment exclude="Development">
+        <link href="~/css/bundle.clean.min.css" rel="stylesheet" type="text/css" />
+        <link href="~/css/themes/@GeneralHelpers.GetTheme()/clean.min.css" rel="stylesheet" type="text/css" />
+    </environment>
+    <!--end::Base Styles -->
+</head>
+<body>
+    <div class="container">
+
+        <header class="header w3-container w3-center m-header--portlet m-portlet--skin-dark" style="margin:0px;padding:20px; color: #fff;box-shadow: 0 4px 6px 1px rgba(50, 50, 50, 0.14);">
+            <div class="col-lg-12">
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                    <a href="#">
+                        <img class="logo-image" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" style="width:100%;">
+                    </a>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 w3-center">
+                    <h2 style="">LIBRO DE RECLAMACIONES VIRTUAL</h2>
+                    <h3 style="">@GeneralHelpers.GetInstitutionName()</h3>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 user-image">
+                    <img class="user-image" src="~/images/demo/user.png" style="width:75%;">
+                </div>
+            </div>
+        </header>
+        <div class="w3-row w2-padding w3-border" style="box-shadow: 0 4px 6px 1px rgba(50, 50, 50, 0.14);">
+            <br>
+            <div class="form-row justify-content-center" style="text-align: center;">
+                <div class="form-group">
+                    <label asp-for="Date">Fecha:</label>
+                    <input asp-for="Date" type="text" class="form-control text-center" readonly="">
+                </div>
+                <div class="form-group">
+                    <label asp-for="ComplaintsCode">Hoja de Reclamación:</label>
+                    <input asp-for="ComplaintsCode" type="text" class="form-control text-center" readonly="">
+                </div>
+            </div>
+            <!-- Blog entries -->
+            <div class="w3-col l12 s12">
+                <!-- Blog entry -->
+                <div class="w3-container w3-white w2-margin w3-padding-large">
+                    <div class="select-boxes row justify-content-center">
+                        <br>
+                        <div class="col-lg-8 ">
+                            <form class="form-horizontal bv-form" method="post" id="reg_form" autocomplete="off" asp-controller="ComplaintsBook" asp-action="Save">
+                                <fieldset>
+                                    <legend>1. Identificación del consumidor reclamante</legend>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="DocumentNumber"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                <input asp-for="DocumentNumber" autocomplete="off" class="form-control" type="number">
+                                            </div>
+                                            <label id="DocumentNumber-error" class="error" for="DocumentNumber"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Name"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                <input asp-for="Name" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="Name-error" class="error" for="Name"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="PaternalSurname"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                <input asp-for="PaternalSurname" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="PaternalSurname-error" class="error" for="PaternalSurname"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="MaternalSurname"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                <input asp-for="MaternalSurname" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="MaternalSurname-error" class="error" for="MaternalSurname"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="BirthDay"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                <input asp-for="BirthDay" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="BirthDay-error" class="error" for="BirthDay"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Address"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-home"></i></span>
+                                                <input asp-for="Address" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="Address-error" class="error" for="Address"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="WorkPosition"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                <input asp-for="WorkPosition" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="WorkPosition-error" class="error" for="WorkPosition"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Email"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-envelope"></i></span>
+                                                <input asp-for="Email" autocomplete="off" class="form-control" type="text">
+                                            </div>
+                                            <label id="Email-error" class="error" for="Email"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="PhoneNumber"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-earphone"></i></span>
+                                                <input asp-for="PhoneNumber" autocomplete="off" class="form-control" type="number" minlength="7">
+                                            </div>
+                                            <label id="PhoneNumber-error" class="error" for="PhoneNumber"></label>
+                                        </div>
+                                    </div>
+                                    @*<div class="form-group">
+                                            <label class="control-label" asp-for="IsAdult"></label>
+                                            <div class="">
+                                                <input asp-for="IsAdult" id="si" class="form-check-input" type="radio" value="si" required="">
+                                                &emsp;
+                                                SÍ
+                                                &emsp;
+                                                <input asp-for="IsAdult" id="no" class="form-check-input" type="radio" value="no" required="">
+                                                &emsp;
+                                                No
+                                                &emsp;
+                                            </div>
+                                            <div class="5">
+
+                                            </div>
+                                            <div class="row">
+                                                <label id="IsAdult-error" class="error" for="IsAdult"></label>
+                                            </div>
+                                        </div>*@
+                                    @*<span id="rowApoderado" class="hide">
+                                            <div class="form-group">
+                                                <label class=" control-label" asp-for="ParentName"></label>
+                                                <div class=" inputGroupContainer">
+                                                    <div class="input-group">
+                                                        <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                                        <input asp-for="ParentName" autocomplete="off" class="form-control" type="text" maxlength="100">
+                                                    </div>
+                                                    <label id="ParentName-error" class="error" for="ParentName"></label>
+                                                </div>
+                                            </div>
+                                        </span>*@
+                                </fieldset>
+                                <br>
+                                <fieldset>
+                                    <legend>2. Identificación del bien contratado</legend>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="HiredService"></label>
+                                        <div class="selectContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-list"></i></span>
+                                                <select asp-for="HiredService" class="tipo_bien_contratado form-control selectpicker">
+                                                    <option value="1">Producto</option>
+                                                    <option value="2">Servicio</option>
+                                                </select>
+                                            </div>
+                                            <label id="HiredService-error" class="error" for="HiredService"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="ReclaimedAmount"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon"><b>S/.</b></i></span>
+                                                <input asp-for="ReclaimedAmount" class="form-control text-center" type="number" maxlength="10" min="0">
+                                            </div>
+                                            <label id="ReclaimedAmount-error" class="error" for="ReclaimedAmount"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Description"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+                                                <textarea class="form-control" asp-for="Description" rows="2"></textarea>
+                                            </div>
+                                            <label id="Description-error" class="error" for="Description"></label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <br>
+                                <fieldset>
+                                    <legend>3. Detalle de la reclamación y pedido del consumidor</legend>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Type"></label>
+                                        <div class="selectContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-list"></i></span>
+                                                <select asp-for="Type" class="tipo_informe form-control selectpicker">
+                                                    <option value="1">Queja</option>
+                                                    <option value="2">Reclamo</option>
+                                                </select>
+                                            </div>
+                                            <label id="Type-error" class="error" for="Type"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Details"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+                                                <textarea class="form-control" asp-for="Details" rows="4"></textarea>
+                                            </div>
+                                            <label id="Details-error" class="error" for="Details"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" asp-for="Request"></label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+                                                <textarea class="form-control" asp-for="Request" rows="3"></textarea>
+                                            </div>
+                                            <label id="Request-error" class="error" for="Request"></label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <br>
+                                <fieldset>
+                                    <legend>4. Acciones adoptadas por el proveedor</legend>
+                                    <div class="form-group">
+                                        <label class="control-label">Detalle:</label>
+                                        <div class="inputGroupContainer">
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+                                                <textarea class="form-control" name="acciones_proveedor" rows="4" readonly="">La respuesta a la presente queja o reclamo será enviada a la dirección de correo electrónico que usted ingresó en el presente formulario y se procederá a responder dentro del plazo de ley.</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="text-left ">Nota: <span style="font-weight:normal">reclamo es la disconformidad relacionada a los productos o servicios, queja es el malestar o descontento respecto a la atención al público.</span></div>
+                                    </div>
+                                </fieldset>
+                                <hr>
+                                <div class="form-group">
+                                    <div class="text-center">
+                                        <button type="reset" id="clean_form" class="btn btn-default">Limpiar Formulario</button>
+                                        <button type="submit" id="send_form" class="btn btn-primary">Enviar Reclamo</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- begin::Scroll Top -->
+    <div id="m_scroll_top" class="m-scroll-top">
+        <i class="la la-arrow-up"></i>
+    </div>
+    <!-- end::Scroll Top -->
+    <!--begin::Base Scripts -->
+    <environment include="Development">
+        <script src="~/assets/js/vendors.clean.bundle.js" type="text/javascript"></script>
+        <script src="~/assets/js/scripts.clean.bundle.js" type="text/javascript"></script>
+        <script src="~/assets/plugins/datatables/datatables.bundle.js" type="text/javascript"></script>
+        <script src="~/js/custom.mdatatable.js" type="text/javascript"></script>
+        <script src="~/js/custom.mportlet.js" type="text/javascript"></script>
+        <script src="~/js/custom.js" type="text/javascript"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/js/bundle.clean.min.js" type="text/javascript"></script>
+    </environment>
+    <script>
+        _app.constants.url.root = '@Url.Content("~")';
+    </script>
+    <!--end::Base Scripts -->
+    <!-- begin::Page Scripts -->
+    <script src="~/lib/@@aspnet/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/lib/signal-r/app.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/js/views/complaintsbook/index.js"></script>
+    <!-- end::Page Scripts -->
+    <!-- begin::Page Loader -->
+    <script>
+        $(window).on('load', function () { $('body').removeClass('m-page--loading'); });
+    </script>
+</body>
+</html>
+

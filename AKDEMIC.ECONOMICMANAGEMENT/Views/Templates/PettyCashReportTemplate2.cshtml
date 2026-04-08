@@ -1,0 +1,216 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PettyCashViewModels.PettyCashReportViewModel
+
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Boleta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /*font-family: monospace;*/
+            /*background: #4a4a4a;*/
+            /*font-weight: bold;*/
+        }
+
+        .bold {
+            font-weight: 600;
+        }
+
+        .whole-container {
+            width: 100%;
+            /*padding: 20px;*/
+            margin: auto;
+            float: left;
+        }
+
+        .logo-container {
+            width: 50%;
+            height: 100px;
+        }
+
+            .logo-container img {
+                width: 100%;
+                max-height: 100%;
+            }
+
+        .title-row {
+            width: 100%;
+            float: left;
+            height: 70px;
+            margin-top: 20px;
+        }
+
+            .title-row .cash-title {
+                width: 30%;
+                float: left;
+            }
+
+                .title-row .cash-title p {
+                    font-size: 40px;
+                    line-height: 70px;
+                    text-align: center;
+                    vertical-align: middle;
+                }
+
+            .title-row .date-title {
+                width: 70%;
+                float: left;
+            }
+
+                .title-row .date-title p {
+                    font-size: 30px;
+                    line-height: 70px;
+                    text-align: center;
+                    vertical-align: middle;
+                }
+
+        .table-row {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .table {
+            border:1px solid black;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .table tr {
+                page-break-inside: avoid;
+            }
+
+            .table, .table th, .table td {
+                /*border: 1px solid black;*/
+                text-align: center;
+            }
+
+                .table td {
+                    padding: 5px;
+                }
+
+                .table thead tr th {
+                    padding: 5px;
+                }
+
+                    .table thead tr th:first-child {
+                        width: 20px;
+                    }
+
+                    .table thead tr th:nth-child(2) {
+                        width: 120px;
+                    }
+                    .table thead tr th:nth-child(3) {
+                        width: 140px;
+                    }
+                    .table thead tr th:nth-child(4) {
+                        /*                        width: 80px;*/
+                        
+                    }
+
+                    .table thead tr th:nth-child(5) {
+                        width: 100px;
+                    }
+                    .table thead tr th:nth-child(6) {
+                        width: 100px;
+                    }
+                    .table thead tr th:nth-child(7) {
+                        width: 120px;
+                        text-align: right;
+                    }
+
+                .table tbody tr:last-child td {
+                    padding: 10px 0;
+                }
+    </style>
+</head>
+
+<body>
+    <div class="whole-container">
+
+        <div class="" style="
+    text-align: center;
+    width: 30%;
+">
+            OFICINA DE GESTIÓN FINANCIERA<br>
+            UNIDAD DE TESORERIA
+        </div>
+
+        <div class="" style="
+    text-align: center;
+    font-size:28px;
+    font-weight:bold;
+">
+            RELACI&Oacute;N DE RECIBOS EMITIDOS
+        </div>
+
+        <div>
+            Recaudador : @Model.CollectorUser
+        </div>
+
+        <div class="table-row">
+            <table class="table">
+                <thead style="border: 1px solid black;">
+                    <tr>
+                        <th>Item</th>
+                        <th>Número</th>
+                        <th>Fecha</th>
+                        <th>Nombre o Razón Social</th>
+                        <th>Cuenta</th>
+                        <th>Cta. Cte.</th>
+                        <th>Total (S/.)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Details.Count; i++)
+                    {
+                        <tr>
+                            <td>@(i+1)</td>
+                            <td>@Model.Details[i].Number</td>
+                            <td>@Model.Details[i].BroadCastDate</td>
+                            <td style="text-align: left;">@Model.Details[i].ClientName.ToUpper()</td>
+                            <td>@Model.Details[i].Account</td>
+                            <td>@Model.Details[i].CurrentAccount</td>
+                            <td style="text-align: right;">@Model.Details[i].Amount</td>
+                        </tr>
+                    }
+                    <tr style="border:1px solid black">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="bold" style="text-align: right;">TOTAL</td>
+                        <td class="bold" style="text-align: right; padding: 5px;">@Model.Total</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <div style="margin: 10px 0"><i>Resúmen por Cuentas Corrientes</i> </div>
+
+        <table>
+            <tbody>
+                @foreach (var item in Model.Accounts)
+                {
+                    <tr>
+                        <td style="font-weight:500; width: 120px;">@item.CurrentAccount</td>
+                        <td style="font-weight:500; width: 100px; text-align: right">@item.Total</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admission.ViewModels.AdmittedViewModels
+@model EntrantRegisterViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <style>
+        body {
+            font-family: "Calibri";
+            font-size: 18px;
+        }
+
+        .gray-img {
+            -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+            filter: grayscale(100%);
+        }
+    </style>
+</head>
+<body>
+    <table style="width: 100%;border-collapse:collapse;">
+        <thead style="border-collapse:collapse;">
+            <tr style="border-collapse:collapse;">
+                <th rowspan="2" style="width: 100px">
+                    <img src="@Model.Image" class="gray-img" style="height: 120px" />
+                </th>
+                <th style="font-size: 20px; font-weight: 400; padding-top: 15px;">
+                    @AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()
+                    <br />
+                    @Model.HeaderText
+                </th>
+            </tr>
+            <tr style="border-collapse:collapse;">
+                <th style="border: 1px solid;border-collapse:collapse;">
+                    <span style="display:block; font-size: 28px; font-weight: bolder; margin: 0; line-height: 1;">PROCESO DE ADMISIÓN @Model.Year</span>
+                    <span style="display:block; font-size: 18px;">@Model.Resolution</span>
+                </th>
+            </tr>
+            <tr style="border-collapse:collapse;">
+                <th colspan="2" style="background-color: black; color: white; font-size: 28px;">PADRON GENERAL DE INGRESANTES</th>
+            </tr>
+            <tr style="height: 35px; border-bottom: 6px double">
+                <td colspan="2">Programa Académico:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight: 600;">@Model.CareerCode - @Model.CareerName</span></td>
+            </tr>
+        </thead>
+        @{
+            var count = 0;
+        }
+        <tbody>
+            @foreach (var postulant in Model.Postulants)
+            {
+                count++;
+                <tr style="border-bottom: 1px solid;">
+                    <td colspan="2">
+                        <div style="position: relative;padding-top: 4px;">
+
+                            <div style="position: absolute; right: 0; top: 5px; vertical-align: top;">
+                                <div style="display: inline-block;vertical-align:initial; border-collapse:collapse;">
+                                    <div style="height: 130px; width: 200px; border: 1px solid;">
+                                        &nbsp;
+                                    </div>
+                                    <div style="border: 1px solid; text-align: center; font-size: 16px;">
+                                        FIRMA
+                                    </div>
+                                    <div style="">
+                                        &nbsp;
+                                    </div>
+                                </div>
+                                <div style="display: inline-block;vertical-align:initial">
+                                    <div style="height: 154px; width: 150px; border: 1px solid;">
+                                        &nbsp;
+                                    </div>
+                                    <div style="text-align: center; font-size: 16px;">
+                                        HUELLA
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="font-weight: 600; margin-bottom: 8px;">
+                                <span style="display: inline-block; border: 1px solid; border-radius: 10px; width: 45px; text-align: center; font-size: 16px; padding: 4px 0;">
+                                    @($"{count:000}")
+                                </span>
+                                <span>
+                                    @postulant.FullName
+                                </span>
+                            </div>
+
+                            <div>
+                                <table style="width: 100%; table-layout:fixed;">
+                                    <tr style="vertical-align: middle;">
+                                        <td rowspan="6" style="width: 200px"><img src="@postulant.Picture" style="width: 100%; height: 155px;" /></td>
+                                        <td style="width: 100px; font-weight: bold;">CODIGO:</td>
+                                        <td style="width: 120px; font-size: 16px;">@postulant.Code</td>
+                                        <td style="font-size: 16px;">
+                                            <label style="font-weight: bold; margin: 0; font-size: 18px;">DNI:&nbsp;&nbsp;&nbsp;</label>
+                                            @postulant.Document
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="vertical-align: top;font-weight: bold;">MODALIDAD:</td>
+                                        <td colspan="3" height="30px" style="vertical-align: top; font-size: 16px;">
+                                            @(!string.IsNullOrEmpty(postulant.AdmissionType) && postulant.AdmissionType.Length > 32 ? postulant.AdmissionType.Substring(0, 32) : postulant.AdmissionType)
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold;">COLEGIO:</td>
+                                        <td colspan="3" style="font-size: 16px;">
+                                            @(!string.IsNullOrEmpty(postulant.School) && postulant.School.Length > 32 ? postulant.School.Substring(0, 32) : postulant.School)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td style="font-size: 16px;vertical-align: top;">
+                                            <div style="display:inline-block; height: 23px; width: 23px; border: 1px solid; text-align: center;">
+                                                @if (postulant.SchoolType == 1)
+                                                {
+                                                    <span>X</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>&nbsp;</span>
+                                                }
+                                            </div>
+                                            <div style="display: inline-block">Nacional</div>
+                                        </td>
+                                        <td style="font-size: 16px;vertical-align: middle; height: 33px;">
+                                            <div style="display:inline-block; height: 23px; width: 23px; border: 1px solid; text-align: center;">
+                                                @if (postulant.SchoolType == 2)
+                                                {
+                                                    <span>X</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>&nbsp;</span>
+                                                }
+                                            </div>
+                                            <div style="display: inline-block">Particular</div>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold;">TELEFONO 1:</td>
+                                        <td style="font-size: 16px;">@postulant.PhoneNumber1</td>
+                                        <td style="font-weight: bold;">TELEFONO 2: <span style="font-size: 16px; font-weight: normal;">@postulant.PhoneNumber2</span></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold;">DIRECCION:</td>
+                                        <td colspan="2" style="font-size: 16px;">@(!string.IsNullOrEmpty(postulant.Address) && postulant.Address.Length > 45 ? postulant.Address.Substring(0, 45) : postulant.Address)</td>
+                                        <td style="font-weight: bold;">FECHA: <span style="font-size: 14px; font-weight:normal;">_ _ _ _ _ _ _ _ _ _ _ _ _ _ </span></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                if (count >= 4 && count % 4 == 0 && count != Model.Postulants.Count)
+                {
+                    <tr>
+                        <td colspan="2">
+                            <div style="height: 100px;">&nbsp;</div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</body>
+</html>

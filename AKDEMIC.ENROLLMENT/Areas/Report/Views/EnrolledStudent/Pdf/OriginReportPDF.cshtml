@@ -1,0 +1,169 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Report.ViewModels.EnrolledStudent.ReportByOriginCareerViewModel
+@{ 
+    Layout = null;
+    var careers = new List<string>();
+    var term = Model.Data.Select(x=>x.TermName).FirstOrDefault();
+    careers = Model.Data.Select(x => x.Career).Distinct().ToList();
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+        *{
+            font-family:Arial;
+            font-size:13px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+         th {
+              border: 1px solid black;
+            }
+            td {
+              border: 1px solid black;
+            }
+
+        .bold {
+            font-weight:bold;
+        }
+
+        .container-title {
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            margin-top: 30px !important;
+            margin-bottom: 30px !important;
+        }
+
+        h4{
+            margin:0px !important;
+            font-size:16px !important;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+        .footer{
+            width:100%;
+            text-align:right;
+            font-size:18px;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <div class="container-title">
+        <h4 class="title">RESUMEN DE MATRICULADOS POR SEMESTRE @term</h4>
+    </div>
+    @foreach (var career in careers)
+    {
+        var acumulative = 0;
+        <h4>Escuela Profesional : @career</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th class="bold">DEPARTAMENTO</th>
+                    <th class="bold">PROVINCIA</th>
+                    <th class="bold">DISTRITO</th>
+                    <th class="bold">VARONES</th>
+                    <th class="bold">MUJERES</th>
+                    <th class="bold">NO REGISTRA</th>
+                    <th class="bold">TOTAL</th>
+                    <th class="bold">ACUMULADO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+
+                    var data = Model.Data.Where(x => x.Career == career).ToList();
+
+                    if (data.Any(x => x.Province == null && x.Department == null && x.District == null))
+                    {
+                        if (data.Any(x => x.Province == "" && x.Department == "" && x.District == ""))
+                        {
+                            var nulleable = data.Where(x => x.Province == null && x.Department == null && x.District == null).FirstOrDefault();
+
+                            data.Find(x => x.Province == "" && x.District == "" && x.Department == "").Male += nulleable.Male;
+                            data.Find(x => x.Province == "" && x.District == "" && x.Department == "").Fermale += nulleable.Fermale;
+                            data.Find(x => x.Province == "" && x.District == "" && x.Department == "").None += nulleable.None;
+                            data.Find(x => x.Province == "" && x.District == "" && x.Department == "").Total += nulleable.Total;
+
+                            data.Remove(nulleable);
+                        }
+                    }
+
+                }
+                @foreach (var detail in data)
+                {
+                    acumulative += detail.Total;
+                    <tr>
+                        <td class="center">@detail.Department</td>
+                        <td class="center">@detail.Province</td>
+                        <td class="center">@detail.District</td>
+                        <td class="center">@detail.Male</td>
+                        <td class="center">@detail.Fermale</td>
+                        <td class="center">@detail.None</td>
+                        <td class="center">@detail.Total</td>
+                        <td class="center">@acumulative</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <br />
+    }
+    <div class="footer bold">
+        TOTAL GENERAL : @Model.Data.Sum(x => x.Total)
+    </div>
+</body>
+</html>

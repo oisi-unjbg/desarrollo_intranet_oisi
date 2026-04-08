@@ -1,0 +1,365 @@
+﻿@{
+    ViewBag.Title = "Carga Académica";
+    ViewBag.SubTitle = "Listado de Profesores";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-fill m-tabs-line m-tabs-line--primary m-tabs-line--2x" role="tablist">
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+                    {
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link @(!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ? "active" : "")" href="#tab_1" data-toggle="tab" role="tab">
+                                <i class="la la-info-circle"></i>
+                                Carga Acad&eacute;mica
+                            </a>
+                        </li>
+                    }
+
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR))
+                    {
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link @(User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ? "active" : "")" href="#tab_2" data-toggle="tab" role="tab">
+                                <i class="fa fa-list-ul"></i>
+                                Reportes por Curso
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane @(!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ? "active" : "")" id="tab_1" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+
+                            @{
+                                @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR))
+                                {
+                                    <div class="col-xl-12 order-2 order-xl-1">
+                                        <div class="row">
+                                            <div class="form-group m-form__group col-xl-3">
+                                                <label>Periodo</label>
+                                                <select id="terms-select" class="form-control m-select2">
+                                                    <option value="" selected>Todos</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group m-form__group col-xl-6">
+                                                <label>Departamento Acad&eacute;mico</label>
+                                                <select id="academic_department" class="form-control m-select2 select2-academic-department">
+                                                    <option value="" selected>Todas</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group m-form__group col-xl-3">
+                                                <label>Estado</label>
+                                                <select id="status_academic_charge" class="form-control m-select2">
+                                                    <option value="0" selected>Todos</option>
+                                                    <option value="1">Validado</option>
+                                                    <option value="2">Pendiente</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="col-xl-8 order-2 order-xl-1">
+                                        <div class="row">
+                                            <div class="form-group m-form__group col-xl-3">
+                                                <label>Periodo</label>
+                                                <select id="terms-select" class="form-control m-select2">
+                                                    <option value="" selected>Todos</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group m-form__group col-xl-6">
+                                                <label>Departamento Acad&eacute;mico</label>
+                                                <select id="academic_department" class="form-control m-select2 select2-academic-department">
+                                                    <option value="" selected>Todas</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group m-form__group col-xl-3">
+                                                <label>Estado</label>
+                                                <select id="status_academic_charge" class="form-control m-select2">
+                                                    <option value="0" selected>Todos</option>
+                                                    <option value="1">Validado</option>
+                                                    <option value="2">Pendiente</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                        <table class="table" style="width:100%">
+                                            <tr>
+                                                <th style="text-align:center">Consolidado de Carga Acad&eacute;mica</th>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align:center">
+                                                    <button class="btn btn-primary m-btn m-btn--icon report-consolidated-pdf">
+                                                        <span>
+                                                            <i class="la la-file-pdf-o"></i>
+                                                            <span>Pdf</span>
+                                                        </span>
+                                                    </button>
+                                                    <button class="btn btn-primary m-btn m-btn--icon report-consolidated-excel">
+                                                        <span>
+                                                            <i class="la la-file-excel-o"></i>
+                                                            <span>Excel</span>
+                                                        </span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                }
+
+                            }
+
+
+                            @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR))
+                            {
+                                <div class="mt-4 col-xl-12 order-1 order-xl-2 m--align-right">
+                                    <table class="table" style="width:100%">
+                                        <tr>
+                                            <th style="text-align:center">Carga Acad&eacute;mica General</th>
+                                            <th style="text-align:center">Asignaturas Semestre</th>
+                                            <th style="text-align:center">Distribución Académica</th>
+                                            <th style="text-align:center">Carga Horaria Docente</th>
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align:center">
+                                                <button class="btn btn-primary m-btn m-btn--icon report-general">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-general-excel">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                            <td style="text-align:center">
+                                                <button class="btn btn-primary m-btn m-btn--icon report">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-excel-1">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                            <td style="text-align:center">
+                                                <button class="btn btn-primary m-btn m-btn--icon report2">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-excel-2">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                            <td style="text-align:center">
+                                                <button class="btn btn-primary m-btn m-btn--icon report3">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-excel-3">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="row align-items-center">
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-6">
+                                        <label>&emsp;</label>
+                                        <div class="m-input m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col6">
+                                <label>Ver Todos<i class="la la-info-circle" data-toggle="m-popover" data-content="Se mostrarán todos los docentes aunque no tengan horas asignadas."></i></label>
+                                <div class="m-checkbox-list p-1">
+                                    <label class="m-checkbox m-checkbox--state-primary">
+                                        <input type="checkbox" id="viewAll"> Sí
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <table class="table table-striped table-bordered" id="tbl-data"></table>
+                    </div>
+                </div>
+                <div class="tab-pane  @(User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ? "active" : "")" id="tab_2" role="tabpanel">
+                    <div class="tab-pane active" id="tab_1" role="tabpanel">
+                        <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                            <div class="row align-items-center">
+                                <div class="col-xl-12">
+                                    <div class="row">
+                                        <div class="form-group m-form__group col-xl-3">
+                                            <label>Periodo</label>
+                                            <select id="terms-select-2" class="form-control m-select2">
+                                                <option value="" selected>Todos</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group m-form__group col-xl-5">
+                                            <label>Escuela Profesional</label>
+                                            <select id="careers" class="form-control m-select2 select2-careers">
+                                                <option value="" selected>Todas</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group m-form__group col-xl-4">
+                                            <label>Plan de Estudio</label>
+                                            <select id="curriculums" class="form-control m-select2 select2-curriculums">
+                                                <option value="" selected>Todas</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-12 m--align-right table-responsive">
+                                    <table class="table table-striped table-bordered dataTable no-footer dtr-inline" style="width:100%; text-align:left !important;">
+                                        <tr>
+                                            <th style="font-weight:bold;">Nombre del Reporte</th>
+                                            <th style="font-weight:bold;">Opciones</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Asignaturas Semestre</td>
+                                            <td>
+                                                <button class="btn btn-primary m-btn m-btn--icon report btn-sm">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-excel-1 btn-sm">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Distribución Académica</td>
+                                            <td>
+                                                <button class="btn btn-primary m-btn m-btn--icon report2 btn-sm">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-excel-2 btn-sm">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Carga Horaria Docente</td>
+                                            <td>
+                                                <button class="btn btn-primary m-btn m-btn--icon report3 btn-sm">
+                                                    <span>
+                                                        <i class="la la-file-pdf-o"></i>
+                                                        <span>Pdf</span>
+                                                    </span>
+                                                </button>
+                                                <button class="btn btn-primary m-btn m-btn--icon report-excel-3 btn-sm">
+                                                    <span>
+                                                        <i class="la la-file-excel-o"></i>
+                                                        <span>Excel</span>
+                                                    </span>
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                        @if (!User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) && !User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_SECRETARY))
+                                        {
+                                            <tr>
+                                                <td>Horarios Pendientes</td>
+                                                <td>
+                                                    <button class="btn btn-primary m-btn m-btn--icon btn-schedules-pending-pdf btn-sm">
+                                                        <span>
+                                                            <i class="la la-file-pdf-o"></i>
+                                                            <span>Pdf</span>
+                                                        </span>
+                                                    </button>
+                                                    <button class="btn btn-primary m-btn m-btn--icon btn-schedules-pending-excel btn-sm">
+                                                        <span>
+                                                            <i class="la la-file-excel-o"></i>
+                                                            <span>Excel</span>
+                                                        </span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Horarios sin asignar</td>
+                                                <td>
+                                                    <button class="btn btn-primary m-btn m-btn--icon btn-unassigned-schedules-pdf btn-sm">
+                                                        <span>
+                                                            <i class="la la-file-pdf-o"></i>
+                                                            <span>Pdf</span>
+                                                        </span>
+                                                    </button>
+                                                    <button class="btn btn-primary m-btn m-btn--icon btn-unassigned-schedules-excel btn-sm">
+                                                        <span>
+                                                            <i class="la la-file-excel-o"></i>
+                                                            <span>Excel</span>
+                                                        </span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_AcademicChargePartialView")
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/academic-charge/index.js" asp-append-version="true"></script>
+}
+

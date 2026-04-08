@@ -1,0 +1,222 @@
+﻿using AKDEMIC.CORE.Extensions;
+using AKDEMIC.CORE.Overrides;
+using AKDEMIC.CORE.Services;
+using AKDEMIC.ENTITIES.Models.Generals;
+using AKDEMIC.REPOSITORY.Base;
+using AKDEMIC.REPOSITORY.Factories;
+using AKDEMIC.REPOSITORY.Repositories.Admission.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Admission.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.DocumentaryProcedure.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.DocumentaryProcedure.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.EconomicManagement.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.EconomicManagement.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Enrollment.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Enrollment.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Generals.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Generals.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Server.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Server.Interfaces;
+using AKDEMIC.SERVICE.Services.Admission.Implementations;
+using AKDEMIC.SERVICE.Services.Admission.Interfaces;
+using AKDEMIC.SERVICE.Services.DocumentaryProcedure.Implementations;
+using AKDEMIC.SERVICE.Services.DocumentaryProcedure.Interfaces;
+using AKDEMIC.SERVICE.Services.EconomicManagement.Implementations;
+using AKDEMIC.SERVICE.Services.EconomicManagement.Interfaces;
+using AKDEMIC.SERVICE.Services.Enrollment;
+using AKDEMIC.SERVICE.Services.Enrollment.Implementations;
+using AKDEMIC.SERVICE.Services.Enrollment.Interfaces;
+using AKDEMIC.SERVICE.Services.Generals.Implementations;
+using AKDEMIC.SERVICE.Services.Generals.Interfaces;
+using AKDEMIC.SERVICE.Services.Server.Implementations;
+using AKDEMIC.SERVICE.Services.Server.Interfaces;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace AKDEMIC.ADMISSION.Extensions
+{
+    public static class ConfigureServiceExtensions
+    {
+        public static void AddRepository(this IServiceCollection services)
+        {
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+        }
+
+        public static void AddScopedServices(this IServiceCollection services)
+        {
+            services.AddScoped(typeof(IConfigurationRepository), typeof(ConfigurationRepository));
+            services.AddScoped(typeof(IPostulantRepository), typeof(PostulantRepository));
+            services.AddScoped(typeof(IFacultyRepository), typeof(FacultyRepository));
+            services.AddScoped(typeof(ICareerRepository), typeof(CareerRepository));
+            services.AddScoped(typeof(IAdmissionTypeRepository), typeof(AdmissionTypeRepository));
+            services.AddScoped(typeof(IApplicationTermRepository), typeof(ApplicationTermRepository));
+            services.AddScoped(typeof(IDepartmentRepository), typeof(DepartmentRepository));
+            services.AddScoped(typeof(IProvinceRepository), typeof(ProvinceRepository));
+            services.AddScoped(typeof(IEnrollmentReservationRepository), typeof(EnrollmentReservationRepository));
+            services.AddScoped(typeof(ICurriculumAreaRepository), typeof(CurriculumAreaRepository));
+            services.AddScoped(typeof(IFacultyCurriculumAreaRepository), typeof(FacultyCurriculumAreaRepository));
+            services.AddScoped(typeof(ITermRepository), typeof(TermRepository));
+            services.AddScoped(typeof(IChannelRepository), typeof(ChannelRepository));
+            services.AddScoped(typeof(IProcedureRepository), typeof(ProcedureRepository));
+            services.AddScoped(typeof(IConceptRepository), typeof(ConceptRepository));
+            services.AddScoped(typeof(ICurriculumRepository), typeof(CurriculumRepository));
+            services.AddScoped(typeof(IStudentRepository), typeof(StudentRepository));
+            services.AddScoped(typeof(IUserProcedureRepository), typeof(UserProcedureRepository));
+            services.AddScoped(typeof(IPaymentRepository), typeof(PaymentRepository));
+            services.AddScoped(typeof(IUserRepository), typeof(UserRepository));
+            services.AddScoped(typeof(IProcedureDependencyRepository), typeof(ProcedureDependencyRepository));
+            services.AddScoped(typeof(IDistrictRepository), typeof(DistrictRepository));
+            services.AddScoped(typeof(IProvinceRepository), typeof(ProvinceRepository));
+            services.AddScoped(typeof(IDepartmentRepository), typeof(DepartmentRepository));
+            services.AddScoped(typeof(ICountryRepository), typeof(CountryRepository));
+            services.AddScoped(typeof(IPostulantAdmissionRequirementRepository), typeof(PostulantAdmissionRequirementRepository));
+            services.AddScoped(typeof(IAdmissionRequirementRepository), typeof(AdmissionRequirementRepository));
+            services.AddScoped(typeof(ICareerTermRepository), typeof(CareerTermRepository));
+            services.AddScoped(typeof(IAdmissionTypeDescountRepository), typeof(AdmissionTypeDescountRepository));
+            services.AddScoped(typeof(IAcademicProgramRepository), typeof(AcademicProgramRepository));
+            services.AddScoped(typeof(ICampusRepository), typeof(CampusRepository));
+            services.AddScoped(typeof(IProcedureRequirementRepository), typeof(ProcedureRequirementRepository));
+            services.AddScoped(typeof(ICourseTermRepository), typeof(CourseTermRepository));
+            services.AddScoped(typeof(ITeacherRepository), typeof(TeacherRepository));
+            services.AddScoped(typeof(ITeacherSectionRepository), typeof(TeacherSectionRepository));
+            services.AddScoped(typeof(IAreaRepository), typeof(AreaRepository));
+            services.AddScoped(typeof(IClassroomRepository), typeof(ClassroomRepository));
+            services.AddScoped(typeof(IClassroomTypeRepository), typeof(ClassroomTypeRepository));
+            services.AddScoped(typeof(ICampusCareerRepository), typeof(CampusCareerRepository));
+            services.AddScoped(typeof(IBuildingRepository), typeof(BuildingRepository));
+            services.AddScoped(typeof(ICourseTypeRepository), typeof(CourseTypeRepository));
+            services.AddScoped(typeof(IEvaluationTypeRepository), typeof(EvaluationTypeRepository));
+            services.AddScoped(typeof(IChannelCareerRepository), typeof(ChannelCareerRepository));
+            services.AddScoped(typeof(IVacantRepository), typeof(VacantRepository));
+            services.AddScoped(typeof(IAdmissionExamRepository), typeof(AdmissionExamRepository));
+            services.AddScoped(typeof(IAdmissionExamClassroomRepository), typeof(AdmissionExamClassroomRepository));
+            services.AddScoped(typeof(IAdmissionExamClassroomTeacherRepository), typeof(AdmissionExamClassroomTeacherRepository));
+            services.AddScoped(typeof(IAdmissionExamClassroomCareerRepository), typeof(AdmissionExamClassroomCareerRepository));
+            services.AddScoped(typeof(IAdmissionExamClassroomPostulantRepository), typeof(AdmissionExamClassroomPostulantRepository));
+            services.AddScoped(typeof(IApplicationTermAdmissionTypeRepository), typeof(ApplicationTermAdmissionTypeRepository));
+            services.AddScoped(typeof(IApplicationTermCampusRepository), typeof(ApplicationTermCampusRepository));
+            services.AddScoped(typeof(IPostulantCardSectionRepository), typeof(PostulantCardSectionRepository));
+            services.AddScoped(typeof(IProspectRepository), typeof(ProspectRepository));
+            services.AddScoped(typeof(IPostulantRepository), typeof(PostulantRepository));
+            services.AddScoped(typeof(IVocationalTestRepository), typeof(VocationalTestRepository));
+            services.AddScoped(typeof(IVocationalTestQuestionRepository), typeof(VocationalTestQuestionRepository));
+            services.AddScoped(typeof(IVocationalTestAnswerRepository), typeof(VocationalTestAnswerRepository));
+            services.AddScoped(typeof(IVocationalTestAnswerCareerRepository), typeof(VocationalTestAnswerCareerRepository));
+            services.AddScoped(typeof(IApplicationTermManagerRepository), typeof(ApplicationTermManagerRepository));
+            services.AddScoped(typeof(IVocationalTestAnswerCareerPostulantRepository), typeof(VocationalTestAnswerCareerPostulantRepository));
+            services.AddScoped(typeof(IEntityLoadFormatRepository), typeof(EntityLoadFormatRepository));
+            services.AddScoped(typeof(IAdmissionExamApplicationTermRepository), typeof(AdmissionExamApplicationTermRepository));
+            services.AddScoped(typeof(IAdmissionExamPostulantGradeRepository), typeof(AdmissionExamPostulantGradeRepository)); 
+            services.AddScoped(typeof(ISpecialCaseRepository), typeof(SpecialCaseRepository)); 
+            services.AddScoped(typeof(IChannelRepository), typeof(ChannelRepository)); 
+            services.AddScoped(typeof(IChannelCareerRepository), typeof(ChannelCareerRepository)); 
+            services.AddScoped(typeof(IInvoiceRepository), typeof(InvoiceRepository));
+            services.AddScoped(typeof(IApplicationTermAdmissionFileRepository), typeof(ApplicationTermAdmissionFileRepository));
+            services.AddScoped(typeof(IApplicationTermSurveyRepository), typeof(ApplicationTermSurveyRepository));
+            services.AddScoped(typeof(IApplicationTermSurveyQuestionRepository), typeof(ApplicationTermSurveyQuestionRepository));
+            services.AddScoped(typeof(IApplicationTermSurveyUserRepository), typeof(ApplicationTermSurveyUserRepository));
+            services.AddScoped(typeof(IPostulantOriginalLanguageRepository), typeof(PostulantOriginalLanguageRepository));
+            services.AddScoped(typeof(IExternalUserRepository), typeof(ExternalUserRepository));
+            services.AddScoped(typeof(ISanctionedPostulantRepository), typeof(SanctionedPostulantRepository));
+            services.AddScoped(typeof(ISchoolRepository), typeof(SchoolRepository));
+            services.AddScoped(typeof(IGeneralLinkRepository), typeof(GeneralLinkRepository));
+            services.AddScoped(typeof(IAdmissionExamChannelRepository), typeof(AdmissionExamChannelRepository));
+            services.AddScoped(typeof(IPostulantBenefitRepository), typeof(PostulantBenefitRepository));
+        }
+
+        public static void AddTransientServices(this IServiceCollection services)
+        {
+            services.AddTransient<IConfigurationService, ConfigurationService>();
+            services.AddTransient<IPostulantService, PostulantService>();
+            services.AddTransient<IFacultyService, FacultyService>();
+            services.AddTransient<ICareerService, CareerService>();
+            services.AddTransient<IAdmissionTypeService, AdmissionTypeService>();
+            services.AddTransient<IApplicationTermService, ApplicationTermService>();
+            services.AddTransient<IDepartmentService, DepartmentService>();
+            services.AddTransient<IProvinceService, ProvinceService>();
+            services.AddTransient<IEnrollmentReservationService, EnrollmentReservationService>();
+            services.AddTransient<ICurriculumAreaService, CurriculumAreaService>();
+            services.AddTransient<IFacultyCurriculumAreaService, FacultyCurriculumAreaService>();
+            services.AddTransient<ITermService, TermService>();
+            services.AddTransient<IChannelService, ChannelService>();
+            services.AddTransient<IProcedureService, ProcedureService>();
+            services.AddTransient<IConceptService, ConceptService>();
+            services.AddTransient<ICurriculumService, CurriculumService>();
+            services.AddTransient<IStudentService, StudentService>();
+            services.AddTransient<IUserProcedureService, UserProcedureService>();
+            services.AddTransient<IPaymentService, PaymentService>();
+            services.AddTransient<IUserService, UserService>();
+            services.AddTransient<ICareerTermService, CareerTermService>();
+            services.AddTransient<IProcedureDependencyService, ProcedureDependencyService>();
+            services.AddTransient<IDistrictService, DistrictService>();
+            services.AddTransient<IProvinceService, ProvinceService>();
+            services.AddTransient<IDepartmentService, DepartmentService>();
+            services.AddTransient<ICountryService, CountryService>();
+            services.AddTransient<IPostulantAdmissionRequirementService, PostulantAdmissionRequirementService>();
+            services.AddTransient<IAdmissionRequirementService, AdmissionRequirementService>();
+            services.AddTransient<IAdmissionTypeDescountService, AdmissionTypeDescountService>();
+            services.AddTransient<IAcademicProgramService, AcademicProgramService>();
+            services.AddTransient<ICampusService, CampusService>();
+            services.AddTransient<IProcedureRequirementService, ProcedureRequirementService>();
+            services.AddTransient<ICourseTermService, CourseTermService>();
+            services.AddTransient<ITeacherService, TeacherService>();
+            services.AddTransient<ITeacherSectionService, TeacherSectionService>();
+            services.AddTransient<IAreaService, AreaService>();
+            services.AddTransient<IClassroomService, ClassroomService>();
+            services.AddTransient<IClassroomTypeService, ClassroomTypeService>();
+            services.AddTransient<ICampusCareerService, CampusCareerService>();
+            services.AddTransient<IBuildingService, BuildingService>();
+            services.AddTransient<ICourseTypeService, CourseTypeService>();
+            services.AddTransient<IEvaluationTypeService, EvaluationTypeService>();
+            services.AddTransient<IChannelCareerService, ChannelCareerService>();
+            services.AddTransient<IVacantService, VacantService>();
+            services.AddTransient<IAdmissionExamService, AdmissionExamService>();
+            services.AddTransient<IAdmissionExamClassroomService, AdmissionExamClassroomService>();
+            services.AddTransient<IAdmissionExamClassroomTeacherService, AdmissionExamClassroomTeacherService>();
+            services.AddTransient<IAdmissionExamClassroomCareerService, AdmissionExamClassroomCareerService>();
+            services.AddTransient<IAdmissionExamClassroomPostulantService, AdmissionExamClassroomPostulantService>();
+            services.AddTransient<IApplicationTermAdmissionTypeService, ApplicationTermAdmissionTypeService>();
+            services.AddTransient<IApplicationTermCampusService, ApplicationTermCampusService>();
+            services.AddTransient<IPostulantCardSectionService, PostulantCardSectionService>();
+            services.AddTransient<IPostulantService, PostulantService>();
+            services.AddTransient<IProspectService, ProspectService>();
+            services.AddTransient<IVocationalTestService, VocationalTestService>();
+            services.AddTransient<IVocationalTestQuestionService, VocationalTestQuestionService>();
+            services.AddTransient<IVocationalTestAnswerService, VocationalTestAnswerService>();
+            services.AddTransient<IVocationalTestAnswerCareerService, VocationalTestAnswerCareerService>();
+            services.AddTransient<IApplicationTermManagerService, ApplicationTermManagerService>();
+            services.AddTransient<IVocationalTestAnswerCareerPostulantService, VocationalTestAnswerCareerPostulantService>();
+            services.AddTransient<IEntityLoadFormatService, EntityLoadFormatService>();
+            services.AddTransient<IAdmissionExamApplicationTermService, AdmissionExamApplicationTermService>();
+            services.AddTransient<IAdmissionExamPostulantGradeService, AdmissionExamPostulantGradeService>();
+            services.AddTransient<ISpecialCaseService, SpecialCaseService>();
+            services.AddTransient<IChannelService, ChannelService>();
+            services.AddTransient<IChannelCareerService, ChannelCareerService>();
+            services.AddTransient<IInvoiceService, InvoiceService>();
+            services.AddTransient<IApplicationTermAdmissionFileService, ApplicationTermAdmissionFileService>();
+            services.AddTransient<IApplicationTermSurveyService, ApplicationTermSurveyService>();
+            services.AddTransient<IApplicationTermSurveyQuestionService, ApplicationTermSurveyQuestionService>();
+            services.AddTransient<IApplicationTermSurveyUserService, ApplicationTermSurveyUserService>();
+            services.AddTransient<IPostulantOriginalLanguageService, PostulantOriginalLanguageService>();
+            services.AddTransient<IExternalUserService, ExternalUserService>();
+            services.AddTransient<ISanctionedPostulantService, SanctionedPostulantService>();
+            services.AddTransient<ISchoolService, SchoolService>();
+            services.AddTransient<IAdmissionExamChannelService, AdmissionExamChannelService>();
+            services.AddTransient<IPostulantBenefitService, PostulantBenefitService>();
+            services.AddScoped(typeof(IGeneralLinkService), typeof(GeneralLinkService));
+        }
+
+        public static void AddApplicationServices(this IServiceCollection services)
+        {
+            services.RemoveCollection<IHtmlGenerator, DefaultHtmlGenerator>();
+            services.AddTransient<ITextSharpService, TextSharpService>();
+            services.AddTransient<ICloudStorageService, CloudStorageService>();
+            services.AddTransient<IEmailSender, EmailSender>();
+            services.AddTransient<IHtmlGenerator, CustomHtmlGenerator>();
+            services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ClaimsPrincipalFactory>();
+            services.AddScoped<IViewRenderService, ViewRenderService>();
+            services.AddTransient<IDataTablesService, DataTablesService>();
+            services.AddTransient<ISelect2Service, Select2Service>();
+        }
+    }
+}

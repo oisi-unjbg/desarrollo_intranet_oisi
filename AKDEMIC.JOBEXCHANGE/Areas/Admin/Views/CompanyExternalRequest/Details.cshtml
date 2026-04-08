@@ -1,0 +1,130 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Admin.ViewModels.CompanyManagementViewModel.AddEditCompanyViewModel
+@{
+    ViewData["Title"] = "Gestión de empresas";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Solicitudes de registro externo de las empresas", Controller="CompanyExternalRequest", Action="Index", Area = "Admin"},
+new BreadcrumbViewData {Name="Detalle de la solicitud", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <form id="companyEditForm" method="POST">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption" style="width:100%">
+                    <div class="m-portlet__head-title" style="width:100%;display: block;">
+                        <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-briefcase">&ensp;</i>Detalle de la solicitud</h3>
+                    </div>
+                </div>
+                @*<div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <label style="width:100%;">Estado del usuario</label>
+                            <div class="col-3" style="margin-right: 20px;">
+                                <span class="m-switch m-switch--outline m-switch--info">
+                                    <label>
+                                        <input asp-for="IsActive" type="checkbox" disabled>
+                                        <span></span>
+                                    </label>
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>*@
+            </div>
+            <div class="m-portlet__body">
+                <h4><b>Datos de usuario</b></h4>
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Usuario</label>
+                        <input asp-for="UserName" type="text" class="form-control m-input" required pattern="^[\w]+[a-zA-ZñÑáéíóúÁÉÍÓÚ\s]+$" placeholder="Usuario" autocomplete="off" maxlength="113" disabled>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Correo</label>
+                        <input asp-for="Email" type="email" class="form-control m-input" required placeholder="Correo electrónico" autocomplete="off" maxlength="113" disabled>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Contrase&ntilde;a</label>
+                        <input name="password" type="password" class="form-control m-input" value="********" disabled>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Confirme la contrase&ntilde;a</label>
+                        <input name="confirmedPassword" type="password" class="form-control m-input" placeholder="Confirmar Contraseña" value="********" disabled>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <h4><b>Informaci&oacute;n de la empresa</b> </h4>
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Nombre de la empresa</label>
+                        <input asp-for="OrganizationName" type="text" class="form-control m-input" required placeholder="Nombre de la empresa" autocomplete="off" maxlength="113" disabled>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Fecha de Formación</label>
+                        <input asp-for="FormationTime" type="text" class="form-control m-input" required placeholder="Fecha de formación" autocomplete="off" disabled>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Descripci&oacute;n</label>
+                        <textarea asp-for="Description" style="height:102px; resize:none;" type="text" class="form-control m-input" required placeholder="Descripción" autocomplete="off" maxlength="500" disabled></textarea>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Tipo de empresa</label>
+                        <select asp-for="CompanyType" class="form-control m-input select2-company-types" disabled></select>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">RUC</label>
+                        <input asp-for="RUC" type="text" class="form-control m-input" placeholder="RUC" required autocomplete="off" maxlength="11" minlength="11" pattern="^[0-9]*$" disabled>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Sector</label>
+                        <select asp-for="Sector" class="form-control m-input select2-sectors" disabled></select>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Url</label>
+                        <input asp-for="Url" type="text" class="form-control m-input" placeholder="URL de la empresa" autocomplete="off" disabled>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Tama&ntilde;o de la empresa</label>
+                        <select asp-for="CompanySize" type="text" class="form-control m-input select2-company-sizes" disabled></select>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Actividad Económica</label>
+                        <select name="economicActivity" type="text" class="form-control m-input select2-economic-activities" required disabled></select>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Teléfono</label>
+                        <input asp-for="Phone" type="text" class="form-control m-input" required placeholder="Teléfono" autocomplete="off" pattern="^[0-9]*$" maxlength="9" minlength="7" disabled>
+                    </div>
+                </div>
+                <br />
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts
+    {
+    <script>
+            var companySize = '@Model.CompanySize';
+            var sectorId = '@Model.Sector';
+            var companyType = '@Model.CompanyType';
+            var economicActivity = '@Model.EconomicActivity';
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/areas/admin/companyexternalrequest/details.js"></script>
+}

@@ -1,0 +1,726 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Admin.ViewModels.WorkerPersonalIdentificationViewModels.PersonalDocumentsViewModel
+
+ 
+
+<form id="personal-documents-form" asp-area="Admin" asp-controller="WorkerPersonalIdentification" asp-action="SaveDocuments" enctype="multipart/form-data" class="m-form m-form--state m-form--fit">
+    <input hidden asp-for="Id" />
+    <div class="m-portlet__body">
+
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="form-group m-form__group col-xl-12">
+                <div class="m-form__custom-heading-subtitle">
+                    Usuario: <span class="grey-color">@Model.UserName</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row m--margin-top-50 m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.IMAGE_PICTURE" class="custom--document-image" />
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="IdentityPhoto" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="IdentityPhoto" accept="@($"{ConstantHelpers.DOCUMENTS.MIME_TYPE.IMAGE.GENERIC},{ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF}")" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.IdentityPhotoUrl) ? "Seleccione una Imagen" : "Reemplace la imagen")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.IdentityPhotoUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.IdentityPhotoUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="ScaleResume" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="ScaleResume" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.ScaleResumeUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ScaleResumeUrl))
+            {
+@*                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.ScaleResumeUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>*@
+
+                <div class="col-sm-12 col-md-1 text-center">
+                    <button type="button" class="btn btn-primary btn-viewDocument m-btn btn-sm  m-btn--icon-only">
+                        <i class='la la-eye'></i>
+                    </button>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="JobApplicationDocument" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="JobApplicationDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.JobApplicationDocumentUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.JobApplicationDocumentUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.JobApplicationDocumentUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="HomeCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="HomeCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.HomeCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.HomeCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.HomeCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="PresentationLetter" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="PresentationLetter" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.PresentationLetterUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.PresentationLetterUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.PresentationLetterUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="AffidavitOfAssetsAndIncome" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="AffidavitOfAssetsAndIncome" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.AffidavitOfAssetsAndIncomeUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.AffidavitOfAssetsAndIncomeUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.AffidavitOfAssetsAndIncomeUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="HealthCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="HealthCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.HealthCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.HealthCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.HealthCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="JudicialRecordCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="JudicialRecordCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.JudicialRecordCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.JudicialRecordCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.JudicialRecordCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="PoliceRecordCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="PoliceRecordCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.PoliceRecordCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.PoliceRecordCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.PoliceRecordCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="BirthCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="BirthCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.BirthCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.BirthCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.BirthCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="LegalizedBachelorDegree" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="LegalizedBachelorDegree" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.LegalizedBachelorDegreeUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.LegalizedBachelorDegreeUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.LegalizedBachelorDegreeUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="NationalityByMarriageCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="NationalityByMarriageCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.NationalityByMarriageCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.NationalityByMarriageCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.NationalityByMarriageCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="VisaOfResidence" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="VisaOfResidence" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.VisaOfResidenceUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.VisaOfResidenceUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.VisaOfResidenceUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="DisabilityResolution" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="DisabilityResolution" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.DisabilityResolutionUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.DisabilityResolutionUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.DisabilityResolutionUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="EssaludCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="EssaludCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.EssaludCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.EssaludCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.EssaludCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="ArmyMemberCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="ArmyMemberCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.ArmyMemberCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ArmyMemberCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.ArmyMemberCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="Resume" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="Resume" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.ResumeUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ResumeUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.ResumeUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="IdentityDocument" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="IdentityDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.IdentityDocumentUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.IdentityDocumentUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.IdentityDocumentUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="MarriageCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="MarriageCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.MarriageCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.MarriageCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.MarriageCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="CohabitationCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="CohabitationCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.CohabitationCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.CohabitationCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.CohabitationCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="ChildrenIdentityDocument" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="ChildrenIdentityDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.ChildrenIdentityDocumentUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ChildrenIdentityDocumentUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.ChildrenIdentityDocumentUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="ChildrenBirthCertificate" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="ChildrenBirthCertificate" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.ChildrenBirthCertificateUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ChildrenBirthCertificateUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.ChildrenBirthCertificateUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="PartnerIdentityDocument" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="PartnerIdentityDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.PartnerIdentityDocumentUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.PartnerIdentityDocumentUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.PartnerIdentityDocumentUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <hr />
+        <div class="row m--margin-right-20 m--margin-left-20">
+            <div class="col-sm-12 col-md-1 text-center">
+                <img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image">
+            </div>
+            <div class="col-sm-12 col-md-3 col-lg-5">
+                <label asp-for="RelatedFamilyMemberDocument" class="form-control-label custom--document-label"></label>
+            </div>
+            <div class="col-sm-12 col-md-7 col-lg-5">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 mx-auto">
+                        <div class="custom-file">
+                            <input asp-for="RelatedFamilyMemberDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                            <label class="custom-file-label selected">
+                                @(string.IsNullOrWhiteSpace(Model.RelatedFamilyMemberDocumentUrl) ? "Seleccione un Documento" : "Reemplace el documento")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.RelatedFamilyMemberDocumentUrl))
+            {
+                <div class="col-sm-12 col-md-1 text-center">
+                    <a href="/documentos/@Model.RelatedFamilyMemberDocumentUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                        <i class="la la-download custom--document-download"></i>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+        <div class="m-form__actions">
+            <button type="button" class="btn btn-primary m-btn m-btn--icon btn-save">
+                <i class="la la-save"></i>&nbsp;Guardar
+            </button>
+        </div>
+    </div>
+</form>

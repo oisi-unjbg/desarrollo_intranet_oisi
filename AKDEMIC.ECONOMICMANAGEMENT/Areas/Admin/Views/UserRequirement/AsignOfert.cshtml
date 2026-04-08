@@ -1,0 +1,175 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.RequirementViewModel
+@model OrderViewModel
+@{
+    ViewBag.Title = "Asignación de orden";
+    ViewBag.SubTitle = "Asignación de orden";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Home" },
+new BreadcrumbViewData { Name = "Listado de requerimientos de usuario", Action ="Index", Area = "Admin",Controller ="UserRequirement" },
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="edit-procurements-office-form">
+                <input asp-for="UserRequirementId" type="hidden" class="form-control m-input" />
+
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="msg_txt">
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">N&uacute;mero:</label>
+                            <div class="input-group">
+                                <input asp-for="Number" id="cNumber" type="text" class="form-control m-input" required />
+                                <div class="input-group-append">
+                                    <button id="code_search" class="btn btn-primary" type="button" data-toggle="modal" data-target="#code_modal">
+                                        <i class="la la-search"></i>
+                                    </button>
+                                    <button id="clear_search" class="btn btn-light" type="button">
+                                        <i class="la la-eraser"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Tipo de orden:</label>
+                            <select id="upType" class="form-control" disabled>
+                                <option value="@ViewBag.Type">@ViewBag.Type</option>
+                            </select>
+                            <input type="hidden" id="typeOrder" name="typeOrder" value="@ViewBag.Type" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">T&iacute;tulo:</label>
+                            <input id="poTitle" asp-for="Title" class="form-control m-input" required autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripci&oacute;n:</label>
+                            <textarea id="poDescription" asp-for="Description" class="form-control m-input" style="resize:none; height:150px;overflow-y: scroll;">  </textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Fecha de inicio:</label>
+                            <input id="poStartDate" asp-for="StartDate" class="form-control m-input vdisabled" autocomplete="off" required />
+                            <input type="hidden" id="poStartDate-input" name="StartDate" value="" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Fecha de fin:</label>
+                            <input id="poEndDate" asp-for="EndDate" class="form-control m-input vdisabled" autocomplete="off" required />
+                            <input type="hidden" id="poEndDate-input" name="EndDate" value="" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Costo:</label>
+                            <input id="poCost" asp-for="Cost" type="number" class="form-control m-input" autocomplete="off" required />
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Estado de entegra:</label>
+                            <select asp-for="IsDelivered" id="upIsDelivered" class="form-control vdisabled">
+                            </select>
+                            <input type="hidden" id="upIsDelivered-input" name="IsDelivered" value="" />
+                        </div>
+
+                        <input type="hidden" id="type-re" asp-for="TypeRe" value="0" />
+                    </div>
+                    <div class="row">
+
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Fuente de financiamiento:</label>
+                            <select asp-for="FundingSource" id="upFundingSource" class="form-control vdisabled">
+                                @foreach (var item in ConstantHelpers.ORDERS.FUNDING_SOURCE.VALUES)
+                                {
+                                    <option value="@((int)item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+                            <input type="hidden" id="upFundingSource-input" name="FundingSource" value="" />
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Archivo:</label>
+                            <div class="custom-file">
+                                <input id="poDocumentFile" type="file" name="DocumentFile" class="custom-file-input vdisabled" lang="es" />
+                                <label class="custom-file-label" for="DocumentFile">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade bd-example-modal-lg" id="code_modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Búsqueda de Orden por Código</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form-code">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label class="required-form-label">Seleccione el código de la Orden</label>
+                        <select id="codeId" name="codeId" class="form-control m-select2" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSaveCode" type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/requerimentuser/asign.js"></script>
+}

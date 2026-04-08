@@ -1,0 +1,91 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.CourseRecognitionViewModels
+@model HistoricRecognitionViewModel
+@{
+    ViewData["Title"] = "Detalle Convalidación";
+    ViewData["Title"] = "Convalidar Estudiante";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Convalidaciones", Action="Index",Controller ="CourseRecognition",Area="Admin" },
+new BreadcrumbViewData { Name = "Detalle" } };
+}
+
+@section Styles{
+    <style>
+        textarea {
+            resize: none;
+        }
+
+        .resolucion, .comment {
+            padding-top: 50px;
+        }
+    </style>
+}
+
+<input asp-for="Id" hidden />
+
+<div class="m-content">
+    <div class="m-portlet m-portlet__student-info">
+        <div class="m-portlet__body">
+            <div class="student-picture">
+                <img src="~/images/demo/user.png" />
+            </div>
+            <div class="student-detail-container">
+                <h3>@Model.FullName.ToUpper()<small> - @Model.Code.ToUpper()</small></h3>
+                <h5>@Model.Career.ToUpper()</h5>
+                <span>Ciclo actual&emsp;&emsp;: @Model.AcademicYear</span><br />
+                <span>Plan de estudios&emsp;: @Model.CurriculumCode</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Cursos Convalidados
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+
+                <table class="table table-striped table-bordered" id="course_table"></table>
+
+                <div class="form-group m-form__group comment">
+                    <label>Comentario</label>
+                    <textarea name="Comment" class="form-control m-input" rows="3" required readonly>@Model.Comment</textarea>
+                </div>
+                <div class="resolucion">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Resoluci&oacute;n de convalidaci&oacute;n</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="ResolutionNumber" class="form-control-label"></label>
+                            <input asp-for="ResolutionNumber" class="form-control" readonly />
+                            <span asp-validation-for="ResolutionNumber" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="ResolutionDate" class="form-control-label"></label>
+                            <input asp-for="ResolutionDate" class="form-control" type="text" readonly />
+                            <span asp-validation-for="ResolutionDate" class="form-control-feedback"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ResolutionPath" class="form-control-label"></label>
+                        <div>
+                            <label>
+                                Descargue la resoluci&oacute;n actual <a asp-action="DownloadResolution" asp-controller="CourseRecognition" asp-area="Admin" asp-route-id="@Model.Id">aqu&iacute;</a>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/courserecognition/historicDetail.js"></script>
+}

@@ -1,0 +1,201 @@
+﻿
+@inject IViewLocalizer Localizer
+
+
+@{
+    ViewBag.Title = Localizer["PageTitle"].Value;
+    ViewBag.SubTitle = Localizer["PageSubtitle"].Value;
+
+    ViewBag.BackUrl = Url.Action("Index", "WorkerPersonalIdentification");
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = Localizer["Breadcrumb01"].Value, Area = "Admin", Controller = "User", Action = "Index"},
+    new BreadcrumbViewData { Name = Localizer["Breadcrumb02"].Value, Url =$"/admin/usuarios/{Model.Id}/detalle"},
+    new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+
+    var id = ViewBag.id;
+}
+
+<div class="m-content">
+    <input id="laborInformationViewId" value="@id" hidden />
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageData")
+                        <a asp-action="Index" asp-controller="WorkerPersonalIdentification" asp-route-id="@Model.Id" class="m-portlet__nav-link btn btn-primary m-btn m-btn--icon m--margin-left-10">
+                            <i class="la la-info-circle"></i>&nbsp;@Localizer["PersonalDocuments"]
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @await Html.PartialAsync("_UserDataInfoForm")
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                </h5>
+            </div>
+            <form id="add-form-modal" asp-controller="WorkerPersonalIdentification" asp-action="AddManagementType" asp-area="Admin" method="post">
+                <input id="Type" name="Type" type="hidden" required />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label id="labelName" class="form-control-label"></label>
+                            <input id="Name" name="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btn_cancel_managementtype">
+                            Cancelar
+                        </button>
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="bankModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Agregar Banco
+                </h5>
+            </div>
+            <form id="add-bank-form-modal" asp-controller="WorkerPersonalIdentification" asp-action="AddBank" asp-area="Admin" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label id="codeLabelName" class="form-control-label">Código</label>
+                            <input id="Code" name="Code" type="text" class="form-control m-input" placeholder="Código" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label id="bankLabelName" class="form-control-label">Nombre</label>
+                            <input id="bankName" name="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button id="btnSaveBank" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_retirement_system" aria-labelledby="detailLabel" tabindex="-1000" role="dialog" aria-hidden="true">
+    <form id="form_retirement_system" class="m-form m-form--state m-form--fit">
+
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"></h5>
+                </div>
+                <input type="hidden" name="Id"/>
+                <div class="modal-body">
+                    <input type="hidden" name="UserId" />
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="form-control-label">Sistema de Pensiones</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <select name="RetirementSystem" id="RetirementSystem" asp-items="@(new SelectList(ConstantHelpers.RETIREMENT_SYSTEM.VALUES, "Key", "Value"))" class="form-control m-input m-select2">
+                                    <option value="0" disabled selected>Seleccione un Sistema de Pensiones</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="form-control-label">Fecha de Afiliaci&oacute;n</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="JoiningDate" class="form-control m-input alldate" />
+                                <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                            </div>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="form-control-label">Fecha de Desafiliaci&oacute;n</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="LeavingDate" class="form-control m-input alldate" />
+                                <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="AfpContainer" style="display:none">
+                        <div class="form-group row">
+                            <div class="m-form__group-sub col-lg-12">
+                                <label class="form-control-label">Afiliadora</label>
+                                <div class="input-group" style="flex-wrap:initial">
+                                    <select id="PrivateManagementPensionFundId" name="PrivateManagementPensionFundId" class="form-control m-select2 m-select2-general select2-hidden-accessible">
+                                        <option value="0" disabled selected>Seleccione una Afiliadora</option>
+                                    </select>
+                                    <div class="input-group-append">
+                                        <button id="btnPrivateManagementPensionFundAdd" class="btn btn-primary" type="button">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="m-form__group-sub col-lg-12">
+                                <label class="form-control-label">CUSPP</label>
+                                <div class="m-input-icon m-input-icon--right">
+                                    <input name="AfpUserCode" placeholder="Código de Afiliadora" class="form-control m-input" />
+                                    <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="retirementSystemStatusContainer" style="display:none">
+                        <div class="form-group row">
+                            <div class="m-form__group-sub col-lg-12">
+                                <label class="form-control-label">Estado</label>
+                                <div class="m-input-icon m-input-icon--right">
+                                    <select name="Active" id="RetirementSystemStatus" class="form-control m-input m-select2">
+                                        <option value="true">Activo</option>
+                                        <option value="false">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/user-personal-identification/data-info.js" asp-append-version="true"></script>
+}

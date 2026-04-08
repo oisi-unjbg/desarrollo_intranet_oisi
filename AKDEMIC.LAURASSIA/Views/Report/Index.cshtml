@@ -1,0 +1,270 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "";
+}
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/ReportController.js"></script>
+}
+@section styles{
+    <style>
+        .course-container {
+            background-color: #F1F2F2;
+            padding: 20px;
+            margin-top: 14px;
+        }
+
+        td > img {
+            width: 20px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0;
+        }
+
+        table.dataTable thead th, table.dataTable thead td {
+            /*padding: 0.1vw;*/
+        }
+
+        table.dataTable tbody tr {
+            font-size: 0.85rem;
+        }
+
+        table.dataTable tbody th, table.dataTable tbody td {
+            padding: 6px 4px;
+            text-align: center;
+        }
+
+        .page-item {
+            z-index:0;
+        }
+
+        .chart {
+            height: 350px;
+        }
+
+        .chart-outer {
+            max-width: 800px;
+            margin: 2em auto;
+        }
+
+        #container {
+            height: 300px;
+            margin-top: 2em;
+            min-width: 380px;
+        }
+
+        .highcharts-data-table table {
+            border-collapse: collapse;
+            border-spacing: 0;
+            background: white;
+            min-width: 100%;
+            margin-top: 10px;
+            font-family: sans-serif;
+            font-size: 0.9em;
+        }
+
+        .highcharts-data-table td, .highcharts-data-table th, .highcharts-data-table caption {
+            border: 1px solid silver;
+            padding: 0.5em;
+        }
+
+        .highcharts-data-table tr:nth-child(even), .highcharts-data-table thead tr {
+            background: #f8f8f8;
+        }
+
+        .highcharts-data-table tr:hover {
+            background: #eff;
+        }
+
+        .highcharts-data-table caption {
+            font-size: 1.1em;
+            font-weight: bold;
+            caption-side: inherit;
+            text-align: center;
+        }
+    </style>
+}
+
+@section scripts{
+    <script src="~/js/highcharts/highcharts.js"></script>
+    <script src="~/js/highcharts/histogram-bellcurve.js"></script>
+    <script src="~/js/highcharts/exporting.js"></script>
+    <script src="~/js/highcharts/accessibility.js"></script>
+}
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpsTests"]</a></li>
+    </ul>
+</div>
+<div ng-controller="index">
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="col-lg-12" style="margin: 8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" style="height:28px" />
+                <span class="title-header">&nbsp; @SharedLocalizer["Reports"]</span>
+                <div class="pull-right">
+                    <a href="@Url.Action("Index","Course")?s={{SectionId}}" style="float: none;" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="content-title course-container" style="display:flex;">
+                    <h5 style="margin:0">REPORTE GENERAL</h5>&nbsp;
+                    <i class="fa fa-chevron-down" ng-class="'fa-chevron-' + (type == 0 ? 'up' : 'down')" ng-click="(type == 0 ? type = null : type = 0)" style="cursor: grab;"></i>
+                </div>
+            </div>
+
+            <div ng-show="type == 0" class="col-lg-12">
+                <div class="course-container">
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">Unidad</label>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-control" ng-model="filter.unitId" ng-options="item.id as item.name for (key, item) in units" ng-change="search();"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-control-label">Tipo de recurso</label>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-control" ng-model="filter.type" ng-change="search();">
+                                <option value="0" selected>Todos</option>
+                                <option value="1">Exámenes</option>
+                                <option value="2">Tareas</option>
+                                <option value="3">Foros</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">Nombre</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input class="form-control" type="text" placeholder="Nombre" maxlength="100" ng-model="filter.name" ng-change="search();">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-control-label">Estado</label>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-control" ng-model="filter.status" ng-change="search();">
+                                <option value="0" selected>Todos</option>
+                                <option value="1">Finalizados</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                        </div>
+                        <div class="col-md-4">
+                        </div>
+                        <div class="col-md-2">
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;border-radius: 5px;" ng-click="download();">Descargar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-container">
+                    <div style="margin: 8px 0px;">
+                        <table class="table table-hover" style="background: white; width:100% !important" id="data">
+                            <thead style="background-color:white">
+                                <tr class="title-def">
+                                    <th class="text-center"></th>
+                                    <th class="text-center">Actividad</th>
+                                    <th class="text-center">Unidad</th>
+                                    <th class="text-center">Inicio</th>
+                                    <th class="text-center">Fin </th>
+                                    <th class="text-center">Nota Máx</th>
+                                    <th class="text-center">Nota Min</th>
+                                    <th class="text-center">Nota Prom.</th>
+                                    <th class="text-center">Aprob.</th>
+                                    <th class="text-center">Desaprob.</th>
+                                    <th class="text-center">No rindió</th>
+                                    <th class="text-center">Opciones</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+                <div class="course-container" ng-show="showGraphics">
+                    <div id="detail"></div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-12">
+                <div class="content-title course-container" style="display:flex;">
+                    <h5 style="margin:0">REPORTE CONSOLIDADO POR ACTIVIDAD</h5>&nbsp;
+                    <i class="fa fa-chevron-down" ng-class="'fa-chevron-' + (type == 1 ? 'up' : 'down')" ng-click="(type == 1 ? type = null : type = 1)" style="cursor: grab;"></i>
+                </div>
+            </div>
+            <div ng-show="type == 1" class="col-lg-12">
+                <div class="course-container">
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">Tipo de recurso</label>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-control" ng-model="filter2.type" ng-change="consolidatedSearch();">
+                                <option value="1">Exámenes</option>
+                                <option value="2">Tareas</option>
+                                <option value="3">Foros</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-container" ng-show="filter2.type != null">
+                    <div id="consolidated1"></div>
+                </div>
+                <div class="course-container" ng-show="filter2.type != null">
+                    <div id="consolidated2"></div>
+                </div>
+                <div class="course-container" ng-show="filter2.type != null">
+                    <div id="consolidated3"></div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="content-title course-container" style="display:flex;">
+                    <h5 style="margin:0">REPORTE TOTALIZADO</h5>&nbsp;
+                    <i class="fa fa-chevron-down" ng-class="'fa-chevron-' + (type == 2 ? 'up' : 'down')" ng-click="(type == 2 ? type = null : type = 2)" style="cursor: grab;"></i>
+                </div>
+            </div>
+            <div ng-show="type == 2" class="col-lg-12">
+                <div class="course-container">
+                    <div id="total1"></div>
+                </div>
+                <div class="course-container">
+                    <div id="total2"></div>
+                </div>
+                <div class="course-container">
+                    <div id="total3"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left: 10px;height: 35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>
+<script>
+    var language = {
+        "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+        "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]",
+        "sSearch": "@SharedLocalizer["Search"]:",
+        "infoEmpty": "@SharedLocalizer["Nodata"]",
+        "emptyTable": "@SharedLocalizer["TableNoData"]",
+        "infoFiltered": "",
+        "paginate": {
+            "first": "<<",
+            "last": ">>",
+            "previous": "<",
+            "next": ">"
+        }
+    };
+</script>

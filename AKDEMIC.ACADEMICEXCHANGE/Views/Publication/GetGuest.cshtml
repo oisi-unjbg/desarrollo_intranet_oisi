@@ -1,0 +1,50 @@
+﻿@model List<AKDEMIC.ACADEMICEXCHANGE.ViewModels.ScholarshipViewModels.ScholarshipViewModel>
+@for (var i = 0; i < Model.Count; i++)
+{
+    <div class="row item">
+        <div class="col-12">
+            <h5>@Model[i].Name.ToUpper()</h5>
+        </div>
+        @if (Model[i].UrlBanner != null)
+        {
+            <div class="image col-lg-6 order-lg-@(i % 2)">
+                <img src="/imagenes/@Model[i].UrlBanner" alt="Imagen" />
+            </div>
+        }
+
+            <div class="text col-lg-@(Model[i].UrlBanner == null ? "12" : "6") text">
+                <p><b><i class="la la-archive"></i> Beca:&emsp;</b> @Model[i].Name </p>
+                <p><b><i class="la la-calendar"></i> Inicio:&emsp;</b> @Model[i].StartDate</p>
+                <p><b><i class="la la-calendar"></i> Fin:&emsp;</b> @Model[i].EndDate</p>
+                <p><b><i class="la la-calendar"></i> Periodo:&emsp;</b> @Model[i].Term</p>
+                <p><b><i class="la la-file"></i> Requerimientos:&emsp;</b> @Model[i].Requirements</p>
+                <p><b><i class="la la-user"></i> Dirigido:&emsp;</b>@Model[i].Target</p>
+                <br />
+                <a href="/publicaciones/get/@Model[i].Id" class="btn btn-sm btn-primary">
+                    VER MÁS >>
+                </a>
+            </div>
+    </div>
+}
+@if (Model.Count == 0)
+{
+    <div style="text-align:center;">
+        <h4>No hay publicaciones disponibles por el momento.</h4>
+    </div>
+}
+@if (Model.Count != 0)
+{
+    <div style="text-align:center;">
+        @for (var i = 0; i < (ViewBag.Total - 1) / 5 + 1; i++)
+        {
+            if (ViewBag.Page == i)
+            {
+                <span class="page active" data-page="@i">@(i + 1)</span>
+            }
+            else
+            {
+                <span class="page" data-page="@i">@(i + 1)</span>
+            }
+        }
+    </div>
+}

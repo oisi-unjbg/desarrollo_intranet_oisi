@@ -1,0 +1,263 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Report.ViewModels.BankPayment.BankPaymentViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .comapany-name {
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+        }
+
+            .comapany-name img {
+                display: inline-block;
+                vertical-align: top;
+                /*float: left;*/
+                width: 18%;
+            }
+
+        .title {
+            margin-top: 13px;
+            height: 30px;
+            background-color: #2C2E4A;
+        }
+
+            .title span {
+                background-color: white;
+                padding-top: 3px;
+                padding-bottom: 10px;
+                padding-left: 10px;
+                padding-right: 10px;
+                font-weight: bold;
+                font-size: 20px;
+                letter-spacing: -1.3px;
+                margin-right: 20px;
+                float: right;
+            }
+
+        .title2 {
+            margin-top: 13px;
+            height: 30px;
+        }
+
+            .title2 span {
+                background-color: white;
+                padding-top: 3px;
+                padding-bottom: 10px;
+                padding-left: 10px;
+                padding-right: 10px;
+                font-weight: bold;
+                font-size: 20px;
+                letter-spacing: -1.3px;
+                margin-right: 20px;
+            }
+
+        .invoiceDataWrapper {
+            margin-top: 25px;
+            width: 100%;
+            height: 80px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+            .invoiceDataWrapper span {
+                font-weight: bold;
+            }
+
+            .invoiceDataWrapper .first-col {
+                vertical-align: top;
+                display: inline-block;
+                width: 59%;
+            }
+
+                .invoiceDataWrapper .first-col p {
+                    line-height: 5px;
+                }
+
+                    .invoiceDataWrapper .first-col p:last-child {
+                        line-height: initial;
+                    }
+
+            .invoiceDataWrapper .second-col {
+                vertical-align: top;
+                display: inline-block;
+                width: 39%;
+            }
+
+                .invoiceDataWrapper .second-col p {
+                    line-height: 5px;
+                }
+
+        .table {
+            text-align: center;
+            font-size: 13px;
+            margin: 2px;
+        }
+
+            .table table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .table thead {
+                border: 2px solid black;
+                /*background: #2C2E4A;
+        color: white;*/
+            }
+
+            .table table thead tr {
+                height: 30px;
+            }
+
+            .table table tbody tr {
+                height: 40px;
+                border: 1px solid #2C2E4A;
+                page-break-inside: avoid;
+            }
+
+        .result {
+            height: 30px;
+            margin-top: 20px;
+        }
+
+            .result div {
+                background-color: #2C2E4A;
+                height: 50px;
+                width: 340px;
+                float: right;
+            }
+
+                .result div p {
+                    padding-left: 20px;
+                    font-weight: bold;
+                    color: white;
+                }
+
+                    .result div p .t1 {
+                        padding-right: 30px;
+                        font-size: 15px;
+                    }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            border-top: #2C2E4A solid 5px;
+            font-size: 13px;
+            padding-right: 15px;
+        }
+
+            .footer span {
+                float: right;
+            }
+
+        .foooooter {
+            border: 1px solid black !important;
+        }
+
+        .rght {
+            text-align: right;
+        }
+
+        .lft {
+            text-align: left;
+        }
+
+        .tfooot {
+        }
+
+        .tfooot {
+            text-align: center;
+            font-size: 10px;
+            /*margin: 5px;*/
+        }
+
+        .tfooot {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .tfooot tr {
+                height: 10px;
+            }
+
+            .tfooot tr {
+                height: 10px;
+                border: 1px solid #2C2E4A;
+                page-break-inside: avoid;
+            }
+
+        table tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="comapany-name">
+        <span style="font-size:20px">@GeneralHelpers.GetInstitutionName().ToUpper()</span><br />
+        <span style="font-size:17px">OFICINA DE TECNOLOG&Iacute;A INFORM&Aacute;TICA</span><br />
+        <br />
+        <span style="font-size:17px">PAGOS REALIZADOS EN EL BANCO DE LA NACIÓN (@Model.Date)</span><br />
+    </div>
+    <br />
+    <br />
+
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>C&Oacute;DIGO</th>
+                    <th>DESCRIPCI&Oacute;N DEL CONCEPTO</th>
+                    <th>TRANSACCIONES</th>
+                    <th>MONTO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Details.Count > 0)
+                {
+
+                    @foreach (var item in Model.Details)
+                    {
+                        <tr>
+                            <td>@item.Code</td>
+                            <td>@item.Description</td>
+                            <td>@item.Transaction</td>
+                            <td>@item.Amount</td>
+                        </tr>
+                    }
+                    <tr style="border:0px !important;">
+                        <td>&emsp;</td>
+                        <td>&emsp;</td>
+                        <td style="font-weight:bold; font-size:16px;">Transacciones : @Model.TotalTransaction</td>
+                        <td style="font-weight:bold; font-size:16px;">Total : @Model.TotalAmount</td>
+                    </tr>
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4">NO HAY DATOS PARA MOSTRAR</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

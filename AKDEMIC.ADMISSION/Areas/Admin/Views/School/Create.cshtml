@@ -1,0 +1,129 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admin.ViewModels.SchoolViewModels.SchoolViewModel
+
+@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Escuelas", Controller = "School", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name =  "Nueva Escuela"   }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "School", new { area = "Admin" });
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Nueva escuela secundaria
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+
+        <form id="school-form" class="m-form m-form--state" asp-action="Insert" asp-controller="School" asp-area="Admin">
+            <div class="m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="alert-text">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="Name" class="form-control-label"></label>
+                        <input asp-for="Name" class="form-control m-input" required autocomplete="off">
+                    </div>
+                    <div class="col-md-3 m-form__group-sub">
+                        <label asp-for="ModularCode" class="form-control-label"></label>
+                        <input asp-for="ModularCode" class="form-control m-input" required autocomplete="off">
+                    </div>
+                    <div class="col-md-3 m-form__group-sub">
+                        <label asp-for="LocalCode" class="form-control-label"></label>
+                        <input asp-for="LocalCode" class="form-control m-input" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="IsSchooled" class="form-control-label"></label>
+                        <select asp-for="IsSchooled" class="m-select2">
+                            <option value="true">Escolarizado</option>
+                            <option value="false">No Escolarizado</option>
+
+                        </select>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="Type" class="form-control-label"></label>
+                        <select asp-for="Type" class="m-select2">
+                            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.Admission.School.Type.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="UbigeoCode" class="form-control-label"></label>
+                        <input asp-for="UbigeoCode" class="form-control m-input" required autocomplete="off">
+                    </div>
+                </div>
+
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="DepartmentId" class="form-control-label"></label>
+                        <select asp-for="DepartmentId" class="m-select2" id="department-select"></select>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="ProvinceId" class="form-control-label"></label>
+                        <select asp-for="ProvinceId" class="m-select2" id="province-select"></select>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="DistrictId" class="form-control-label"></label>
+                        <select asp-for="DistrictId" class="m-select2" id="district-select"></select>
+                    </div>
+                </div>
+
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="Address" class="form-control-label"></label>
+                        <input asp-for="Address" class="form-control m-input" required autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="School" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/school/create.js" asp-append-version="true"></script>
+}

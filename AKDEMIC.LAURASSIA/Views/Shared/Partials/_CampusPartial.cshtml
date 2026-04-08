@@ -1,0 +1,43 @@
+﻿@model bool
+@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+@inject AKDEMIC.SERVICE.Services.Server.Interfaces.IGeneralLinkService _generalLinkService;
+@{
+    var isDevelopment = Model;
+    var enabledCustomCampusSystem = Convert.ToBoolean(await _configurationService.GetValueByKey(ConstantHelpers.Configuration.Server.ENABLE_CUSTOM_SYSTEMS));
+}
+<div class="menu-user-block m-separator dropdown">
+    <img class="dropdown-toggle" data-toggle="dropdown" style="height: 30px; cursor: pointer;" src="~/images/login/campus/campus.jpeg">
+    <ul class="dropdown-menu dropdown-animate" aria-labelledby="" role="menu">
+        @if (enabledCustomCampusSystem)
+        {
+            var systems = await _generalLinkService.GetAll(ConstantHelpers.CAMPUS_GENERAL_LINK.TYPE.SYSTEM, User);
+            <div class="m-nav-grid__row">
+                @foreach (var item in systems)
+                {
+                    <a class="dropdown-item" href="@item.Link" target="_blank">
+                        <img style="width:30px;" src="~/images/@item.ImageUrl" />
+                        @item.Description
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <a class="dropdown-item" href="@GeneralHelpers.GetApplicationRoute(ConstantHelpers.Solution.Intranet, isDevelopment)" target="_blank">
+                <img style="width:30px;" src="~/images/login/campus/pmesut/intranet.svg" />
+                Intranet
+            </a>
+            <a class="dropdown-item" href="@GeneralHelpers.GetApplicationRoute(ConstantHelpers.Solution.Enrollment, isDevelopment)" target="_blank">
+                <img style="width:30px;" src="~/images/login/campus/pmesut/matricula.svg" />
+                Matrícula
+            </a>
+            @if (!User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+            {
+                <a class="dropdown-item" href="@GeneralHelpers.GetApplicationRoute(ConstantHelpers.Solution.TeachingManagement, isDevelopment)" target="_blank">
+                    <img style="width:30px;" src="~/images/login/campus/pmesut/docente.svg" />
+                    Gestión Docente
+                </a>
+            }
+        }
+    </ul>
+</div>

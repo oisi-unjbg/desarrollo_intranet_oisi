@@ -1,0 +1,173 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.ProfessorshipContest.ProfessorshipContestPdfViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body:after {
+            font-size: 15em;
+            color: rgba(52, 166, 214, 0.4);
+            opacity: 0.2;
+            filter: alpha(opacity=25);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 300px;
+            right: 0;
+            bottom: 0;
+            left: 250px;
+            -webkit-pointer-events: none;
+            -moz-pointer-events: none;
+            -ms-pointer-events: none;
+            -o-pointer-events: none;
+            pointer-events: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -o-user-select: none;
+            user-select: none;
+            transform: translate(10px);
+        }
+
+        table.minimalistBlack {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+            table.minimalistBlack td, table.minimalistBlack th {
+                border: 1px solid #000000;
+                padding: 5px 4px;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            table.minimalistBlack thead {
+            }
+
+                table.minimalistBlack thead th {
+                    font-size: 15px;
+                    font-weight: bold;
+                    color: #000000;
+                    text-align: center;
+                    font-family: Arial, Helvetica, sans-serif;
+                }
+
+            table.minimalistBlack tfoot td {
+                font-size: 14px;
+            }
+
+        .created-font {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            font-style: italic;
+            font-variant: normal;
+            text-transform: uppercase;
+        }
+
+        .sign-name-title {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-variant: normal;
+            font-size: 25px;
+            text-align: center;
+        }
+
+        .sign-name-subtitle {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: underline;
+            font-style: italic;
+            font-variant: normal;
+            text-transform: uppercase;
+            font-size: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <img style="width:100px; float: left;" src="@Model.ImagePathLogo" />
+        <p class="sign-name-title" style="text-transform: uppercase">
+            @GeneralHelpers.GetInstitutionName()
+        </p>
+    </div>
+
+    <div style="text-align:center;">
+        <p class="sign-name-subtitle">
+            REPORTE DE CONCURSO DE CATEDRA
+        </p>
+    </div>
+
+    <table style="padding-top: 20px;">
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">FACULTAD: </td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="80%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @Model.Faculty
+            </td>
+        </tr>
+    </table>
+
+    <hr />
+    @{int i = 1;}
+    <table class="minimalistBlack">
+        <thead>
+            <tr style="page-break-inside:avoid">
+                <th>N°</th>
+                <th>APELLIDOS Y NOMBRES</th>
+                <th>FECH. ING</th>
+                <th>CATEGORIA</th>
+                <th>DEDICACIÓN</th>
+                <th>ASCENSO</th>
+                <th>TITULO</th>
+                <th>MAESTRIA</th>
+                <th>DOCTORADO</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Teachers)
+            {
+                <tr style="page-break-inside:avoid">
+                    <td>@i</td>
+                    <td>@item.FullName</td>
+                    <td>@item.EntryDate</td>
+                    <td>@item.WorkerCategory</td>
+                    <td>@item.Dedication</td>
+                    <td>@item.PromotionDate</td>
+                    <td>@item.ProfessionalTitle</td>
+                    <td>@item.MasterDegree</td>
+                    <td>@item.DoctoralDegree</td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+    <div style="padding-top: 20px">
+        <div class="created-font" width="100%" style="font-weight: 200;text-align: right;text-transform: none; float:right; display:block">
+            Es cuanto informo a Ud. para los fines convenientes.
+            <br />
+            Atentamente.
+        </div>
+    </div>
+
+</body>
+</html>

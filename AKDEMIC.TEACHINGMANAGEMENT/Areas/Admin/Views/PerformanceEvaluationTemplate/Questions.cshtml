@@ -1,0 +1,215 @@
+﻿@{
+    ViewData["Title"] = "Preguntas de evaluación";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Plantillas de evaluación de desempeño", Area = "Admin", Controller = "PerformanceEvaluationTemplate", Action = "Index" },
+        new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+
+    var enabledCriterions = Convert.ToBoolean(ViewBag.EnabledCriterions);
+}
+<div class="m-content">
+    <input type="hidden" id="id" value="@ViewBag.Id" />
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewBag.Name</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                @if (enabledCriterions)
+                {
+                    <button data-toggle="modal" data-target="#modal_criterions" class="btn btn-primary m-btn m-btn--air m-btn--icon btn-chart">
+                        <span>
+                            <i class="fa fa-flag"></i>
+                            <span>Criterios</span>
+                        </span>
+                    </button>
+                }
+
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#add_modal" class="btn btn-primary m-btn m-btn--air m-btn--icon btn-chart">
+                            <span>
+                                <i class="fa fa-plus"></i>
+                                <span>Nueva pregunta</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <table id="performance-evaluation-question-datatable" class="table table-striped"></table>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="add_modal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nueva pregunta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" asp-controller="PerformanceEvaluationTemplate" asp-action="AddPerformanceEvaluationQuestion">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-tools">
+                        </div>
+                    </div>
+                    @await Html.PartialForAsync("Questions/_PerformanceEvaluationQuestionFields.cshtml", "Add")
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="edit_modal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar pregunta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="PerformanceEvaluationTemplate" asp-action="EditPerformanceEvaluationQuestion">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-tools">
+                        </div>
+                    </div>
+                    @await Html.PartialForAsync("Questions/_PerformanceEvaluationQuestionFields.cshtml", "Edit")
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_criterions" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Listado de Criterio</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form_criterion" method="post" asp-action="AddCriterion" asp-controller="PerformanceEvaluationTemplate" asp-area="Admin">
+                <input type="hidden" name="Id" />
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="form-group m-form__group">
+                        <label>Nombre</label>
+                        <div class="input-group">
+                            <input type="text" name="Name" maxlength="100" class="form-control" placeholder="Ingresar nombre del criterio..." required>
+                            <div class="input-group-append">
+                                <button title="Agregar" type="submit" class="btn-add-criterion btn btn-primary m-btn m-btn--icon m-btn--icon-only" style="height:100% !important; width:50px !important;">
+                                    <i class="la la-plus"></i>
+                                </button>
+                                <button title="Guardar" type="submit" class="btn-edit-criterions d-none btn btn-primary m-btn m-btn--icon m-btn--icon-only" style="height:100% !important; width:50px !important;">
+                                    <i class="la la-save"></i>
+                                </button>
+                                <button title="Cancelar" type="button" class="btn-edit-criterions btn-cancel-criterion d-none btn btn-secondary m-btn m-btn--icon m-btn--icon-only" style="height:100% !important; width:50px !important;">
+                                    <i class="la la-close"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Descripción</label>
+                        <textarea class="form-control" name="Description" rows="3" maxlength="1000" placeholder="Ingresar descripción..."></textarea>
+                    </div>
+                    <table id="performance-evaluation-criterion-datatable" class="table table-striped"></table>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <style>
+        table.dataTable tr.dtrg-group td {
+            background-color: #e0e0e0
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-0 td {
+            font-weight: bold
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-1 td, table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f0f0f0;
+            padding-top: 0.25em;
+            padding-bottom: 0.25em;
+            padding-left: 2em;
+            font-size: 0.9em
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f3f3f3
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/js/dataTables.rowGroup.js" asp-append-version="true"></script>
+    <script>
+    const enabledCriterions = @(enabledCriterions ? "true" : "false");
+    </script>
+    <script src="~/js/areas/admin/performance-evaluation-template/questions.js" asp-append-version="true"></script>
+}

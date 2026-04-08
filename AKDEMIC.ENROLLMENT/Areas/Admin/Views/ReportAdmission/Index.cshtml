@@ -1,0 +1,242 @@
+﻿
+@{
+    ViewData["Title"] = "Reporte de Admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reporte de Admisión" }
+};
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Aprobados y Desaprobados Por Facultad
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Facultad :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-faculties-report1" name="select-faculties-report1" asp-items="@ViewBag.Faculties" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Periodo :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-applicationterms-report1" name="select-applicationterms-report1" asp-items="@ViewBag.ApplicationTerms" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-xl-12">
+                    <div class="m-widget14">
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="accepted-vs-notaccepted-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Top 10 de Puntajes Obtenidos
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-4 col-form-label text-right">
+                            Facultad :
+                        </label>
+                        <div class="col-8">
+                            <select id="select-faculties-report2" name="select-faculties-report2" asp-items="@ViewBag.Faculties" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-4 col-form-label text-right">
+                            Escuela Profesional :
+                        </label>
+                        <div class="col-8">
+                            <select id="select-careers-report2" name="select-careers-report2" asp-items="@ViewBag.Careers" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-4 col-form-label text-right">
+                            Modalidad :
+                        </label>
+                        <div class="col-8">
+                            <select id="select-admissionType-report2" name="select-faculties-report2" asp-items="@ViewBag.AdmissionTypes" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Periodo :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-applicationterms-report2" name="select-applicationterms-report2" asp-items="@ViewBag.ApplicationTerms" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="m-datatable" id="topscores_report2_table"></div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Cantidad de Postulantes Por Tipo de Admisión
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Facultad :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-faculties-report3" name="select-faculties-report3" asp-items="@ViewBag.Faculties" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Escuela Profesional :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-careers-report3" name="select-careers-report3" asp-items="@ViewBag.Careers" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Periodo :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-applicationterms-report3" name="select-applicationterms-report3" asp-items="@ViewBag.ApplicationTerms" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-xl-12">
+                    <div class="m-widget14">
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="quantity-postulants-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Cantidad de Postulantes Por Departamento y Provincia
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Facultad :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-faculties-report4" name="select-faculties-report4" asp-items="@ViewBag.Faculties" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Escuela Profesional :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-careers-report4" name="select-careers-report4" asp-items="@ViewBag.Careers" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group m-form__group row">
+                        <label for="example-text-input" class="col-2 col-form-label">
+                            Periodo :
+                        </label>
+                        <div class="col-10">
+                            <select id="select-applicationterms-report4" name="select-applicationterms-report4" asp-items="@ViewBag.ApplicationTerms" class="form-control m-input"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-xl-6">
+                    <div class="m-widget14">
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="quantity-postulants-bydep-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="m-widget14">
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="quantity-postulants-byprov-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/reportadmission/index.js"></script>
+}

@@ -1,0 +1,96 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.AdmissionExamViewModels
+@model AdmissionExamViewModel
+@{
+    ViewData["Title"] = "Editar Examen de Admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Exámenes de Admisión",Controller="AdmissionExam",Action="Index",Area = "Admin" },
+new BreadcrumbViewData { Name = "Editar" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "AdmissionExam", new { area = "Admin" });
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Examen de Admisión
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <form id="admission-exam-update-form" class="m-form m-form--label-align-right m-form--state" asp-action="UpdateAdmissionExam" asp-area="Admin" asp-controller="AdmissionExam" method="post">
+            <div class="m-portlet__body">
+                <input asp-for="Id" type="hidden" value="@Model.Id">
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="Code">Código *:</label>
+                        <input asp-for="Code" type="text" class="form-control m-input" placeholder="Código del Examen" value="@Model.Code" required>
+                    </div>
+                    <div class="col-md-8 m-form__group-sub">
+                        <label asp-for="Name">Nombre *:</label>
+                        <input asp-for="Name" type="text" class="form-control m-input" placeholder="Nombre del Examen" value="@Model.Name" required>
+                    </div>
+
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-3 m-form__group-sub">
+                        <label asp-for="MinimumScore">Puntaje mínimo:</label>
+                        <input asp-for="MinimumScore" type="number" class="form-control m-input" placeholder="Puntaje mínimo" value="@Model.MinimumScore" required>
+                    </div>
+                    <div class="col-md-3 m-form__group-sub">
+                        <label asp-for="Weight">Peso *:</label>
+                        <input asp-for="Weight" type="number" class="form-control m-input" placeholder="Peso del Examen" value="@Model.Weight" required min="1">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="Date">Fecha *:</label>
+                        <input asp-for="Date" class="form-control m-input" placeholder="Fecha del Examen" value="@Model.Date" required>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label asp-for="ApplicationTerms">Procesos Académicos:</label>
+                    <select asp-for="ApplicationTerms" class="form-control m-input aplicationterm-select2" value="@Model.ApplicationTerms" multiple></select>
+                </div>
+
+                @if (Model.AllowChannelSelection)
+                {
+                    <div class="form-group m-form__group">
+                        <label asp-for="Channels">Canales:</label>
+                        <select asp-for="Channels" class="form-control m-input channel-select2" value="@Model.Channels" multiple></select>
+                    </div>
+                }
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-3 m-form__group-sub">
+                        <div asp-for="IsPrincipal">¿Es Exámen Principal?</div>
+                        <span class="m-switch">
+                            <label>
+                                <input asp-for="IsPrincipal" type="checkbox" id="checkall">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid text-right">
+                    <button name="Send" type="submit" class="btn btn-primary">Guardar cambios</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var id = '@Model.Id';
+        var applicationTerms = JSON.parse('@Json.Serialize(Model.ApplicationTerms)');
+        var channels = JSON.parse('@Json.Serialize(Model.Channels)');
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/areas/admin/admissionexam/edit.js" asp-append-version="true"></script>
+}

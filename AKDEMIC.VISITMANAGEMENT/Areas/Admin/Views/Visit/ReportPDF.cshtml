@@ -1,0 +1,47 @@
+﻿@model List<AKDEMIC.VISITMANAGEMENT.Areas.Admin.Models.Visit.VisitPDFViewModel>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link href="~/css/areas/admin/visit/reportpdf.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="document-header">
+        <img class="header-image left" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo.png" />
+
+        <div class="cleared">
+            <div class="area-name center">
+                @GeneralHelpers.GetInstitutionName().ToUpper()
+            </div>
+            <div class="office-name center">
+                Reporte de Visitas - @DateTime.UtcNow.ToLocalDateFormat()
+            </div>
+        </div>
+    </div>
+    <div class="document-body">
+        <table>
+            <tr style="border:1px solid black">
+                <th> Fecha/Hora Visita</th>
+                <th> Visitante </th>
+                <th> Dependencia </th>
+                <th> Usuario a Visitar </th>
+            </tr>
+            @for (int i = 0; i < Model.Count(); i++)
+            {
+                <tr style="border:1px solid black">
+                    <td>@Model[i].VisitDateTime</td>
+                    <td>@Model[i].ExternalUser</td>
+                    <td>@Model[i].Dependency</td>
+                    <td>@Model[i].UserToVisit</td>
+                </tr>
+            }
+        </table>
+    </div>
+</body>
+
+</html>

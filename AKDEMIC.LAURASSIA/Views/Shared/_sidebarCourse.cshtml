@@ -1,0 +1,96 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+<div class="col-lg-12">
+    <div class="row row-body sidebar-panel">
+        <div class="col-lg-12">
+            <div class="row row-sidebar-panel center-block">
+                <a href="@Url.Action("ListAllAnnouncement","Announcement")?s={{SectionId}}">
+                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-anuncios.svg" />
+                    <p class="@(ViewBag.Section == "Anuncios" ? "active" : "")">@SharedLocalizer["IndexCourseAnoucementTitle"]</p>
+                </a>
+            </div>
+            <div class="row row-sidebar-panel center-block">
+                <a href="@Url.Action("Index", "Unit")?s={{SectionId}}">
+                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-unidades.svg" />
+                    <p class="@(ViewBag.Section == "Units" ? "active" : "")">@SharedLocalizer["IndexUnitTitle"]</p>
+                </a>
+            </div>
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+            {
+                @if (DateTime.UtcNow > AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.BlockDateTimeUTC)
+                {
+                    <div class="row row-sidebar-panel center-block">
+                        <a href="@Url.Action("ListAllTests", "Evaluations")?s={{SectionId}}">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-evaluaciones.svg" />
+                            <p class="@(ViewBag.Section == "Tests" ? "active" : "")">@SharedLocalizer["HomeworksTests"]</p>
+                        </a>
+                    </div>
+                }
+            }
+            <div class="row row-sidebar-panel center-block">
+                <a href="@Url.Action("Index", "Forum")?s={{SectionId}}">
+                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-foro.svg" />
+                    <p class="@(ViewBag.Section == "Forums" ? "active" : "")">@SharedLocalizer["HomeworksForums"]</p>
+                </a>
+            </div>
+            <div class="row row-sidebar-panel center-block">
+                <a href="@Url.Action("Index", "Reading")?s={{SectionId}}">
+                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-lecturas.svg" />
+                    <p class="@(ViewBag.Section == "Readings" ? "active" : "")">@SharedLocalizer["HomeworksReadings"]</p>
+                </a>
+            </div>
+            <div class="row row-sidebar-panel  center-block">
+                <a href="@Url.Action("Index", "Homework")?s={{SectionId}}">
+                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-tareas.svg" />
+                    <p class="@(ViewBag.Section == "Homeworks" ? "active" : "")">@SharedLocalizer["HomeworksHomeworks"]</p>
+                </a>
+            </div>
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+            {
+                <div class="row row-sidebar-panel center-block">
+                    <a href="@Url.Action("Index", "Qualification")?s={{SectionId}}">
+                        <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-calificaciones.svg" />
+                        <p class="@(ViewBag.Section == "Qualifications" ? "active" : "")">@SharedLocalizer["HomeworksQualifications"]</p>
+                    </a>
+                </div>
+            }
+            <div class="row row-sidebar-panel center-block">
+                <a href="@Url.Action("Index", "Calendar")?s={{SectionId}}">
+                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-calendario.svg" />
+                    <p class="@(ViewBag.Section == "Schedule" ? "active" : "")">@SharedLocalizer["Calendar"]</p>
+                </a>
+            </div>
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER_LAURASSIA) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+            {
+                <div class="row row-sidebar-panel center-block">
+                    <a href="@Url.Action("Index", "Chat")?s={{SectionId}}">
+                        <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-chat.svg" />
+                        <p class="@(ViewBag.Section == "Chat" ? "active" : "")">@SharedLocalizer["BreadCrumpsChat"]</p>
+                    </a>
+                </div>
+                <div class="row row-sidebar-panel center-block">
+                    <a href="@Url.Action("Index", "Group")?s={{SectionId}}">
+                        <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-grupos.svg" />
+                        <p class="@(ViewBag.Section == "Group" ? "active" : "")">@SharedLocalizer["Groups"]</p>
+                    </a>
+                </div>
+                <div class="row row-sidebar-panel center-block">
+                    <a href="@Url.Action("Index", "Conference")?s={{SectionId}}">
+                        <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-clasevirtual.svg" />
+                        <p class="@(ViewBag.Section == "Conference" ? "active" : "")">@SharedLocalizer["IndexCourseClassroom"]</p>
+                    </a>
+                </div>
+            }
+            @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+            {
+                <div class="row row-sidebar-panel center-block">
+                    <a href="@Url.Action("Index", "Conference")?s={{SectionId}}">
+                        <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-clasevirtual.svg" />
+                        <p class="@(ViewBag.Section == "Conference" ? "active" : "")">@SharedLocalizer["IndexCourseClassroom"]</p>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

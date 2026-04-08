@@ -1,0 +1,169 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserInternalProcedureDependencyReportViewModels.PdfViewModels
+@model ReportViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+
+                .report-header .title-container label {
+                    display: block;
+                }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Img" />
+        </div>
+    </div>
+    <div class="unk-header" style="font-size:16px;">
+        <p style="margin:0px;" class="negrita">
+            REPORTE DE TRÁMITE INTERNO POR DEPENDENCIA
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left" class="negrita">DEPENDENCIA ACTUAL :&emsp;@Model.DependencyViewModel.Name</p>
+    </div>
+    <table>
+
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">ASUNTO DEL TRÁMITE</th>
+                <th style="background-color:lightgray" class="border">NOMBRE DEL REMITENTE</th>
+                <th style="background-color:lightgray" class="border">ESTADO</th>
+                <th style="background-color:lightgray" class="border">CÓDIGO</th>
+                <th style="background-color:lightgray" class="border">DURACIÓN</th>
+                <th style="background-color:lightgray" class="border">FECHA DE SOLICITUD</th>
+                <th style="background-color:lightgray" class="border">FECHA DE RECEPCIÓN</th>
+                <th style="background-color:lightgray" class="border">FECHA DE LÍMITE</th>
+
+            </tr>
+            @foreach (var userInternalProcedureViewModel in Model.UserInternalProcedureViewModels)
+            {
+                <tr>
+                    <td class="border">@userInternalProcedureViewModel.InternalProcedureViewModel.Subject</td>
+                    <td class="border">@userInternalProcedureViewModel.UserViewModel.FullName</td>
+                    <td class="border">@ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.VALUES[userInternalProcedureViewModel.Status]</td>
+                    <td class="border">@userInternalProcedureViewModel.InternalProcedureViewModel.Code</td>
+                    <td class="border">@userInternalProcedureViewModel.InternalProcedureViewModel.Duration</td>
+                    <td class="border">@userInternalProcedureViewModel.ParsedCreatedAt</td>
+
+                    <td class="border">@userInternalProcedureViewModel.ParsedUpdatedAt</td>
+                    <td class="border">@userInternalProcedureViewModel.ParsedFinishAt</td>
+
+                </tr>
+            }
+            @if (Model.UserInternalProcedureViewModels.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

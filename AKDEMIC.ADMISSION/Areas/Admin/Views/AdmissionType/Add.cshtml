@@ -1,0 +1,238 @@
+﻿@{
+    ViewData["Title"] = "Tipos de admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Tipos de admisión", Controller = "AdmissionType", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name =  "Agregar Tipo de Admisión"   }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "AdmissionType", new { area = "Admin" });
+
+    var DeferredConcept = bool.Parse(ViewBag.DeferredConcept);
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <form class="m-form m-form--state m-form--fit m-form--label-align-right" id="edit-form" asp-action="AddAdmissionType" asp-controller="AdmissionType" enctype="multipart/form-data">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Informaci&oacute;n general
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <button type="submit" id="GuardarTodo" class="btn btn-sm btn-primary m-btn m-btn--icon btn-edit save" title="Guardar cabecera">
+                                <span>
+                                    <i class="la la-edit"></i>
+                                    <span>Guardar cabecera</span>
+                                </span>
+                            </button>
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <input type="hidden" id="Id" name="Id" value="" />
+
+
+            <div class="m-portlet__body">
+                <div class="m-form__content">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="m-form_alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div id="alert-text" class="m-alert__text">
+                            @ViewBag.ErrorMessage
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 m-form__group-sub">
+                        <label for="Abreviation" class="form-control-label">Abreviaciòn</label>
+                        <input id="Abreviation" name="Abreviation" class="form-control" placeholder="Abreviación del tipo de admisión" required />
+
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label for="Name" class="form-control-label">Nombre</label>
+                        <input id="Name" name="Name" class="form-control" placeholder="Nombre del tipo de admisión" required />
+
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label for="Type" class="form-control-label">Tipo de admisi&oacute;n</label>
+                        <select id="Type" class="form-control m-select2--square" required>
+                            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.ADMISSION_MODE.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                        <span for="Type" class="form-control-feedback"></span>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-3 m-form__group-sub" style="display: flex;">
+                        <label for="IsExonerated" class="col-6 col-form-label">¿Exonerado de pago inscripción?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input id="IsExonerated" name="IsExonerated" type="checkbox" value='true' />
+                                <input type="hidden" name="IsExonerated" value='false' />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                    @if (DeferredConcept)
+                    {
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="PublicConceptId" class="form-control-label">Concepto Colegio P&uacute;blico</label>
+                            <div class="input-group">
+                                <select name="PublicConceptId" id="PublicConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span for="PublicConceptId" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="PrivateConceptId" class="form-control-label">Concepto Colegio Privado</label>
+                            <div class="input-group">
+                                <select name="PrivateConceptId" id="PrivateConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span for="PrivateConceptId" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="ForeignConceptId" class="form-control-label">Concepto Colegio Extranjero</label>
+                            <div class="input-group">
+                                <select name="ForeignConceptId" id="ForeignConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span for="ForeignConceptId" class="form-control-feedback"></span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-4 m-form__group-sub">
+                            <label for="PublicConceptId" class="form-control-label">Concepto</label>
+                            <div class="input-group">
+                                <select name="PublicConceptId" id="PublicConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span for="PublicConceptId" class="form-control-feedback"></span>
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-3 m-form__group-sub" style="display: flex;">
+                        <label for="IsExonerated" class="col-6 col-form-label">¿Exonerado de pago matrícula?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input id="IsExoneratedEnrollment" name="IsExoneratedEnrollment" type="checkbox" value='true' />
+                                <input type="hidden" name="IsExoneratedEnrollment" value='false' />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-3 m-form__group-sub" style="display: flex;">
+                        <label for="IsTransfer" class="col-6 col-form-label">¿Es modalidad de Traslado?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input id="IsTransfer" name="IsTransfer" type="checkbox" />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    @*<div class="col-md-3 m-form__group-sub" style="display: flex;">
+                        <label for="IsTransfer" class="col-6 col-form-label">¿Es modalidad para egresado?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input id="IsForGraduatedStudents" name="IsForGraduatedStudents" value="true" type="checkbox" />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>*@
+                </div>
+
+                <div class="m-separator m-separator--space"></div>
+
+                <div class="col-md-12 m-form__group-sub" style="display: flex;">
+                    <label for="IsPermanent" class="col-6 col-form-label">¿Tipo de admisión permanente?</label>
+                    <span class="col-3 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                        <label class="pull-left">
+                            <input id="IsPermanent" type="checkbox" name="IsPermanent" value='true' />
+                            <input name='IsPermanent' type='hidden' value='false' />
+                            <span></span>
+                        </label>
+                    </span>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label for="ValidityStart">Inicio de Vigencia</label>
+                        <div class="input-group">
+                            <input id="ValidityStart" name="ValidityStart" class="form-control datepicker-input" placeholder="Inicio de vigencia" required />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar"></i></span>
+                            </div>
+                        </div>
+                        <span for="ValidityStart" class="form-control-feedback"></span>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label for="ValidityEnd">Tèrmino de Vigencia</label>
+                        <div class="input-group">
+                            <input id="ValidityEnd" name="ValidityEnd" class="form-control datepicker-input" placeholder="Término de vigencia" required />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar"></i></span>
+                            </div>
+                        </div>
+                        <span for="ValidityEnd" class="form-control-feedback"></span>
+                    </div>
+
+                </div>
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Resoluci&oacute;n de creaci&oacute;n</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label for="Resolution" class="form-control-label">Resoluciòn</label>
+                            <input id="Resolution" name="Resolution" class="form-control" placeholder="N° de resolución" required />
+                            <span for="Resolution" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label for="ResolutionDate">Fecha de emisiòn</label>
+                            <div class="input-group">
+                                <input id="ResolutionDate" name="ResolutionDate" class="form-control datepicker-input" placeholder="Fecha de emisión" required />
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                </div>
+                            </div>
+                            <span for="ResolutionDate" class="form-control-feedback"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row" style="padding-right: 0px;">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="ResolutionFile" class="form-control-label row">Archivo de resoluciòn</label>
+                            <div class="custom-file row">
+                                <input id="ResolutionFilePath" type="file" name="ResolutionFilePath" class="custom-file-input" accept="application/pdf" lang="es" required />
+                                <label class="custom-file-label">@(string.IsNullOrEmpty(null) ? "Subir un archivo" : "Sobreescribir el archivo")</label>
+                                <span for="ResolutionFile" class="form-control-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet">
+                    <div class="m-portlet__body" id="postulantCardSections">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script src="~/js/areas/admin/admissiontype/add.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='TF' && !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_TF_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["EvaluationAddQuestionsLabelTrueorFalse"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-TF-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            <input class="form-control" ng-model="question.alternatives[0].alternativeId" hidden />
+            <label class="checkbox-inline" style="cursor: pointer;margin: 5px 0px;" ng-click="selectOption(0)">
+                <input name="isValid" type="radio" style="margin-right: 3px;" ng-checked="optionSelected == 0">@SharedLocalizer["True"]
+            </label><br />
+            <input class="form-control" ng-model="question.alternatives[1].alternativeId" hidden />
+            <label class="checkbox-inline" style="cursor: pointer;margin: 5px 0px;" ng-click="selectOption(1)">
+                <input name="isValid" type="radio" style="margin-right: 3px;" ng-checked="optionSelected == 1">@SharedLocalizer["False"]
+            </label>
+        </div>
+    </div>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+</div>

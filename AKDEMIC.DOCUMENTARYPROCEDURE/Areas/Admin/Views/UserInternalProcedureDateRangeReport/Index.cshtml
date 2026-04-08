@@ -1,0 +1,144 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserInternalProcedureDateRangeReportViewModels
+@model UserInternalProcedureDateRangeReportViewModel
+@{
+    ViewData["Title"] = "Reportes de Trámites Internos por Rango de Fechas";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Reportes de Trámites Internos" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reporte de Trámites Internos por Rango de Fechas
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span>
+                            <i class="la la-download"></i>
+                            <span>Descargar</span>
+                        </span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right stefanvdotherdown" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                        <a class="dropdown-item" href="#" onclick="userInternalProcedure.download.load.excel(this, event)">
+                            <i class="la la-file-excel-o"></i> Generar Excel
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="userInternalProcedure.download.load.pdf(this, event)">
+                            <i class="la la-file-pdf-o"></i> Generar PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-internal-procedure-date-range-report-header-form">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-4">
+                                <label for="StartDate" class="required-form-label">Fecha de Inicio</label>
+                                <div class="input-group">
+                                    <input name="StartTime" type="text" class="form-control m-input start-date-datepicker" readonly required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                            <div class="form-group m-form__group col-md-4">
+                                <label name="EndDate">Fecha de Fin</label>
+                                <div class="input-group">
+                                    <input name="EndDate" type="text" class="form-control m-input end-date-datepicker" readonly required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                            <div class="form-group m-form__group col-md-4">
+                                <label for="Total">Número de Trámites Gestionados</label>
+                                <input name="Total" type="text" class="form-control m-input user-internal-procedure-total" placeholder="Número de Trámites Gestionados" disabled readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Dependencias Remitentes
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Dependencias remitentes de los trámites internos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="internal-procedure-dependency-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Prioridades
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Prioridades de las derivaciones de los trámites internos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="internal-procedure-priority-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Estados
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Estados de las derivaciones de los trámites internos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="user-internal-procedure-status-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div id="user-internal-procedure-datatable-get" class="m-datatable"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var internalProcedurePriorityValues = JSON.parse('@Json.Serialize(Model.InternalProcedurePriorityValues)');
+        var userInternalProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusValues)');
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/userinternalproceduredaterangereport/index.js"></script>
+}

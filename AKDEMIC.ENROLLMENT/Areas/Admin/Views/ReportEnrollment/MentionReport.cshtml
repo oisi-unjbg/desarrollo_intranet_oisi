@@ -1,0 +1,228 @@
+﻿@using AKDEMIC.REPOSITORY.Repositories.Generals.Templates.AcademicProgram
+@model AcademicProgramReportTemplate
+@{
+    Layout = null;
+    var total = 0;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="~/css/areas/admin/reportenrollment/detailReport.css" rel="stylesheet" type="text/css" />
+    <style>
+
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+
+
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:12px; ">
+        <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">RESUMEN DE ESTUDIANSTES MATRICULADOS</label>
+    </div>
+    <div style="width: 21cm; margin:0 auto;">
+        <div style="float:left;text-align:left; margin-top:12px; ">
+            <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">FACULTAD: @Model.Faculty</label>
+            <br />
+            <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">ESCUELA PROFESIONAL: @Model.Career</label>
+        </div>
+        <div style="float:right;text-align:end; margin-top:12px; ">
+            <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">&emsp;</label>
+            <br />
+            <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">@Model.Term</label>
+        </div>
+    </div>
+    <div style="width: 21cm;height: 29.7cm; margin:0 auto;">
+        <table width="100%" border="1">
+            <thead class="header">
+                <tr class="th-report">
+
+                    <th colspan="2" style="border-right: none; width: 180px">
+                        <label class="td-label" style="display:inline-block;">Programa Acad&eacute;mico</label>
+                    </th>
+                    <th style="border-right: none;border-left: none;">
+                        <label class="td-label" style="display:inline-block;">Matr&iacute;cula</label>
+                    </th>
+                    <th style="border-left: none;">
+                        <label class="td-label" style="display:inline-block;">Cantidad</label>
+                    </th>
+                </tr>
+            </thead>
+            <tbody style="page-break-inside:avoid">
+                @for (var j = 0; j < Model.AcademicPrograms.Count(); j++)
+                {
+                    var rowSpan = Model.AcademicPrograms[j].Rowspan + 2;
+                    <tr style="page-break-inside:avoid">
+                        <td rowspan="@rowSpan" colspan="2" width="50px"><label class="td-label" style="">MENCION: @Model.AcademicPrograms[j].Name</label></td>
+                    </tr>
+                    if (Model.AcademicPrograms[j].Regular > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">REGULAR</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Regular</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Observed > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">OBSERVADO</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Observed</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Reserved > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">RESERVADO</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Reserved</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Third > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">TERCERA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Third</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Fourth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">CUARTA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Fourth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Fifth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">QUINTA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Fifth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Sixth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">SEXTA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Sixth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Seventh > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">SEPTIMA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Seventh</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Eighth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">OCTAVA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Eighth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Ninth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">NOVENA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Ninth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Tenth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">DECIMA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Tenth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Eleventh > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">DEC. PRIMERA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Eleventh</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Twelfth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">DEC. SEGUNDA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Twelfth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Thirteenth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">DEC. TERCERA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Thirteenth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Fourteenth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">DEC. CUARTA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Fourteenth</label></td>
+                        </tr>
+                    }
+                    if (Model.AcademicPrograms[j].Fifteenth > 0)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td height="50" style="border:none;"><label class="td-label">DEC. QUINTA MAT.</label></td>
+                            <td height="50" style="border:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].Fifteenth</label></td>
+                        </tr>
+                    }
+
+                    <tr style="page-break-inside:avoid">
+                        <td height="50" style="text-align:right;border-top:none;border-right:none;"><b style="margin-right:20px;">SUBTOTAL: </b></td>
+                        <td class="sub-row" style="border-left:none;text-align:center"><label class="td-label">@Model.AcademicPrograms[j].SubTotal</label></td>
+                    </tr>
+
+                    total += Model.AcademicPrograms[j].SubTotal;
+                }
+            </tbody>
+            <tfoot>
+                <tr style="page-break-inside:avoid">
+                    <td colspan="3" height="50" style="text-align:right;border-top:none;border-right:none;"><b style="margin-right:20px;">TOTAL: </b></td>
+                    <td class="sub-row" style="border-left:none;text-align:center"><label class="td-label">@total</label></td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+</body>
+</html>

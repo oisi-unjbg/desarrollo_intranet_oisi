@@ -1,0 +1,18 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-class="{result:!question.vistaprevia}">
+    <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_Image_Preview.cshtml")
+
+    <div>
+        <label>@SharedLocalizer["AnswerLabel"]: </label>
+        <input class="form-control" style="width: 50%;" type="number" step="0.5"
+               ng-model="question.answer"
+               ng-blur="SaveProgress(question.questionId,Evaluation.examId)"
+               value="{{question.numberAnswer}}" />
+    </div>
+</div>
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]:<text ng-bind-html="html(question.feedback)"></div>
+</div>

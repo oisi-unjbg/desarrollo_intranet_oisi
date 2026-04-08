@@ -1,0 +1,157 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.ReportViewModel.PerformenaceEvaluationTeacherResultViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte</title>
+    <style>
+        body {
+            font-family: "Arial";
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Image" />
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="unk-header">
+        <p style="margin:0px;text-transform: uppercase; font-size:18px;" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px; font-size:18px;" class="negrita">
+            RESULTADOS DEL DOCENTE
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">EVALUACIÓN : &emsp; @Model.Evaluation</p>
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">PERIODO : &emsp; @Model.Term </p>
+    </div>
+
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th colspan="3" style="background-color:lightgray; font-weight:bold; font-size:14px;" class="border">DOCENTE</th>
+            </tr>
+            <tr>
+                <td colspan="3" style="font-size:18px; font-weight:bold; padding:10px;" class="border">@Model.Teacher</td>
+            </tr>
+            <tr>
+                <th colspan="1" style="background-color:lightgray; font-weight:bold; font-size:14px;" class="border">CURSO</th>
+                <th colspan="1" style="background-color:lightgray; font-weight:bold; font-size:14px;" class="border">SECCIÓN</th>
+                <th colspan="1" style="background-color:lightgray; font-weight:bold; font-size:14px;" class="border">ALUMNOS EVALUADOS</th>
+            </tr>
+            <tr>
+                <td colspan="1" style="font-size:18px; font-weight:bold; padding:10px;" class="border">@Model.Course</td>
+                <td colspan="1" style="font-size:18px; font-weight:bold; padding:10px;" class="border">@Model.Section</td>
+                <td colspan="1" style="font-size:18px; font-weight:bold; padding:10px;" class="border">@Model.EvaluatedStudents</td>
+            </tr>
+            <tr>
+                <th colspan="3" style="background-color:lightgray; font-weight:bold; font-size:14px;" class="border">CALIFICACIÓN DE LA SECCIÓN</th>
+            </tr>
+            <tr>
+                <td colspan="3" style="font-size:18px; font-weight:bold; padding:10px;" class="border">PROMEDIO FINAL : @Model.UserDetail.Qualification.ToString("0.00")</td>
+            </tr>
+        </tbody>
+    </table>
+    <br /><br />
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray; font-weight:bold;" class="border">Nº</th>
+                <th style="background-color:lightgray; font-weight:bold;" class="border">PREGUNTAS</th>
+                @for (int j = Model.UserDetail.Questions[0].Max; j > 0; j--)
+                {
+                    <th style="background-color:lightgray; font-weight:bold;" class="border">@ConstantHelpers.PERFORMANCE_EVALUATION.RATING_SCALE.GET_NAME(Model.UserDetail.Questions[0].Max, (byte)j).ToUpper()</th>
+                }
+                <th style="background-color:lightgray; font-weight:bold;" class="border">PROMEDIO</th>
+            </tr>
+            @for (int i = 0; i < Model.UserDetail.Questions.Count; i++)
+            {
+                <tr>
+                    <td class="border">@(i+1)</td>
+                    <td class="border">@Model.UserDetail.Questions[i].Description</td>
+                    @for (var j = Model.UserDetail.Questions[i].Max; j > 0; j--)
+                    {
+                        <td class="border">@Model.UserDetail.Questions[i].Responses[(j - 1)].Count</td>
+                    }
+                    <td class="border">@Model.UserDetail.Questions[i].Average</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

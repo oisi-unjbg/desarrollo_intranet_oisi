@@ -1,0 +1,76 @@
+﻿@model AKDEMIC.TUTORING.ViewModels.TutoringSuggestionsViewModel.TutoringSuggestionViewModel
+@{
+    ViewBag.Title = "Enviar una Sugerencia";
+    ViewBag.SubTitle = "Formulario de Sugerencia";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Sugerencias" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-alert alert-dismissible alert alert-success m--hide" role="alert" id="success_alert">
+        <div class="m-alert__text" id="success_alert_text">
+            <strong>¡Buen trabajo!</strong> Su sugerencia ha sido enviada al administrador.
+        </div>
+        <div class="m-alert__close">
+            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+        </div>
+    </div>
+    <div id="form_portlet" class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="add-form" asp-controller="TutoringSuggestion" asp-action="Create" method="post">
+            <div class="m-portlet__body">
+                <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="error_alert">
+                    <div class="m-alert__text" id="error_alert_text">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label asp-for="Title" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="Title" class="form-control m-input" autocomplete="off" required />
+                            <span class="m-input-icon__icon m-input-icon__icon--right">
+                                <span>
+                                    <i class="la la-info-circle"></i>
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label asp-for="Message" class="required-form-label form-control-label"></label>
+                        <textarea asp-for="Message" class="form-control" rows="8" required maxlength="200"></textarea>
+                        <span style="color:#a58b43; font-weight:bold; text-align:right; margin-bottom:10px;">
+                            Máximo 200 caractéres
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot text-right">
+                <button id="add_suggestion" type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit">
+                    <span>
+                        <i class="la la-send"></i>
+                        <span> Enviar</span>
+                    </span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/views/tutoring-suggestions/index.js"></script>
+}

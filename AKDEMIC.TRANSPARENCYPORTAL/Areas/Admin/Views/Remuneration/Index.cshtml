@@ -1,0 +1,89 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.AdmissionViewModels.MissionVisionViewModel
+@{
+    ViewBag.Title = "Transparencia";
+    ViewBag.SubTitle = "Remuneraciones y bonificaciones";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <form class="m-form" id="general-form" asp-area="Admin" asp-controller="Remuneration" asp-action="Update" >
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            @ViewData["SubTitle"]
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <button type="submit" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>Guardar</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="alert-txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <input id="id" type="hidden" asp-for="Id" />
+                <div class="m-form__group form-group row">
+                    <label class="col-1 col-form-label">¿Enlace?</label>
+                    <div class="col-3">
+                        <span class="m-switch">
+                            <label>
+                                @if (string.IsNullOrEmpty(Model.UrlFile))
+                                {
+                                    <input type="checkbox" checked="checked" name="DocType">
+                                }
+                                else
+                                {
+                                    <input type="checkbox" name="DocType">
+                                }
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first @(string.IsNullOrEmpty(Model.UrlFile)?"":"d-none")" id="div_input">
+                    <label asp-for="Title" class="form-control-label">Enlace externo</label>
+                    <input type="text" class="form-control m-input" asp-for="Title" placeholder="Enlace externo" />
+                    <span class="m-form__help">Incluir link completo (https://www...)</span>
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first @(string.IsNullOrEmpty(Model.UrlFile)?"d-none":"")" id="div_file">
+                    <label class="form-control-label">Archivo</label>
+                    <div class="custom-file">
+                        <input asp-for="File" type="file" class="custom-file-input" lang="es" />
+                        <label class="custom-file-label">
+                            Seleccione un archivo
+                        </label>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.UrlFile))
+                    {
+                        <a href="/imagenes/@Model.UrlFile" target="_blank" class="mt-2 m-link m--font-boldest">Descargar archivo adjunto</a>
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/remuneration/index.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,83 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.RequirementViewModel
+@model RequirementViewModel
+@{
+    ViewBag.Title = "Detalle del requerimiento";
+    ViewBag.SubTitle = "Detalle del requerimiento";
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="edit-unit-program-form">
+                <input asp-for="Id" type="hidden" class="form-control m-input" />
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Estado:</label>
+                            <select disabled asp-for="StatusInt" id="upStatusInt" class="form-control" disabled>
+                                @foreach (var item in ConstantHelpers.USER_REQUIREMENTS.STATUS.VALUES)
+                                {
+                                    if (item.Key != ConstantHelpers.USER_REQUIREMENTS.STATUS.REQUESTED)
+                                    {
+                                        <option value="@((int)item.Key)">@(item.Value)</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Sub-Estado:</label>
+                            <select disabled asp-for="SubStatusInt" id="upSubStatusInt" class="form-control">
+                                @foreach (var item in ConstantHelpers.USER_REQUIREMENTS.SUBSTATUS.VALUES)
+                                {
+                                    <option value="@((int)item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+
+                        </div>
+                        <div class="form-group m-form__group col-md-4" style="display:none;" id="select-forecast">
+                            <label class="form-control-label">Formulaci&oacute;n:</label>
+                            <select disabled asp-for="ForeCast" id="upForeCast" class="form-control">
+                                @foreach (var item in ConstantHelpers.USER_REQUIREMENTS.ISFORECAST.VALUES)
+                                {
+                                    <option value="@((bool)item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Costo:</label>
+                            <input asp-for="Cost"  class="form-control m-input" disabled/>
+                        </div>
+                        <div class="form-group m-form__group col-md-1" style="margin-top: 36px;">
+                            <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                    <input disabled asp-for="IsPac" id="upIsPac" class="form-control" type="checkbox" />
+                                    <label asp-for="IsPac"> ¿Es PAC?</label>
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Comentario:</label>
+                            <textarea disabled asp-for="Comment" id="upComment" class="form-control m-input" style="resize:none; height:150px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

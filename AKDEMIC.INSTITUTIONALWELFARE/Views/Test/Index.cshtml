@@ -1,0 +1,177 @@
+﻿@*@section Styles {
+
+        <link href="~/css/views/test/institucionalwelfarerecord.css" rel="stylesheet" type="text/css" />
+    }*@
+
+<div class="m-content">
+    <form id="main_form">
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">Firmar Documento</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label>Documento</label>
+                        <div class="summernote" id="text_pdf"></div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12 d-flex justify-content-center">
+                        <button type="button" id="generate_pdf" class="btn btn-primary m-btn m-btn--custom">Generar PDF</button>
+                    </div>
+                </div>
+                @*<div class="row">
+            <div class="col-12">
+                <div class="btn-group m-btn-group" role="group">
+                    <button type="button" class="btn btn-brand"></button>
+                    <button type="button" class="btn btn-brand">Middle</button>
+                    <button type="button" class="btn btn-brand">Right</button>
+                </div>
+                <div class="btn-group m-btn-group" role="group">
+                    <button type="button" class="btn btn-brand">Left</button>
+                    <button type="button" class="btn btn-brand">Middle</button>
+                    <button type="button" class="btn btn-brand">Right</button>
+                </div>
+                <div class="btn-group m-btn-group" role="group">
+                    <button type="button" class="btn btn-brand">Left</button>
+                    <button type="button" class="btn btn-brand">Middle</button>
+                    <button type="button" class="btn btn-brand">Right</button>
+                </div>
+            </div>
+            <div class="btn-group m-btn-group" role="group">
+                <button type="button" class="btn btn-brand">Left</button>
+                <button type="button" class="btn btn-brand">Middle</button>
+                <button type="button" class="btn btn-brand">Right</button>
+            </div>
+        </div>*@
+                <iframe id="frame" src="" style="width:100%; height:800px;" class="d-none"></iframe>
+                <a href="watana:?url_logo=https://upload.wikimedia.org/wikipedia/commons/c/cb/Logo.png&url_descarga=https://www.proturbiomarspa.com/files/_pdf-prueba.pdf&url_subida=https://localhost:44303/test/archivo-firmado">Firmar</a>
+
+                @*<a href="watana:?from=https://www.proturbiomarspa.com/files/_pdf-prueba.pdf&to=https://localhost:44303/test/archivo-firmado&firma_x=20>&firma_y=705>&firma_largo=250&firma_alto=70&firma_texto=%3CFIRMANTE%3E%0A%3CORGANIZACION%3E%0AFecha%3A%20%3CFECHA%3E%0A">Firmar</a>*@
+                @*                <a href="watana:?from=https://akdemicstorage.blob.core.windows.net/institutionalwelfarescholarshipformat/832b8f0b-e8c8-4448-b7e8-f917fae1e0ae.pdf&to=https://localhost:44303/test/archivo-firmado&firma_x=20>&firma_y=705>&firma_largo=250&firma_alto=70&firma_texto=%3CFIRMANTE%3E%0A%3CORGANIZACION%3E%0AFecha%3A%20%3CFECHA%3E%0A">Firmar</a>*@
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row col-12">
+                    <div class="col-6">
+                        <a href="javascript:;" class="btn btn-secondary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-angle-left"></i>
+                                <span>Atrás</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class="pull-right btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-save"></i>
+                                <span>Guardar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts{
+
+    <script>
+        var index = function () {
+            var summernote = {
+                object: null,
+                defaultOptions: {
+                    height: 250,
+                    toolbar: [
+                        ['style', ['bold', 'italic', 'underline']],
+                        ['fontsize', ['fontsize']],
+                        ['table'],
+                        ['color', ['color']],
+                        ['para', ['ul', 'ol', 'paragraph']],
+                        ['height', ['height']],
+                    ]
+                },
+                events: {
+                    getValue: function () {
+                        return summernote.object.summernote('code');
+                    },
+                    setValue: function (value) {
+                        summernote.object.summernote('code', value);
+                    }
+                },
+                init: function () {
+                    summernote.object = $("#text_pdf").summernote(summernote.defaultOptions);
+                }
+            };
+
+            var events = {
+                generatePdf: function () {
+                    $("#generate_pdf").on("click", function () {
+                        var $btn = $(this);
+                        var formData = new FormData();
+                        formData.append("Text", summernote.events.getValue());
+
+                        $btn.attr("disabled", true);
+                        $.ajax({
+                            url: `/test/prev-pdf`,
+                            type: "POST",
+                            data: formData,
+                            contentType: false,
+                            processData: false
+                        })
+                            .done(function (e) {
+                                $("#frame").removeClass("d-none");
+                                $("#frame").attr("src", `data:application/pdf;base64,${e}`);
+                                $btn.attr("disabled", false);
+                            })
+                    })
+                },
+                init: function () {
+                    this.generatePdf();
+                }
+            }
+
+            var form = {
+                object : $("#main_form").validate({
+                    submitHandler: function (formElement, e) {
+                        console.log("asdasd");
+                        e.preventDefault();
+                        var $btn = $("#main_form").find("input[type=submit]");
+
+                        var formData = new FormData();
+                        formData.append("Text", summernote.events.getValue());
+
+                        $btn.attr("disabled", true);
+                        $.ajax({
+                            url: `/test/subir-archivo-url`,
+                            type: "POST",
+                            data: formData,
+                            contentType: false,
+                            processData: false
+                        })
+                            .done(function (e) {
+                                console.log(e);
+                                $btn.attr("disabled", false);
+                            })
+                    }
+                })
+            }
+
+            return {
+                init: function () {
+                    summernote.init();
+                    events.init();
+                }
+            }
+        }();
+
+        index.init();
+    </script>
+}

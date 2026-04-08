@@ -1,0 +1,179 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Student.Models
+@model EnrollmentViewModel
+@{
+    ViewData["Title"] = "Matrícula";
+
+    var method = (byte)ViewData["paymentMethod"];
+}
+
+@section Styles {
+    <link href="~/css/areas/student/enrollment/index.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+
+    <button class="m-aside-left-close  m-aside-left-close--skin-dark " id="m_aside_left_close_btn">
+        <i class="la la-close"></i>
+    </button>
+    <div id="m_aside_left" class="m-grid__item	m-aside-left  m-aside-left--skin-dark ">
+        <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-dark m-aside-menu--submenu-skin-dark " data-menu-vertical="true" data-menu-scrollable="false" data-menu-dropdown-timeout="500">
+            <div class="m-menu__title">
+                Cursos Disponibles <i class="la la-briefcase m-menu__credits"></i>
+            </div>
+            <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow">
+                @foreach (var item in Model.AvailableCourses)
+            {
+                <li class="m-menu__item " aria-haspopup="true">
+                    <a href="javascript:;" class="m-menu__link course-term @( item.Time > 1 ? "m-course__disapproved" : "" ) @(item.HasSections ? "" : "m-course__withoutSections") @(!item.IsElective ? "" : "m-course__elective") @(!item.IsSelected ? "" : "m-course__selected")"
+                   data-id="@item.Id" data-name="@item.Name" data-code="@item.Code" data-year="@item.AcademicYear" data-credits="@item.Credits" data-try="@item.Time" data-curriculum="@item.Curriculum">
+                        <span class="m-menu__link-title">
+                            <span class="m-menu__link-wrap">
+                                <span class="m-menu__link-text">
+                                    <span class="m-menu__credits">(@item.AcademicYear)</span>
+                                    @item.Name
+                                    <br />@item.Code <small>@(!item.IsElective ? "(Oblig.)" : "(Elec.)") (Vez @item.Time) (@item.Credits cred.)</small>
+                                </span>
+                            </span>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-grid__item m-topbar-desktop">
+        <div class="m-container m-container--fluid m-container--full-height">
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">
+                    <div class="m-header-menu ">
+                        @*<ul class="m-menu__nav  m-menu__nav--submenu-arrow ">
+                        <li class="m-menu__item  m-menu__item--submenu m-menu__item--rel" m-menu-submenu-toggle="click" m-menu-link-redirect="1" aria-haspopup="true">
+                        <div asp-action="Index" asp-controller="Enrollment" class="m-menu__link" style="vertical-align: middle; display: table-cell;">
+                        <a asp-action="Index" asp-controller="Enrollment" class="btn btn-info">
+                        <i class="m-menu__link-icon flaticon-add"></i>
+                        <span class="m-menu__link-text">Matricula Regular</span>
+                        </a>
+                        </div>
+                        </ul>*@
+                    </div>
+                    <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general">
+                        <div class="m-stack__item m-topbar__nav-wrapper">
+                            @await Html.PartialAsync("Templates/Default/Partials/_TopBarPartial")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-content">
+        <input id="user" hidden value="@User.Identity.Name" />
+        <div class="mb-3 text-right">
+            <a asp-action="Index" asp-controller="Enrollment" class="btn btn-info">
+                <i class="m-menu__link-icon flaticon-add"></i>
+                <span class="m-menu__link-text">Matricula Regular</span>
+            </a>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="m-portlet m-portlet--mobile m-portlet__information">
+                    <div class="m-portlet__body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                Estudiante&emsp;: @Model.FullName.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Escuela Profesional&emsp;: @Model.Career.ToUpper()
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                Código&emsp;: @Model.StudentCode.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Ciclo&emsp;&emsp;: @Model.AcademicYear
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                Periodo&emsp;: @Model.Term.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Cr&eacute;ditos&emsp;: @Model.MaxCredits oblig.
+                            </div>
+                        </div>
+                        @*<div class="row">
+                        <div class="col-md-6">
+                        Promedio Ponderado&emsp;: 15.6
+                        </div>
+                        <div class="col-md-6">
+                        Max. Cr&eacute;ditos&emsp;: 18
+                        </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input id="UserId" type="hidden" value="@Model.UserId" />
+
+        <h4 class="m-enrollment-title">Matr&iacute;cula en cursos exonerados</h4>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-8 offset-md-2 col-lg-7 offset-lg-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered" id="courses_table">
+                        <tfoot>
+                            <tr>
+                                <th colspan="3" style="text-align:right">Créditos totales:</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+            <div class="col-sm-12 col-md-8 offset-md-2 col-lg-5 offset-lg-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered" id="payments-table">
+                    </table>
+                </div>
+            </div>
+        </div>
+        <br />
+
+        <div class="row align-items-center justify-content-center">
+            <div class="col-lg-5 col-md-6 col-12 ">
+                @if (Model.WereProceduresPaid)
+                {
+                    <a asp-action="EnrollmentReport" asp-controller="ExoneratedCourseEnrollment" asp-area="Student" target="_blank" class="btn btn-primary btn-block" id="btn-report">
+                        Imprimir ficha de matr&iacute;cula exonerada
+                    </a>
+                }
+                else
+                {
+                    <div class="m-alert m-alert--icon alert alert-info m--hide" role="alert" id="info-message">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div id="error-text" class="m-alert__text">
+                            Debe acercarse a realizar el pago correspondiente de los cursos seleccionados
+                        </div>
+                    </div>
+
+                    <a asp-action="ProformaReport" asp-controller="ExoneratedCourseEnrollment" asp-area="Student" target="_blank" class="btn btn-primary btn-block m--margin-bottom-5" id="btn-report">
+                        <span>
+                            Imprimir proforma de matr&iacute;cula exonerada
+                        </span>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/student/exoneratedcourseenrollment/index.js" asp-append-version="true"></script>
+}
+

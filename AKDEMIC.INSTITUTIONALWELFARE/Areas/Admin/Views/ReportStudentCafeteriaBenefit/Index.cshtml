@@ -1,0 +1,63 @@
+﻿@model Guid
+@{
+    ViewData["Title"] = "Reporte de Estudiantes Histórico Comedor";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reporte de Estudiantes Histórico Comedor" }
+};
+}
+
+<input type="hidden" value="@Model" id="SurveyId" />.
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Listado de estudiantes</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Periodo Académico </label>
+                            <select id="select-term" class="form-control m-select2"></select>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Clasificación SISFOH </label>
+                            <select id="sisfo-clasification" class="form-control m-select2">
+                                <option value="0" selected>Todos</option>
+                                @foreach (var item in ConstantHelpers.INSTITUTIONAL_WELFARE_SURVEY.SISFOH.VALUES)
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Categorización</label>
+                            <select id="categorizationLevels" class="form-control m-select2">
+                                <option value="0" selected>Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Escuela Profesional</label>
+                            <select id="careers" class="form-control m-select2">
+                                <option value="0" selected>Todos</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <table class="table table-striped table-bordered" id="data-table"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/reportstudentcafeteriabenefit/index.js" asp-append-version="true"></script>
+    }

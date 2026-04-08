@@ -1,0 +1,82 @@
+﻿@{
+    ViewBag.Breadcrumbs = new[] {
+//new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Subida de imágenes", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;">Subida de imágenes</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+              
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+                <div class="m-alert__icon">
+                    <i class="flaticon-exclamation-2"></i>
+                    <span></span>
+                </div>
+                <div class="m-alert__text">
+
+                    Para el proceso de la subida de imágenes se toma en consideración variables de la configuración del sistema.
+                    <br />
+                    Revisar cada detalle en el apartado de "Carpeta de Imágenes de Estudiantes".
+                    <br />
+                    <a target="_blank" href="/admin/configuracion"> <strong>Ir a configuración</strong></a>
+                </div>
+            </div>
+
+            <form id="images-form" asp-action="LoadPostulantImages" asp-controller="UploadImages" asp-area="Admin">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-success m-btn m-btn--icon btn-block">
+                            <span>
+                                <i class="la la-archive"></i>
+                                <span>Procesar carpeta de imágenes de postulantes</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <br />
+            <form id="fingerprints-form" asp-action="LoadFingerprintImages" asp-controller="UploadImages" asp-area="Admin">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-info m-btn m-btn--icon btn-block">
+                            <span>
+                                <i class="la la-archive"></i>
+                                <span>Procesar carpeta de huellas digitales</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div class="m-section__content" id="message-alert" style="display: none;">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>Trabajo realizado!</strong> <span id="text-count"></span>.
+                </div>
+            </div>
+            <br />
+            <div id="div_datatable" style="display: none;">
+                <h5>Lista de errores encontrados</h5>
+                <table class="table table-striped table-bordered" id="tbl-data">
+                </table>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/uploadimages/index.js" asp-append-version="true"></script>
+}

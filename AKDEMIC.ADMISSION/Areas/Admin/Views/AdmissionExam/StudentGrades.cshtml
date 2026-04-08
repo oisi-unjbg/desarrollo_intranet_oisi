@@ -1,0 +1,96 @@
+﻿@model Guid
+@{
+    ViewBag.Title = "Exámen de Admisión";
+    ViewBag.SubTitle = "Listado de postulantes del examen de admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title, Area="Admin",Controller="AdmissionExam",Action="Index" },
+new BreadcrumbViewData { Name = "Listado de postulantes del examen de admisión", },
+};
+}
+<input type="hidden" id="AdmissionExamId" value="@Model" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label for="">Procesos de Admisi&oacute;n:</label>
+                                <select id="termId" type="text" class="form-control m-select2 select2-terms"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label for="">&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button id="m-btn-download" class="btn btn-info btn-sm m-btn m-btn--icon btn-download">
+                            <span>
+                                <i class="la la-download"></i>
+                                <span>Descargar Formato</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        <button id="m-btn-upload" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add" data-toggle="modal" data-target="#upload_modal">
+                            <span>
+                                <i class="la la-upload"></i>
+                                <span>Cargar resultados del examen</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="upload_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Cargar resultados de admisi&oacute;n
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="uploadForm" asp-action="UploadResults" asp-controller="AdmissionExam" asp-area="Admin" asp-route-id="@Model" class="m-form m-form--state" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label>Archivo</label>
+                        <div class="custom-file">
+                            <input type="file" name="format" class="custom-file-input" id="format" required>
+                            <label class="custom-file-label" for="customFile" id="fileLabel">Buscar archivo...</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Cargar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/admissionexam/studentgrades.js"></script>
+}

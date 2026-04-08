@@ -1,0 +1,302 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.JobExchange.Templates.ProfileDetailTemplate.TemplateDataCV
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CV</title>
+    <meta charset="utf-8">
+</head>
+<body style=" font-family: Tahoma, sans-serif; color: #545E6C; font-size: 18px;  -webkit-font-smoothing: antialiased;  -moz-osx-font-smoothing: grayscale; font-size:16px;">
+
+    <div>
+        <div style="text-align:left;padding-top:25px;margin-left:20px; margin-right:20px;display:inline-block">
+            <img src='@(Model.Image)' width="200" height="200" />
+        </div>
+        <div style="display:inline-block; width:100%; position:absolute; margin-top:10px;margin-bottom:10px;">
+            <h3 style="color: #0070BB;">@Model.FullName.ToUpper()</h3>
+            <h4 style="color: #818080;">@Model.Career.ToUpper()</h4>
+            <hr />
+            <table style="width:100%;text-align:left;display:inherit">
+                <tbody>
+                    <tr>
+                        <td style="width:33.33%;">
+                            <i style="color: #0070BB;" class="fa fa-address-card"></i>
+                            <span>
+                                <span style="color: #0070BB;font-size: 15px; padding-left: 0px;">&nbsp;Documento de Identidad</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.DNI) ? "--" : Model.DNI)</span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i style="color: #0070BB;" class="fa fa-birthday-cake"></i>
+                            <span>
+                                <span style="color: #0070BB;font-size: 15px; padding-left: 0px;">&nbsp;Fecha de nacimiento</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Birthday) ? "--" : Model.Birthday) </span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i style="color: #0070BB;" class="fa fa-phone"></i>
+                            <span>
+                                <span style="color: #0070BB;font-size: 15px; padding-left: 0px;">&nbsp;Teléfono móvil</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Phone) ? "--" : Model.Phone)</span>
+                        </td>
+                    </tr>
+                    <tr style="margin-top:15px;">
+                        <td style="width:33.33%">
+                            <i style="color: #0070BB;" class="fa fa-user-check"></i>
+                            <span>
+                                <span style="color: #0070BB;font-size: 15px; padding-left: 0px;">&nbsp;Estado civil</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.CivilStatus) ? "--" : Model.CivilStatus)</span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i style="color: #0070BB;" class="fa fa-user"></i>
+                            <span>
+                                <span style="color: #0070BB;font-size: 15px; padding-left: 0px;">&nbsp;G&eacute;nero</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Sex) ? "--" : Model.Sex)</span>
+                        </td>
+                        <td style="width:33.33%">
+                            <i style="color: #0070BB;" class="fa fa-envelope"></i>
+                            <span>
+                                <span style="color: #0070BB;font-size: 15px; padding-left: 0px;">&nbsp;Correo personal</span>
+                            </span>
+                            <br />
+                            <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Email) ? "--" : Model.Email)</span>
+                        </td>
+                    </tr>
+                    @if (!String.IsNullOrEmpty(Model.LinkedIn) && !String.IsNullOrWhiteSpace(Model.LinkedIn))
+                    {
+                        <tr style="margin-top:15px;">
+                            <td style="width:33.33%">
+                                <span>
+                                    <span style="color: #0070BB;font-size: 15px; padding-left: 0px;"> <strong>LinkedIn</strong> </span>
+                                </span>
+                                <br />
+                                <span style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  word-wrap: break-word;">@(String.IsNullOrEmpty(Model.LinkedIn) ? "--" : Model.LinkedIn)</span>
+                            </td>
+                            <td style="width:33.33%">
+                            </td>
+                            <td style="width:33.33%">
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br />
+    <div class="" style="width:50%; float:left; padding-right: 10px; display:inline-block">
+        @if (Model.LstAcademicFormationDates.Count > 0)
+        {
+            <div style="background-color: #0070BB;
+            color: white;
+            padding: 10px;
+            border: 1px solid;
+            margin-top:5px;
+            border-radius: 5px;
+            font-family: 'DINCondensed';"><b>FORMACI&Oacute;N ACAD&Eacute;MICA</b></div>
+            <div style="padding-top: 15px; padding-bottom:15px;">
+                @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.PRIMARY).Count() > 0)
+                {
+                    <span class="color-darkblue" style="display: flex; align-items: center; font-weight:600; font-size:11pt"><i class="icmn-circle2" style="font-size: 6px; padding-right: 15px;"></i> <b>NIVEL PRIMARIA</b></span>
+                    <ul>
+                        @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.PRIMARY))
+                        {
+
+                            <li>
+                                <div style="margin-left:20px; padding-top:5px">
+                                    <div style="font-size: 11pt;">@item.Description</div>
+                                    <div style="padding-top: 3px; font-size: 10pt;"><i class="icmn-calendar"></i>@item.RangeDate</div>
+                                </div>
+                            </li>
+
+
+                        }
+                    </ul>
+                }
+                @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SECONDARY).Count() > 0)
+                {
+                    <span class="color-darkblue" style="display: flex; align-items: center; font-weight:600; font-size:11pt; padding-top: 15px;"><i class="icmn-circle2" style="font-size: 6px; padding-right: 15px;"></i><b>NIVEL SECUNDARIA</b> </span>
+                    <ul>
+                        @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SECONDARY))
+                        {
+                            <li>
+                                <div style="margin-left:20px; padding-top:5px">
+                                    <div style="font-size: 11pt;">@item.Description</div>
+                                    <div style="padding-top: 3px; font-size: 10pt;"><i class="icmn-calendar"></i>@item.RangeDate</div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+
+                }
+                @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SUPERIOR).Count() > 0)
+                {
+
+                    <span class="color-darkblue" style="display: flex; align-items: center; font-weight:600; font-size:11pt; padding-top: 15px;"><i class="icmn-circle2" style="font-size: 6px; padding-right: 15px;"></i><b>NIVEL SUPERIOR</b></span>
+                    <ul>
+                        @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SUPERIOR))
+                        {
+                            <li>
+                                <div style="margin-left:20px; padding-top:5px">
+                                    <div style="font-size: 11pt;">@item.Description</div>
+                                    <div style="padding-top: 3px; font-size: 10pt;"><i class="icmn-calendar"></i>@item.RangeDate</div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+
+                }
+
+            </div>
+        }
+        @if (Model.LstCertificateDates.Count > 0 || Model.LstDegreeDates.Count > 0)
+        {
+            <div style="background-color: #0070BB;
+            color: white;
+            padding: 10px;
+            border: 1px solid;
+            border-radius: 5px;
+            margin-top:5px;
+            font-family: 'DINCondensed';"><b>GRADOS Y T&Iacute;TULOS</b></div>
+            <div>
+                @foreach (var item in Model.LstCertificateDates)
+                {
+                    <div style="padding-top:15px">
+                        <span style="display: flex; align-items: baseline; font-size:10pt; font-weight:bold"><i class="icmn-circle2 color-darkblue" style="font-size: 6px; padding-right: 15px;"></i> @item.Description</span>
+                        <div style="margin-left:20px ;padding-top: 10px; font-size: 10pt;">@item.Institution</div>
+                    </div>
+                }
+                @foreach (var item in Model.LstDegreeDates)
+                {
+                    <div style="padding-top:15px">
+                        <span style="display: flex; align-items: baseline; font-size:10pt; font-weight:bold"><i class="icmn-circle2 color-darkblue" style="font-size: 6px; padding-right: 15px;"></i> @item.Description</span>
+                        <div style="margin-left:20px ;padding-top: 10px; font-size: 10pt;">@item.Institution</div>
+                    </div>
+                }
+            </div>
+        }
+
+
+    </div>
+
+    <div style="width:48%; float:right; display:inline-block">
+        @if (Model.LstExperienceDates.Count > 0)
+        {
+            <div style="background-color: #0070BB;color: white;
+            padding: 10px;
+            border: 1px solid;
+            border-radius: 5px;
+            margin-top:5px;
+            font-family: 'DINCondensed'"><b>EXPERIENCIA LABORAL</b></div>
+            <div style="padding-bottom:15px;">
+                @foreach (var item in Model.LstExperienceDates)
+                {
+                    <div style="padding-top:15px">
+                        <span style="display: flex; align-items: baseline; font-size:10pt; font-weight:bold"><i class="icmn-circle2 color-darkblue" style="font-size: 6px; padding-right: 15px;"></i> @(item.Description)</span>
+                        <div style="padding-left:20px; padding-top: 5px; font-size: 10pt;">Puesto: @item.Position</div>
+                        <div style="padding-left:20px; padding-top: 5px; font-size: 10pt;"><i class="icmn-calendar" style="padding-right: 5px;"></i>@item.RangeDate</div>
+
+                    </div>
+                }
+            </div>
+        }
+        @if (Model.LstAbilityDates.Count > 0)
+        {
+            <div style="background-color: #0070BB;color: white;
+            padding: 10px;
+            border: 1px solid;
+            border-radius: 5px;
+            margin-top:5px;
+            font-family: 'DINCondensed'"><b>HABILIDADES Y CONOCIMIENTOS</b></div>
+            <div style="padding-bottom:15px;">
+                @foreach (var item in Model.LstAbilityDates)
+                {
+                    <div style="padding-top:15px">
+                        <span style="display: flex; align-items: baseline; font-size:10pt; font-weight:bold"><i class="icmn-circle2 color-darkblue" style="font-size: 6px; padding-right: 15px;"></i> @item.Ability - Nivel @item.StringLevel.ToLower()</span>
+                        <div style="padding-left:20px;padding-top:5px">
+
+                            @if (item.Level == (int)AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.BASIC)
+                            {
+                                <progress style="background-color: purple !important;" value="25" max="100"></progress>
+                            }
+                            else
+                            {
+                                if (item.Level == (int)AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.INTERMEDIATE)
+                                {
+                                    <progress style="background-color: purple !important;" value="50" max="100"></progress>
+                                }
+                                else
+                                {
+                                    if (item.Level == (int)AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.ADVANCE)
+                                    {
+                                        <progress style="background-color: purple !important;" value="75" max="100"></progress>
+                                    }
+                                    else
+                                    {
+                                        <progress style="background-color: purple !important;" value="100" max="100"></progress>
+                                    }
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        @if (Model.LstLanguageDates.Count > 0)
+        {
+            <div style="background-color: #0070BB;color: white;
+            padding: 10px;
+            border: 1px solid;
+            border-radius: 5px;
+            margin-top:5px;
+            font-family: 'DINCondensed'"><b>IDIOMAS</b></div>
+            <div style="">
+                @foreach (var item in Model.LstLanguageDates)
+                {
+                    <div style="padding-top:15px">
+                        <span style="display: flex; align-items: baseline; font-size:10pt; font-weight:bold"><i class="icmn-circle2 color-darkblue" style="font-size: 6px; padding-right: 15px;"></i> @item.Language - Nivel @item.StringLevel.ToLower()</span>
+                        <div style="padding-left:20px;padding-top:5px">
+                            @if (item.Level == (int)AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.BASIC)
+                            {
+                                <progress style="background-color: purple !important;" value="25" max="100"></progress>
+                            }
+                            else
+                            {
+                                if (item.Level == (int)AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.INTERMEDIATE)
+                                {
+                                    <progress style="background-color: purple !important;" value="50" max="100"></progress>
+                                }
+                                else
+                                {
+                                    if (item.Level == (int)AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.ADVANCE)
+                                    {
+                                        <progress style="background-color: purple !important;" value="75" max="100"></progress>
+                                    }
+                                    else
+                                    {
+                                        <progress style="background-color: purple !important;" value="100" max="100"></progress>
+                                    }
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+
+
+
+
+</body>
+</html>

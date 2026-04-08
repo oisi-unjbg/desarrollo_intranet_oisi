@@ -1,0 +1,294 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.External.ViewModels.ProcedureViewModels.ProcedureViewModel
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Listado de Trámites", Controller = "Procedure", Action = "Index", Area = "External"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() , Url = $"/externo/tramites/{Model.Id}/detalle"},
+    new BreadcrumbViewData { Name = "Formulario de Solicitud de Trámite" }
+    };
+}
+
+
+@section Styles {
+<link href="~/assets/css/cropper/cropper.css" rel="stylesheet" asp-append-version="true" />
+
+<style>
+    .btn-submit {
+        font-weight: 900 !important;
+        font-size: 18px !important;
+    }
+
+    .m-btn--icon.m-btn--custom > span [class^="la-"], .m-btn--icon.m-btn--custom > span [class*=" la-"] {
+        font-size: 1.8rem;
+    }
+</style>
+
+}
+
+<div class="m-content">
+    <form id="request_form">
+        <input type="hidden" asp-for="Id" />
+        <div class="m-portlet">
+            <div class="m-portlet__head d-flex justify-content-center align-items-center">
+                <strong class="h4 m--font-primary" style="font-weight:bold !important;">
+                    Formulario de Solicitud de Trámite
+                </strong>
+            </div>
+            <div class="m-portlet__body">
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div class="m-form__heading mb-4">
+                    <h5 class="m-form__custom-heading-subtitle"><strong>DATOS DEL REMITENTE </strong></h5>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="ExternalUser.DocumentType" class="required-form-label">Tipo Documento:</label>
+                        <select asp-for="ExternalUser.DocumentType" class="form-control m-input m-select2" disabled>
+                            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="ExternalUser.Document " class="required-form-label">Nº Documento:</label>
+                        <input asp-for="ExternalUser.Document" class="form-control m-input" disabled />
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-3">
+                        <label asp-for="ExternalUser.Name" class="required-form-label">Nombres:</label>
+                        <input asp-for="ExternalUser.Name" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label asp-for="ExternalUser.PaternalSurname" class="required-form-label">Apellido Paterno:</label>
+                        <input asp-for="ExternalUser.PaternalSurname" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label asp-for="ExternalUser.MaternalSurname" class="required-form-label">Apellido Materno:</label>
+                        <input asp-for="ExternalUser.MaternalSurname" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label asp-for="ExternalUser.BirthDate" class="required-form-label">Fec. Nacimiento</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="ExternalUser.BirthDate" class="form-control m-input BirthDate" readonly="readonly" disabled />
+                            <div asp-validation-for="EntryDate" class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ExternalUser.Address" class="required-form-label">Dirección:</label>
+                        <input asp-for="ExternalUser.Address" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ExternalUser.Email" class="required-form-label">Correo Electrónico:</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="ExternalUser.Email" class="form-control m-input" readonly="readonly" disabled />
+                            <div asp-validation-for="EntryDate" class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-envelope"></i></span></div>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ExternalUser.PhoneNumber" class="required-form-label">Celular:</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="ExternalUser.PhoneNumber" class="form-control m-input" readonly="readonly" disabled />
+                            <div asp-validation-for="EntryDate" class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-phone"></i></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div class="m-form__heading mb-4">
+                    <h5 class="m-form__custom-heading-subtitle"><strong>DATOS DEL TRÁMITE </strong></h5>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-8">
+                        <label asp-for="Name" class="required-form-label">Nombre:</label>
+                        <input asp-for="Name" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ConceptAmount" class="required-form-label">Costo:</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="ConceptAmount" class="form-control m-input" readonly="readonly" disabled />
+                            <div asp-validation-for="EntryDate" class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-money"></i></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub @(Model.NeedImage?"col-lg-6": "col-lg-12")">
+                        <label asp-for="Name" class="required-form-label">Sustento:</label>
+                        <textarea asp-for="Comment" class="form-control m-input" rows="@(Model.NeedImage?"15":"5")" maxlength="1000" required></textarea>
+                    </div>
+
+                    @if (Model.NeedImage)
+                    {
+                        <div class="col-lg-6">
+                            <input type="hidden" asp-for="UserCroppedImage" />
+                            <div class="form-group m-form__group">
+                                <div class="m-input-icon m-input-icon--right">
+                                    <label class="required-form-label"><strong>Foto:</strong></label>
+                                    <div class="row">
+                                        <div class="col-col-xl-10 col-lg-10 col-md-10">
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" id="input_user_image" accept="image/*">
+                                                <label class="custom-file-label" for="customFile">
+                                                    Seleccione un archivo...
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-2 col-lg-2 col-md-2 mt-xl-0 mt-lg-0 mt-md-0 mt-3 d-flex align-items-center justify-content-center">
+                                            <button type="button" id="btn_edit_user_image_cropper" title="Editar foto" class="d-none btn btn-lg btn-primary m-btn m-btn--icon m-btn--icon-only">
+                                                <i class="la la-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-form__group-sub">
+                                <div style="text-align:center">
+                                    <img id="user_cropped_image_preview" style="width: 250px; height:250px; border:2px solid;" src="/images/demo/user.png" class="img-fluid" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @if (Model.Configuration.PaymentType == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURES.CONFIGURATION.PAYMENT_TYPE.PREVIOUS_PAYMENT && Model.ConceptAmount.HasValue && Model.ConceptAmount > 0)
+                {
+                    @if (Model.Configuration.PreviousPaymentType == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURES.CONFIGURATION.PREVIOUS_PAYMENT_TYPE.PAYMENT_RECEIPT)
+                    {
+                        <div class="form-group m-form__group ">
+                            <label class="required-form-label"><strong>Validar Recibo:</strong></label>
+                            <div class="input-group">
+                                <input type="hidden" asp-for="Payment.Id" />
+                                <input type="text" class="form-control m-input" placeholder="Buscar Recibo" required readonly asp-for="Payment.OperationCode" data-toggle="modal" data-target="#modal_payment_receipt_detail">
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-primary btn-md m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#modal_payment_receipt_detail">
+                                        <span>
+                                            <i class="la la-search"></i>
+                                            <span>Validar Recibo</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else if (Model.Configuration.PreviousPaymentType == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURES.CONFIGURATION.PREVIOUS_PAYMENT_TYPE.CASHIER)
+                    {
+                        <div class="form-group m-form__group">
+                            <label class="required-form-label"><strong>Validar Recibo:</strong></label>
+                            <div class="input-group">
+                                <input type="hidden" asp-for="Payment.Id" />
+                                <input type="text" class="form-control m-input" placeholder="Buscar Pago" required readonly asp-for="Payment.OperationCode" data-toggle="modal" data-target="#modal_cashier_payments">
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-primary btn-md m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#modal_cashier_payments">
+                                        <span>
+                                            <i class="la la-search"></i>
+                                            <span>Buscar Pagos</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else if (Model.Configuration.PreviousPaymentType == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURES.CONFIGURATION.PREVIOUS_PAYMENT_TYPE.MIXED)
+                    {
+                        <div class="form-group m-form__group">
+                            <label class="required-form-label"><strong>Validar Recibo:</strong></label>
+                            <div class="input-group">
+                                <input type="hidden" asp-for="Payment.Id" />
+                                <input type="text" class="form-control m-input" placeholder="Seleccionar una opción" required readonly asp-for="Payment.OperationCode">
+                                <div class="input-group-append">
+                                    <div class="btn-group" role="group" aria-label="First group">
+                                        <button type="button" class="btn btn-primary btn-md m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#modal_payment_receipt_detail">
+                                            <span>
+                                                <i class="la la-search"></i>
+                                                <span>Validar Recibo</span>
+                                            </span>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-md m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#modal_cashier_payments">
+                                            <span>
+                                                <i class="la la-search"></i>
+                                                <span>Buscar Pagos</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <strong class="m--font-primary">*Validar recibo o buscar un pago pendiente de uso.</strong>
+                        </div>
+                    }
+                }
+
+                @if (Model.Requirements.Any(y => y.Type == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURE_REQUIREMENTS.TYPE.DIGITAL))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <table class="table m-table m-table--head-separator-primary mt-4">
+                                <thead>
+                                    <tr>
+                                        <th><strong>Requisito</strong></th>
+                                        <th><strong>Archivo</strong></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var digitalRequirements = Model.Requirements.Where(y => y.Type == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURE_REQUIREMENTS.TYPE.DIGITAL).ToList();
+                                    }
+
+                                    @for (var i = 0; i < digitalRequirements.Count(); i++)
+                                    {
+                                        <tr>
+                                            <td>@digitalRequirements[i].Name</td>
+                                            <td>
+                                                <div class="form-group m-form__group">
+                                                    <input asp-for="UserProcedureFiles[i].Id" value="@digitalRequirements[i].Id" type="hidden" />
+                                                    <div class="m-input-icon m-input-icon--right">
+                                                        <div class="custom-file">
+                                                            <input asp-for="UserProcedureFiles[i].File" type="file" class="custom-file-input" required>
+                                                            <label class="custom-file-label" for="customFile">
+                                                                Seleccione un archivo...
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+            <div class="m-portlet__foot">
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn-submit btn btn-primary m-btn m-btn--custom m-btn--icon">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>ENVIAR</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</div>
+
+@await Html.PartialAsync("Partials/_UserImagePartial")
+@await Html.PartialAsync("Partials/_PaymentReceiptPartial")
+@await Html.PartialAsync("Partials/_CashierPaymentPartial")
+
+@section Scripts {
+<script src="~/js/lib/cropper/cropper.js"></script>
+<script src="~/js/areas/external/procedure/request_procedure.js" asp-append-version="true"></script>
+}

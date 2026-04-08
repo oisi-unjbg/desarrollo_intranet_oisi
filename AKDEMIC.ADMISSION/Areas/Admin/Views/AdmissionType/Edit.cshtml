@@ -1,0 +1,401 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admin.ViewModels.AdmissionTypeViewModels.AdmissionTypeViewModel
+@{
+    ViewData["Title"] = "Modalidades de admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Modalidades de admisión", Controller = "AdmissionType", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name =  "Editar Modalidades de admisión"   }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "AdmissionType", new { area = "Admin" });
+
+    var DeferredConcept = bool.Parse(ViewBag.DeferredConcept);
+}
+<div class="m-content">
+    <form class="m-form m-form--state" asp-action="EditSurvey" asp-controller="AdmissionType" asp-area="Admin" id="edit-form" enctype="multipart/form-data">
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Informaci&oacute;n general
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <button class="btn btn-primary btn-sm m-btn m-btn--icon btn-edit save" title="Guardar cabecera" type="submit">
+                                <span>
+                                    <i class="la la-edit"></i>
+                                    <span>Guardar cabecera</span>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <input asp-for="Id" hidden />
+            <div class="m-portlet__body">
+                <div class="m-form__content">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="m-form_alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div id="alert-text" class="m-alert__text">
+                            @ViewBag.ErrorMessage
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="Abreviation" class="form-control-label"></label>
+                        <input asp-for="Abreviation" class="form-control" required />
+                        <span asp-validation-for="Abreviation" class="form-control-feedback"></span>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="Name" class="form-control-label"></label>
+                        <input asp-for="Name" class="form-control" required />
+                        <span asp-validation-for="Name" class="form-control-feedback"></span>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <label asp-for="Type" class="form-control-label">Tipo de admisi&oacute;n</label>
+                        <select asp-for="Type" class="form-control m-select2--square" required>
+                            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.ADMISSION_MODE.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Type" class="form-control-feedback"></span>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-3 m-form__group-sub" style="display: flex;">
+                        <label asp-for="IsExonerated" class="col-6 col-form-label">¿Exonerado de pago inscripción?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input asp-for="IsExonerated" name="IsExonerated" type="checkbox" value='true' />
+                                <input type="hidden" name="IsExonerated" value='false' />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    @if (DeferredConcept)
+                    {
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="PublicConceptId" class="form-control-label">Concepto Colegio P&uacute;blico</label>
+                            <div class="input-group">
+                                <select asp-for="PublicConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span asp-validation-for="PublicConceptId" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="PrivateConceptId" class="form-control-label">Concepto Colegio Privado</label>
+                            <div class="input-group">
+                                <select asp-for="PrivateConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span asp-validation-for="PrivateConceptId" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="ForeignConceptId" class="form-control-label">Concepto Colegio Extranjero</label>
+                            <div class="input-group">
+                                <select asp-for="ForeignConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span asp-validation-for="ForeignConceptId" class="form-control-feedback"></span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-4 m-form__group-sub">
+                            <label for="PublicConceptId" class="form-control-label">Concepto</label>
+                            <div class="input-group">
+                                <select asp-for="PublicConceptId" class="m-input form-control select2-concepts" required>
+                                </select>
+                            </div>
+                            <span asp-validation-for="PublicConceptId" class="form-control-feedback"></span>
+                        </div>
+                    }                   
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-3 m-form__group-sub" style="display: flex;">
+                        <label asp-for="IsExoneratedEnrollment" class="col-6 col-form-label">¿Exonerado de pago matrícula?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input asp-for="IsExoneratedEnrollment" name="IsExoneratedEnrollment" type="checkbox" value='true' />
+                                <input type="hidden" name="IsExoneratedEnrollment" value='false' />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-4 m-form__group-sub" style="display: flex;">
+                        <label asp-for="IsTransfer" class="col-6 col-form-label">¿Es modalidad de Traslado?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input asp-for="IsTransfer" name="IsTransfer" type="checkbox" />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="col-md-4 m-form__group-sub" style="display: flex;">
+                        <label asp-for="IsActive" class="col-6 col-form-label">¿Es modalidad activa?</label>
+                        <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                            <label class="pull-left">
+                                <input asp-for="IsActive" type="checkbox" />
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="m-separator m-separator--space"></div>
+
+                <div class="col-md-12 m-form__group-sub" style="display: flex;">
+                    <label asp-for="IsPermanent" class="col-6 col-form-label">¿Modalidad de admisión permanente?</label>
+                    <span class="col-3 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                        <label class="pull-left">
+                            <input asp-for="IsPermanent" type="checkbox" />
+                            <span></span>
+                        </label>
+                    </span>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="ValidityStart"></label>
+                        <div class="input-group">
+
+                            <input asp-for="ValidityStart" class="form-control datepicker-input" required />
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar"></i></span>
+                            </div>
+                        </div>
+                        <span asp-validation-for="ValidityStart" class="form-control-feedback"></span>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="ValidityEnd"></label>
+                        <div class="input-group">
+                            <input asp-for="ValidityEnd" class="form-control datepicker-input" required />
+
+
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="la la-calendar"></i></span>
+                            </div>
+                        </div>
+                        <span asp-validation-for="ValidityEnd" class="form-control-feedback"></span>
+                    </div>
+                </div>
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Resoluci&oacute;n de creaci&oacute;n</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Resolution" class="form-control-label"></label>
+                            <input asp-for="Resolution" class="form-control" required />
+                            <span asp-validation-for="Resolution" class="form-control-feedback"></span>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="ResolutionDate"></label>
+                            <div class="input-group">
+                                <input asp-for="ResolutionDate" class="form-control datepicker-input" required />
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                </div>
+                            </div>
+                            <span asp-validation-for="ResolutionDate" class="form-control-feedback"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <div class="form-group m-form__group">
+                            <label class="form-control-label d-block">Archivo de Resolución</label>
+                            <div class="custom-file">
+                                <input asp-for="ResolutionFilePath" type="file" class="custom-file-input" accept="application/pdf" lang="es" />
+                                <label class="custom-file-label selected"></label>
+                            </div>
+                        </div>
+                    </div>
+                    @*  *@
+                    @*@if (!string.IsNullOrEmpty(Model.ResolutionFile))
+                        {*@
+                    <div class="form-group m-form__group">
+                        <label id="label-download">
+                            @*Descargue la resoluci&oacute;n actual <a asp-action="DownloadResolution" asp-controller="AdmissionType" asp-area="Admin" asp-route-id="@Model.Id">aqu&iacute;</a>*@
+                        </label>
+                    </div>
+                    @*}
+                        else
+                        {
+                            <div class="form-group m-form__group">
+                                <label>
+                                    No cuenta con resoluci&oacute;n actual
+                                </label>
+                            </div>
+                        }*@
+                    @*  *@
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="m-portlet" id="special-cases" style="display:none;">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Casos Especiales
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button class="btn btn-primary btn-sm m-btn m-btn--icon" id="btn-add-special-case">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo Caso Especial</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="data-table-special-cases"></table>
+        </div>
+    </div>
+    <div class="m-portlet" id="requirements" style="display:none;">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de requisitos anexos al ingresar
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button class="btn btn-primary btn-sm m-btn m-btn--icon" data-toggle="modal" data-target="#question_modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo requisito</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__body" id="postulantCardSections">
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="question_modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Requisito
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @await Html.PartialAsync("_AdmissionRequiremenForm")
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="special_cases_modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Caso Especial
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="special-cases-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <input class="m-input form-control" id="specialCaseId" name="specialCaseId" hidden />
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="specialCaseCareer" class="form-control-label">Escuela</label>
+                            <select id="specialCaseCareer" name="specialCaseCareer" class="m-input form-control" required></select>
+                            <span for="specialCaseCareer" class="form-control-feedback"></span>
+                        </div>
+                        <div class="form-group m-form__group col-lg-12" style="display: flex;">
+                            <label for="specialCaseIsExonerated" class="col-6 col-form-label">¿Est&aacute; exonerado de pago?</label>
+                            <span class="col-6 m-switch m-switch--outline m-switch--primary m-switch--icon m--align-left">
+                                <label class="pull-left">
+                                    <input for="specialCaseIsExonerated" name="specialCaseIsExonerated" type="checkbox" value='true' />
+                                    <input type="hidden" name="specialCaseIsExonerated" value='false' />
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                        @if (DeferredConcept)
+                        {
+                            <div class="form-group m-form__group col-lg-12">
+                                <label for="specialCasePublicConceptId" class="form-control-label">Concepto Colegio P&uacute;blico</label>
+                                <div class="input-group">
+                                    <select id="specialCasePublicConceptId" name="specialCasePublicConceptId" class="m-input form-control select2-concepts" required>
+                                    </select>
+                                </div>
+                                <span for="specialCasePublicConceptId" class="form-control-feedback"></span>
+                            </div>
+                            <div class="form-group m-form__group col-lg-12">
+                                <label for="specialCasePrivateConceptId" class="form-control-label">Concepto Colegio Privado</label>
+                                <div class="input-group">
+                                    <select id="specialCasePrivateConceptId" name="specialCasePrivateConceptId" class="m-input form-control select2-concepts" required>
+                                    </select>
+                                </div>
+                                <span for="specialCasePrivateConceptId" class="form-control-feedback"></span>
+                            </div>
+                            <div class="form-group m-form__group col-lg-12">
+                                <label for="specialCaseForeignConceptId" class="form-control-label">Concepto Colegio Extranjero</label>
+                                <div class="input-group">
+                                    <select id="specialCaseForeignConceptId" name="specialCaseForeignConceptId" class="m-input form-control select2-concepts" required>
+                                    </select>
+                                </div>
+                                <span for="specialCaseForeignConceptId" class="form-control-feedback"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-group m-form__group col-lg-12">
+                                <label for="specialCasePublicConceptId" class="form-control-label">Concepto</label>
+                                <div class="input-group">
+                                    <select id="specialCasePublicConceptId" name="specialCasePublicConceptId" class="m-input form-control select2-concepts" required>
+                                    </select>
+                                </div>
+                                <span for="specialCasePublicConceptId" class="form-control-feedback"></span>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit add-special-case"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/admissiontype/edit.js" asp-append-version="true"></script>
+}

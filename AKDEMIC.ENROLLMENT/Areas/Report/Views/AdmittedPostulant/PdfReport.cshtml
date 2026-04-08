@@ -1,0 +1,295 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ENROLLMENT.Areas.Report.ViewModels.AdmittedPostulantViewModels.PdfReportViewModel
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte Ingresantes</title>
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+
+        /*body.A3 .sheet {
+                width: 297mm;
+                height: 419mm
+            }
+
+            body.A3.landscape .sheet {
+                width: 420mm;
+                height: 296mm
+            }
+
+            body.A4 .sheet {
+                width: 210mm;
+                height: 296mm
+            }
+
+            body.A4.landscape .sheet {
+                width: 297mm;
+                height: 209mm
+            }*/
+
+        /*body.A5 .sheet {
+                width: 148mm;
+                height: 209mm
+            }
+
+            body.A5.landscape .sheet {
+                width: 210mm;
+                height: 147mm
+            }*/
+
+
+        /*@@media screen {
+            body {
+                background: #e0e0e0
+            }
+
+            .sheet {
+                background: white;
+                box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);
+                margin: 5mm;
+            }
+        }*/
+
+        /** Fix for Chrome issue #273306 **/
+        /*@@media print {
+                body.A3.landscape {
+                    width: 420mm
+                }
+
+                body.A3, body.A4.landscape {
+                    width: 297mm
+                }
+
+                body.A4, body.A5.landscape {
+                    width: 210mm
+                }
+
+                body.A5 {
+                    width: 148mm
+                }
+            }*/
+    </style>
+    <!-- Set page size here: A5, A4 or A3 -->
+    <!-- Set also "landscape" if you need -->
+    <style>
+        /*@@page {
+            size: A5 landscape
+        }*/
+    </style>
+    <!-- Custom styles for this document -->
+
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        h1 {
+            font-family: serif;
+            text-align: center;
+        }
+
+        /*body.A5.landscape .sheet {
+            width: 159mm;
+            height: 102mm;
+        }
+
+        body.A4.landscape .sheet {
+            width: 296mm;
+            height: 210mm;
+        }*/
+
+        .table {
+            border-spacing: 0px;
+            border-collapse: collapse;
+        }
+
+            .table > thead {
+                font-size: 12px;
+            }
+
+            .table > tbody {
+                font-size: 12px;
+            }
+
+                .table > tbody > tr {
+                    page-break-inside: avoid;
+                }
+
+                    .table > thead > tr > th,
+                    .table > tbody > tr > th,
+                    .table > tbody > tr > td.boder {
+                        line-height: 1.4;
+                        vertical-align: middle;
+                        border: 1px solid black;
+                        padding: 2px 3px;
+                    }
+
+                    .table > tbody > tr > td.boder {
+                        padding: 2px 5px;
+                    }
+
+            .table > thead > tr > th {
+                text-align: center;
+            }
+
+            .table > tbody > tr > td {
+                /*padding: 2px 0 5px 0;*/
+                /*vertical-align: central;*/
+            }
+
+            .table > tbody > tr > td.td-name {
+                width: 33mm;
+                max-width: 33mm;
+                text-transform: uppercase;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                overflow: hidden;
+            }
+
+            .table > tbody > tr > td.td-cost {
+                width: 25mm;
+                text-align: right;
+            }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                position: absolute;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                    width: 60px
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                margin-left: 65px;
+            }
+
+                .report-header .title-container label {
+                    display: block;
+                }
+
+                .report-header .title-container .title {
+                    font-size: 14px;
+                }
+
+                .report-header .title-container label {
+                    font-size: 11px;
+                }
+
+        thead {
+            display: table-row-group;
+        }
+    </style>
+</head>
+
+<body class="A4">
+
+    <div class="report-header">
+        <div class="logo-container" style="">
+            <img src="@Model.Logo" />
+        </div>
+
+        <div class="title-container">
+            <label class="title">@GeneralHelpers.GetInstitutionName().ToUpper()</label>
+        </div>
+    </div>
+
+    <h2 style="text-align: center">REPORTE ESTUDIANTES INGRESANTES</h2>
+
+
+    <section class="sheet">
+
+        @*<h1>@GeneralHelpers.GetInstitutionName().ToUpper()</h1>*@
+
+        <div style="font-size: 12px; font-weight: 700; margin-bottom: 3px;">
+            <label style="float: right">INGRESANTES @Model.Term</label>
+            <label>FACULTAD: @Model.Faculty.ToUpper()</label>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; margin-bottom: 3px;">
+            <label>ESCUELA PROFESIONAL: @Model.Career.ToUpper()</label>
+        </div>
+        <div class="row table-container">
+
+            <table class="table" style="margin-bottom: 8px;">
+                <thead>
+                    <tr>
+                        <th width="50px">N°</th>
+                        <th width="90px">CÓDIGO</th>
+                        <th width="380px">APELLIDOS Y NOMBRES</th>
+                        <th width="190px">MOD</th>
+                        <th width="50px"></th>
+                        <th width="50px"></th>
+                        <th width="50px"></th>
+                        <th width="50px"></th>
+                        <th width="50px"></th>
+                        <th width="50px"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                        <td> <span>&nbsp;</span> </td>
+                    </tr>
+                    @{
+                        var count = 1;
+                    }
+                    @foreach (var detail in Model.Students)
+                    {
+                        <tr>
+                            <td valign="middle" width="43px" style="text-align: center"> <span>@count</span> </td>
+                            <td valign="middle" width="72px" style="text-align: center"> <span> @detail.Code </span> </td>
+                            <td valign="middle" width="390px"> <span> @detail.Name </span> </td>
+                            <td valign="middle" width="181px"> <span>@detail.AdmissionType</span> </td>
+                            <td class="boder" width="50px"> <span> &nbsp; </span> </td>
+                            <td class="boder" width="50px"> <span> &nbsp; </span> </td>
+                            <td class="boder" width="50px"> <span> &nbsp; </span> </td>
+                            <td class="boder" width="50px"> <span> &nbsp; </span> </td>
+                            <td class="boder" width="50px"> <span> &nbsp; </span> </td>
+                            <td class="boder" width="50px"> <span> &nbsp; </span> </td>
+                        </tr>
+
+                        count++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,85 @@
+﻿@model AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.CourseEvaluationViewModel
+@{
+    ViewData["Title"] = "Gestión de Evaluaciones";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Mis Cursos", Action = "Index", Controller = "Course", Area = "Teacher" },
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+<input type="hidden" asp-for="CourseId" />
+<input type="hidden" asp-for="TermId" />
+
+@section Styles{
+    <style>
+        table.dataTable tr.dtrg-group td {
+            background-color: #e0e0e0
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-0 td {
+            font-weight: bold
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-1 td, table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f0f0f0;
+            padding-top: 0.25em;
+            padding-bottom: 0.25em;
+            padding-left: 2em;
+            font-size: 0.9em
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f3f3f3
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Evaluaciones
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-8">
+                        <div class="h6">
+                            <span class="font-weight-bold">Curso :</span> @Model.CourseFullName
+                        </div>
+                        <div class="h6">
+                            <span class="font-weight-bold">Periodo Académico :</span> @Model.TermName
+                        </div>
+                    </div>
+                    <div class="col-4 m--align-right">
+                        @if (Model.CanEdit)
+                        {
+                            <button id="btn_add_evaluation" type="button" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar</span>
+                                </span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped" id="evaluations_datatable"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_EvaluationModal", new AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.EvaluationViewModel())
+
+@section Scripts {
+    <script>
+        var CanEdit = @(Model.CanEdit? "true" : "false");
+    </script>
+    <script src="~/js/dataTables.rowGroup.js"></script>
+    <script src="~/js/areas/teacher/course/course-evaluations.js" asp-append-version="true"></script>
+}

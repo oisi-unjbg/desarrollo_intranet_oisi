@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Pagos Admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Pagos Admisión" }
+};
+}
+<style>
+    table.table-striped.table-bordered {
+        margin: 0 auto;
+        width: 100%;
+        clear: both;
+        border-collapse: collapse;
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+</style>
+<div class="m-content">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="m-portlet">
+                <div class="m-portlet__body">
+                    <label>Proceso de admisión</label>
+                    <select id="application-term-select" class="form-control m-select2"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="m-portlet">
+                <div class="m-portlet__body">
+                    <label>B&uacute;squeda por documento del postulante</label>
+                    <div class="input-group">
+                        <input id="code_user" type="text" class="form-control" placeholder="Buscar...">
+                        <div class="input-group-append">
+                            <button id="code_search" class="btn btn-primary" type="button"><i class="la la-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="m-portlet m--hide" id="info-portlet">
+                <div class="m-portlet__body m-form">
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Código de usuario</label>
+                            <input id="code" class="form-control" disabled />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Nombre completo</label>
+                            <input id="fullname" class="form-control" disabled />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Documento</label>
+                            <input id="dni" class="form-control" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Pagos pendientes
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <h6 id="empty-message" class="m--align-center">Ingrese un c&oacute;digo de usuario</h6>
+
+            <form id="create-form" asp-controller="PostulantPayment" asp-action="Create" asp-area="Cashier">
+                <input id="postulantId" name="PostulantId" hidden />
+                <div class="m-datatable" id="ajax_data"></div>
+
+                <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30 collapse" id="m_datatable_group_action_form">
+                    <div class="row align-items-center">
+                        <div class="offset-md-3 col-md-6"><button type="submit" class="btn btn-primary btn-block">Proceder a generar recibo</button></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const multiplePaymetnsEnabled = true;
+    </script>
+
+    <script src="~/js/areas/cashier/postulantpayment/index.js" asp-append-version="true"></script>
+
+}

@@ -1,0 +1,127 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.TeachingManagement.Templates.PerformanceEvaluation.DetailedReport
+
+<div class="row col-12 d-flex justify-content-end mt-3">
+    <button id="btn_export_pdf" disabled class="btn btn-primary btn-sm m-btn m-btn m-btn--icon mr-1">
+        <span>
+            <i class="la la-file-pdf-o"></i>
+            <span>Exportar PDF</span>
+        </span>
+    </button>
+</div>
+
+
+@for (int i = 1; i <= Model.Details.Count(); i++)
+{
+    <div class="container_question" id="@($"question_{i}")">
+        <input type="hidden" id="@($"question_container_json_{i}")" value="@Model.Details[i-1].DetailsSerializeObject" />
+        <input type="hidden" id="@($"question_container_tile_{i}")" value="@Model.Details[i-1].Question" />
+        <div class="ct-chart-bar mb-5" id="@($"question_container_{i}")">
+        </div>
+        <div class="table_container">
+            <table class="table m-table m-table--head-bg-primary">
+                <thead>
+                    <tr>
+                        <th>DESCRIPCI&Oacute;N</th>
+                        <th>CANTIDAD</th>
+                        <th>PORCENTAJE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Details[i - 1].TableDetails)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Percentage%</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<script>
+    var data = [];
+
+    var dataChartSVG = [];
+
+    @for (int i = 0; i < Model.Details.Count(); i++)
+    {
+        <text>
+                    var data@(i) = JSON.parse($("@($"#question_container_json_{i+1}")").val());
+                    var higchartEntity = Highcharts.chart(`question_container_${@(i + 1)}`, {
+                            title: {
+                                text: $("#question_container_tile_@(i+1)").val()
+                            },
+                            chart: {
+                                type: 'column'
+                            },
+                             xAxis: {
+                                type: 'category'
+                            },
+                            yAxis: {
+                                min: 0,
+                                max : 100,
+                                title: {
+                                      text: 'Porcentaje'
+                                }
+                            },
+                            legend: {
+                                enabled: false
+                            },
+                            credits: {
+                                text: 'Fuente: AKDEMIC',
+                                href: ''
+                            },
+                            tooltip: {
+                                pointFormat: 'Porcentaje de Estudiantes: <b>{point.y}%</b>'
+                            },
+                            exporting: {
+                                showTable: false,
+                                sourceWidth: 1000,
+                                sourceHeight: 350,
+                                buttons: {
+                                    contextButton: {
+                                        menuItems: ["viewFullscreen", "printChart", "separator", "downloadPNG", "downloadJPEG", "downloadPDF"]
+                                    }
+                                }
+                            },
+                            series: [data@(i)]
+                        });
+
+                        dataChartSVG.push(higchartEntity.getSVGForExport());
+        </text>
+    }
+
+    $("#btn_export_pdf").attr("disabled",false);
+
+    $("#btn_export_pdf").on("click",function(){
+        var $btn = $(this);
+        var evaluationId = $("#EvaluationId").val();
+        var academicDepartmentId = $("#select_academic_department").val();
+
+        $btn.addLoader();
+
+         $.fileDownload(`/admin/evaluacion-desempenio/exportar-reporte-detallado-departamento-academico-pdf`, {
+                httpMethod: 'POST',
+                dataType: "json",
+                contentType: "application/json",
+                data: {
+                    json: JSON.stringify(dataChartSVG),
+                    evaluationId : evaluationId,
+                    academicDepartmentId : academicDepartmentId
+                },
+                successCallback: function () {
+                    $btn.removeLoader();
+                    toastr.success("Archivo descargado satisfactoriamente", "Éxito");
+                },
+                failCallback: function (responseHtml, url) {
+                    $btn.removeLoader();
+                    var response = "Error al descargar el archivo.";
+                    toastr.error(response, "Error");
+                }
+            });
+    })
+
+</script>

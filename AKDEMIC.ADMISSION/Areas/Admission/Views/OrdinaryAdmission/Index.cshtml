@@ -1,0 +1,126 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admission.ViewModels.OrdinaryAdmissionViewModels.ResultViewModel
+@{
+    ViewData["Title"] = "Admisión Ordinaria";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Admisión Ordinaria" }
+};
+    var formatType = (byte)ViewData["formatType"];
+
+}
+
+@section Styles
+    {
+    <style>
+        .custom-file .custom-file-label::after {
+            content: "Buscar";
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-alert m-alert--icon alert alert-info" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-2"></i>
+        </div>
+        <div class="m-alert__text">
+            Solo se mostrarán los postulantes con admisión de tipo regular que hayan realizado el pago correspondiente y fueron verificados.
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de postulantes regulares
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-10">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Tipo</label>
+                                <select id="applicationTermId" class="m-input form-control">
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        @if (formatType == ConstantHelpers.Admission.ExamResultTypes.MANUAL)
+                        {
+                            <a download href="~/files/Formato - Resultados Admision Ordinaria M.xlsx" class="btn btn-sm btn-info m-btn">
+                                <span>Formato (.xlsx)</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <a download href="~/files/Formato - Resultados Admision Ordinaria A.xlsx" class="btn btn-sm btn-info m-btn">
+                                <span>Formato (.xlsx)</span>
+                            </a>
+                        }
+                        <button data-toggle="modal" data-target="#upload_modal" class="btn btn-sm btn-primary m-btn">
+                            <span>Cargar resultados del examen</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="upload_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Cargar resultados de admisi&oacute;n
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="uploadForm" asp-action="UploadResults" asp-controller="OrdinaryAdmission" asp-area="Admission" class="m-form m-form--state" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input asp-for="ApplicationTermId" hidden />
+                    <div class="form-group m-form__group">
+                        <label>Archivo Original</label>
+                        <div class="custom-file">
+                            <input type="file" asp-for="OriginalFile" class="custom-file-input" id="format" required>
+                            <label class="custom-file-label" for="customFile" id="fileLabel_1">Buscar archivo...</label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Archivo para Cargar Resultados</label>
+                        <div class="custom-file">
+                            <input type="file" asp-for="FormattedFile" class="custom-file-input" id="format" required>
+                            <label class="custom-file-label" for="customFile" id="fileLabel_2">Buscar archivo...</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Cargar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admission/ordinaryadmission/index.js" asp-append-version="true"></script>
+}
+

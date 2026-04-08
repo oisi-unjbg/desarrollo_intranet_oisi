@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-class="{result:!question.vistaprevia}">
+    <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_Image_Preview.cshtml")
+
+    <div ng-repeat='answ in question.alternatives'>
+        <label class="checkbox-inline" style="cursor: pointer;margin: 5px 0px;">
+            <input name="{{question.questionId}}" type="checkbox"
+                   ng-model="answ.isChecked"
+                   ng-checked="answ.isChecked"
+                   ng-init="addOptionToAnswerChecked(question.questionId,answ.alternativeId,answ.isChecked)"
+                   ng-click="addOptionToAnswer(question.questionId,answ.alternativeId);SaveProgress(question.questionId,Evaluation.examId)"
+                   style="margin-right: 3px;">{{NumberToLetter($index)}}{{answ.description}}
+        </label>
+    </div>
+</div>
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.feedback)"></div>
+</div>

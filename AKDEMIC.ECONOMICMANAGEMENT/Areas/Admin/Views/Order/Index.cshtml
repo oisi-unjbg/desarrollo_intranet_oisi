@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Lista de Órdenes" }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Lista de &Oacute;rdenes
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="row">
+                                @if (ViewBag.IsProgramUnit == true)
+                                {
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <label>Filtro</label>
+                                        <div class="m-input m-input-icon m-input">
+                                            <div class="m-input m-input-icon m-input-icon">
+                                                <select id="FilterUit" class="form-control m-input">
+                                                    <option value="0">Todas</option>
+                                                    <option value="1">Menor a 8 uits</option>
+                                                    <option value="2">Mayor a 8 uits</option>
+                                                </select>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                <div class="form-group m-form__group col-xl-4" style="margin-top:25px;">
+                                    <div class="m-input m-input-icon m-input-icon--left">
+                                        <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                                            <span><i class="la la-search"></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="detail_modal_procurements_office" tabindex="-1000" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Cambio de estado de la orden
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="edit-procurements-office-form">
+                    <div class="modal-body">
+                        <input name="Id" id="dmpId" type="hidden" class="form-control m-input" />
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-12">
+                                <label class="form-control-label">Estado de la orden:</label>
+                                <select name="StatusOrder" id="dmpStatusOrder" class="form-control">
+                                    @foreach (var item in ConstantHelpers.ORDERS.STATUS.VALUES)
+                                    {
+                                        <option value="@((int)item.Key)">@(item.Value)</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                            <span class="ladda-spinner"></span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+@section Scripts {
+    <script src="~/js/areas/admin/order/index.js"></script>
+}

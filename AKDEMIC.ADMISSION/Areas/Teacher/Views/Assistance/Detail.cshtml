@@ -1,0 +1,138 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Teacher.ViewModels.AssistanceViewModels
+@model DetailViewModel
+@{
+    ViewData["Title"] = "Asistencia de postulantes";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Asistencia examen", Action="Index", Controller ="Assistance", Area="Teacher" },
+new BreadcrumbViewData { Name = "Toma de asistencia" }
+};
+}
+
+@section Styles {
+<link href="~/css/areas/teacher/assistance/detail.css" type="text/css" rel="stylesheet" />
+}
+
+<div class="m-content">
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text" style="font-weight:bold; font-size:20px !important;">
+                        @Model.Exam
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <div class="btn-group">
+                            <button type="button" class="btn-sm btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Carga de Asistencia
+                            </button>
+                            <div class="dropdown-menu" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                                <a download class="dropdown-item" href="~/files/Formato Carga Asistencia.xlsx">Descargar Formato</a>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#modal_upload_assistance">Cargar Asistencia</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="m-portlet">
+        <div class="m-portlet__body" style="padding: 1.2rem 1.2rem;">
+            <input id="classroom" asp-for="Id" hidden />
+
+            <div class="row">
+                <div class="col-md-4">
+                    <b>Aula:</b> @Model.Classroom
+                </div>
+
+                <div class="col-md-4">
+                    <b>Sede:</b> @Model.Campus
+                </div>
+
+                <div class="col-md-4">
+                    <b>Fecha:</b> @Model.Date
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de postulantes
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <div class="btn-toolbar" role="toolbar">
+                            <div class="btn-group" role="group" aria-label="First group">
+                                <button type="button" class="m-btn btn btn-sm btn-primary btn-download"><i class="la la-download"></i>&emsp;Formato Asistencia</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <form id="form-validation" class="m-form" asp-action="Detail" asp-controller="Assistance" asp-area="Teacher">
+                <div id="postulant-block">
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-8 offset-md-2">
+                        <button class="btn btn-primary btn-block">Guardar asistencia</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal_upload_assistance" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <form id="form_upload_assistance">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Cargar Asistencia</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label class="form-control-label">Archivo</label>
+                        <div></div>
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" name="File" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" lang="es" />
+                            <label class="custom-file-label" for="ResolutionFile">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+<script src="~/js/areas/teacher/assistance/detail.js" asp-append-version="true"></script>
+}

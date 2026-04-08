@@ -1,0 +1,75 @@
+﻿@model AKDEMIC.TUTORING.Areas.Coordinator.ViewModels.TutorTutoringStudentViewModels.TutorTutoringStudentViewModel
+
+<div class="modal fade" id="students-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Tutorados
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="students-form" class="m-form m-form--state">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="students_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="students_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input hidden asp-for="TutorId" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-xl-4 mt-3">
+                            <label class="required-form-label form-control-label">Periodo:</label>
+                            <select asp-for="TermId" class="m-select2 select_term">
+                                <option value="0" disabled selected>Seleccione un Periodo Académico</option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-xl-4">
+                            <label class="required-form-label form-control-label">Ciclo</label>
+                            <select id="select_academicyear" class="m-select2">
+                                <option value="-99" selected>Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-xl-4">
+                            <label class="required-form-label form-control-label">Condici&oacute;n</label>
+                            <select id="select_condition" class="m-select2">
+                                <option value="0" selected>Todas</option>
+                                <option value="1">REGULAR</option>
+                                <option value="2">DESAPROBADO</option>
+                                <option value="3">RIESGO ACAD&Eacute;MICO</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="TutoringStudentIds" class="required-form-label form-control-label"></label>
+                            <select asp-for="TutoringStudentIds" multiple class="form-control m-input m-select2 select2-tutoring-students" required></select>
+                            <span asp-validation-for="TutoringStudentIds" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-lg-12 text-right">
+                            <button id="btnSave" type="submit" class="btn btn-primary m-btn m-btn--air m-btn--icon m-btn--icon-left btn-submit">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="m--margin-top-20"></div>
+                <table class="table m-table table-hover table-striped table-bordered students-datatable"></table>
+            </div>
+        </div>
+    </div>
+</div>

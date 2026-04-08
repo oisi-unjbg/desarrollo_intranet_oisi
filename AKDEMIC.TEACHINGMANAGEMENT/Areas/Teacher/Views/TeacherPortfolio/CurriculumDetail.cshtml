@@ -1,0 +1,98 @@
+﻿@model List<AKDEMIC.TEACHINGMANAGEMENT.Areas.Teacher.ViewModels.TeacherPortafolioViewModels.AcademicYearViewModel>
+
+@{
+    ViewBag.Title = "Detalle";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Portafolio", Url = $"/docente/portafolio/{ViewBag.TeacherId}" },
+        new BreadcrumbViewData { Name = "Planes de Estudio", Url = $"/docente/portafolio/planes-estudio/{ViewBag.TeacherId}"},
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null },
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet p-5">
+        <div class="m--margin-bottom-15 m--align-center">
+            <span>Leyenda: </span>
+            <span class="m-badge m-badge--info m-badge--wide">Obligatorio</span>
+            <span class="m-badge m-badge--success m-badge--wide">Electivo</span>
+        </div>
+
+        @foreach (var item in Model)
+        {
+            <div id="academicyear_@item.Number" class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-year-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <span class="m-portlet__head-icon">
+                                <i class="flaticon-folder"></i>
+                            </span>
+                            <h3 class="m-portlet__head-text">
+                                Ciclo @item.Number
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        @foreach (var course in item.Courses)
+                        {
+                            <div class="col-md-6">
+                                <div class="m-portlet m-portlet--collapsed @( course.IsElective ? "m-portlet--success" : "m-portlet--info" ) m-portlet--head-solid-bg m-portlet--head-sm m-portlet--head-xs m-course-portlet mb-0 mb-sm-2" m-portlet="true" id="@course.Id">
+                                    <div class="m-portlet__head">
+                                        <div class="m-portlet__head-caption">
+                                            <div class="m-portlet__head-title">
+                                                <span class="m-portlet__head-icon">
+                                                    <i class="flaticon-interface-6"></i>
+                                                </span>
+                                                <h3 class="m-portlet__head-text">@course.Course</h3>
+                                            </div>
+                                        </div>
+                                        <div class="m-portlet__head-tools">
+                                            <ul class="m-portlet__nav">
+                                                <li class="m-portlet__nav-item">
+                                                    <a href="javascript:;" m-portlet-tool="toggle" class="m-portlet__nav-link m-portlet__nav-link--icon">
+                                                        <i class="la la-angle-down"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="m-portlet__body">
+                                        <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true" data-max-height="150" style="overflow:hidden; min-height: 50px">
+                                            <div class="m--margin-bottom-10">
+                                                Pre-Requisitos&nbsp;
+                                            </div>
+                                            <div>
+                                                @if (course.PreRequisites == null || course.PreRequisites.Count == 0)
+                                                {
+                                                    <span>---Ninguno---</span>
+                                                }
+                                                else
+                                                {
+                                                    foreach (var requisite in course.PreRequisites)
+                                                    {
+                                                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                                            <strong>@requisite.Course</strong>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+
+
+
+</div>

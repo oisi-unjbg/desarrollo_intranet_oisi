@@ -1,0 +1,326 @@
+﻿@{
+    ViewData["Title"] = "Firma Digital";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Firma digital
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @*<form id="summernote-form" method="post" asp-action="PdfDocumentPreview">
+                </form>*@
+
+            <div class="form-group m-form__group">
+                <label class="col-form-label">Generador de documentos</label>
+                <textarea class="summernote" id="document-html" name="summernote"></textarea>
+            </div>
+        </div>
+
+        <div class="m-portlet__foot m--align-right">
+            <div class="m-form__actions">
+                <button id="pdf-preview-btn" class="btn btn-secondary">Descargar PDF (sin firmar)</button>
+
+                <div class="d-inline-block">
+                    <form class="bit4id-sign" method="post" asp-action="SignOk">
+                        <div class="bit4id-signReq">
+                            <!--<div style="visibility:hidden" class="bit4id-documentName">dummy.pdf</div>
+                            <div style="visibility:hidden" class="bit4id-documentID">remote</div>
+                            <div style="visibility:hidden" class="bit4id-document">https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf</div>
+                            <div style="visibility:hidden" class="bit4id-localFile">NO</div>
+                            <div style="visibility:hidden" class="bit4id-bundle">NO</div>
+                            <div style="visibility:hidden" class="bit4id-signatureType">PAdES</div>
+                            <div style="visibility:hidden" class="bit4id-page">0</div>
+                            <div style="visibility:hidden" class="bit4id-editimage">YES</div>
+                            <div style="visibility:hidden" class="bit4id-reason">Digitally signed by www.4identity.eu</div>
+                            <div style="visibility:hidden" class="bit4id-page">0</div>
+                            <div style="visibility:hidden" class="bit4id-editpagepos">YES</div>
+                            <div style="visibility:hidden" class="bit4id-position">[400,5,600,50]</div>
+                            <div style="visibility:hidden" class="bit4id-paragraphFormat">[{"font":["Universal-Bold",11],"align":"right","format":[" Firmado por $(CN)s"," Firma realizada desde:"," https://enchufate.pe"]}]</div>-->
+                            @*<div style="visibility:hidden" class="bit4id-image">https://www.4identity.eu/img/Bit4id.png</div>*@
+                            <!--<div style="visibility:hidden" class="bit4id-image">https://opgg-static.akamaized.net/images/medals/silver_4.png</div>-->
+                        </div>
+                        <div id="bit4id-status"></div>
+                        <input disabled="disabled" type="submit" value="Generar PDF Firmado" class="btn btn-primary" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .note-editor.note-frame.note-document {
+            display: block;
+            overflow: none;
+        }
+
+            .note-editor.note-frame.note-document .note-editing-area {
+                background-color: #fafafa;
+                overflow: auto
+            }
+
+        .note-editor.note-frame .note-editing-area .note-editable {
+            overflow: auto;
+            border-radius: 0;
+            box-shadow: 0;
+            width: 100%
+        }
+
+        .note-editor.note-frame.note-document .note-editing-area .note-editable {
+            display: block;
+            margin: 40px auto 2px auto;
+            overflow: hidden;
+            overflow-y: auto;
+            border: 1px solid #d3d3d3;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,.1);
+            width: 210mm;
+            padding: 1in;
+            font-family: "Arial",sans-serif;
+            font-size: 14.6px;
+        }
+
+        .note-editor.note-frame.note-document .note-editing-area.a4:before {
+            content: "A4";
+            font-size: 32px;
+            font-weight: 700;
+            color: #aaa;
+            position: absolute;
+            top: 0;
+            left: 10px
+        }
+
+        .note-editor.note-frame.note-document .note-editing-area.a4:after {
+            /*content: "595 x 842";*/
+            font-size: 14px;
+            font-weight: 700;
+            color: #aaa;
+            position: absolute;
+            font-weight: 700;
+            color: #aaa;
+            position: absolute;
+            top: 18px;
+            left: 55px
+        }
+
+        .bit4id-sign .bit4id-signReq, .bit4id-sign .bit4id-status {
+            display: none;
+        }
+
+        .bit4id-sign .bit4-link {
+            display: inline-block;
+            font-weight: 400;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            border: 1px solid transparent;
+            padding: .85rem 1.15rem;
+            font-size: 1rem;
+            line-height: 1.25;
+            font-family: "Poppins";
+            box-shadow: none !important;
+            cursor: pointer;
+            border-radius: .25rem;
+            background-color: #2E6AA0;
+            border-color: #2E6AA0;
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/lib/bit4identity/bit4id-sign.js"></script>
+    @*<script src="~/js/areas/support/digitalsign/index.js" asp-append-version="true"></script>*@
+
+    <script>
+        var downloadCheck = 0;
+        var counter = 10;
+        var checkTime = 2000;
+
+        var InitApp = function () {
+
+            var summernote = {
+                init: function () {
+                    $(".summernote").summernote({
+                        height: 1122.52,
+                        //toolbar: [
+                        //    ['fontsize', ['fontsize']],
+                        //]
+                    });
+                    $('.summernote').summernote('fontName', 'Arial');
+
+                    $('.note-frame').addClass('note-document');
+                    $('.note-editing-area').addClass('a4');
+                    //$('.note-editable').css({ 'width': '595px' });
+                }
+            }
+
+            var digitalSignature = {
+                events: function () {
+                    $("#pdf-preview-btn").click(function () {
+                        mApp.block(".m-portlet__body");
+
+                        $.fileDownload(`/soporte/firma-digital/preview`.proto().parseURL(),
+                            {
+                                httpMethod: 'POST',
+                                data: {
+                                    summernote: $("#document-html").val()
+                                }
+                            })
+                            .done(function () {
+                                toastr.success("Archivo descargado satisfactoriamente", "Éxito");
+                            })
+                            .fail(function () {
+                                toastr.error("Ocurrió un problema con la descarga", "Error");
+                            })
+                            .always(function () {
+                                mApp.unblock(".m-portlet__body");
+                            });
+                    });
+
+                    $(".bit4id-sign").on("click", ".bit4-link", function (event) {
+                        event.stopPropagation();
+                        event.preventDefault();
+
+                        mApp.block(".m-portlet__body");
+
+                        $.ajax({
+                            url: "/soporte/firma-digital/upload".proto().parseURL(),
+                            type: "POST",
+                            data: {
+                                summernote: $("#document-html").val()
+                            }
+                        }).done(function (data) {
+                            console.log(data);
+
+                            var stringUrl = data.fileUrl.split("/");
+                            var fileName = stringUrl[stringUrl.length - 1].split(".");
+
+                            var signReq = "";
+                            signReq += '<div style="visibility:hidden" class="bit4id-documentName">' + fileName[0] + "." + fileName[1] + '</div>';
+                            signReq += '<div style="visibility:hidden" class="bit4id-documentID">remote</div>';
+                            //signReq += '<div style="visibility:hidden" class="bit4id-document">https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf</div>';
+                            signReq += '<div style="visibility:hidden" class="bit4id-document">' + data.fileUrl + '</div>';
+                            signReq += '<div style="visibility:hidden" class="bit4id-localFile">NO</div>';
+                            signReq += '<div style="visibility:hidden" class="bit4id-bundle">NO</div>';
+                            signReq += '<div style="visibility:hidden" class="bit4id-signatureType">PAdES</div>';
+
+                            if (fileName[1] == "pdf" || fileName[1] == "PDF") {
+                                signReq += '<div style="visibility:hidden" class="bit4id-page">0</div>';
+                                signReq += '<div style="visibility:hidden" class="bit4id-editimage">YES</div>';
+                                signReq += '<div style="visibility:hidden" class="bit4id-reason">Digitally signed by www.4identity.eu</div>'
+                                signReq += '<div style="visibility:hidden" class="bit4id-page">0</div>';
+                                signReq += '<div style="visibility:hidden" class="bit4id-editpagepos">YES</div>';
+                                signReq += '<div class="bit4id-paragraphFormat">[{"font":["Universal-Bold",11],"align":"right","format":["Firmado por $(CN)s","Firma realizada desde:","https://akdemic.com"]}]</div>';
+                                signReq += '<div class="bit4id-position">[400,5,600,50]</div>';
+                                signReq += '<div style="visibility:hidden" class="bit4id-image">https://www.4identity.eu/img/Bit4id.png</div>';
+                            }
+
+                            $(".bit4id-signReq").empty().html(signReq);
+
+                            window.location.href = $(".bit4-link").attr("href");
+                            setTimeout(ArrowCallback, 2000);
+                            setTimeout(function () { downloadClient("error"); }, counter * checkTime + 100);
+                        }).fail(function (error) {
+                            toastr.error("Ocurrió un problema en el serviddor", "Error");
+                        }).always(function () {
+                            mApp.unblock(".m-portlet__body");
+                        });
+
+                        $('#bit4id-status').bind('DOMSubtreeModified', function () {
+                            var channelstatus = this.innerHTML;
+                            if (channelstatus != "connected") {
+                                window.location.replace("/soporte/firma-digital/landing");
+                            }
+                            else {
+                                //other errors
+                            }
+                        });
+                    });
+                }
+            }
+
+            return {
+                init: function () {
+                    summernote.init();
+                    digitalSignature.events();
+                }
+            }
+        }();
+
+        $(function () {
+            InitApp.init();
+        });
+
+        var flickCount = 0;
+        var flickTime = 500;
+        var arrow;
+
+        function ArrowCallback() // CALLBACK FOR THE ARROW ON THE SIGN WINDOW / SIGN WINDOW
+        {
+            if (jQuery("#bit4id-status").html() != "connected") {
+                counter--;
+                if (counter == 01) {
+                    jQuery(".errormessage").slideDown(5);
+                    downloadCheck = 1;
+                }
+                else {
+                    setTimeout(ArrowCallback, checkTime);
+                }
+            }
+            else {
+                jQuery("#fileLoading").slideUp();
+                if (navigator.appVersion.indexOf("Win") != -1 || navigator.appVersion.indexOf("X11") != -1 || navigator.appVersion.indexOf("Linux") != -1) {
+                    arrow = jQuery("#arrow");
+                }
+                else if (navigator.appVersion.indexOf("Mac") != -1) {
+                    arrow = jQuery("#arrowUp");
+                }
+                arrow.fadeIn(flickTime, ArrowFlicker);
+            }
+        }
+
+        var ArrowFlicker = function () // FUNCTION TO FLICK THE ARROW / SIGN WINDOW
+        {
+            if (flickCount < 21) {
+                if (flickCount % 2 == 0) {
+                    arrow.fadeOut(flickTime, ArrowFlicker);
+                } else {
+                    arrow.fadeIn(flickTime, ArrowFlicker);
+                }
+                flickCount++;
+            }
+        };
+
+        function downloadClient(asdf) {
+            if (downloadCheck == 1) {
+                downloadCheck = 0;
+                if (navigator.appVersion.indexOf("Mac") != -1) {
+                    window.location.href = "files/4identity.pkg";
+                }
+                else if (navigator.appVersion.indexOf("Win") != -1) {
+                    window.location.href = "files/4identity-csp.exe";
+                }
+                else {
+                    alert(jQuery(".alertNoOSVersion").html());
+                }
+            }
+        }
+    </script>
+}

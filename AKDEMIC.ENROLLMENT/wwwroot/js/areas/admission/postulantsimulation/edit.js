@@ -1,0 +1,574 @@
+﻿var EditPostulant = function () {
+    var init = function () {
+        select2.init();
+        radio.init();
+        datepicker.init();
+        checkbox.init();
+
+        $(".m-form__group-sub label").addClass("text-primary");
+        $("#inscription-form").validate({
+            submitHandler: function (form, e) {
+                var data = $(form).serialize();
+                $(form).find("input").prop("disabled", true);
+                $(form).find("select").prop("disabled", true);
+                $(form).find("#btnSave").addLoader();
+                console.log($(form).attr('action'));
+                $.ajax({
+                    url: $(form).attr("action"),
+                    method: "POST",
+                    data: data
+                })
+                    .done(function () {
+                        toastr.success(_app.constants.toastr.message.success.task, _app.constants.toastr.title.success);
+                        $(form).find("#btnSave").removeLoader();
+                        location.reload();
+                    })
+                    .fail(function () {
+                        toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+                    });
+            }
+        });
+    }
+
+    var select2 = {
+        init: function () {
+            this.country.init();
+            this.country.initEvents();
+            this.departments.init();
+            this.departments.initEvents();
+            this.provinces.init();
+            this.provinces.initEvents();
+            this.districts.init();
+            this.country.fill();
+            this.departments.fill("DepartmentId", null, false);
+            this.departments.fill("SecondaryEducationDepartmentId", null, true);
+            this.careers.init(); 
+            this.maritalStatus.init();
+            this.nationality.init();
+        },
+        departments: {
+            init: function (id) {
+                if (id) {
+                    $("#" + id).select2({
+                        placeholder: "Departamento"
+                    });
+                }
+                else {
+                    $(".select2-departments").select2({
+                        placeholder: "Departamento"
+                    });
+                }
+            },
+            initEvents: function () {
+                $(".select2-departments").on("change", function () {
+                    var id = $(this).prop("id");
+                    var selectorId = id.replace("Department", "Province");
+                    var allowClear = (id === "SecondaryEducationDepartmentId");
+                    select2.provinces.fill(selectorId, $(this).val(), allowClear);
+                });
+            },
+            clear: function (id) {
+                $("#" + id).empty();
+                this.init(id);
+            },
+            fill: function (id, countryCode, allowClear) {
+                if (id) {
+                    $("#" + id).prop("disabled", true);
+                }
+                else {
+                    $(".select2-departments").prop("disabled", false);
+                }
+                var code = countryCode || "";
+                $.ajax({
+                    url: ("/departamentos/get?countryCode=" + code).proto().parseURL()
+                }).done(function (result) {
+                    if (id) {
+                        select2.departments.clear(id);
+                        $("#" + id).select2({
+                            data: result.items,
+                            placeholder: "Departamento",
+                            allowClear: allowClear
+                        });
+                        if (result.items.length) {
+                            $("#" + id).prop("disabled", false);
+                            if ($("#" + id + "Default").val() !== _app.constants.guid.empty && $("#" + id + "Default").val() !== "") {
+                                $("#" + id).val($("#" + id + "Default").val());
+                            }
+                            else if (allowClear) {
+                                $("#" + id).val(null);
+                            }
+                            $("#" + id).trigger("change");
+                        }
+                    }
+                    else {
+                        $(".select2-departments").select2({
+                            data: result.items,
+                            placeholder: "Departamento",
+                            allowClear: true
+                        });
+                        if (result.items.length) {
+                            $(".select2-departments").prop("disabled", false);
+                        }
+                        $(".select2-departments").trigger("change");
+                    }
+                });
+            }
+        },
+        provinces: {
+            init: function (id) {
+                if (id) {
+                    $("#" + id).select2({
+                        placeholder: "Provincia"
+                    });
+                } else {
+                    $(".select2-provinces").select2({
+                        placeholder: "Provincia"
+                    });
+                }
+            },
+            initEvents: function () {
+                $(".select2-provinces").on("change", function () {
+                    var id = $(this).prop("id");
+                    var selectorId = id.replace("Province", "District");
+                    var parentId = id.replace("District", "Department");
+                    var allowClear = (id === "SecondaryEducationProvinceId");
+                    select2.districts.fill(selectorId, $(this).val(), $("#" + parentId).val(), allowClear);
+                });
+            },
+            clear: function (id) {
+                $("#" + id).empty();
+                this.init(id);
+            },
+            fill: function (id, departmentId, allowClear) {
+                $("#" + id).prop("disabled", true);
+                $.ajax({
+                    url: ("/departamentos/" + departmentId + "/provincias/get").proto().parseURL()
+                }).done(function (result) {
+                    select2.provinces.clear(id);
+                    $("#" + id).select2({
+                        data: result.items,
+                        placeholder: "Provincia",
+                        allowClear: allowClear
+                    });
+                    if (result.items.length) {
+                        $("#" + id).prop("disabled", false);
+                        if ($("#" + id + "Default").val() !== _app.constants.guid.empty && $("#" + id + "Default").val() !== "") {
+                            $("#" + id).val($("#" + id + "Default").val());
+                        }
+                        else if (allowClear) {
+                            $("#" + id).val(null);
+                        }
+                        $("#" + id).trigger("change");
+                    }
+                });
+            }
+        },
+        districts: {
+            init: function (id) {
+                if (id) {
+                    $("#" + id).select2({
+                        placeholder: "Distrito"
+                    });
+                }
+                else {
+                    $(".select2-districts").select2({
+                        placeholder: "Distrito"
+                    });
+                }
+            },
+            clear: function (id) {
+                $("#" + id).empty();
+                this.init(id);
+            },
+            fill: function (id, provinceId, departmentId, allowClear) {
+                $("#" + id).prop("disabled", true);
+                $.ajax({
+                    url: ("/departamentos/" + departmentId + "/provincias/" + provinceId + "/distritos/get").proto().parseURL()
+                }).done(function (result) {
+                    select2.districts.clear(id);
+                    $("#" + id).select2({
+                        data: result.items,
+                        placeholder: "Distrito",
+                        allowClear: allowClear
+                    });
+                    if (result.items.length) {
+                        $("#" + id).prop("disabled", false);
+                        if ($("#" + id + "Default").val() !== _app.constants.guid.empty && $("#" + id + "Default").val() !== "") {
+                            $("#" + id).val($("#" + id + "Default").val());
+                        }
+                        else if (allowClear) {
+                            $("#" + id).val(null);
+                        }
+                    }
+                    $("#" + id).trigger("change");
+                });
+            }
+        },
+        careers: {
+            init: function () {
+                $(".select2-careers").prop("disabled", true);
+                $.ajax({
+                    url: ("/carreras/get").proto().parseURL()
+                }).done(function (result) {
+                    $(".select2-careers").select2({
+                        data: result.items 
+                    });
+                    if (result.items.length) {
+                        $(".select2-careers").prop("disabled", false);
+                        //$(".select2-careers").val($("#CareerId").val());
+                    }                    
+                    if ($("#CareerIdDefault").val() !== "") {
+                        $(".select2-careers").val($("#CareerIdDefault").val())
+                        $(".select2-careers").trigger("change");
+                    }
+                    //$(".select2-careers").trigger('change');
+                });
+            }
+        },
+        maritalStatus: {
+            init: function () {
+                $(".select2-maritalstatus").select2();
+            }
+        },
+        nationality: {
+            init: function () {
+                $(".select2-nationality").select2();
+            }
+        }, 
+        country: {
+            init: function () {
+                $(".select2-country").select2({
+                    placeholder: "Seleccione un País"
+                });
+            },
+            initEvents: function () {
+                $("#BirthCountryCode").on("change", function () {
+                    var id = $(this).prop("id");
+                    var selectorId = id.replace("CountryCode", "DepartmentId");
+                    select2.departments.fill(selectorId, $(this).val(), false);
+                });
+            },
+            fill: function () {
+                $(".select2-country").prop("disabled", true);
+                $.ajax({
+                    url: ("/paises/get").proto().parseURL()
+                }).done(function (result) {
+                    function formatCountry(state) {
+                        if (!state.id) {
+                            return state.text;
+                        }
+                        var baseUrl = "http://www.geonames.org/flags/s";
+                        var $state = $(
+                            "<span><img src='" + baseUrl + "/" + state.element.value.toLowerCase() + ".png' class='img-flag' /> " + state.text + "</span>"
+                        );
+                        return $state;
+                    };
+                    $(".select2-country").select2({
+                        data: result.items,
+                        templateResult: formatCountry,
+                        templateSelection: formatCountry
+                    });
+                    if ($("#BirthCountryIdDefault").val() !== "") {
+                        $(".select2-country").val($("#BirthCountryIdDefault").val()).trigger("change");
+                    }
+                    else {
+                        $(".select2-country").val("PE").trigger("change");
+                    }
+                    $(".select2-country").prop("disabled", false);
+                });
+            }
+        }
+    }
+
+    var radio = {
+        init: function () {
+            //$("input[name=Sex][value=" + _app.constants.sex.male.value + "]").prop("checked", true);
+            this.representative.init();
+            this.finishedSecondaryEducation.init();
+            this.secondaryEducationType.init();
+            this.broadcastMedium.init();
+        },
+        representative: {
+            init: function () {
+                $("input[name=Representative]").on("change", function () {
+                    if ($(this).val() == _app.constants.representativeType.none.value) {
+                        $("#RepresentativeName").prop("disabled", true);
+                        $("#RepresentativeRelation").prop("disabled", true);
+                        $("#RepresentativeOccupation").prop("disabled", true);
+                        $("#RepresentativeBusiness").prop("disabled", true);
+                        $("#RepresentativePhone").prop("disabled", true);
+                        $("#RepresentativeEmail").prop("disabled", true);
+                        $("#RepresentativeName").val(null);
+                        $("#RepresentativeRelation").val(null);
+                        $("#RepresentativeOccupation").val(null);
+                        $("#RepresentativeBusiness").val(null);
+                        $("#RepresentativePhone").val(null);
+                        $("#RepresentativeEmail").val(null);
+                    } else {
+                        $("#RepresentativeName").prop("disabled", false);
+                        $("#RepresentativeRelation").prop("disabled", false);
+                        $("#RepresentativeOccupation").prop("disabled", false);
+                        $("#RepresentativeBusiness").prop("disabled", false);
+                        $("#RepresentativePhone").prop("disabled", false);
+                        $("#RepresentativeEmail").prop("disabled", false);
+                    }
+                    if ($(this).val() == _app.constants.representativeType.father.value) {
+                        $("#RepresentativeRelation").val(_app.constants.representativeType.father.text);
+                        $("#RepresentativeRelation").prop("disabled", true);
+                    }
+                    else if ($(this).val() == _app.constants.representativeType.mother.value) {
+                        $("#RepresentativeRelation").val(_app.constants.representativeType.mother.text);
+                        $("#RepresentativeRelation").prop("disabled", true);
+                    }
+                    else if ($(this).val() == _app.constants.representativeType.other.value) {
+                        $("#RepresentativeRelation").val(null);
+                        $("#RepresentativeRelation").prop("disabled", false);
+                    }
+                });
+            }
+        },
+        finishedSecondaryEducation: {
+            init: function () {
+                $("input[name=SecondaryEducationFinished]").on("change", function () {
+                    if ($(this).val() == _app.constants.finishedSecondaryEducation.anotherCase.value) {
+                        $("#SecondaryEducationFinishedOther").prop("disabled", false);
+                    }
+                    else {
+                        $("#SecondaryEducationFinishedOther").prop("disabled", true);
+                        $("#SecondaryEducationFinishedOther").val(null);
+                    }
+                    if ($(this).val() == _app.constants.finishedSecondaryEducation.notYet.value) {
+                        $("#SecondaryEducationEnds").val("Actualidad");
+                        $("#SecondaryEducationEnds").prop("disabled", true);
+                    }
+                    else {
+                        $("#SecondaryEducationEnds").val(null);
+                        $("#SecondaryEducationEnds").prop("disabled", false);
+                    }
+                });
+            }
+        },
+        secondaryEducationType: {
+            init: function () {
+                $("input[name=SecondaryEducationType]").on("change", function () {
+                    if ($(this).val() == _app.constants.secondaryEducationType.other.value) {
+                        $("#SecondaryEducationTypeOther").prop("disabled", false);
+                    }
+                    else {
+                        $("#SecondaryEducationTypeOther").prop("disabled", true);
+                        $("#SecondaryEducationTypeOther").val(null);
+                    }
+                });
+            }
+        },
+        broadcastMedium: {
+            init: function () {
+                $("input[name=BroadcastMedium]").on("change", function () {
+                    if ($(this).val() == _app.constants.broadcastMedium.other.value) {
+                        $("#BroadcastMediumOther").prop("disabled", false);
+                    }
+                    else {
+                        $("#BroadcastMediumOther").prop("disabled", true);
+                        $("#BroadcastMediumOther").val(null);
+                    }
+                });
+            }
+        }
+    }
+
+
+    var datepicker = {
+        init: function () {
+            this.birthdate.init();
+            this.secondaryEducationRange.init();
+            this.superiorEducation1.init();
+            this.superiorEducation2.init();
+        },
+        birthdate: {
+            init: function () {
+                $(".datepicker-birthdate").datepicker({
+                    format: _app.constants.formats.datepicker
+                });
+                $(".datepicker-birthdate").change(function () {
+                    var date = moment($(this).val(), _app.constants.formats.momentJsDate);
+                    var currentDate = moment();
+                    $("#Age").val(currentDate.diff(date, "year"));
+                });
+            }
+        },
+        secondaryEducationRange: {
+            init: function () {
+                $("#SecondaryEducationStarts").datepicker({
+                    format: _app.constants.formats.datepicker
+                }).on("changeDate", function () {
+                    $("#SecondaryEducationEnds").datepicker("setStartDate", e.date);
+                });
+                $("#SecondaryEducationEnds").datepicker({
+                    format: _app.constants.formats.datepicker
+                }).on("changeDate", function () {
+                    $("#SecondaryEducationStarts").datepicker("setEndDate", e.date);
+                });
+            }
+        },
+        superiorEducation1: {
+            init: function () {
+                $("#SuperiorEducationStarts1").datepicker({
+                    format: _app.constants.formats.datepicker
+                }).on("changeDate", function () {
+                    $("#SuperiorEducationEnds1").datepicker("setStartDate", e.date);
+                });
+                $("#SuperiorEducationEnds1").datepicker({
+                    format: _app.constants.formats.datepicker
+                }).on("changeDate", function () {
+                    $("#SuperiorEducationStarts1").datepicker("setEndDate", e.date);
+                });
+            }
+        },
+        superiorEducation2: {
+            init: function () {
+                $("#SuperiorEducationStarts2").datepicker({
+                    format: _app.constants.formats.datepicker
+                }).on("changeDate", function () {
+                    $("#SuperiorEducationEnds2").datepicker("setStartDate", e.date);
+                });;
+                $("#SuperiorEducationEnds2").datepicker({
+                    format: _app.constants.formats.datepicker
+                }).on("changeDate", function () {
+                    $("#SuperiorEducationStarts2").datepicker("setEndDate", e.date);
+                });
+            }
+        }
+    }
+
+    var checkbox = {
+        init: function () {
+            this.occupation.init();
+            this.finishedEducation1.init();
+            this.finishedEducation2.init();
+            this.hasTwoSuperiorEducations.init();
+            this.hasOtherSuperiorEducation.init();
+        },
+        occupation: {
+            init: function () {
+                $("#WorkingCurrently").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#Occupation").prop("disabled", false);
+                        $("#EmploymentStatus").prop("disabled", false);
+                        $("#Business").prop("disabled", false);
+                    }
+                    else {
+                        $("#Occupation").prop("disabled", true);
+                        $("#EmploymentStatus").prop("disabled", true);
+                        $("#Business").prop("disabled", true);
+                        $("#Occupation").val(null);
+                        $("#EmploymentStatus").val(null);
+                        $("#Business").val(null);
+                    }
+                });
+            }
+        },
+        hasOtherSuperiorEducation: {
+            init: function () {
+                $("#HasOtherSuperiorEducation").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#SuperiorEducationInstitution1").prop("disabled", false);
+                        $("#SuperiorEducationCareer1").prop("disabled", false);
+                        $("#SuperiorEducationFinished1").prop("disabled", false);
+                        $("#SuperiorEducationObtainedDegree1").prop("disabled", false);
+                        $("#SuperiorEducationStarts1").prop("disabled", false);
+                        $("#SuperiorEducationEnds1").prop("disabled", false);
+                        $("#HasTwoSuperiorEducations").prop("disabled", false);
+                    }
+                    else {
+
+                        $("#HasTwoSuperiorEducations").prop("checked", false).trigger("change");
+
+                        $("#SuperiorEducationInstitution1").prop("disabled", true);
+                        $("#SuperiorEducationCareer1").prop("disabled", true);
+                        $("#SuperiorEducationFinished1").prop("checked", true).trigger("change");
+                        $("#SuperiorEducationFinished1").prop("disabled", true);
+                        $("#SuperiorEducationObtainedDegree1").prop("disabled", true);
+                        $("#SuperiorEducationStarts1").prop("disabled", true);
+                        $("#SuperiorEducationEnds1").prop("disabled", true);
+                        $("#HasTwoSuperiorEducations").prop("disabled", true);
+
+                        $("#SuperiorEducationInstitution1").val(null);
+                        $("#SuperiorEducationCareer1").val(null);
+                        $("#SuperiorEducationObtainedDegree1").val(null);
+                        $("#SuperiorEducationStarts1").val(null);
+                        $("#SuperiorEducationEnds1").val(null);
+                    }
+                });
+            }
+        },
+        hasTwoSuperiorEducations: {
+            init: function () {
+                $("#HasTwoSuperiorEducations").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#SuperiorEducationInstitution2").prop("disabled", false);
+                        $("#SuperiorEducationCareer2").prop("disabled", false);
+                        $("#SuperiorEducationFinished2").prop("disabled", false);
+                        $("#SuperiorEducationObtainedDegree2").prop("disabled", false);
+                        $("#SuperiorEducationStarts2").prop("disabled", false);
+                        $("#SuperiorEducationEnds2").prop("disabled", false);
+                    }
+                    else {
+                        $("#SuperiorEducationInstitution2").prop("disabled", true);
+                        $("#SuperiorEducationCareer2").prop("disabled", true);
+                        $("#SuperiorEducationFinished2").prop("disabled", true);
+                        $("#SuperiorEducationFinished2").prop("checked", true).trigger("change");
+                        $("#SuperiorEducationFinished2").prop("disabled", true);
+                        $("#SuperiorEducationObtainedDegree2").prop("disabled", true);
+                        $("#SuperiorEducationStarts2").prop("disabled", true);
+                        $("#SuperiorEducationEnds2").prop("disabled", true);
+                        $("#SuperiorEducationInstitution2").val(null);
+                        $("#SuperiorEducationCareer2").val(null);
+                        $("#SuperiorEducationObtainedDegree2").val(null);
+                        $("#SuperiorEducationStarts2").val(null);
+                        $("#SuperiorEducationEnds2").val(null);
+                    }
+                });
+            }
+        },
+        finishedEducation1: {
+            init: function () {
+                $("#SuperiorEducationFinished1").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#SuperiorEducationEnds1").val(null);
+                        $("#SuperiorEducationEnds1").prop("disabled", false);
+                    }
+                    else {
+                        $("#SuperiorEducationEnds1").val("Actualidad");
+                        $("#SuperiorEducationEnds1").prop("disabled", true);
+                        $("#SuperiorEducationStarts1").datepicker("setEndDate", null);
+                    }
+                });
+            }
+        },
+        finishedEducation2: {
+            init: function () {
+                $("#SuperiorEducationFinished2").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#SuperiorEducationEnds2").val(null);
+                        $("#SuperiorEducationEnds2").prop("disabled", false);
+                    }
+                    else {
+                        $("#SuperiorEducationEnds2").val("Actualidad");
+                        $("#SuperiorEducationEnds2").prop("disabled", true);
+                        $("#SuperiorEducationStarts2").datepicker("setEndDate", null);
+                    }
+                });
+            }
+        }
+    }
+
+    return {
+        init: function () {
+            init();
+        }
+    }
+}();
+
+$(function () {
+    EditPostulant.init();
+});

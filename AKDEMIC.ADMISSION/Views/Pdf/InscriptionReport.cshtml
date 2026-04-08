@@ -1,0 +1,296 @@
+﻿@model AKDEMIC.ADMISSION.ViewModels.PdfViewModels.InscriptionReportViewModel
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/css/pages/pdf/inscriptionreport.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+    <div class="main-header">
+        <p class="institution-title">
+            @GeneralHelpers.GetInstitutionName().ToUpper()
+        </p>
+        <div class="title-logo-container">
+            <div class="title-container">
+                <p class="area-title">
+                    DIRECCION GENERAL DE MATRICULA, REGISTRO Y ESTADISTICA <br />
+                    DIRECCION DE MATRICULA Y REGISTRO
+                </p>
+                <p class="title">
+                    DOCUMENTOS, DATOS PERSONALES E INFORMACION SOBRE EL INGRESO E INSCRIPCION DEL INGRESANTE
+                </p>
+            </div>
+            <div class="logo-container">
+                <img src="@Model.ImagePathLogo" alt="logo" style="float:left; width : 80px" />
+            </div>
+        </div>
+    </div>
+    <div class="report">
+        <table class="main-table">
+            <tr>
+                <td style="padding:10px">
+                    C&Oacute;DIGO DE POSTULACI&Oacute;N
+                </td>
+                <td class="sm-label fit center small-padding highlight" style="padding:10px">
+                    @Model.Code
+                </td>
+                <td style="padding:10px">
+                    FECHA DE INSCRIPCI&Oacute;N
+                </td>
+                <td class="sm-label fit center small-padding highlight" style="padding:10px">
+                    @Model.TestDate.ToString("dd/MM/yyyy")
+                </td>
+            </tr>
+        </table>
+
+
+        <p class="sub-title" style="margin-top: 20px;">1. DATOS PERSONALES</p>
+        <table class="main-table">
+            <tr>
+                <td colspan="4" class="sm-label fit center small-padding highlight">
+                    APELLIDOS Y NOMBRES
+                </td>
+                <td colspan="2" class="sm-label fit center small-padding highlight">
+                    DOCUMENTO DE IDENTIDAD
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" class="sm-label fit center small-padding highlight">
+                    @Model.PaternalSurname @Model.MaternalSurname, @Model.Name
+                </td>
+                <td colspan="2" class="sm-label fit center small-padding highlight">
+                    @Model.DocumentType:  @Model.Document
+                </td>
+            </tr>
+            <tr>
+                <td colspan="6" class="sm-label fit center small-padding highlight" style="background-color:dimgray;color:white">
+                    LUGAR Y FECHA DE NACIMIENTO
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="sm-label fit center small-padding highlight">
+                    PA&Iacute;S
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    DEPARTAMENTO
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    PROVINCIA
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    DISTRITO
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    F. DE NACIMIENTO
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="sm-label fit center small-padding highlight">
+                    @Model.BirthCountryName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.BirthDepartmentName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.BirthProvinceName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.BirthDistrictName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.BirthDate.ToLocalDateFormat()
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    EDAD
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.Age.ToString()
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    SEXO
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @ConstantHelpers.SEX.VALUES[Model.Sex]
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    ESTADO CIVIL
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.CivilStatus
+                </td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">2. DATOS DE UBICACI&Oacute;N</p>
+        <table class="main-table">
+            <tr>
+                <td colspan="3" class="sm-label fit center small-padding highlight">
+                    DIRECCI&Oacute;N
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    TEL&Eacute;FONO DE DOMICILIO
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" class="sm-label fit center small-padding highlight">
+                    @Model.Address
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.PhoneNumber
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" class="sm-label fit center small-padding highlight" style="background-color:dimgray;color:white">
+                    UBIGEO DE DOMICILIO
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    TEL&Eacute;FONO CELULAR
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.DepartmentName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.ProvinceName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.DistrictName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.PhoneNumber2
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" class="sm-label fit center small-padding highlight">
+                    CORREO ELECTR&Oacute;NICO
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    DUEÑO DEL CELULAR
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" class="sm-label fit center small-padding highlight">
+                    @Model.Email
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                </td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">3. DATOS FAMILIARES</p>
+        <table class="main-table">
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    APELLIDOS Y NOMBRES DEL REPRESENTANTE
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.Representative
+                </td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">4. DATOS DE LA INSTITUCI&Oacute;N EDUCATIVA DE PROCEDENCIA</p>
+        <table class="main-table">
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    INSTITUCI&Oacute;N EDUCATIVA DE PROCEDENCIA
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    AÑO EN QUE CONCLUY&Oacute;
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.SecondaryEducationName
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.SecondaryEducationEndsYear
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    R&Eacute;GIMEN DE LA I.E. DE PROCEDENCIA
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    UBICACI&Oacute;N DE LA I.E. DE PROCEDENCIA
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[Model.SecondaryEducationType]
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.SecondaryEducationDepartmentName / @Model.SecondaryEducationProvinceName / @Model.SecondaryEducationDistrictName
+                </td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">5. MODALIDAD Y ESCUELA PROFESIONAL</p>
+        <table class="main-table">
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    MODALIDAD A LA QUE POSTULA
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    ESCUELA PROFESIONAL A LA QUE POSTULA
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.AdmissionType
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.CareerName
+                </td>
+            </tr>
+        </table>
+        <p class="sub-title" style="margin-top: 20px;">6. ENCUESTAS</p>
+        <table class="main-table">
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    MEDIO POR EL CUAL SE ENTER&Oacute; DEL PROCESO DE ADMISI&Oacute;N
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                    LUGAR DE PREPARACI&Oacute;N
+                </td>
+            </tr>
+            <tr>
+                <td class="sm-label fit center small-padding highlight">
+                    @Model.BroadcastMedium
+                </td>
+                <td class="sm-label fit center small-padding highlight">
+                </td>
+            </tr>
+        </table>
+
+        @*<p class="sub-title" style="margin-top: 20px;">7. DECLARACI&Oacute;N JURADA</p>
+        <table class="main-table">
+            <tr>
+                <td width="55%">
+                    Declaro que la informaci&oacute;n consignada es verdadera.
+                </td>
+                <td rowspan="2" width="25%">
+                    <div style="border:1px solid black;height:140px;width:80%;text-align:center;vertical-align:bottom">
+                    Huella dactilar
+                    </div>
+                </td>
+                <td rowspan="2" width="25%">
+                    <div style="border:1px solid black;height:140px;width:80%">
+
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:center;padding:30px;">
+                    <div style="border-bottom:1px solid black;height:50px;">
+
+                    </div>
+                    Firma del postulante
+                </td>
+            </tr>
+        </table>*@
+    </div>
+</body>
+</html>

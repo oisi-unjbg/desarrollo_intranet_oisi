@@ -1,0 +1,84 @@
+﻿@using AKDEMIC.ENTITIES.Models.InstitutionalAgenda
+@using AKDEMIC.INSTITUTIONALAGENDA.Models
+
+@model PaginatedList<AgendaEvent>
+
+@{
+    Layout = null;
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+    var url = "/imagenes/";
+}
+
+
+<div class="tab-content mt-3">
+
+    <div class="tab-pane active" id="m_widget5_tab1_content" aria-expanded="true">
+
+        <!--begin::m-widget5-->
+        <div class="m-widget5">
+
+            @foreach (var item in Model)
+            {
+                <div class="m-widget5__item">
+                    <div class="m-widget5__content">
+                        <div class="m-widget5__pic">
+                            <img class="m-widget7__img" src="@String.Concat(url, item.Pic)" alt="">
+                        </div>
+                        <div class="m-widget5__section">
+                            <h4 class="m-widget5__title">
+                                @item.Name
+                            </h4>
+                            <span class="m-widget5__desc">
+                                @item.Description.Substring(0, item.Description.Length > 60 ? 60 : item.Description.Length) ...
+                            </span>
+                            @*<div class="m-widget5__info">
+                                <span class="m-widget5__author">
+                                    Author:
+                                </span>
+                                <span class="m-widget5__info-label">
+                                    author:
+                                </span>
+                                <span class="m-widget5__info-author-name">
+                                    Fly themes
+                                </span>
+                                <span class="m-widget5__info-label">
+                                    Released:
+                                </span>
+                                <span class="m-widget5__info-date m--font-info">
+                                    23.08.17
+                                </span>
+                            </div>*@
+                        </div>
+                    </div>
+                    <div class="m-widget5__content">
+                        @*<div class="m-widget5__stats1">
+                            <span class="m-widget5__number">19,200</span><br>
+                            <span class="m-widget5__sales">sales</span>
+                        </div>*@
+                        <div class="m-widget5__stats2">
+                            <a href="#" class="btn btn-outline-info m-btn m-btn--icon m-btn--icon-only will-edit" data-id="@item.Id">
+                                <i class="la la-edit"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-danger m-btn m-btn--icon m-btn--icon-only will-delete" data-id="@item.Id">
+                                <i class="la la-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        <!--end::m-widget5-->
+    </div>
+</div>
+
+<div class="text-center">
+    <a id="prev" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>

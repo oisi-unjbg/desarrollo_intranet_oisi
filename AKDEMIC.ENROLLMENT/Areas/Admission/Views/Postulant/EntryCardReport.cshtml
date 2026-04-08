@@ -1,0 +1,202 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ENROLLMENT.Areas.Admission.Models.PostulantViewModels.EntryCardViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Boleta</title>
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        body.A4 .sheet {
+            width: 210mm;
+            height: 296mm
+        }
+
+        body.A4.landscape .sheet {
+            width: 297mm;
+            height: 209mm
+        }
+
+        /*body.A5 .sheet {
+                width: 148mm;
+                height: 209mm
+            }
+
+            body.A5.landscape .sheet {
+                width: 210mm;
+                height: 147mm
+            }*/
+
+
+        @@media screen {
+            /*body {
+                    background: #e0e0e0
+                }*/
+            /*.sheet {
+                    background: white;
+                    box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);
+                    margin: 5mm;
+                }*/
+        }
+
+        /** Fix for Chrome issue #273306 **/
+        @@media print {
+            body.A3.landscape {
+                width: 420mm
+            }
+
+            body.A3, body.A4.landscape {
+                width: 297mm
+            }
+
+            body.A4, body.A5.landscape {
+                width: 210mm
+            }
+            /*body.A5 {
+                    width: 148mm
+                }*/
+        }
+    </style>
+    <!-- Set page size here: A5, A4 or A3 -->
+    <!-- Set also "landscape" if you need -->
+    <style>
+        @@page {
+            size: A4
+        }
+    </style>
+    <!-- Custom styles for this document -->
+
+    <style>
+        /*body.A5.landscape .sheet {
+            width: 210mm;
+            height: 114mm;
+        }*/
+        body {
+            font-family: monospace;
+            /*background: #e0e0e0;*/
+            background: #fff;
+        }
+
+        .sheet {
+            background: #fff;
+            padding: 25px;
+        }
+
+        .entry-card {
+            width: 100mm;
+            height: 52mm;
+            border: 1px dashed black;
+            padding: 3mm;
+        }
+               
+        body.A5.landscape .sheet {
+            width: 159mm;
+            height: 102mm;
+        }
+
+
+        .table > tbody {
+            font-size: 14px;
+        }
+
+            .table > tbody > tr > th,
+            .table > tbody > tr > td {
+                line-height: 1;
+                vertical-align: top;
+            }
+
+                .table > tbody > tr > td.td-qty {
+                    width: 20mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-qty span {
+                        padding: 1mm 6mm 0 0;
+                    }
+
+                .table > tbody > tr > td.td-name {
+                    width: 72mm;
+                    text-transform: uppercase;
+                }
+
+                .table > tbody > tr > td.td-cost {
+                    width: 27mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-cost span {
+                        padding: 0 5mm 0 0;
+                    }
+    </style>
+</head>
+
+<body class="A4">
+    <section class="sheet invoice">
+        <div class="entry-card">
+            <div class="row" style="margin-bottom: 1mm;">
+                <span class="invoice-text number"> @GeneralHelpers.GetInstitutionName().ToUpper() </span>
+            </div>
+            <div class="row table-container">
+                <table class="table">
+                    <tbody>
+
+                        <tr>
+                            <td rowspan="6">
+                                <img src="@Model.Photo" style="width: 100px; height: 150px" />
+                            </td>
+                            <td style="font-size: 11px">Código: <b>@Model.Code</b></td>
+                        </tr>
+                        <tr><td style="font-size: 11px">D.N.I.: <b>@Model.Dni.ToUpper()</b></td></tr>
+                        <tr>
+                            <td>
+                                <span style="font-size:11px">Apellidos:</span><br />
+                                <b>@Model.LastName.ToUpper()</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span style="font-size:11px">Nombres:</span><br />
+                                <b>@Model.Name.ToUpper()</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:12px">
+                                <span style="font-size:11px">Facultad:</span><br />
+                                <b>@Model.Faculty.ToUpper()</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:12px">
+                                <span style="font-size:11px">Escuela Profesional:</span><br />
+                                <b>@Model.Career.ToUpper()</b>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="invoice-total" style="margin-bottom: 0; margin-top: 1mm; font-weight: normal"> CARNÉ DE POSTULANTE </h3>
+        </div>
+       
+    </section>
+</body>
+</html>

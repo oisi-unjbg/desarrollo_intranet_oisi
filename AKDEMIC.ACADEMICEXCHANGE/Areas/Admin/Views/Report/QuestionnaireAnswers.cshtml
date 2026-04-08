@@ -1,0 +1,37 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Report
+@model RespondQuestionnaireViewModel
+@{
+    ViewData["Title"] = "Respuestas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reporte de Postulantes", Area="Admin",Controller="Report",Action="PostulantsReport", },
+new BreadcrumbViewData { Name = (string)ViewBag.Title, },
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Respuestas &emsp;
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="send-form" asp-controller="Publication" asp-action="SendAnswers">
+                <input type="hidden" id="QuestionnaireByUserId" name="QuestionnaireId" value="@Model.QuestionnaireByUserId">
+                <div id="questions"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/views/publication/respondQuestionaire.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/postulant/respondQuestionaire.js"></script>
+}

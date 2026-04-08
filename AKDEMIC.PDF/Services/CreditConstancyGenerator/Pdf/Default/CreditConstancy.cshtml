@@ -1,0 +1,246 @@
+﻿@model AKDEMIC.PDF.Services.CreditConstancyGenerator.Models.CreditConstancyModel
+@using AKDEMIC.CORE.Helpers;
+@using AKDEMIC.CORE.Extensions;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>CONSTANCIA DE CREDITAJE</title>
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+        table {
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .table-credits {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+        }
+
+            .table-credits td {
+                border: 1px solid #000000;
+                padding: 4px !important;
+            }
+
+            .table-credits th {
+                border: 1px solid #000000;
+                padding: 4px !important;
+            }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .header {
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+
+            .header .header-univ-logo img {
+                height: 100px !important;
+            }
+
+            .header .university-title {
+                font-size: 22px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+            }
+
+            .header .university-header-text {
+                font-size: 17px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+                padding-top: 5px !important;
+                font-weight: normal !important;
+            }
+
+            .header .university-subheader-text {
+                font-size: 15px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+                padding-top: 5px !important;
+            }
+
+        .document-title {
+            font-size: 25px !important;
+            font-weight: 600;
+            width: 100%;
+            text-align: center;
+            text-decoration: underline;
+            padding-top: 15px !important;
+            padding-bottom: 15px !important;
+        }
+
+        .document-date {
+            text-align: right !important;
+            font-size: 16px !important;
+        }
+
+        /*        .document-body {
+                                                            font-size: 16px;
+                                                            padding-left: 80px !important;
+                                                            padding-right: 80px !important;
+                                                        }*/
+
+        .tfooter {
+            font-size: 16px !important;
+        }
+
+
+
+        .footer {
+            font-size: 15px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+    </style>
+</head>
+<body>
+    <table class="main-table">
+        <thead>
+            <tr>
+                <th colspan="3">
+                    <table class="header">
+                        <tr>
+                            <th width="15%">
+                                <div class="header-univ-logo">
+                                    <img src="@Model.LogoImgPath" />
+                                </div>
+                            </th>
+                            <th>
+                                <div>
+                                    <p class="university-title">@GeneralHelpers.GetInstitutionName().ToUpper()</p>
+                                    <p class="university-header-text">DIRECCIÓN GENERAL DE MATRÍCULA, REGISTRO Y ESTADÍSTICA</p>
+                                </div>
+                            </th>
+                            <th width="15%">
+
+                            </th>
+                        </tr>
+                    </table>
+                </th>
+            </tr>
+            <tr >
+                <th colspan="3" height="20px">
+
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="document-title" colspan="3">
+                    CONSTANCIA DE CREDITAJE
+                </td>
+            </tr>
+            <tr>
+                <td class="document-body" colspan="3">
+                    <p class="bold">
+                        EL DIRECTOR DE LA DIRECCIÓN GENERAL DE MATRÍCULA, REGISTRO Y ESTADÍSTICA DE LA @GeneralHelpers.GetInstitutionName().ToUpper()
+                    </p>
+                    <p>HACE CONSTAR:</p>
+                    <p>
+                        &emsp;&emsp;&emsp; QUE EL(LA) ALUMNO(A) <span class="bold">@Model.Student.FullName</span> DE CÓDIGO UNIVERSITARIO <span class="bold">Nº @Model.Student.UserName</span>
+                        REGISTRA MATRÍCULAS EN LA FACULTAD : <span class="bold">@Model.Student.Faculty</span> ESCUELA ACADÉMICA PROFESIONAL DE : <span class="bold">@Model.Student.Career</span>
+                        DE LA @GeneralHelpers.GetInstitutionName().ToUpper()
+                    </p>
+                    <p>
+                        HABIENDO REGISTRADO UN TOTAL DE CRÉDITOS EN SUS ESTUDIOS ACADÉMICOS :
+                    </p>
+                    <br />
+                </td>
+            </tr>
+            <tr>
+                <td width="15%">
+                </td>
+                <td width="70%">
+                    <table class="table-credits">
+                        <tr>
+                            <th>
+                                CICLO ACADÉMICO
+                            </th>
+                            <th>
+                                CREDITAJE POR CICLO
+                            </th>
+                        </tr>
+                        @foreach (var item in Model.AcademicYears)
+                        {
+                            <tr>
+                                <td>@(item.AcademicYear == 1 ? "PRIMER" : ConstantHelpers.ACADEMIC_YEAR.TEXT[item.AcademicYear].ToUpper()) CICLO ACADÉMICO</td>
+                                <td>@item.Credits</td>
+                            </tr>
+                        }
+                        <tr>
+                            <td style="font-weight:bold; text-align:right !important;">TOTAL DE CREDITAJE</td>
+                            <td>@Model.AcademicYears.Sum(y=>y.Credits)</td>
+                        </tr>
+                    </table>
+                </td>
+                <td width="15%">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <br />
+                    <p>
+                        SE EXPIDE LA PRESENTE CONSTANCIA A SOLICITUD DEL INTERESADO PARA LOS FINES QUE ESTIME PERTINENTE.
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" height="120px">
+
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <p class="document-date">
+                        @ConstantHelpers.Institution.Locations[ConstantHelpers.GENERAL.Institution.Value], @DateTime.UtcNow.ToDefaultTimeZone().Day de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[DateTime.UtcNow.ToDefaultTimeZone().Month] de @DateTime.UtcNow.ToDefaultTimeZone().Year
+                    </p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    @*    <table class="footer">
+    <tr>
+    <td style="padding-bottom:10px !important;">
+    @(string.IsNullOrEmpty(Model.UserProcedureCode) ? "-" : Model.UserProcedureCode)
+    </td>
+    <td style="text-align:right;">
+    @if (!string.IsNullOrEmpty(Model.Payment.SerialNumber))
+    {
+    @Html.Raw("RECIBO N°") @Model.Payment.SerialNumber
+    }
+    </td>
+    </tr>
+    <tr style="border-top:2px solid black;">
+    <td width="70%">
+    </td>
+    <td style="text-align:right; font-size:12px !important; padding-top:3px !important;">
+    @Model.University.Address <br />
+    Cel : @Model.University.PhoneNumber<br />
+    <a href="@Model.University.WebSite">@Model.University.WebSite</a>
+    </td>
+    </tr>
+    </table>*@
+
+
+</body>
+</html>

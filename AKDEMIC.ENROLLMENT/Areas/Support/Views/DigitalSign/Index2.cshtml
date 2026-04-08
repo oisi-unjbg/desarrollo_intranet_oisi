@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Firma Digital";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Firma digital
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="col-xs-12 white">
+                <div class="col-sm-3 separationLeft">
+                    <p class="instructionTitle"><img src="img/2.png" class="img-responsive" alt="Imagen que indica el segundo paso del proceso de firma"></p>
+                    <p class="helpInfo">Select a file from your PC or introduce the URL to download it.</p>
+                </div>
+                <div class="col-sm-6 mainContent text-center">
+                    <div id="fileInputs">
+                        <p class="instructionTitle">Browse the file to sign or introduce a link in the box below</p>
+                        <div class="col-sm-6 col-sm-offset-3 col-xs-8 col-xs-offset-2">
+                            <div class="col-sm-10 col-sm-offset-1 separationTop">
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <span class="btn btn-bit4ID btn-file">
+                                            Browse… <input id="fileselectInputLocal" type="file">
+                                        </span>
+                                    </span>
+                                    <input type="text" class="form-control" id="localInputText" readonly="">
+                                </div>
+                            </div>
+                            <div class="col-sm-10 col-sm-offset-1 separationTop">
+                                <input id="fileselectInputRemote" placeholder="link to file" class="form-control" type="url">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-sm-offset-3" id="fileLoading" style="display:none">
+                        <p class="instructionTitle">Please wait while the flux capacitor achieves critical mass! And we detect the client!</p>
+                        <div class="loader"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 lightGrey">
+                <div class="col-sm-3 separationLeft">
+                    <p class="instructionTitle"><img src="img/3.png" class="img-responsive" alt="Imagen que indica el tercer paso del proceso de firma"></p>
+                    <p class="helpInfo">Click to SIGN!</p>
+                </div>
+                <div class="col-sm-6 mainContent text-center">
+                    <form class="bit4id-sign" method="post" asp-action="SignOk">
+                        @*<form class="bit4id-sign" method="post" action="https://www.4identity.eu/sign-ok.php">*@
+                        <div class="bit4id-signReq"></div>
+                        <div id="bit4id-status" style="display:none"></div>
+                        @*<input id="btnSubmit" class="btn btn-lg btn-bit4ID signBtn" type="submit" disabled="disabled" value="Sign" style="display: none;">
+                    <a class="bit4-link">Sign</a>*@
+                        <input disabled="disabled" type="submit" value="Sign Document" />
+
+                        <p class="signBtn">When clicking the sign button you agree to <u><a target="_blank" href="files/4identity_Condiciones_EN.pdf">the terms of service</a></u></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/bit4identity/bit4id-sign.js"></script>
+    <script src="~/js/areas/support/digitalsign/index.js" asp-append-version="true"></script>
+}

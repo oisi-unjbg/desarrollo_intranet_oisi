@@ -1,0 +1,301 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PaymentViewModel.InvoiceViewModel
+@{
+    ViewData["Title"] = "Generar recibo de pago";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Pagos", Controller = "Payment", Action = "Index", Area = "Cashier" },
+new BreadcrumbViewData { Name = "Generar recibo" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Payment", new { area = "Cashier" });
+}
+
+@section Styles {
+    <style>
+        table .select2-selection.select2-selection--single {
+            height: calc(2.2125rem + 2px);
+        }
+
+        table .select2-container--default .select2-selection--single .select2-selection__rendered {
+            padding: .45rem .8rem;
+            font-size: .875rem;
+            line-height: 1.5;
+            min-height: initial;
+        }
+    </style>
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Recibo de pago
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools"></div>
+        </div>
+
+        <form class="m-form" id="invoice-form" asp-controller="Payment" asp-area="Cashier" asp-action="CancelInvoice" method="post">
+
+            <input id="canceled" value="@Model.Canceled" hidden />
+            <input asp-for="@Model.Username" type="hidden" />
+            <input asp-for="@Model.Database" type="hidden" />
+
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="col-12 col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="typeOfSale">TIPO DE VENTA</label>
+                            <div class="col-12 col-md-8 col-form-label">
+                                <span>BOLETA INTERNA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 mt-4 mt-md-0">
+                        <div class="form-group m-form__group row">
+                            <label class="col-4 col-form-label text-left text-md-right">SERIE</label>
+                            <div class="col-8 text-center col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest">@Model.Number</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="rucBusinessName">CLIENTE</label>
+                            <div class="col-12 col-md-8 col-form-label">
+                                <span>@Model.Document - @Model.FullName</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 ">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="issueDate">FEC. EMISIÓN</label>
+                            <div class="col-12 col-md-8 text-center col-form-label">
+                                <span>@( $"{DateTime.Today:dd/MM/yyyy}" )</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dataTables_wrapper">
+                    <table id="ctsf-table-invoicedetail" class="table m-table m-table--head-separator-primary w-100 m--margin-bottom-50" data-allow-updateprice="false" data-allow-discount="false" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 400px"> Cod. Artículo - Descripción </th>
+                                <th>Cta. Corriente</th>
+                                @*<th>Clasificador</th>*@
+                                <th>Plan Contable</th>
+                                <th style="width: 80px; text-align: center"> Precio </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var count = 0;
+                            }
+                            @foreach (var item in Model.InvoiceDetails)
+                            {
+                                <tr>
+                                    <td class="d-none"> <input type="checkbox" name="Payments" value="@item.Id" checked /> </td>
+                                    <td><span>@item.Description</span></td>
+
+                                    <td>
+                                        <select name="PaymentDetails[@count].CurrentAccountId">
+                                            @foreach (var account in Model.CurrentAccounts)
+                                            {
+                                                if (account.Value == item.CurrentAccountId.ToString())
+                                                {
+                                                    <option value="@account.Value" selected="selected">@account.Text</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@account.Value">@account.Text</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+
+                                    <td><span>@item.AccountingPlan</span></td>
+
+                                    @if (!item.IsFixedAmount)
+                                    {
+                                        @if (item.Total == 0)
+                                        {
+                                            <td class="text-right">
+                                                <input hidden name="PaymentDetails[@count].Id" value="@item.Id" />
+                                                <input name="PaymentDetails[@count].Total" class="edit-payment-value" min="0" step="0.01" type="number" placeholder="0.00" autocomplete="off" data-taxed="@item.IsTaxed" />
+                                            </td>
+
+                                        }
+                                        else
+                                        {
+                                            <td class="text-right">
+                                                <input hidden name="PaymentDetails[@count].Id" value="@item.Id" />
+                                                <input name="PaymentDetails[@count].Total" class="edit-payment-value" min="0" step="0.01" type="number" placeholder="0.00" autocomplete="off" data-taxed="@item.IsTaxed" value="@item.Total" />
+                                            </td>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <td class="text-right">
+                                            <input hidden name="PaymentDetails[@count].Id" value="@item.Id" />
+                                            <input name="PaymentDetails[@count].Total" class="edit-payment-value" value="@item.Total" hidden data-taxed="@item.IsTaxed" />
+                                            <span>@($"{item.Total:F2}")</span>
+                                        </td>
+                                    }
+                                </tr>
+
+                                count++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-md-4 order-3 order-md-1">
+                        <div class="form-group m-form__group">
+                            <label for="">Tipo de pago</label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio">
+                                    <input type="radio" name="PaymentType" value="1" required="" checked> Efectivo
+                                    <span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" name="PaymentType" value="2" required=""> Voucher de pago
+                                    <span></span>
+                                </label>
+                            </div>
+                            <div class="collapse" id="m_datatable_vouchers">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span class="m-form__help">Nro. de voucher u operación bancaria</span>
+                                        <input class="form-control" id="voucher" name="Voucher" type="text" autocomplete="off" />
+                                    </div>
+
+                                    <div class="col-6">
+                                        <span class="m-form__help">Fecha de pago en banco</span>
+                                        <input class="form-control" id="voucher-date" name="VoucherDate" type="text" autocomplete="off" />
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="m-form__help">Monto total del voucher</span>
+                                        <input class="form-control text-right" id="voucher-amount" name="VoucherAmount" type="number" placeholder="0.00" step="0.01" min="0" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (Model.HasPartialPayment)
+                        {
+                            <div class="form-group m-form__group">
+                                <div class="m-input-icon m-input-icon--right">
+                                    <label class="m-checkbox m-checkbox--bold m-checkbox--state-brand" style="margin-bottom:8px ; margin-top:8px">
+                                        <input asp-for="IsPartialPayment" type="checkbox">
+                                        Es pago parcial
+                                        <span style="margin-bottom:8px ; margin-top:2px"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-12 col-md-4 order-2 order-md-2">
+                        <div class="form-group m-form__group">
+                            <label for="">Glosa</label>
+                            <textarea class="form-control" rows="4" id="comment" name="Comment" style="resize: none"></textarea>
+                        </div>
+                    </div>
+                    <input type="hidden" id="initSubTotal" value="@($"{Model.Subtotal:F}")" />
+                    <input type="hidden" id="initIgv" value="@($"{Model.IgvAmount:F}")" />
+                    <input type="hidden" id="initTotal" value="@($"{Model.Total:F}")" />
+
+                    <div class="col-12 col-md-4 order-1 order-md-3">
+                        <div class="form-group m-form__group row m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIscTotalAmount">SUBTOTAL</label>
+                            <div class="col-5">
+                                <input name="SubTotalAmount" id="subTotalAmount" class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@($"{Model.Subtotal:F}")">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIgvTotalAmount">IGV</label>
+                            <div class="col-5">
+                                <input name="IgvTotalAmount" id="igvTotalAmount" class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@($"{Model.IgvAmount:F}")">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iDiscountAmount">DESCUENTO</label>
+                            <div class="col-5">
+                                <input id="discountAmount" class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@($"{Model.Discount:F}")">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iSalesTotalAmount">MONTO TOTAL</label>
+                            <div class="col-5">
+                                <input name="TotalAmount" id="totalAmount" class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@($"{Model.Total:F}")">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="m-portlet__foot m-portlet__foot--fit container">
+                <div class="m-form__actions m-form__actions">
+                    <div class="row">
+                        <div class="col-lg-3"></div>
+                        <div class="offset-lg-2 col-lg-4">
+                            @if (!Model.Canceled)
+                            {
+                                <a asp-controller="Payment" asp-area="Cashier" asp-action="Index" class="btn btn-secondary"> Cancelar </a>
+                                <button type="submit" class="btn btn-primary btn-submit"> Procesar </button>
+                            }
+                            else
+                            {
+                                <a asp-controller="Payment" asp-area="Cashier" asp-action="Index" class="btn btn-secondary"> Volver </a>
+                                <a asp-action="GeneratePdf" asp-controller="Payment" asp-area="Cashier" asp-route-id="@Model.Id" class="btn btn-primary" download> Imprimir recibo </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div id="file-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="m-portlet m-portlet--tabs m-portlet--unair m-0">
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-caption">
+                            <div class="m-portlet__head-title">
+                                <h3 id="tile-file-modal" class="m-portlet__head-text">
+                                    Recibo de Pago Realizado con Exito
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div class="tab-content" id="file-container">
+                            <div id="fileContainerLoading" style="text-align:center">Cargando...</div>
+                            <iframe id="fileData" style="width:100%;height:500px;display:none" src=""></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/cashier/payment/preview-invoice.js" asp-append-version="true"></script>
+}

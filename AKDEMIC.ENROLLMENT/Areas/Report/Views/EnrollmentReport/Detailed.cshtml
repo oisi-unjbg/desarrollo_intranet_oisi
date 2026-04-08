@@ -1,0 +1,354 @@
+﻿@{
+    ViewData["Title"] = "Reportes Detallados";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+
+    var showPostPaymentReport = (bool)ViewData["showPostPaymentReport"];
+
+}
+@section Styles {
+    <style>
+        a {
+            text-decoration: none !important;
+        }
+
+            a:hover .m-portlet {
+                box-shadow: 0px 1px 15px 1px rgba(69, 65, 78, 0.7);
+            }
+
+            a i {
+                font-size: 120px;
+            }
+    </style>
+}
+
+<div class="m-content">
+    <h4 class="text-center">REPORTES DETALLADOS DE MATRICULA</h4>
+
+    <br />
+
+    <div class="row">
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados por Ciclo</h4>
+                        <span>Detalle de estudiantes matriculados en un periodo académico específico</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="DirectedCourse" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados por Curso Dirigido</h4>
+                        <span>Detalle de estudiantes matriculados en cursos dirigidos por periodo</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="StudentsWithTimeCrossing" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados con Cruce de Horario</h4>
+                        <span>Listado de estudiantes que presentan un cruce de horario en su matrícula</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="ParallelCourse" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados en Cursos Paralelos</h4>
+                        <span>Listado de estudiantes matriculados en cursos paralelos en un periodo académico</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="SecondCareerReport">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados en 2da Escuela Profesional</h4>
+                        <span>Detalle de estudiantes matriculados en su segunda carrera profesional</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="EnrolledMultipleCareersReport">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados en Dos Escuelas</h4>
+                        <span>Detalle de estudiantes matriculados en dos escuelas profesionales en un periodo</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="DetailedReport">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Estudiantes y Cursos Matriculados</h4>
+                        <span>Reporte detallado de cursos matriculados por cada estudiante de una escuela profesional</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="AdmittedPostulant" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Estudiantes Ingresantes</h4>
+                        <span>Listado completo de estudiantes ingresantes por periodo académico</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="CourseReport">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados por Curso</h4>
+                        <span>Reporte detallado de estudiantes matriculados en un curso</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="SectionReport">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados por Grupo</h4>
+                        <span>Reporte detallado de estudiantes matriculados en un grupo</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="StudentEquivalence" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Estudiantes Convalidados por Equivalencia</h4>
+                        <span>Listado de estudiantes que realizaron una equivalencia de planes de estudio</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="ReportByOrigin">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Matriculados por Origen</h4>
+                        <span>Reporte detallado de estudiantes matriculados por ubicación</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="NonEnrolledStudent" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Estudiantes No Matriculados</h4>
+                        <span>Reporte de estudiantes matriculados el periodo anterior y no en el actual</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="ReEnrolledStudents">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Reingresantes Matriculados</h4>
+                        <span>Reporte detallado de estudiantes reingresantes matriculados</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        @if (showPostPaymentReport)
+        {
+            <div class="col-md-3">
+                <a asp-controller="EnrolledStudent" asp-area="Report" asp-action="PostPaymentEnrolledStudents">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Estado de Pago Matriculados</h4>
+                            <span>Reporte detallado de estudiantes matriculados y el estado de su pago de matr&iacute;cula</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        <div class="col-md-3">
+            <a asp-controller="StudentPayment" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Estudiantes Adeudos</h4>
+                        <span>Reporte detallado estudiantes con deudas pendientes</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="StudentWithdrawn" asp-area="Report" asp-action="Index">
+                <div class="m-portlet m-portlet--rounded text-center">
+                    <div class="m-portlet__body">
+                        <div class="text-primary">
+                            <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                        </div>
+                        <h4>Retiros de Curso</h4>
+                        <span>Reporte detallado de retiros de curso realizados en un periodo académico</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        @if (
+            !User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.DEAN_SECRETARY) && 
+            !User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.CAREER_DIRECTOR) && 
+            !User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.ACADEMIC_SECRETARY)
+            )
+        {
+            <div class="col-md-3">
+                <a asp-controller="EnrolledStudentTerm" asp-area="Report" asp-action="Index">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Matriculados en el periodo actual</h4>
+                            <span>Reporte de matriculados en el periodo actual y sus semestres matriculados</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="SectionClassSchedule" asp-area="Report" asp-action="Index">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Horarios asignados a la sección</h4>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="CourseRecognition" asp-area="Report" asp-action="Index">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Reporte de Convalidaciones</h4>
+                            <span>Reporte de notas convalidadas por periodo académico</span>
+
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @*<div class="col-md-3">
+        <a asp-controller="ExoneratedPayment" asp-area="Report" asp-action="Index">
+        <div class="m-portlet m-portlet--rounded text-center">
+        <div class="m-portlet__body">
+        <div class="text-primary">
+        <i class="la la-bar-chart" style="font-size: 120px;"></i>
+        </div>
+        <h4>Pagos Exonerados</h4>
+        <span>Reporte de pagos exonerados de matrícula</span>
+        </div>
+        </div>
+        </a>
+        </div>*@
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/report/parallelcourse/index.js"></script>
+    <script>
+        $('a').hover(
+            function () {
+                $(this).children(":first").children(":first").addClass('bg-primary text-white');
+                $(this).children(":first").children(":first").children(":first").addClass('text-white');
+                $(this).children(":first").children(":first").children(":first").removeClass('text-primary');
+            },
+            function () {
+                $(this).children(":first").children(":first").removeClass('bg-primary text-white');
+                $(this).children(":first").children(":first").children(":first").removeClass('text-white');
+                $(this).children(":first").children(":first").children(":first").addClass('text-primary');
+            }
+        )
+    </script>
+}

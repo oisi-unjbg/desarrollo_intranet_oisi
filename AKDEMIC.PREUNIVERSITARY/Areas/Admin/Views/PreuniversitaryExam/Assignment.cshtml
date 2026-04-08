@@ -1,0 +1,170 @@
+﻿@model AKDEMIC.PREUNIVERSITARY.Areas.Admin.ViewModels.PreuniversitaryExamViewModels.ExamViewModel
+@{
+    ViewData["Title"] = "Aulas";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData {Name="Gestión de Examenes", Controller="PreuniversitaryExam", Action="Index"},
+};
+}
+<div class="m-content">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="m-portlet m-portlet--mobile m-portlet--body-progress-">
+        <div class="m-portlet__body" style="text-align:center !important; font-weight:bold; font-size:20px !important;">
+            @Model.Code - @Model.Name
+        </div>
+    </div>
+
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--primary m-tabs-line--2x" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_tabs_6_1" role="tab">
+                            <i class="la la-cog"></i> Aulas
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_2" role="tab">
+                            <i class="la la-users"></i> Postulantes
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_3" role="tab">
+                            <i class="la la-user-plus"></i>Supervisores
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="m_tabs_6_1" role="tabpanel">
+
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button id="add_classroom" class="btn-sm btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Agregar Aula</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="classroom_datatable"></table>
+
+                </div>
+                <div class="tab-pane" id="m_tabs_6_2" role="tabpanel">
+                    <table class="table table-striped table-bordered" id="postulants_datatable"></table>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8 offset-md-2">
+                            <button class="btn btn-primary btn-block btn-asign-postulants">Asignar postulantes a las aulas</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane" id="m_tabs_6_3" role="tabpanel">
+
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button id="add_teacher" class="btn-sm btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Agregar Supervisor</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="teacher_datatable"></table>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8 offset-md-2">
+                            <button class="btn btn-primary btn-block btn-asign-teachers">Asignar supervisores a las aulas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="classroom_modal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Agregar Aula
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="classroom_form">
+                <input type="hidden" name="Id" />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Aula:</label>
+                            <select class="m-select2" required name="ClassroomId"></select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Vacantes:</label>
+                            <input type="number" class="form-control" name="Vacancies" min="1" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="teacher_modal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Agregar Supervisores
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="teacher_form">
+                <input type="hidden" name="Id" />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Supervisores:</label>
+                            <select class="m-select2" required name="UsersId" multiple></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/preuniversitaryexam/assignment.js" asp-append-version="true"></script>
+}

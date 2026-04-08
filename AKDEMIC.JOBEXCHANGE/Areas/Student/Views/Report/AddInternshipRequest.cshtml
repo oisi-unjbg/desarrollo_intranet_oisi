@@ -1,0 +1,152 @@
+﻿@{
+    ViewData["Title"] = "Creación de solicitud de convalidación de prácticas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Solicitud de convalidación de prácticas" , Action = "Practicioner", Area ="Student", Controller="Report" },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="tbl-data"></table>
+        </div>
+    </div>
+</div>
+<div id="DetailModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Detalle de la solicitud
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="frm-detail">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Empresa:</label>
+                            <input id="Company" name="Company" type="text" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Puesto:</label>
+                            <input id="Position" name="Position" type="text" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Área:</label>
+                            <input id="Area" name="Area" type="text" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tareas desarrolladas:</label>
+                            <textarea style="height:120px;resize:none;" id="Description" name="Description" class="form-control m-input" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Fecha de ingreso:</label>
+                            <input id="StartDate" name="StartDate" type="text" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Fecha de salida:</label>
+                            <input id="EndDate" name="EndDate" type="text" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div id="InitRequestModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Detalle de la solicitud
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="form-horizontal" enctype="multipart/form-data" id="frm-internship-request" method="post" role="form">
+                <input id="StudentExperienceId" type="hidden" name="StudentExperienceId"  />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tipo de Convalidaci&oacute;n</label>
+                            <select id="convalidationType" name="ConvalidationType" class="form-control m-input m-select2" required>
+                                <option value="0" selected disabled>Seleccione un Tipo de Convalidaci&oacute;n</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Informe de prácticas:</label>
+                            <div class="custom-file">
+                                <input id="Document" name="Document" type="file" class="custom-file-input" placeholder="Documento" accept="application/pdf,application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document " required>
+                                <label class="custom-file-label" for="Document">Seleccione archivo</label>
+                            </div>
+                            <label><b>Sólo se permite archivos de tipo .pdf,.docx,.doc,.dotx,.dot</b></label>
+                            <label>Tama&ntilde;o máximo del archivo: 2MB  </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripción:</label>
+                            <textarea style="height:120px;resize:none;" id="Description_inform" name="Description" class="form-control m-input"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+          
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/areas/student/report/practicioners-create.js"></script>
+}
+
+

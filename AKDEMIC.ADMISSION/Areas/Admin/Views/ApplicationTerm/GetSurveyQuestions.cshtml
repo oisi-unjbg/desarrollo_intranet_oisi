@@ -1,0 +1,80 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.ApplicationTermViewModels
+@model SurveyViewModel
+
+<div class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-year-portlet">
+    <div class="m-portlet__head">
+        <div class="m-portlet__head-caption">
+            <div class="m-portlet__head-title">
+                <span class="m-portlet__head-icon">
+                    <i class="flaticon-folder"></i>
+                </span>
+                <h3 class="m-portlet__head-text">
+                    @Model.Name
+                </h3>
+            </div>
+        </div>
+
+        <div class="m-portlet__head-tools">
+            <ul class="m-portlet__nav">
+                <li class="m-portlet__nav-item">
+                    @if (!Model.AnyAnswerByUser)
+                    {
+                        <button type="button" class="btn btn-success btn-sm m-btn m-btn--icon add-question">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva Pregunta</span>
+                            </span>
+                        </button>
+                    }
+
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="m-portlet__body">
+        <div class="row">
+            @{
+                var count = 1;
+            }
+
+            @if (!Model.SurveyQuestions.Any())
+            {
+                <p>No se encontraron preguntas registradas.</p>
+            }
+
+            @foreach (var question in Model.SurveyQuestions)
+            {
+                <div class="col-md-6">
+                    <div class="form-group m-form__group m--margin-bottom-25">
+                        <label>@count .-  @question.Description </label>
+
+                        @if (!Model.AnyAnswerByUser)
+                        {
+                            <div style="float: right">
+                                <a style="color:#1b76d6;cursor: pointer;" class="edit-question" data-id="@question.Id"><i class="la la-edit"></i></a>
+                                <a style="color:#EC6248;cursor: pointer;" class="delete-question" data-id="@question.Id"><i class="la la-trash"></i></a>
+                            </div>
+                        }
+
+                        @if (question.Type == AKDEMIC.CORE.Helpers.ConstantHelpers.ADMISSION_APPLICATION_TERM_SURVEY.APPLICATION_TERM_QUESTION_TYPE.TEXT_QUESTION)
+                        {
+                            <input class="form-control m-input col-md-12" value="" disabled>
+                        }
+                        else
+                        {
+                            <br />
+                            @foreach (var answer in question.SurveyAnswers)
+                            {
+                                <label class="m-checkbox">
+                                    <input type="checkbox" disabled="disabled"> @answer.Description
+                                    <span></span>
+                                </label>
+                            }
+                        }
+                    </div>
+                </div>
+                count++;
+            }
+        </div>
+    </div>
+</div>

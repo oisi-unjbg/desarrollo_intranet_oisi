@@ -1,0 +1,75 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Intranet.Templates.UserEventPDFTemplate;
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <style>
+
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .document-header {
+            height:120px;
+        }
+
+            .document-header div {
+                text-align: center;
+            }
+
+
+        .header-image.left {
+            float: left;
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+        .header-image.right {
+            float: right;
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+        .document-body {
+            padding-top: 20px;
+            font-family: Arial;
+        }
+
+        .document-title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: justify;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="document-header">
+        <img class="header-image left" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+        <img class="header-image right" src="@Model.Image" />
+
+    </div>
+    <div class="document-body">
+        <div style="text-align:center;color:#127e30;font-size:70px;margin-top:10px;margin-bottom:10px"><b>CERTIFICADO</b></div>
+        <div style="text-align:center;margin-top:5px;margin-bottom:5px"><b>Otorgado a:</b></div>
+        <div style="text-align:center;margin-top:30px;margin-bottom:15px;font-size:35px"><b>@(string.IsNullOrEmpty(Model.FullName) ? "" : Model.FullName.ToUpper())</b></div>
+        <br />
+        <div style="text-align:justify;line-height: 1.4;font-size:20px;margin: 15px 0px 50px 0px; padding-right:15px">@Model.CertificateContent</div>
+        <br />
+        <p style="text-align:right;font-size:20px;">@Model.ReportDate </p>
+        <br />
+        <br />
+    </div>
+</body>
+
+</html>

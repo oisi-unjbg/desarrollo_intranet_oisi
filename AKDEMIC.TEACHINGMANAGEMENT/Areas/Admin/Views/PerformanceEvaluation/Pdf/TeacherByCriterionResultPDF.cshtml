@@ -1,0 +1,271 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.TeachingManagement.Templates.PerformanceEvaluationUser.PerformanceEvaluationCriteronTemplate
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte</title>
+    <style>
+        body {
+            font-family: "Arial";
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+            border: 1px solid black;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .body {
+            width: 100%;
+        }
+
+        .container_table_result {
+            width: 100%;
+            /*padding-bottom:20px !important;*/
+        }
+
+        .container_description {
+            /*margin-top: 190px !important;*/
+        }
+
+        .container_indicator {
+            margin-top: 30px !important;
+        }
+
+        table th {
+            background-color: lightgray;
+            font-size: 16px !important;
+            font-weight: bold !important;
+        }
+
+        .background-light {
+            background-color: lightgray;
+        }
+
+        .container_signature {
+            margin-top: 100px !important;
+        }
+
+        .no-signature {
+            border: 4px solid white;
+        }
+
+        .signature {
+            border-top: 1.5px dashed black;
+            border-bottom: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 90px;width:90px" src="@Model.Image" />
+    </div>
+    <br />
+    <div class="unk-header">
+        <p style="margin:0px;text-transform: uppercase; font-size:18px;" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px; font-size:17px;" id="123123">
+            VICERRECTORADO ACADÉMICO
+        </p>
+        <p style="margin:0px; font-size:17px;">
+            DIRECCIÓN UNIVERSITARIA DE ASUNTOS ACADÉMICOS
+        </p>
+        <p style="margin:0px; font-size:22px;" class="negrita">
+            @Model.Evaluation.ToUpper()
+        </p>
+        <br />
+        <p style="margin:0px; font-size:22px;" class="negrita">
+            DOCENTE: @Model.FullName.ToUpper()
+        </p>
+        <br />
+    </div>
+    <div class="body">
+        <p style="margin:0px;text-align:left;">El siguiente gráfico indica el valor de aceptación en porcentajes por cada aspecto califcado</p>
+        <div style="text-align:center; width:100% !important;">
+            @Html.Raw(Model.GraphSVG)
+        </div>
+
+        <div class="container_table_result">
+            <table style="float:left; width:49%; font-size:20px !important;">
+                <thead>
+                    <tr>
+                        <th>VALORACIÓN DOCENTE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.PercentageRaitingScale)
+                    {
+                        <tr>
+                            <td style="text-align: center; padding:10px !important;">Aceptación : <span style="font-weight:bold;">@Model.RaitingPercentage %</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:24px !important; font-weight:bold; text-align:center; padding:10px !important;">@Model.RaitingStr</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td style="text-align: center; padding:10px !important;">Calificación : <span style="font-weight:bold;">@Model.Raiting</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:24px !important; font-weight:bold; text-align:center; padding:10px !important;">@Model.RaitingStr</td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+            <table style="float:right; width:49%; margin-bottom:20px!important;">
+                <thead>
+                    <tr>
+                        <th>ESCALA</th>
+                        <th>RANGO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Rubrics)
+                    {
+                        <tr>
+                            <td class="background-light" style="font-size:15px !important; font-weight:bold; text-align:center;">@item.Description</td>
+                            @if (Model.PercentageRaitingScale)
+                            {
+                                <td style="font-size:16px !important; padding:5px !important; text-align:center;">@item.Min% - @item.Max%</td>
+                            }
+                            else
+                            {
+                                <td style="font-size:16px !important; padding:5px !important; text-align:center;">@item.Min - @item.Max</td>
+                            }
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+        <div class="container_description">
+            <table style="width:100%;">
+                <tbody>
+                    <tr>
+                        <td style="padding:15px !important;">
+                            <span style="font-size:18px !important; font-weight:bold !important;">DESCRIPCIÓN DE CALIFICACIÓN</span><br />
+                            @Model.TeacherRaitingDescription
+                            @*El docente ha logrado su ubicación en la categoría @Model.RaitingStr, por presentar buen desempeño profesional
+                                acorde con el avance de la ciencia y la tecnología, se le confía la docencia universitaria; sin embargo,
+                                debe mejorar las carencias que se han detectado en la evaluación.*@
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="container_indicator">
+            <table style="width:100%;">
+                <thead>
+                    <tr>
+                        <th>ASPECTO</th>
+                        <th width="40%">INDICADOR</th>
+                        <th>PUNTUACIÓN</th>
+                        <th>VALORACIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Criterions)
+                    {
+                        <tr>
+                            <td style="padding:10px !important;">
+                                @item.Name
+                            </td>
+                            <td>
+                                @item.Description
+                            </td>
+                            <td style="text-align:center !important;">
+                                @item.Raiting
+                            </td>
+                            <td style="text-align:center !important; font-weight:bold;">
+                                @item.RaitingStr
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+        <div class="container_signature">
+            <table style="width:100%">
+                <tr>
+                    <td width="4%" class="no-signature">&emsp;</td>
+                    <td width="28%" class="signature"></td>
+                    <td width="4%" class="no-signature">&emsp;</td>
+                    <td width="28%" class="signature"></td>
+                    <td width="4%" class="no-signature">&emsp;</td>
+                    <td width="28%" class="signature"></td>
+                    <td width="4%" class="no-signature">&emsp;</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,645 @@
+﻿@using System.Globalization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@using Microsoft.AspNetCore.Mvc.Localization
+@model AKDEMIC.LAURASSIA.ViewModels.Evaluations.NewExamViewModel
+@{
+    ViewBag.Section = "Tests";
+    var currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/EvaluationController.js"></script>
+}
+<script>
+    $("document").ready(function () {
+        loadDatePicker('@currentCultureName');
+    });
+    $(document).ready(function () {
+        var loader = document.getElementById("loader2");
+        loader.style.height = (loader.parentNode.getBoundingClientRect().height + 4) + "px";
+        loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+        loader.style.marginTop = "-" + (loader.parentNode.getBoundingClientRect().height - 14) + "px";
+        loader.style.marginLeft = "-17px";
+        loader.style.display = "block";
+    });
+</script>
+@section scripts{
+    <script src="~/lib/jquery.countdown-2.2.0/jquery.countdown.min.js"></script>
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/js/shared.js"></script>
+
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-es-ES.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-pt-BR.js"></script>
+    }
+}
+@section extendedscripts {
+    <script>
+        $('#Description').summernote({
+            popover: {
+                image: [],
+                link: [],
+                air: []
+            },
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear']],
+                ['font', ['strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['table', 'picture', 'link', 'video']],
+                ['view', ['fullscreen', 'codeview']],
+            ],
+            onChange: function () { }, height: 150,
+            maximumImageFileSize: 2 * 1024 * 1024, // 2 MB
+            callbacks: {
+                onImageUploadError: function (msg) {
+                    swal({
+                        title: "Información",
+                        text: "La imagen debe pesar menos de 2MB",
+                        type: "info",
+                        showCancelButton: false,
+                        confirmButtonColor: "#EF5350",
+                        confirmButtonText: "Aceptar",
+                        closeOnConfirm: false
+                    });
+                }
+            },
+        });
+
+        $('#Description').on("summernote.change", function (e) {
+            if ($("#Description").val().replace(/<\/?[^>]+(>|$)/g, "") == "")
+                $("#Description-error").css("display", "block");
+            else
+                $("#Description-error").css("display", "none");
+        });
+    </script>
+}
+@section styles{
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link asp-append-version="true" href="~/css/indexTests.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+    <style>
+        .popover-title {
+            margin: 0px;
+        }
+
+        .segment {
+            transition: 0.5s;
+            background: white;
+            padding: 0.7vw 0.5vw;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+            .segment i {
+                padding: 6px;
+                border-radius: 50%;
+                color: #e2e2e2;
+                font-size: 12px;
+            }
+
+        .modal-body {
+            overflow-y: auto;
+        }
+
+
+        .locked {
+            filter: opacity(0.5);
+            pointer-events: none;
+        }
+
+        #box-evaluations {
+            overflow-y: scroll;
+            max-height: 370px;
+        }
+
+        div::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        div::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        div::-webkit-scrollbar-thumb {
+            background: #888;
+        }
+
+            div::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+
+        .questions-box {
+            background-color: #f1f1f1;
+            margin-top: 15px;
+        }
+
+            .questions-box div:last-child {
+                margin-bottom: 0px;
+            }
+    </style>
+}
+<div ng-controller="AddTest">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("ListAllTestsProfessor", "Evaluations")?s={{SectionId}}">@SharedLocalizer["BreadCrumpsTests"]</a></li>
+            <li class="breadcrumb-active"><a style="cursor:pointer"> @SharedLocalizer["BreadCrumpsAddExam"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" style="height:28px" />
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                {
+                    <span class="title-header">&nbsp; @SharedLocalizer["CreateExam"]</span>
+                }
+                <a href="@Url.Action("ListAllTestsProfessor", "Evaluations")?s={{SectionId}}" class="btn btn-back btn-sm pull-right">@SharedLocalizer["Back"]</a>
+            </div>
+            <div class="col-lg-4">
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                {
+                    <div class="col-lg-12 test-block" style="z-index:10">
+                        <section>
+                            <a href="@Url.Action("AddEvaluation", "Evaluations")?s={{SectionId}}">
+                                <div class="body-test-item-add">
+                                    <img class="img-add-test" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-add.svg" style="height:50px;margin:20px" />
+                                </div>
+                                <p class="title-def p-unit-test">@SharedLocalizer["EvaluationsAddEvaluationCreateEvaluationTitle2"]</p>
+                            </a>
+                        </section>
+                    </div>
+                }
+                <div class="col-lg-12 test-block text-center" style="height: 135px;" ng-if="!ListTest"><img style="margin-top: 24px;height: 60px;" src="@Url.Content("~/images/loading.gif")" /></div>
+                <div class="col-lg-12 test-block text-center" style="height: 135px;" ng-if="!ListTest"><img style="margin-top: 24px;height: 60px;" src="@Url.Content("~/images/loading.gif")" /></div>
+                <div class="col-lg-12 test-block text-center" style="height: 135px;" ng-if="!ListTest"><img style="margin-top: 24px;height: 60px;" src="@Url.Content("~/images/loading.gif")" /></div>
+                <div style="margin-bottom: 15px;">
+                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                    {
+                        <div class="col-lg-12 test-block" ng-repeat="test in ListTest">
+                            <section>
+                                <a href="@Url.Action("AddEvaluation", "Evaluations")?s={{SectionId}}&e={{test.examId}}">
+                                    <h3 class="title-def" style="white-space: nowrap;text-overflow: ellipsis;overflow: hidden !important;height: 30px;margin-bottom: 5px;">{{test.title}}</h3>
+                                    <p class="title-def p-unit-test">{{test.unidad}}</p>
+                                    <p class="p-type-test" ng-bind-html="htmlToPlainText(test.descripcion);"></p>
+                                    <p class="p-type-test">{{test.dateBegin}} - {{test.dateEnd}}</p>
+                                    <p class="p-type-test">@SharedLocalizer["EvaluationsAddEvaluationLabelTime"] : {{test.longTime}}</p>
+                                </a>
+                            </section>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div ng-show="!preview" class="col-lg-8">
+                <div class="title-def add-test-block" id="previewExam">
+                    <h3 ng-if="!EvaluationId" class="title-def"><label style="margin-top:5px">@SharedLocalizer["EvaluationsAddEvaluationCreateEvaluationTitle2"]</label></h3>
+                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                    {
+                        <div ng-if="EvaluationId">@await Html.PartialAsync("~/Views/Evaluations/ExamPreview.cshtml")</div>
+                    }
+                    <form class="form-horizontal" name="EvaluationForm" id="SubmittingForm">
+                        <input name="SectionId" value="{{Id}}" type="hidden" />
+                        @Html.HiddenFor(x => x.ExamId)
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelTitle"]<text ng-if="!EvaluationId">*</text></label>
+                            </div>
+                            <div class="col-md-8">
+                                <input ng-model="evaluation.Title" name="Title" class="form-control" ng-class="{'input-validation-error' : EvaluationForm.Title.$invalid && EvaluationForm.Title.$touched}" placeholder="@SharedLocalizer["EvaluationsAddEvaluationLabelTitle"]" required maxlength="100" />
+                                <div class="msg-block" ng-if="EvaluationForm.Title.$invalid && EvaluationForm.Title.$touched" ng-messages="EvaluationForm.Title.$error" style="color:red; display: inline-block;">
+                                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                    <div ng-message="maxlength">@string.Format(SharedLocalizer["FieldMaxLength"].ToString(), 100)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelDescription"]<text ng-if="!EvaluationId"></text></label>
+                            </div>
+                            <div class="col-md-8">
+                                <textarea ng-model="evaluation.Description" id="Description" name="Description" class="form-control" ng-class="{'input-validation-error' : EvaluationForm.Description.$invalid && EvaluationForm.Description.$touched}" placeholder="@SharedLocalizer["EvaluationsAddEvaluationLabelDescription"]" rows="3"></textarea>
+                                <div class="msg-block" ng-if="EvaluationForm.Description.$invalid && EvaluationForm.Description.$touched" ng-messages="EvaluationForm.Description.$error" style="color:red; display: inline-block;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelUnit"]<text ng-if="!EvaluationId">*</text></label>
+                            </div>
+                            <div class="col-md-8">
+                                <select ng-model="evaluation.contentId" class="form-control" name="ContentId" ng-class="{'input-validation-error' : EvaluationForm.contentId.$error.required && EvaluationForm.contentId.$touched}" required>
+                                    <option value="">-- @SharedLocalizer["EvaluationsAddEvaluationPlaceholderUnit"] --</option>
+                                    <option value="{{option.contentId}}" ng-repeat="option in listContents" ng-selected="option.contentId == evaluation.contentId">{{option.name}}</option>
+                                </select>
+                                <div class="msg-block" ng-if="EvaluationForm.contentId.$invalid && EvaluationForm.contentId.$touched" ng-messages="EvaluationForm.contentId.$error" style="color:red; display: inline-block;">
+                                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelDateRange"]<text ng-if="!EvaluationId">*</text></label>
+                            </div>
+                            <div class="col-md-4">
+                                <input ng-model="evaluation.DateBegin" id="DateBegin" name="DateBegin" class="form-control datepicker-init" ng-blur="UpdateModel()" ng-class="{'input-validation-error' : (EvaluationForm.DateBegin.$invalid && EvaluationForm.DateBegin.$touched) || (evaluation.DateBegin == evaluation.DateEnd)}" required />
+                                <div class="msg-block" ng-if="EvaluationForm.DateBegin.$invalid && EvaluationForm.DateBegin.$touched" ng-messages="EvaluationForm.DateBegin.$error" style="color:red; display: inline-block;">
+                                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <input ng-model="evaluation.DateEnd" id="DateEnd" name="DateEnd" class="form-control datepicker-init" ng-blur="UpdateModel()" ng-class="{'input-validation-error' : (EvaluationForm.DateEnd.$invalid && EvaluationForm.DateEnd.$touched) || (evaluation.DateBegin == evaluation.DateEnd)}" required />
+                                <div class="msg-block" ng-if="EvaluationForm.DateEnd.$invalid && EvaluationForm.DateEnd.$touched" ng-messages="EvaluationForm.DateEnd.$error" style="color:red; display: inline-block;">
+                                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" ng-show="evaluation.TimePerQuestion == false">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelTime"]<text ng-if="!EvaluationId">*</text></label>
+                            </div>
+                            <div class="col-md-4">
+                                <input ng-model="evaluation.Minutes" name="Minutes" type="number" class="form-control"
+                                       ng-class="{'input-validation-error' : (EvaluationForm.Minutes.$error.required || EvaluationForm.Minutes.$error.min || EvaluationForm.Minutes.$error.number) && EvaluationForm.Minutes.$touched}"
+                                       min="{{min}}" max="300" required />
+                                <div class="msg-block" ng-if="EvaluationForm.Minutes.$invalid && EvaluationForm.Minutes.$touched" ng-messages="EvaluationForm.Minutes.$error" style="color:red; display: inline-block;">
+                                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                    <div ng-message="number">@SharedLocalizer["FieldRequiredNumberErroMessage"]</div>
+                                    <div ng-message="min">@SharedLocalizer["FieldMinNumberMessage"]</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label style="color:#000" class="form-control-label">min.</label>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["Attempts"]<text ng-if="!EvaluationId">*</text></label>
+                            </div>
+                            <div class="col-md-8">
+                                <select class="form-control" ng-init="data=[{'val':-1,'text':'@SharedLocalizer["Unlimited"]'},
+                                            {'val':1,'text':'1'},
+                                            {'val':2,'text':'2'},
+                                            {'val':3,'text':'3'},
+                                            {'val':4,'text':'4'},
+                                            {'val':5,'text':'5'},
+                                            {'val':6,'text':'6'},
+                                            {'val':7,'text':'7'},
+                                            {'val':8,'text':'8'},
+                                            {'val':9,'text':'9'}];
+                                            evaluation.Attempts"
+                                        ng-model="evaluation.Attempts"
+                                        ng-options="value.val as value.text for (key, value) in data"></select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelIsShuffle"]</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-showall habilited" ng-init="evaluation.IsShuffle = true">
+                                    <input name="IsShuffle" ng-model="evaluation.IsShuffle" type="checkbox">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderIsShuffle"]
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">¿Es examen de recuperación?</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-showall habilited">
+                                    <input name="IsRecovery" ng-model="evaluation.IsRecovery" type="checkbox" ng-disabled="!evaluation.CanEdit">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderIsShuffle"]
+                                </label>
+                                <button type="button" ng-show="evaluation.IsRecovery == true" ng-click="loadModalStudents();" class="btn btn-def btn-sm">Seleccionar alumnos</button>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">Tiempo por pregunta</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-showall habilited">
+                                    <input name="TimePerQuestion" ng-model="evaluation.TimePerQuestion" ng-change="confirm();" type="checkbox" ng-disabled="!evaluation.CanEdit">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderIsShuffle"]
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row" ng-show="evaluation.TimePerQuestion == false">
+                            <div class="col-md-4">
+                                <label class="form-control-label">Paginado de preguntas<text ng-if="!EvaluationId"></text></label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-showall habilited">
+                                    <input name="QuestionPaging" ng-model="evaluation.QuestionPaging" type="checkbox">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderIsShuffle"]
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group row" ng-show="evaluation.TimePerQuestion == false && evaluation.QuestionPaging == true">
+                            <div class="col-md-4">
+                                <label class="form-control-label">¿Puede volver a pregunta anterior?</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-showall habilited">
+                                    <input name="IsShuffle" ng-model="evaluation.GoBack" type="checkbox">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderIsShuffle"]
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group row" ng-show="evaluation.TimePerQuestion == false">
+                            <div class="col-md-4">
+                                <label class="form-control-label">¿Limitar cantidad de preguntas?</label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-showall habilited">
+                                    <input ng-model="evaluation.IsLimited" type="checkbox" ng-change="changeLimit();" ng-disabled="!evaluation.CanEdit">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderIsShuffle"]
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group row" ng-if="evaluation.TimePerQuestion == false && evaluation.QuestionLimit != null">
+                            <div class="col-md-4">
+                                <label class="form-control-label">Cantidad máxima de preguntas</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input class="form-control" type="number" step="1" min="0" max="100" ng-model="evaluation.QuestionLimit" ng-disabled="!evaluation.CanEdit" ng-change="validateQuestionLimit();" />
+                            </div>
+                        </div>
+
+
+                        <input hidden ng-model="evaluation.CanEditDates" id="CanEditDates">
+                        <div ng-repeat="(indexfeed,FeedBacks) in evaluation.FeedBacksExam" class="ng-scope" style="">
+                            <div class="form-group row">
+                                <div class="col-lg-push-12">
+                                    <label style="font-size:22px;margin-top: 6px;margin-right: 10px;" class="form-control-label">
+                                        @SharedLocalizer["Feedback"]
+                                        <label style="font-size:22px;margin-top: 6px;margin-right:5px" class="ng-binding">
+                                            {{indexfeed+1}}
+                                        </label>
+                                    </label>
+                                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                                    {
+                                        <i style="float: right;font-size: 22px;margin-top: 20px;cursor: pointer;margin-right: 13px;" ng-click="validateRange();deleteFeedBackExam(indexfeed);validateRange();" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                                    }
+                                </div>
+                            </div>
+                            <input ng-model="FeedBacks.FeedBackExamId" value="CalculadaId" hidden="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <div class="form-group row">
+                                <div class="col-md-4">
+                                    <label class="form-control-label">@SharedLocalizer["NoteRange"]</label>
+                                    <a style="float: right;padding-top: 7px;" class="icon smallicon" data-html="true" data-trigger="hover" data-toggle="DesciptionIniciobackexam" data-content="<div>@SharedLocalizer["EvaluationsFeedBackPorcentajeInicio"]</div>">
+                                        <i class="fa fa-question-circle-o"></i>
+                                    </a>
+                                    <script>
+                                        $(function () {
+                                            $("[data-toggle=DesciptionIniciobackexam]").popover();
+                                        });
+                                    </script>
+                                </div>
+                                <div class="col-md-4">
+                                    <input ng-model="FeedBacks.Start" type="number" class="form-control" min="0" max="20" step="0.1" ng-change="validateRange();" ng-class="{'input-validation-error' : error}" />
+                                    <div style="color:red; display: inline-block;" ng-show="(1*FeedBacks.Start)>(1*FeedBacks.End)"
+                                         ng-class="{'input-validation-error' : (1*FeedBacks.Start)>(1*FeedBacks.End)}">
+                                        @SharedLocalizer["EvaluationsPInicioPFin"]
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <input ng-model="FeedBacks.End" type="number" class="form-control" min="0" max="20" step="0.1" ng-change="validateRange();" ng-class="{'input-validation-error' : error}" />
+                                    <div style="color:red; display: inline-block;" ng-show="(1*FeedBacks.Start)>(1*FeedBacks.End)"
+                                         ng-class="{'input-validation-error' : (1*FeedBacks.Start)>(1*FeedBacks.End)}">
+                                        @SharedLocalizer["EvaluationsPInicioPFin"]
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-4">
+                                    <label class="form-control-label">@SharedLocalizer["EvaluationsLabelFeedBack"]</label>
+                                    <a style="float:right;padding-top: 7px;" class="icon smallicon" data-html="true" data-trigger="hover" data-toggle="DesciptionFeedbackexam" data-content="<div>@SharedLocalizer["EvaluationsFeedBack"]</div>">
+                                        <i class="fa fa-question-circle-o"></i>
+                                    </a>
+                                    <script>
+                                        $(function () {
+                                            $("[data-toggle=DesciptionFeedbackexam]").popover();
+                                        });
+                                    </script>
+                                </div>
+                                <div class="col-md-8">
+                                    <textarea ng-model="FeedBacks.Text" ng-change="validateText();"
+                                              ng-class="{'input-validation-error' : FeedBacks.Text==''}"
+                                              class="form-control ng-pristine ng-untouched ng-valid ng-empty">
+                                    </textarea>
+                                    <div style="color:red; display: inline-block;" ng-show="FeedBacks.Text==''" class="ng-hide">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="error" class="form-group row">
+                            <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4">
+                                @SharedLocalizer["FeedbackProblems", 20]
+                            </div>
+                        </div>
+                        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                        {
+                            <div class="form-group row">
+                                <div class="col-md-8 col-md-offset-4">
+                                    <input type="button" class="btn btn-sm btn-def" ng-click="addFeedBackExam();validateRange();validateText();" value="+ @SharedLocalizer["AddFeedBack"]">
+                                </div>
+                            </div>
+                        }
+                        <div class="form-group row">
+                            <div class="col-md-4">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddEvaluationLabelDateState"]<text ng-if="!EvaluationId">*</text></label>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="checkbox-inline checked-state habilited">
+                                    <input name="State" ng-model="evaluation.Show" type="checkbox" ng-checked="evaluation.show == true">@SharedLocalizer["EvaluationsAddEvaluationPlaceholderState"]
+                                </label>
+                            </div>
+                        </div>
+                        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPER))
+                        {
+                            <div ng-if="EvaluationId" class="form-group row">
+                                <div class="col-md-4">
+                                    <label class="form-control-label">Banco de Preguntas ({{evaluation.questions}})</label>
+                                </div>
+                                <div class="col-md-8">
+                                    <a href="@Url.Action("AddQuestions", "Evaluations")?s={{SectionId}}&e=@Model.ExamId" class="btn btn-def btn-sm">@SharedLocalizer["EvaluationsAddEvaluationAddQuestionButton"]</a>
+                                </div>
+                            </div>
+                        }
+                        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                        {
+                            <div class="row">
+                                <div class="col-md-offset-4 col-md-8">
+                                    <button id="SubmittingButton" type="submit" ng-disabled="EvaluationForm.$invalid || error==true || errorText == true || (evaluation.DateBegin == evaluation.DateEnd)" ng-click="SaveExam();" class="btn btn-def btn-sm">@SharedLocalizer["EvaluationsAddEvaluationSaveExamButton"]</button>
+                                </div>
+                            </div>
+                        }
+                    </form>
+                    <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader2" class="loader2">
+                        <img src="~/images/loading.gif" style="position: absolute;top: 50%;left: 50%;" />
+                    </div>
+                </div>
+                <br />
+
+
+                <div ng-if="EvaluationId" ng-show="evaluation.TimePerQuestion == false" class="title-def add-test-block sections-block">
+                    <div class="form-horizontal">
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <h5 class="form-control-label">
+                                    Secciones de evaluación
+                                    @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                                    {
+                                        <i ng-if="evaluation.CanEdit" class="fa fa-plus pull-right icon-def" style="cursor:pointer" ng-click="addSegment();"></i>
+                                    }
+                                </h5>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <div class="segment" ng-repeat="segment in segments">
+                                    <span>Sección: {{segment.name}} &emsp; Preguntas: {{segment.questions}}</span>
+                                    @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                                    {
+                                        <i ng-if="evaluation.CanEdit" class="fa fa-trash pull-right icon-def" style="background-color: #e00000;" ng-click="deleteSegment(segment.id, $index);"></i>
+                                        <i ng-if="evaluation.CanEdit" class="fa fa-edit pull-right icon-def" style="background-color: #0017b9;" ng-click="editSegment(segment, $index);"></i>
+                                        <i class="fa fa-plus pull-right icon-def" style="background-color: #00a915;" ng-click="selectSegment(segment);"></i>
+                                    }
+                                </div>
+                                <div class="segment" ng-if="segments.length == 0">
+                                    <span>No hay secciones de evaluación</span>
+                                </div>
+                                <div class="segment" ng-if="segments.length > 0">
+                                    <span>{{questionsWithoutSegment()}} preguntas sin sección asignada</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ng-if="false" class="col-lg-8 col-md-12 title-def add-test-block" style="text-align:center">
+                <img src="@Url.Content("~/images/loading.gif")" />
+            </div>
+        </div>
+        <div id="add-student" class="modal fade" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content br-3">
+                    <div class="col-xs-12 background-def" Style="border-top: 5px;">
+                        <h4 style="margin:15px;color: white !important;">Seleccionar alumnos a evaluar</h4>
+                    </div>
+                    <div class="modal-body" style="padding: 15px 20px !important;">
+                        <div class="form-group">
+                            <div class="row row-body questions-box">
+                                <div style="background-color:white; border: 0px !important;padding: 5px;margin: 0;" class="col-lg-12 test-block" ng-repeat="student in students" ng-style="{'background-color': studentClass(student) == 'fa-plus' ? 'white' : '#e9ebee' }">
+                                    <i class="fa pull-right icon-def" ng-class="studentClass(student);" style="cursor:pointer" ng-click="selectStudents(student);"></i>
+                                    <p style="color: #6D6E71 !important;" class="p-type-test description">{{student.username}} - {{student.name}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                        <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">
+                            @SharedLocalizer["ButtonOkMessageAlert"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="add-segment" class="modal fade" tabindex="-1" role="dialog" ng-if="evaluation.CanEdit">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content br-3">
+                    <div class="col-xs-12 background-def" Style="border-top: 5px;">
+                        <h4 ng-show="segment.id == ''" style="margin:15px;color: white !important;">Agregar sección de evaluación</h4>
+                        <h4 ng-show="segment.id != ''" style="margin:15px;color: white !important;">Editar sección de evaluación</h4>
+                    </div>
+                    <div class="modal-body" style="padding: 15px 20px !important;">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label>Nombre:</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input class="form-control" ng-model="segment.name" type="text" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                        <button ng-disabled="segment.name == '' || segment.name == null" class="btn btn-def btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" ng-click="saveSegment();">
+                            @SharedLocalizer["ButtonOkMessageAlert"]
+                        </button>
+                        <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="clearSegment();">
+                            @SharedLocalizer["Cancel"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="question-segment" class="modal fade" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content br-3">
+                    <div class="col-xs-12 background-def" Style="border-top: 5px;text-align:center;">
+                        <h4 style="margin:15px;color: white !important;">Asignación de preguntas</h4>
+                        <label style="color:white;">Selecciona del banco de preguntas los recursos necesarios para el desarrollo del examen de la sección correspondiente</label>
+                    </div>
+                    <div class="modal-body" style="padding: 15px 20px !important;">
+                        <div class="form-group">
+                            <div class="col-md-6" style=" padding: 0px 20px;">
+                                <h4 style="margin:0">{{segment.name}}</h4>
+                                <small>Puedes quitar las preguntas dándole click al botón "-"</small>
+                                <br />
+                                <div class="row row-body questions-box">
+                                    <div style="background-color:white; border: 0px !important;" class="col-lg-12 test-block" ng-repeat="question in questions" ng-if="question.examSegmentId == segment.id">
+                                        <i ng-if="evaluation.CanEdit" class="fa fa-minus pull-right icon-def" style="cursor:pointer" ng-click="selectQuestion(question);"></i>
+                                        <p style="color: #6D6E71 !important;" class="p-type-test description">@SharedLocalizer["EvaluationsAddQuestionQuestionLabel"] : {{question.description}}</p>
+                                        <p style="color: #6D6E71 !important;" class="p-type-test">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"] : {{question.value.toFixed(2)}}</p>
+                                        <p style="color: #6D6E71 !important;" class="p-type-test">@SharedLocalizer["EvaluationsAddQuestionsLabelType"] : {{question.typeName}}</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6" style=" padding: 0px 20px;">
+                                <h4 style="margin:0">BANCO DE PREGUNTAS</h4>
+                                <small>Selecciona la pregunta y dale click a "+" para agregar una pregunta </small>
+                                <br />
+                                <div class="row row-body questions-box">
+                                    <div style="background-color:white; border: 0px !important;" class="col-lg-12 test-block" ng-repeat="question in questions" ng-if="question.examSegmentId != segment.id" ng-class="{'locked' : question.examSegmentId != null}">
+                                        <i ng-if="question.examSegmentId == null && evaluation.CanEdit" class="fa fa-plus pull-right icon-def" style="cursor:pointer" ng-click="selectQuestion(question);"></i>
+                                        <p style="color: #6D6E71 !important;" class="p-type-test description">@SharedLocalizer["EvaluationsAddQuestionQuestionLabel"] : {{question.description}}</p>
+                                        <p style="color: #6D6E71 !important;" class="p-type-test">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"] : {{question.value.toFixed(2)}}</p>
+                                        <p style="color: #6D6E71 !important;" class="p-type-test">@SharedLocalizer["EvaluationsAddQuestionsLabelType"] : {{question.typeName}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                        <button ng-if="evaluation.CanEdit" class="btn btn-def btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="linkQuestions();">
+                            @SharedLocalizer["ButtonOkMessageAlert"]
+                        </button>
+                        <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="clearSegment();undoChanges();">
+                            @SharedLocalizer["Cancel"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>

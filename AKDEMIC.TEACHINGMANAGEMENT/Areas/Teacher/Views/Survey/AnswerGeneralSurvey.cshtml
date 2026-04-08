@@ -1,0 +1,45 @@
+﻿@{
+    ViewBag.Title = "Responder Encuestas Generales";
+    ViewData["Breadcrumbs"] = new[] {
+
+new BreadcrumbViewData { Name = "Encuestas Generales", Area = "Teacher", Controller = "Survey", Action = "Index" },
+new BreadcrumbViewData { Name = "Ver-Responder Encuesta" },
+};
+    var sended = Convert.ToBoolean(ViewBag.Sended);
+    var SurveyUserId = ViewBag.SurveyUserId;
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row p-3 bg-light">
+                <strong>Competencias específicas del perfil a evaluar</strong>
+            </div>
+            <form id="survey-form" asp-controller="Survey" asp-action="SendAnswers" asp-area="Teacher">
+                <input type="hidden" name="SurveyUserId" id="SurveyUserId" value="@SurveyUserId">
+                <div id="questions"></div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (!sended)
+                        {
+                            <button id="btnSend" class="btn btn-sm btn-primary m-btn m-btn--air btn-send" type="submit">Enviar</button>
+                            <span>&emsp;</span>
+                            <button id="btnCancel" class="btn btn-sm btn-secondary m-btn m-btn--air btn-cancel" type="reset">Cancelar</button>
+                        }
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/areas/teacher/survey/answegeneralsurvey.js"></script>
+}

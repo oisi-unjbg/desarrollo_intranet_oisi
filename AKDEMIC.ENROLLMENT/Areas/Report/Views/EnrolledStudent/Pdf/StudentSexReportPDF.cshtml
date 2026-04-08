@@ -1,0 +1,146 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Generals.Templates.Student.StudentSexReportTemplate
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+        * {
+            font-family: Arial;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        th {
+            border: 1px solid black;
+        }
+
+        td {
+            border: 1px solid black;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .container-title {
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            margin-top: 30px !important;
+            margin-bottom: 30px !important;
+        }
+
+        h4 {
+            margin: 0px !important;
+            font-size: 16px !important;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .footer {
+            width: 100%;
+            text-align: right;
+            font-size: 18px;
+        }
+
+        .left{
+            text-align:left;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <div class="container-title">
+        <h4 class="title">RESUMEN DE MATRICULADOS POR GENERO @Model.Term</h4>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="bold">COD</th>
+                <th class="bold">ESCUELA PROFESIONAL</th>
+                <th class="bold">VARONES</th>
+                <th class="bold">MUJERES</th>
+                <th class="bold">NO REGISTRA</th>
+                <th class="bold">TOTAL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detail in Model.Details.OrderBy(x => x.CareerCode))
+            {
+                <tr>
+                    <td class="center">@detail.CareerCode</td>
+                    <td class="center">@detail.Career</td>
+                    <td class="center">@detail.Male</td>
+                    <td class="center">@detail.Fermale</td>
+                    <td class="center">@detail.None</td>
+                    <td class="center">@detail.Total</td>
+                </tr>
+            }
+            <tr>
+                <td class="center bold" colspan="2">TOTAL</td>
+                <td class="center">@Model.Details.Sum(x => x.Male)</td>
+                <td class="center">@Model.Details.Sum(x => x.Fermale)</td>
+                <td class="center">@Model.Details.Sum(x => x.None)</td>
+                <td class="center">@Model.Details.Sum(x => x.Total)</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

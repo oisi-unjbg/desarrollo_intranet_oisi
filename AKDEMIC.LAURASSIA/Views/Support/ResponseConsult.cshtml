@@ -1,0 +1,114 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Support.ResponseConsultViewModel
+
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Notifications";
+}
+
+@section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("notification","Support")">@SharedLocalizer["Notifications"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Response"]</a></li>
+    </ul>
+</div>
+
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a href="@Url.Action("notification","Support")" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["Consult"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="form-group row">
+                    <div class="col-md-2">
+                        <label class="form-control-label">@SharedLocalizer["Subject"]</label>
+                    </div>
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(x => x.Subject, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-2">
+                        <label class="form-control-label">@SharedLocalizer["Phone"]</label>
+                    </div>
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(x => x.Phone, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-2">
+                        <label class="form-control-label">@SharedLocalizer["Message"]</label>
+                    </div>
+                    <div class="col-md-10">
+                        @Html.TextAreaFor(x => x.Message, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Attachment))
+                {
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["File"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            <a href="@Url.Action("DownloadImage","Home", new { path = Model.Attachment })" target="_blank"><i class="fa fa-2x fa-cloud-download"></i></a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["Response"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                @if (Model.Status)
+                {
+                    <form class="form-horizontal" method="post" action="@Url.Action("ResponseConsult","Support")">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(x => x.ConsultId)
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["Message"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                @Html.TextAreaFor(x => x.Response, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.Response, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group col-md-offset-2">
+                            <input type="submit" value="@SharedLocalizer["Send"]" class="btn btn-custom" />
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div class="form-horizontal">
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["Message"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <textarea class="form-control" disabled>@Model.Response</textarea>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</div>

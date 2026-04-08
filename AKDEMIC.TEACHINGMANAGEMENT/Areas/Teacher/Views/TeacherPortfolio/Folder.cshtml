@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.Title = @ConstantHelpers.TeacherPortfolio.Folder.NAMES[ViewBag.FolderValue];
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Portafolio", Url = $"/docente/portafolio/{ViewBag.TeacherId}" },
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null },
+    };
+}
+
+@section Styles{
+<style>
+    .dz-message {
+        font-size: 20px;
+        font-weight: bold;
+        color: #004420;
+    }
+</style>
+}
+
+<input type="hidden" id="Folder_Value" value="@ViewBag.FolderValue" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            @if (ViewBag.TeacherId == null)
+            {
+                <div class="m-form--label-align-right m--margin-bottom-30">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-1 order-xl-1">
+                            <div class="row">
+                                <form action="/docente/portafolio/subir-archivos/@ViewBag.FolderValue" class="dropzone" id="dropzone" enctype="multipart/form-data" method="post" style="width: 100%; border: 3px dashed #004420;"></form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+            <table class="table table-striped table-bordered" id="folder_files_datatable"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_preview" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Documento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <embed id="embed_pdf" src="" style="width:100% !important; height:700px !important;" type="application/pdf">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    Dropzone.autoDiscover = false;
+</script>
+<script src="~/js/areas/teacher/teacherportfolio/folder.js" asp-append-version="true"></script>
+}
+

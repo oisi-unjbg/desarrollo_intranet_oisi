@@ -1,0 +1,173 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admission.Models.PostulantViewModels
+@model ReportViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <style>
+        body {
+            /*max-width: 900px;*/
+            font-family: Arial, Helvetica, sans-serif;
+            color: #3a3a3a;
+        }
+
+        .title {
+            font-size: 14px;
+            padding-left: 30px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 14px;
+        }
+
+        .subtitle-text {
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            line-height: inherit;
+            text-align: left;
+        }
+
+            table.postulant-list {
+                border-collapse: collapse;
+            }
+
+                table.postulant-list thead {
+                    border: 2px solid #3a3a3a;
+                }
+
+                    table.postulant-list thead tr {
+                        height: 35px;
+                    }
+
+                table.postulant-list tbody:before {
+                    content: ".";
+                    display: block;
+                    line-height: .2em;
+                    color: transparent;
+                }
+
+                table.postulant-list tbody tr {
+                    height: 30px;
+                }
+
+                table.postulant-list th {
+                    font-size: 14px;
+                    color: #3a3a3a;
+                }
+
+                table.postulant-list tr:nth-child(odd) {
+                    background-color: #fff;
+                }
+
+                table.postulant-list tr:nth-child(even) {
+                    background-color: #c7c7c7;
+                }
+
+        .sign {
+            max-width: 95%;
+            text-align: center;
+            border: 1px solid #3a3a3a;
+            padding-top: 100px;
+        }
+
+            .sign.left {
+                margin-right: auto;
+            }
+
+            .sign.center {
+                margin: auto;
+            }
+
+            .sign.right {
+                margin-left: auto;
+            }
+
+            .sign span {
+                border-top: 1px solid #3a3a3a;
+                color: #3a3a3a;
+                width: 95%;
+                display: block;
+                margin: auto;
+                padding: 2px 0;
+            }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <td width="104px">
+                <img src="@Model.Logo" alt="logo" />
+            </td>
+            <td>
+                <div class="title">
+                    <b>@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName()</b>
+                    <br />
+                    COMISIÓN EJECUTIVA CENTRAL DE ADMISIÓN
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2"><h3 style="margin-bottom: 10px">CONSOLIDADO DE POSTULANTES @Model.Term</h3></td>
+        </tr>
+        @*<tr>
+            <td colspan="2" height="100px">
+                <table>
+                    <tr>
+                        <td class="subtitle" style="width: 90px">Modalidad</td>
+                        <td class="subtitle-text" colspan="5">@Model.AdmissionType</td>
+                    </tr>
+                    <tr>
+                        <td class="subtitle">Facultad</td>
+                        <td class="subtitle-text" colspan="5">@Model.Faculty</td>
+                    </tr>
+                    <tr>
+                        <td class="subtitle">Escuela Profesional</td>
+                        <td class="subtitle-text" colspan="5">@Model.Career</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>*@
+        <tr>
+            <td colspan="2" height="800px" valign="top">
+                <table class="postulant-list">
+                    <thead style="page-break-inside: avoid">
+                        <tr>
+                            <th align="center">N°</th>
+                            <th align="center">DNI</th>
+                            <th>NOMBRE</th>
+                            <th align="center">FACULTAD</th>
+                            <th align="center">ESCUELA PROFESIONAL</th>
+                            <th align="center">MODALIDAD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int i = 1; }
+                        @foreach (var item in Model.Postulants)
+                        {
+                            <tr style="page-break-inside: avoid">
+                                <td align="center">@(i.ToString())</td>
+                                <td align="center">@item.Dni</td>
+                                <td>@item.Fullname</td>
+                                <td align="center">@( item.Faculty )</td>
+                                <td align="center">@( item.Career )</td>
+                                <td align="center">@item.Modality</td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

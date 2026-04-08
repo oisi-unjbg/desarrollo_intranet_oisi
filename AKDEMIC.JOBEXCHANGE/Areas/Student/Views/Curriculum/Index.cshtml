@@ -1,0 +1,470 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Student.ViewModels.CurriculumViewModels.CurriculumViewModel
+@{
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Curriculum", Controller=null, Action=null}
+};
+}
+@section Styles{
+    <link href="~/lib/paginationjs/dist/pagination.css" rel="stylesheet" />
+    <style>
+        .seleccionado {
+            border: 2px solid #7CFC00;
+        }
+
+        .col-4 img {
+            cursor: pointer;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="m-portlet m-portlet--mobile">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Generar CV
+                            </h3>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="m-portlet__body">
+                    <p>Seleccione la plantilla de CV a generar</p>
+                    <div class="row">
+                        <div class="col-4">
+                            <div style="text-align:center">
+                                <img style="width:70%;" src="~/images/cv/cv1.jpg" data-cv="1">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="text-align:center;">
+                                <img style="width:70%;" src="~/images/cv/cv2.jpg" data-cv="2">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div style="text-align:center">
+                                <img style="width:70%;" src="~/images/cv/cv3.jpg" data-cv="3">
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:center; margin-top:15px;">
+                        <button id="generateCV" class="btn btn-info" disabled>Generar CV</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="m-portlet m-portlet--mobile">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Subir CV
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <form class="form-horizontal" enctype="multipart/form-data" id="uploadImageFrm" method="post" name="uploadImageFrm" role="form">
+                        <div class="modal-body">
+
+                            <div class="form-group">
+                                <label>Sólo se permite archivos de tipo .pdf,.docx,.doc,.dotx,.dot</label>
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-12">
+                                        <div class="custom-file">
+                                            <input id="Document" type="file" name="Document" class="custom-file-input" lang="es" required />
+                                            <label class="custom-file-label" for="file">
+                                                @Model.Document
+                                            </label>
+                                        </div>
+                                        <label>Tamaño m&aacute;ximo permitido 10MB</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer" id="footer-cv-download">
+                            <button id="btnuploadImageFrm" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                                <span class="ladda-label">Guardar</span>
+                            </button>
+                            @if (Model.HasDocument)
+                            {
+                                <button type="button" id="btnDownloaduploadImageFrm" data-id="@Model.File" class="btn btn-success ladda-button" data-style="slide-down">
+                                    <span class="ladda-label">Descargar</span>
+                                </button>
+                            }
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet m-portlet--mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Haz tu CV
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                @{
+                    <button style="margin-right: 23px;width: 81px;" class="btn btn-primary" data-toggle="modal" data-target="#editDescriptionCV"> Editar</button>
+                }
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Nombre</span>
+                        <span class="cv-responsive-label">@Model.Name</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Apellido Paterno</span>
+                        <span class="cv-responsive-label">@Model.PaternalSurName</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Apellido Materno</span>
+                        <span>@Model.MaternalSurName</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Sexo</span>
+                        <span>@Model.Sex</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">DNI</span>
+                        <span>@Model.Dni</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Fecha de nacimiento</span>
+                        <span>@Model.Birthday</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Carrera</span>
+                        <span>@Model.Career</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+
+                </div>
+                <div class="col-md-6">
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Departamento</span>
+                        <span>@Model.Department</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Provincia</span>
+                        <span>@Model.Province</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Distrito</span>
+                        <span>@Model.District</span>
+                        <div class="m-divider"><span></span></div>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Descripción</span>
+                        <div class="m-divider"><span></span></div>
+                        <text id="description-cv">
+                            @(String.IsNullOrEmpty(Model.Description) ? "No se ha agregado una descripción." : Model.Description )
+                        </text>
+                    </div>
+                    <div style="margin-bottom: 5px;">
+                        <span style="width: 150px;display: inline-block !important;font-weight: bold;">Perfil de LinkedIn</span>
+                        <div class="m-divider"><span></span></div>
+                        <text id="linkedin-cv">
+                            @(String.IsNullOrEmpty(Model.Linkedin) ? "No se ha agregado un perfil de LinkedIn." : Model.Linkedin )
+                        </text>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="m-portlet m-portlet--mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Experiencia Laboral
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button style="margin-right: 23px;" class="btn btn-primary" data-toggle="modal" id="addExperienceButton"> Agregar</button>
+            </div>
+
+        </div>
+        <div class="m-portlet__body" id="lstDataSource">
+
+        </div>
+
+    </div>
+    <div id="pagination"></div>
+
+</div>
+<div id="addExperience" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar experiencia laboral
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="experience-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Empresa registrada:</label>
+                            <select id="enterprise" name="enterprise" class="form-control m-input m-select2" required>  </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="">Otra empresa:</label>
+                            <input type="text" name="OtherCompany" id="OtherCompany" class="form-control m-input" autocomplete="off" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Puesto:</label>
+                            <input type="text" name="Position" id="Position" class="form-control m-input" autocomplete="off" required />
+
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Área:</label>
+                            <input type="text" class="form-control m-input" id="Area" name="Area" required />
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12" id="div_is_private_add">
+                            <label>Sector</label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio ">
+                                    <input type="radio" name="IsPrivate" value="true"> Privado
+                                    <span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" name="IsPrivate" value="false"> Público
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tareas desarrolladas:</label>
+                            <textarea class="form-control m-input" name="Description" id="Description" style="height: 160px;max-height:160px;resize:none;" required></textarea>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Trabajo actualmente</label>
+                            <div class="m-checkbox-list" style="display: inline-block;">
+                                <label class="m-checkbox" style="display: inline;">
+                                    <input type="checkbox" name="CurrentWork" id="CurrentWork" value="true">
+                                    <input name="CurrentWork" type="hidden" value="false">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Fecha de ingreso:</label>
+                            <input type="text" id="StartDate" name="StartDate" class="form-control m-input" required />
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Fecha de salida:</label>
+                            <input type="text" id="EndDate" name="EndDate" class="form-control m-input" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnAddExperience" name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="editExperience" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar experiencia laboral
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-experience-form">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Empresa registrada:</label>
+                            <select id="enterpriseEdit" name="enterprise" class="form-control m-input m-select2">  </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Otra empresa:</label>
+                            <input type="text" name="OtherCompany" id="OtherCompanyEdit" class="form-control m-input" autocomplete="off" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="">Puesto:</label>
+                            <input type="text" name="Position" id="PositionEdit" class="form-control m-input" autocomplete="off" required />
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Área:</label>
+                            <input type="text" class="form-control m-input" id="AreaEdit" name="Area" required />
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12" id="div_is_private_edit">
+                            <label>Sector</label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio ">
+                                    <input type="radio" id="option1" name="IsPrivate" value="true"> Privado
+                                    <span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" id="option2" name="IsPrivate" value="false"> Público
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tareas desarrolladas:</label>
+                            <textarea class="form-control m-input" name="Description" id="DescriptionEdit" style="height: 160px;max-height:160px;resize:none;" required></textarea>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Trabajo actualmente</label>
+                            <div class="m-checkbox-list" style="display: inline-block;">
+                                <label class="m-checkbox" style="display: inline;">
+                                    <input type="checkbox" name="CurrentWork" id="CurrentWorkEdit" value="true">
+                                    <input name="CurrentWork" type="hidden" value="false">
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Fecha de ingreso:</label>
+                            <input type="text" id="StartDateEdit" name="StartDate" class="form-control m-input" required />
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Fecha de salida:</label>
+                            <input type="text" id="EndDateEdit" name="EndDate" class="form-control m-input" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEditExperience" name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="editDescriptionCV" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar datos para el CV
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-description-cv-form" asp-action="EditDescriptionCV" asp-controller="Curriculum" asp-area="Student" method="post" enctype="multipart/form-data">
+                <input asp-for="CurriculumVitaeId" hidden />
+                <input asp-for="StudentId" hidden />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="">Descripción personal:</label>
+                            <textarea style="height: 160px;max-height:160px;resize:none;" type="text" name="Description" id="DescriptionCV" class="form-control m-input" autocomplete="off" required>@Model.Description</textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="">Perfil de LinkedIn:</label>
+                            <input type="text" id="linkedincv" name="Linkedin" class="form-control m-input" value="@Model.Linkedin" autocomplete="off" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEditCv" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/areas/student/cv/index.js" asp-append-version="true"></script>
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/lib/paginationjs/dist/pagination.js"></script>
+}

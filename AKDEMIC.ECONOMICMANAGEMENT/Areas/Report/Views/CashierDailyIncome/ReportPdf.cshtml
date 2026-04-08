@@ -1,0 +1,116 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Report.ViewModels.CashierDailyIncome.ReportPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <style>
+            body {
+                font-family: Arial;
+                font-weight: normal;
+                font-size: 14px;
+            }
+
+            .table-border {
+                border-collapse: collapse;
+                /*border: 1px dotted black;*/
+            }
+
+                .table-border td, .table-border th {
+                    border-top: 1px dashed black;
+                    border-bottom: 1px dashed black;
+                    padding: 3px;
+                }
+
+
+                .logo-container {
+                    display: inline-block;
+                    text-align: center;
+                }
+
+                    .logo-container img {
+                        top: 0;
+                        left: 0;
+                        height: 60px;
+                    }
+
+        .table-padding td, .table-padding th {
+                    padding: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <table style="width: 100%;border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th colspan="5">
+                    <table>
+                        <tr>
+                            <td><img src="@Model.Logo" style="height: 60px;" /></td>
+                            <td>
+                                <div style="font-size:12px">@GeneralHelpers.GetInstitutionName().ToUpper()</div>
+                                <div style="font-size:11px; margin-bottom: 10px;">OFICINA DE TESORERIA</div>
+                            </td>
+                        </tr>
+                    </table>
+                </th>
+            </tr>
+            <tr>
+                <th colspan="5">
+                    <h3 style="margin: 3px 0;">
+                        REPORTE DE INGRESOS DIARIO X PARTIDA
+                    </h3>
+                </th>
+            </tr>
+            <tr>
+                <th colspan="5">
+                    <h4 style="margin: 3px 0;">
+                        FECHA: @Model.Date - SERIE: @Model.Series
+                    </h4>
+                </th>
+            </tr>
+            <tr>
+                <th colspan="5">
+                    <h4 style="margin: 3px 0 10px 0;">
+                        CAJERO: @Model.Cashier.ToUpper()
+                    </h4>
+                </th>
+            </tr>
+
+            <tr class="table-padding" style="border-top: 1px dashed black;
+                border-bottom: 1px dashed black;">
+                <th>PARTIDA</th>
+                <th>DENOMINACIÓN</th>
+                <th width="130px">DEL DÍA</th>
+                <th width="130px">SALDO ANTERIOR</th>
+                <th width="130px">ACUMULADO</th>
+            </tr>
+        </thead>
+        <tbody class="table-padding">
+            @foreach (var item in Model.Details)
+            {
+                <tr>
+                    <td>@item.Code</td>
+                    <td>@item.Name</td>
+                    <td align="right">@item.Amount</td>
+                    <td align="right">@item.PrevAmount</td>
+                    <td align="right">@item.Total</td>
+                </tr>
+            }
+
+            <tr class="table-padding" style="border-top: 1px dashed black;">
+                <td></td>
+                <td align="right">TOTAL&nbsp;&nbsp;</td>
+                <td align="right">@Model.Details.Sum(x => x.Amount)</td>
+                <td align="right">@Model.Details.Sum(x => x.PrevAmount)</td>
+                <td align="right">@Model.Details.Sum(x => x.Total)</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.FamilyReport.FamilyDetails
+
+@{
+    ViewBag.Title = "Detalles Familiares";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Reporte de Familiares", Controller = "FamilyReport", Action = "Index", Area="SystemReport"},
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null },
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title - @Model.User
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="form-group m-form__group row">
+                <div class="col-lg-6">
+                    <label>Usuario:</label>
+                    <input asp-for="User" class="form-control m-input" readonly>
+                </div>
+                <div class="col-lg-6">
+                    <label class="">Estado Civil:</label>
+                    @if (Model.CivilStatus.HasValue)
+                    {
+                        <input value="@ConstantHelpers.CIVIL_STATUS.VALUES[Model.CivilStatus.Value]" class="form-control m-input" readonly>
+                    }
+                    else
+                    {
+                        <input value="Sin Registrar" class="form-control m-input" readonly>
+                    }
+                </div>
+            </div>
+            @if (Model.CivilStatus.HasValue)
+            {
+                @if (Model.CivilStatus.Value == ConstantHelpers.CIVIL_STATUS.MARRIED || Model.CivilStatus.Value == ConstantHelpers.CIVIL_STATUS.COHABITED)
+                {
+                    <h5>Datos de la Esposo(a) o Conviviente</h5>
+                    <br />
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-4">
+                            <label>Nombre:</label>
+                            <input asp-for="SpouseName" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>Apellido Pat.:</label>
+                            <input asp-for="SpousePaternalName" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>Apellido Mat.:</label>
+                            <input asp-for="SpouseMaternalName" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-4">
+                            <label>Fec. Nacimiento:</label>
+                            <input asp-for="SpouseBirthDate" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>Email:</label>
+                            <input asp-for="SpouseEmail" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>Documento:</label>
+                            <input asp-for="SpouseLeDni" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6">
+                            <label>Ocupaci&oacute;n:</label>
+                            <input asp-for="SpouseOcupation" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Lugar de Trabajo:</label>
+                            <input asp-for="SpouseWorkPlace" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6">
+                            <label>Certificado de Matrimonio:</label>
+                            <input asp-for="MarriageCertificateNumber" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Fecha de Matrimonio:</label>
+                            <input asp-for="MarriageDate" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+                }
+            }
+
+            <div class="form-group m-form__group row">
+                <div class="col-lg-12">
+                    <label>Documento del Beneficiario:</label>
+                    <textarea asp-for="BeneficiaryStatementDescription" class="form-control m-input" rows="3" readonly></textarea>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.BeneficiaryStatementFile))
+                {
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">&emsp;</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <a href="/documentos/@Model.BeneficiaryStatementFile" title="Descargar" class="btn btn-outline-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-download"></i>
+                                    <span>Descargar</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (Model.FamilyInformations != null && Model.FamilyInformations.Any())
+            {
+                <h5>Información Familia</h5>
+                <br />
+
+                @foreach (var family in Model.FamilyInformations)
+                {
+                    <h5>@family.RelationshipText</h5>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-4">
+                            <label>Nombre:</label>
+                            <input value="@family.Name" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>Apellido Paterno:</label>
+                            <input value="@family.PaternalName" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>Apellido Materno:</label>
+                            <input value="@family.MaternalName" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-4">
+                            <label>Fec. Nacimiento.:</label>
+                            <input value="@family.BirthDate" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>¿Tiene Discapacidad?:</label>
+                            <input value="@(family.HasDiscapacity?"Sí" : "No")" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-4">
+                            <label>¿Esta Vivo?:</label>
+                            <input value="@(family.IsAlive?"Sí" : "No")" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6">
+                            <label>Documento:</label>
+                            <input value="@family.DniOtherDoc" class="form-control m-input" readonly>
+                        </div>
+                        <div class="col-lg-6">
+                            <label>Sexo:</label>
+                            <input value="@family.SexText" class="form-control m-input" readonly>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

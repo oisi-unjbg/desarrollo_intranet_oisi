@@ -1,0 +1,290 @@
+﻿using AKDEMIC.CORE.Extensions;
+using AKDEMIC.CORE.Overrides;
+using AKDEMIC.CORE.Services;
+using AKDEMIC.ECONOMICMANAGEMENT.Helpers;
+using AKDEMIC.ECONOMICMANAGEMENT.Services.ElectronicIssuance;
+using AKDEMIC.ECONOMICMANAGEMENT.Services.Sunat;
+using AKDEMIC.ECONOMICMANAGEMENT.Services.VisaNet;
+using AKDEMIC.ENTITIES.Models.Generals;
+using AKDEMIC.REPOSITORY.Base;
+using AKDEMIC.REPOSITORY.Data;
+using AKDEMIC.REPOSITORY.Factories;
+using AKDEMIC.REPOSITORY.Repositories.Admission.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Admission.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.DocumentaryProcedure.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.DocumentaryProcedure.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.EconomicManagement.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.EconomicManagement.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Enrollment.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Enrollment.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Generals.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Generals.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Intranet.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Intranet.Interfaces;
+using AKDEMIC.REPOSITORY.Repositories.Server.Implementations;
+using AKDEMIC.REPOSITORY.Repositories.Server.Interfaces;
+using AKDEMIC.SERVICE.Services.Admission.Implementations;
+using AKDEMIC.SERVICE.Services.Admission.Interfaces;
+using AKDEMIC.SERVICE.Services.DocumentaryProcedure.Implementations;
+using AKDEMIC.SERVICE.Services.DocumentaryProcedure.Interfaces;
+using AKDEMIC.SERVICE.Services.EconomicManagement.Implementations;
+using AKDEMIC.SERVICE.Services.EconomicManagement.Interfaces;
+using AKDEMIC.SERVICE.Services.Enrollment.Implementations;
+using AKDEMIC.SERVICE.Services.Enrollment.Interfaces;
+using AKDEMIC.SERVICE.Services.Generals.Implementations;
+using AKDEMIC.SERVICE.Services.Generals.Interfaces;
+using AKDEMIC.SERVICE.Services.Intranet.Implementations;
+using AKDEMIC.SERVICE.Services.Intranet.Interfaces;
+using AKDEMIC.SERVICE.Services.Server.Implementations;
+using AKDEMIC.SERVICE.Services.Server.Interfaces;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace AKDEMIC.ECONOMICMANAGEMENT
+{
+    public static class ConfigureContainerExtensions
+    {
+        public static void AddRepository(this IServiceCollection services)
+        {
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+        }
+
+        public static void AddScopedServices(this IServiceCollection serviceCollection)
+        {
+            serviceCollection.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+            serviceCollection.AddScoped(typeof(IDepartmentRepository), typeof(DepartmentRepository));
+            serviceCollection.AddScoped(typeof(IProvinceRepository), typeof(ProvinceRepository));
+            serviceCollection.AddScoped(typeof(IDistrictRepository), typeof(DistrictRepository));
+
+            serviceCollection.AddScoped(typeof(IConceptRepository), typeof(ConceptRepository));
+            serviceCollection.AddScoped(typeof(IConceptHistoryRepository), typeof(ConceptHistoryRepository));
+            serviceCollection.AddScoped(typeof(IInvoiceRepository), typeof(InvoiceRepository));
+            serviceCollection.AddScoped(typeof(IOrderChangeFileRepository), typeof(OrderChangeFileRepository));
+            serviceCollection.AddScoped(typeof(IOrderChangeRepository), typeof(OrderChangeRepository));
+            serviceCollection.AddScoped(typeof(IOrderRepository), typeof(OrderRepository));
+            serviceCollection.AddScoped(typeof(IPaymentRepository), typeof(PaymentRepository));
+            serviceCollection.AddScoped(typeof(IPettyCashRepository), typeof(PettyCashRepository));
+            serviceCollection.AddScoped(typeof(IProcedureDependencyRepository), typeof(ProcedureDependencyRepository));
+            serviceCollection.AddScoped(typeof(IRequirementFileRepository), typeof(RequirementFileRepository));
+            serviceCollection.AddScoped(typeof(IRequirementRepository), typeof(RequirementRepository));
+            serviceCollection.AddScoped(typeof(IRequirementSupplierRepository), typeof(RequirementSupplierRepository));
+            serviceCollection.AddScoped(typeof(IDependencyRepository), typeof(DependencyRepository));
+            serviceCollection.AddScoped(typeof(ISerialNumberRepository), typeof(SerialNumberRepository));
+            serviceCollection.AddScoped(typeof(ISupplierRepository), typeof(SupplierRepository));
+            serviceCollection.AddScoped(typeof(ITermRepository), typeof(TermRepository));
+            serviceCollection.AddScoped(typeof(IUserProcedureRepository), typeof(UserProcedureRepository));
+            serviceCollection.AddScoped(typeof(IUserRepository), typeof(UserRepository));
+            serviceCollection.AddScoped(typeof(IUserRequirementFileRepository), typeof(UserRequirementFileRepository));
+            serviceCollection.AddScoped(typeof(IUserRequirementRepository), typeof(UserRequirementRepository));
+            serviceCollection.AddScoped(typeof(IBudgetFrameworkRepository), typeof(BudgetFrameworkRepository));
+            serviceCollection.AddScoped(typeof(IBudgetBalanceRepository), typeof(BudgetBalanceRepository));
+            serviceCollection.AddScoped(typeof(ICashierDependencyRepository), typeof(CashierDependencyRepository));
+            serviceCollection.AddScoped(typeof(IClassifierRepository), typeof(ClassifierRepository));
+            serviceCollection.AddScoped(typeof(IConfigurationRepository), typeof(ConfigurationRepository));
+            serviceCollection.AddScoped(typeof(IDebtRepository), typeof(DebtRepository));
+            serviceCollection.AddScoped(typeof(IStudentRepository), typeof(StudentRepository));
+            serviceCollection.AddScoped(typeof(ISiafExpenseRepository), typeof(SiafExpenseRepository));
+            serviceCollection.AddScoped(typeof(IExpenditureProvisionRepository), typeof(ExpenditureProvisionRepository));
+            serviceCollection.AddScoped(typeof(IUserDependencyRepository), typeof(UserDependencyRepository));
+            serviceCollection.AddScoped(typeof(IExpenseRepository), typeof(ExpenseRepository));
+            serviceCollection.AddScoped(typeof(IExpenseOutputRepository), typeof(ExpenseOutputRepository));
+            serviceCollection.AddScoped(typeof(IBalanceTransferRepository), typeof(BalanceTransferRepository));
+            serviceCollection.AddScoped(typeof(IStructureForExpenseRepository), typeof(StructureForExpenseRepository));
+            serviceCollection.AddScoped(typeof(IUserRoleRepository), typeof(UserRoleRepository));
+            serviceCollection.AddScoped(typeof(IStructureForIncomeRepository), typeof(StructureForIncomeRepository));
+            serviceCollection.AddScoped(typeof(ICreditNoteRepository), typeof(CreditNoteRepository));
+            serviceCollection.AddScoped(typeof(IApplicationTermRepository), typeof(ApplicationTermRepository));
+            serviceCollection.AddScoped(typeof(IPostulantRepository), typeof(PostulantRepository));
+            serviceCollection.AddScoped(typeof(IIncomeRepository), typeof(IncomeRepository));
+            serviceCollection.AddScoped(typeof(IProcedureRepository), typeof(ProcedureRepository));
+            serviceCollection.AddScoped(typeof(IProcedureRequirementRepository), typeof(ProcedureRequirementRepository));
+            serviceCollection.AddScoped(typeof(IInvoiceVoucherRepository), typeof(InvoiceVoucherRepository));
+            serviceCollection.AddScoped(typeof(IAdmissionTypeDescountRepository), typeof(AdmissionTypeDescountRepository));
+            serviceCollection.AddScoped(typeof(IUserRequirementRepository), typeof(UserRequirementRepository));
+            serviceCollection.AddScoped(typeof(IRoleRepository), typeof(RoleRepository));
+            serviceCollection.AddScoped(typeof(IUITRepository), typeof(UITRepository));
+            serviceCollection.AddScoped(typeof(IPhaseRequirementRepository), typeof(PhaseRequirementRepository));
+            serviceCollection.AddScoped(typeof(IConceptDistributionRepository), typeof(ConceptDistributionRepository));
+            serviceCollection.AddScoped(typeof(IConceptDistributionDetailRepository), typeof(ConceptDistributionDetailRepository));
+            serviceCollection.AddScoped(typeof(ICatalogItemRepository), typeof(CatalogItemRepository));
+            serviceCollection.AddScoped(typeof(ICatalogGoalRepository), typeof(CatalogGoalRepository));
+            serviceCollection.AddScoped(typeof(IUserRequirementItemRepository), typeof(UserRequirementItemRepository));
+            serviceCollection.AddScoped(typeof(IAcademicHistoryRepository), typeof(AcademicHistoryRepository));
+            serviceCollection.AddScoped(typeof(ICatalogItemGoalRepository), typeof(CatalogItemGoalRepository));
+            serviceCollection.AddScoped(typeof(IAccountingPlanRepository), typeof(AccountingPlanRepository));
+            serviceCollection.AddScoped(typeof(ICurrentAccountRepository), typeof(CurrentAccountRepository));
+            serviceCollection.AddScoped(typeof(IExecuteObservationRepository), typeof(ExecuteObservationRepository));
+            serviceCollection.AddScoped(typeof(IBankDepositRepository), typeof(BankDepositRepository));
+            serviceCollection.AddScoped(typeof(ICatalogActivityRepository), typeof(CatalogActivityRepository));
+            serviceCollection.AddScoped(typeof(IPettyCashBookRepository), typeof(PettyCashBookRepository));
+            serviceCollection.AddScoped(typeof(IEnrollmentConceptRepository), typeof(EnrollmentConceptRepository));
+            serviceCollection.AddScoped(typeof(IPostulantRepository), typeof(PostulantRepository));
+            serviceCollection.AddScoped(typeof(IEntityLoadFormatRepository), typeof(EntityLoadFormatRepository));
+            serviceCollection.AddScoped(typeof(ICareerRepository), typeof(CareerRepository));
+            serviceCollection.AddScoped(typeof(ISupplierCategoryRepository), typeof(SupplierCategoryRepository));
+
+            serviceCollection.AddScoped(typeof(IDisapprovedCourseConceptRepository), typeof(DisapprovedCourseConceptRepository));
+            serviceCollection.AddScoped(typeof(IStudentSectionRepository), typeof(StudentSectionRepository));
+            serviceCollection.AddScoped(typeof(IStudentRepository), typeof(StudentRepository));
+            serviceCollection.AddScoped(typeof(ISubstituteExamRepository), typeof(SubstituteExamRepository));
+            serviceCollection.AddScoped(typeof(IRecordsConceptRepository), typeof(RecordsConceptRepository));
+            serviceCollection.AddScoped(typeof(IDocumentTypeRepository), typeof(DocumentTypeRepository));
+            serviceCollection.AddScoped(typeof(IInternalProcedureRepository), typeof(InternalProcedureRepository));
+            serviceCollection.AddScoped(typeof(IRecordHistoryRepository), typeof(RecordHistoryRepository));
+            serviceCollection.AddScoped(typeof(IGradeCorrectionRepository), typeof(GradeCorrectionRepository));
+            serviceCollection.AddScoped(typeof(IBankTemporalPaymentRepository), typeof(BankTemporalPaymentRepository));
+            serviceCollection.AddScoped(typeof(IInvoiceDetailsRepository), typeof(InvoiceDetailsRepository));
+            serviceCollection.AddScoped(typeof(IUserCurrentAccountRepository), typeof(UserCurrentAccountRepository));
+            serviceCollection.AddScoped(typeof(IMonthlyBalanceRepository), typeof(MonthlyBalanceRepository));
+            serviceCollection.AddScoped(typeof(IExoneratePaymentRepository), typeof(ExoneratePaymentRepository));
+            serviceCollection.AddScoped(typeof(IReceivedOrderRepository), typeof(ReceivedOrderRepository));
+            serviceCollection.AddScoped(typeof(IReceivedOrderHistoryRepository), typeof(ReceivedOrderHistoryRepository));
+            serviceCollection.AddScoped(typeof(IApplicationTermRepository), typeof(ApplicationTermRepository));
+            serviceCollection.AddScoped(typeof(IApplicationTermAdmissionTypeRepository), typeof(ApplicationTermAdmissionTypeRepository));
+            serviceCollection.AddScoped(typeof(IAdmissionTypeRepository), typeof(AdmissionTypeRepository));
+            serviceCollection.AddScoped(typeof(IExternalUserRepository), typeof(ExternalUserRepository));
+            serviceCollection.AddScoped(typeof(IInternalOutputRepository), typeof(InternalOutputRepository));
+            serviceCollection.AddScoped(typeof(IHeritageRepository), typeof(HeritageRepository));
+
+            serviceCollection.AddScoped(typeof(IPaymentToValidateRepository), typeof(PaymentToValidateRepository));
+            serviceCollection.AddScoped(typeof(IAcademicSummariesRepository), typeof(AcademicSummariesRepository));
+            serviceCollection.AddScoped(typeof(IAcademicYearCourseRepository), typeof(AcademicYearCourseRepository));
+            serviceCollection.AddScoped(typeof(IStudentUserProcedureRepository), typeof(StudentUserProcedureRepository));
+
+            serviceCollection.AddScoped(typeof(IEnrollmentTurnRepository), typeof(EnrollmentTurnRepository));
+            serviceCollection.AddScoped(typeof(ICareerEnrollmentShiftRepository), typeof(CareerEnrollmentShiftRepository));
+            serviceCollection.AddScoped(typeof(IConceptGroupRepository), typeof(ConceptGroupRepository));
+            serviceCollection.AddScoped(typeof(IConceptGroupDetailRepository), typeof(ConceptGroupDetailRepository));
+            serviceCollection.AddScoped(typeof(IFacultyRepository), typeof(FacultyRepository));
+            serviceCollection.AddScoped(typeof(IExchangeRateRepository), typeof(ExchangeRateRepository));
+        }
+
+        public static void AddTransientServices(this IServiceCollection serviceCollection)
+        {
+            serviceCollection.AddTransient<IDepartmentService, DepartmentService>();
+            serviceCollection.AddTransient<IProvinceService, ProvinceService>();
+            serviceCollection.AddTransient<IDistrictService, DistrictService>();
+            serviceCollection.AddTransient<IConceptService, ConceptService>();
+            serviceCollection.AddTransient<IConceptHistoryService, ConceptHistoryService>();
+            serviceCollection.AddTransient<IInvoiceService, InvoiceService>();
+            serviceCollection.AddTransient<IOrderChangeFileService, OrderChangeFileService>();
+            serviceCollection.AddTransient<IOrderChangeService, OrderChangeService>();
+            serviceCollection.AddTransient<IOrderService, OrderService>();
+            serviceCollection.AddTransient<IPaymentService, PaymentService>();
+            serviceCollection.AddTransient<IPettyCashService, PettyCashService>();
+            serviceCollection.AddTransient<IProcedureDependencyService, ProcedureDependencyService>();
+            serviceCollection.AddTransient<IRequirementFileService, RequirementFileService>();
+            serviceCollection.AddTransient<IDependencyService, DependencyService>();
+            serviceCollection.AddTransient<IRequirementService, RequirementService>();
+            serviceCollection.AddTransient<IRequirementSupplierService, RequirementSupplierService>();
+            serviceCollection.AddTransient<ISerialNumberService, SerialNumberService>();
+            serviceCollection.AddTransient<ISupplierService, SupplierService>();
+            serviceCollection.AddTransient<ITermService, TermService>();
+            serviceCollection.AddTransient<IUserProcedureService, UserProcedureService>();
+            serviceCollection.AddTransient<IUserRequirementFileService, UserRequirementFileService>();
+            serviceCollection.AddTransient<IUserRequirementService, UserRequirementService>();
+            serviceCollection.AddTransient<IUserService, UserService>();
+            serviceCollection.AddTransient<IBudgetFrameworkService, BudgetFrameworkService>();
+            serviceCollection.AddTransient<IBudgetBalanceService, BudgetBalanceService>();
+            serviceCollection.AddTransient<ICashierDependencyService, CashierDependencyService>();
+            serviceCollection.AddTransient<IClassifierService, ClassifierService>();
+            serviceCollection.AddTransient<IConfigurationService, ConfigurationService>();
+            serviceCollection.AddTransient<IDebtService, DebtService>();
+            serviceCollection.AddTransient<IStudentService, StudentService>();
+            serviceCollection.AddTransient<ISiafExpenseService, SiafExpenseService>();
+            serviceCollection.AddTransient<IExpenditureProvisionService, ExpenditureProvisionService>();
+            serviceCollection.AddTransient<IUserDependencyService, UserDependencyService>();
+            serviceCollection.AddTransient<IExpenseService, ExpenseService>();
+            serviceCollection.AddTransient<IExpenseOutputService, ExpenseOutputService>();
+            serviceCollection.AddTransient<IBalanceTransferService, BalanceTransferService>();
+            serviceCollection.AddTransient<IStructureForExpenseService, StructureForExpenseService>();
+            serviceCollection.AddTransient<IUserRoleService, UserRoleService>();
+            serviceCollection.AddTransient<IStructureForIncomeService, StructureForIncomeService>();
+            serviceCollection.AddTransient<ICreditNoteService, CreditNoteService>();
+            serviceCollection.AddTransient<IApplicationTermService, ApplicationTermService>();
+            serviceCollection.AddTransient<IPostulantService, PostulantService>();
+            serviceCollection.AddTransient<IIncomeService, IncomeService>();
+            serviceCollection.AddTransient<IProcedureService, ProcedureService>();
+            serviceCollection.AddTransient<IProcedureRequirementService, ProcedureRequirementService>();
+            serviceCollection.AddTransient<IInvoiceVoucherService, InvoiceVoucherService>();
+            serviceCollection.AddTransient<IAdmissionTypeDescountService, AdmissionTypeDescountService>();
+            serviceCollection.AddTransient<IUserRequirementService, UserRequirementService>();
+            serviceCollection.AddTransient<IRoleService, RoleService>();
+            serviceCollection.AddTransient<IUITService, UITService>();
+            serviceCollection.AddTransient<IPhaseRequirementService, PhaseRequirementService>();
+            serviceCollection.AddTransient<IConceptDistributionService, ConceptDistributionService>();
+            serviceCollection.AddTransient<IConceptDistributionDetailService, ConceptDistributionDetailService>();
+            serviceCollection.AddTransient<ICatalogItemService, CatalogItemService>();
+            serviceCollection.AddTransient<ICatalogGoalService, CatalogGoalService>();
+            serviceCollection.AddTransient<IUserRequirementItemService, UserRequirementItemService>();
+            serviceCollection.AddTransient<IAcademicHistoryService, AcademicHistoryService>();
+            serviceCollection.AddTransient<ICatalogItemGoalService, CatalogItemGoalService>();
+            serviceCollection.AddTransient<IAccountingPlanService, AccountingPlanService>();
+            serviceCollection.AddTransient<ICurrentAccountService, CurrentAccountService>();
+            serviceCollection.AddTransient<IExecuteObservationService, ExecuteObservationService>();
+            serviceCollection.AddTransient<IBankDepositService, BankDepositService>();
+            serviceCollection.AddTransient<ICatalogActivityService, CatalogActivityService>();
+            serviceCollection.AddTransient<IPettyCashBookService, PettyCashBookService>();
+            serviceCollection.AddTransient<IEnrollmentConceptService, EnrollmentConceptService>();
+            serviceCollection.AddTransient<IPostulantService, PostulantService>();
+            serviceCollection.AddTransient<IEntityLoadFormatService, EntityLoadFormatService>();
+            serviceCollection.AddTransient<ICareerService, CareerService>();
+            serviceCollection.AddTransient<IDisapprovedCourseConceptService, DisapprovedCourseConceptService>();
+            serviceCollection.AddTransient<IStudentService, StudentService>();
+            serviceCollection.AddTransient<IStudentSectionService, StudentSectionService>();
+            serviceCollection.AddTransient<ISubstituteExamService, SubstituteExamService>();
+            serviceCollection.AddTransient<IVisaNetPaymentService, VisaNetPaymentService>();
+            serviceCollection.AddTransient<IRecordsConceptService, RecordsConceptService>();
+            serviceCollection.AddTransient<IDocumentTypeService, DocumentTypeService>();
+            serviceCollection.AddTransient<IInternalProcedureService, InternalProcedureService>();
+            serviceCollection.AddTransient<IRecordHistoryService, RecordHistoryService>();
+            serviceCollection.AddTransient<IGradeCorrectionService, GradeCorrectionService>();
+            serviceCollection.AddTransient<IBankTemporalPaymentService, BankTemporalPaymentService>();
+            serviceCollection.AddTransient<IInvoiceDetailsService, InvoiceDetailsService>();
+            serviceCollection.AddTransient<IUserCurrentAccountService, UserCurrentAccountService>();
+            serviceCollection.AddTransient<IMonthlyBalanceService, MonthlyBalanceService>();
+            serviceCollection.AddTransient<IExoneratePaymentService, ExoneratePaymentService>();
+            serviceCollection.AddTransient<IReceivedOrderService, ReceivedOrderService>();
+            serviceCollection.AddTransient<IReceivedOrderHistoryService, ReceivedOrderHistoryService>();
+            serviceCollection.AddTransient<IApplicationTermService, ApplicationTermService>();
+            serviceCollection.AddTransient<IApplicationTermAdmissionTypeService, ApplicationTermAdmissionTypeService>();
+            serviceCollection.AddTransient<IAdmissionTypeService, AdmissionTypeService>();
+            serviceCollection.AddTransient<IExternalUserService, ExternalUserService>();
+            serviceCollection.AddTransient<ISupplierCategoryService, SupplierCategoryService>();
+            serviceCollection.AddTransient<IInternalOutputService, InternalOutputService>();
+            serviceCollection.AddTransient<IHeritageService, HeritageService>();
+
+            serviceCollection.AddTransient<IPaymentToValidateService, PaymentToValidateService>();
+            serviceCollection.AddTransient<IAcademicSummariesService, AcademicSummariesService>();
+            serviceCollection.AddTransient<IAcademicYearCourseService, AcademicYearCourseService>();
+            serviceCollection.AddTransient<IStudentUserProcedureService, StudentUserProcedureService>();
+            serviceCollection.AddTransient<IEnrollmentTurnService, EnrollmentTurnService>();
+            serviceCollection.AddTransient<ICareerEnrollmentShiftService, CareerEnrollmentShiftService>();
+
+            serviceCollection.AddTransient<IConceptGroupService, ConceptGroupService>();
+            serviceCollection.AddTransient<IConceptGroupDetailService, ConceptGroupDetailService>();
+            serviceCollection.AddTransient<IFacultyService, FacultyService>();
+            serviceCollection.AddTransient<IExchangeRateService, ExchangeRateService>();
+        }
+
+        public static void AddApplicationServices(this IServiceCollection services)
+        {
+            services.RemoveCollection<IHtmlGenerator, DefaultHtmlGenerator>();
+            services.AddTransient<ICloudStorageService, CloudStorageService>();
+            services.AddTransient<AKDEMIC.ECONOMICMANAGEMENT.Services.Email.IEmailSender, AKDEMIC.ECONOMICMANAGEMENT.Services.Email.EmailSender>();
+            services.AddTransient<IEmailSender, EmailSender>();
+            services.AddTransient<IHtmlGenerator, CustomHtmlGenerator>();
+            services.AddTransient<IElectronicIssuanceService, ElectronicIssuanceService>();
+            services.AddTransient<ISelect2Service, Select2Service>();
+            services.AddTransient<ISunatService, SunatService>();
+            services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ClaimsPrincipalFactory>();
+            services.AddScoped<IViewRenderService, ViewRenderService>();
+            services.AddScoped<IUserRequirementService, UserRequirementService>();
+            services.AddTransient<IDataTablesService, DataTablesService>();
+        }
+    }
+}

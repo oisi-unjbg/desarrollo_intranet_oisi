@@ -1,0 +1,123 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.WorkerTraining.WorkerTrainingViewModel
+
+@{
+    ViewBag.Title = "Capacitaciones";
+    ViewBag.SubTitle = "Detalle de Capacitación";
+
+    ViewBag.BackUrl = Url.Action("Index", "WorkerEducation", new { Area = "Education" });
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = "Gestión", Area = "Admin", Controller = "User", Action = "Index"},
+    new BreadcrumbViewData { Name = "Detalle", Url =$"/admin/usuarios/{Model.UserId}/detalle"},
+    new BreadcrumbViewData { Name = "Formación Académica", Url = $"/educacion/usuarios/{Model.UserId}"},
+    new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null },
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form class="m-form m-form--state m-form--fit">
+            <div class="m-portlet__body" id="portlet_details">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <div class="m-form__custom-heading-subtitle">
+                            Usuario: <span class="grey-color">@Model.FullName</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="Institution" class="required-form-label"></label>
+                        <input asp-for="Institution" class="form-control m-input" required />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="Type" class="required-form-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <select asp-for="Type" asp-items="@(new SelectList(AKDEMIC.CORE.Helpers.ConstantHelpers.WORKER_TRAINING_TYPE.VALUES, "Key", "Value"));" class="form-control m-input m-select2" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Modalidad</label>
+                        <input asp-for="WorkerStudyModalityText" class="form-control m-input" required />
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    @if (!string.IsNullOrEmpty(Model.TrainingDocumentUrl))
+                    {
+                        <div class="m-form__group-sub text-center col-lg-12">
+                            <label class="form-control-label">Documento de Capacitación</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <a href="/documentos/@Model.TrainingDocumentUrl" class="btn btn-sm m-btn m-btn--icon" title='Descargar' download><img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image" /></a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="m-form__group-sub text-center col-lg-12">
+                            <label class="form-control-label">Documento de Capacitación</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                No ha subido un archivo
+                            </div>
+                        </div>
+                    }
+                </div>
+
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="RegisterNumber" class="form-label"></label>
+                        <input asp-for="RegisterNumber" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="TotalHours" class="required-form-label"></label>
+                        <input asp-for="TotalHours" class="form-control m-input" required />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="Credits" class="required-form-label"></label>
+                        <input asp-for="Credits" class="form-control m-input" required />
+                    </div>
+                </div>
+
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="StartDate" class="required-form-label"></label>
+                        <input asp-for="StartDate" class="form-control m-input" required />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="EndDate" class="required-form-label"></label>
+                        <input asp-for="EndDate" class="form-control m-input" required />
+                    </div>
+                </div>
+
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+                <div class="m-form__actions">
+                    <button type="button" data-userid="@Model.UserId" class="btn btn-secondary m-btn m-btn--custom m-btn--icon m--margin-right-5 btn-back">
+                        Atr&aacute;s
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/education/worker-training/detail.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,45 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CourseViewModels
+@model CourseEditViewModel
+@{
+    var canEdit = (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_SECRETARY) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN));
+}
+
+<input asp-for="Id" id="course-id" type="hidden" />
+<input asp-for="CourseId" hidden />
+
+<div class="row">
+    <div class="form-group m-form__group col-lg-4">
+        <label asp-for="TheoreticalHours"></label>
+        <input asp-for="TheoreticalHours" class="form-control m-input" required type="number" min="0" disabled="@(!canEdit)" />
+    </div>
+    <div class="form-group m-form__group col-lg-4">
+        <label asp-for="PracticalHours"></label>
+        <input asp-for="PracticalHours" class="form-control m-input" required type="number" min="0" disabled="@(!canEdit)" />
+    </div>
+    <div class="form-group m-form__group col-lg-4">
+        <label asp-for="SeminarHours"></label>
+        <input asp-for="SeminarHours" class="form-control m-input" required type="number" min="0" disabled="@(!canEdit)" />
+    </div>
+</div>
+<div class="row">
+    <div class="form-group m-form__group col-lg-6">
+        <label asp-for="VirtualHours"></label>
+        <input asp-for="VirtualHours" class="form-control m-input" required type="number" min="0"  disabled ="@(!canEdit)"/>
+    </div>
+    <div class="form-group m-form__group col-lg-6">
+        <label asp-for="TotalHours"></label>
+        <input asp-for="TotalHours" class="form-control m-input" required type="number" min="0"  disabled/>
+    </div>
+</div>
+<div class="row">
+    <div class="form-group m-form__group col-lg-6">
+        <label asp-for="CourseComponentId">Unidades:</label>
+        <select asp-for="CourseComponentId" class="form-control m-input m-select2 select2-coursecomponent "  required data-disabled="@(Model.hasEvaluations)" data-selected-id="@Model.CourseComponentId"></select>
+    </div>
+    <div class="form-group m-form__group col-lg-6">
+        <label asp-for="CoordinatorTeacherId">Docente Responsable:</label>
+        <select asp-for="CoordinatorTeacherId" placeholder="Docente" class="form-control m-input m-select2 select2-teacher-to-faculty"></select>
+    </div>
+</div>
+
+<input id="CoordinatorTeacher_Id" value="@Model.CoordinatorTeacherId" type="hidden"/>

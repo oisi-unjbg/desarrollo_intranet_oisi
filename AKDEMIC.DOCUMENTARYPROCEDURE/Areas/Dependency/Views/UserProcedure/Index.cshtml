@@ -1,0 +1,279 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserProcedureViewModels
+@model UserProcedureViewModel
+@{
+    ViewData["Title"] = "Gestión de Trámites de Usuarios";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Trámites de Usuarios" }
+};
+}
+
+<div class="m-content" style="padding-bottom:0;">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Resumen de mis Trámites
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body  m-portlet__body--no-padding">
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-md-12 col-lg-4 col-xl-4">
+                    <a href="#">
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.ProcedurePending
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Entrada
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-tool" style="color:#e1bf03;font-size: 1.73em;"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-4">
+                    <a href="#">
+                        <!--begin::Total Profit-->
+                        <div class="m-widget24 mb-5">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.ProcedurePass
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Vencidos
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-tabs" style="color:#ba0202;font-size: 1.73em;"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::Total Profit-->
+                    </a>
+                </div>
+                <div class="col-md-12 col-lg-4 col-xl-4">
+                    <a href="#">
+                        <!--begin::New Feedbacks-->
+                        <div class="m-widget24">
+                            <div class="m-widget24__item">
+                                <h4 class="m-widget24__title" style="font-size:25px;">
+                                    @Model.CompletedProcedures
+                                </h4><br>
+                                <span class="m-widget24__desc">
+                                    Finalizado
+                                </span>
+                                <span class="m-widget24__stats m--font-info">
+                                    <i class="flaticon-paper-plane" style="color:#019614;font-size: 1.73em;"></i>
+                                </span>
+
+                            </div>
+                        </div>
+                        <!--end::New Feedbacks-->
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Trámites de Usuarios
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#user-procedure-tab-1" role="tab">
+                            <i class="flaticon-avatar"></i> Trámites Solicitados
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-tab-2" role="tab">
+                            <i class="flaticon-clock"></i> Trámites Finalizados
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-tab-3" role="tab">
+                            <i class="flaticon-clock"></i> Trámites Derivados
+                        </a>
+                    </li>
+                    <!--<li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-tab-3" role="tab">
+                            <i class="flaticon-list-3"></i> Solicitud de Trámites
+                        </a>
+                    </li>-->
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="user-procedure-tab-1" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="active-user-procedure-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Estado</label>
+                                        <select id="status-select" class="form-control m-input m-select2" required>
+                                            <option value="0">Todos</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_PROCEDURES.STATUS.REQUESTED">Solicitado</option>
+                                            <option value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_PROCEDURES.STATUS.IN_PROCESS">En Proceso</option>
+                                        </select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-1">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="userProcedure.modal.load.record(this, event)">
+                                <span>
+                                <i class="la la-file"></i>
+                                <span>Generar constancia</span>
+                                </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                                </div>*@
+                        </div>
+                    </div>
+                    @if (Model.HasDependency)
+                    {
+                        <table id="active-user-procedure-datatable-get" class="table table-striped"></table>
+
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary" role="alert">
+                            Este usuario no tiene asignado una dependencia
+                        </div>
+                    }
+                </div>
+                <div class="tab-pane" id="user-procedure-tab-2" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="historic-user-procedure-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    @*<div class="form-group m-form__group col-md-4">
+                                        <label name="User">Solicitante</label>
+                                        <select name="User" class="form-control m-input m-select2 user-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                        </div>*@
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-2">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.HasDependency)
+                    {
+                        <table id="historic-user-procedure-datatable-get" class="table table-striped"></table>
+
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary" role="alert">
+                            Este usuario no tiene asignado una dependencia
+                        </div>
+                    }
+                </div>
+                <!--<div class="tab-pane" id="user-procedure-tab-3" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="form-group m-form__group row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="procedure-datatable-get" class="m-datatable"></div>
+                </div>-->
+                <div class="tab-pane" id="user-procedure-tab-3" role="tabpanel">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="derivation-user-procedure-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-3">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.HasDependency)
+                    {
+                        <table id="derivation-user-procedure-datatable-get" class="table table-striped"></table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary" role="alert">
+                            Este usuario no tiene asignado una dependencia
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("Index/_ActiveUserProcedureModalAccept")
+@await Html.PartialAsync("Index/_ActiveUserProcedureModalArchive")
+@await Html.PartialAsync("Index/_ActiveUserProcedureModalComment")
+@await Html.PartialAsync("Index/_ActiveUserProcedureModalDeny")
+@await Html.PartialAsync("Index/_ActiveUserProcedureModalDerive", new UserProcedureDerivationViewModel())
+@await Html.PartialAsync("Index/_HistoricUserProcedureModalComment")
+@await Html.PartialAsync("Index/_HistoricUserProcedureModalObservation")
+@await Html.PartialAsync("Index/_ProcedureModalRequest")
+
+@section Scripts {
+<script>
+    var uit = JSON.parse('@Json.Serialize(Model.UITViewModel)');
+    var procedureStaticTypeIndices = JSON.parse('@Json.Serialize(Model.ProcedureStaticTypeIndices)');
+    var userProcedureStatusIndices = JSON.parse('@Json.Serialize(Model.UserProcedureStatusIndices)');
+    var userProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserProcedureStatusValues)');
+</script>
+<script src="~/js/modules/form.js"></script>
+<script src="~/js/modules/select.js"></script>
+<script src="~/js/modules/unit.js"></script>
+<script src="~/js/areas/dependency/userprocedure/index.js" asp-append-version="true"></script>
+}

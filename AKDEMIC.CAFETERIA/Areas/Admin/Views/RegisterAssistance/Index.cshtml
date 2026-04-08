@@ -1,0 +1,326 @@
+﻿@using AKDEMIC.CAFETERIA.Areas.Admin.Models.ServiceTerm
+@model ServiceTermViewModel
+@{
+    ViewBag.Title = "Cafeteria";
+    ViewBag.SubTitle = "Listado de turnos pasados";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null },
+};
+}
+@*@section Styles{
+    <style>
+        .ui-datepicker-year {
+            display: none;
+        }
+
+        select.ui-datepicker-year {
+            display: none
+        }
+
+        span.ui-datepicker-year {
+            display: none
+        }
+    </style>
+
+}*@
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group col-xl-3">
+                                <label>Fecha:</label>
+                                <input name="DateSearch" id="datesearch" class="form-control m-input datepicker-input" placeholder="Fecha">
+                            </div>
+                            <div class="col-xl-3">
+                                <label style="display:block">&emsp;</label>
+                                <a style="color:white" class="btn btn-primary m-btn m-btn--icon pull-right excel-page">
+                                    <span>
+                                        <i class="la la-file-excel-o"></i>
+                                        <span>Excel</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table">
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+<!--begin::Modal-->
+@*<div class="modal fade" id="service_term_modal_add" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                    Gestión de periodos de atención
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="service-term-form-add" asp-controller="ServiceTerm" asp-action="AddServiceTerm" asp-area="Admin" method="post">
+                <input type="hidden" name="TermId" />
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="form-add">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Periodo:</label>
+                            <input id="ActiveTerm" name="ActiveTerm" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label asp-for="DateBegin" class="form-control-label">Fecha de inicio:</label>
+                            <input asp-for="DateBegin" class="form-control m-input" required>
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label asp-for="DateEnd" class="form-control-label">Fecha de fin:</label>
+                            <input asp-for="DateEnd" class="form-control m-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-12">
+                            <label asp-for="DaysPerWeek" class="form-control-label">Días de atención por semana:</label>
+                            <input asp-for="DaysPerWeek" class="form-control m-input" required min="0" max="7">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="required-form-label">Desayuno</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="HasBreakfast" class="switch_hasBreakfast" type="checkbox" value="true" />
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="BreakfastBegin" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="BreakfastEnd" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="required-form-label">Almuerzo</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="HasLunch" class="switch_hasLunch" type="checkbox" value="true" />
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="LunchBegin" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="LunchEnd" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="required-form-label">Cena</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="HasDinner" class="switch_hasDinner" type="checkbox" value="true" />
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="DinnerBegin" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="DinnerEnd" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!--end::Modal-->
+
+
+<div class="modal fade" id="service_term_modal_edit" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                    Edición del periodo de atención
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="service-term-form-edit" asp-controller="ServiceTerm" asp-action="EditServiceTerm" asp-area="Admin" method="post">
+                <input type="hidden" name="Id" />
+                <input type="hidden" name="TermId" />
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="form-add">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="form-control-label">Periodo:</label>
+                            <input id="ActiveTerm" name="ActiveTerm" class="form-control m-input" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label asp-for="DateBegin" class="form-control-label">Fecha de inicio:</label>
+                            <input asp-for="DateBegin" class="form-control m-input" required>
+                        </div>
+                        <div class="m-form__group-sub col-md-6">
+                            <label asp-for="DateEnd" class="form-control-label">Fecha de fin:</label>
+                            <input asp-for="DateEnd" class="form-control m-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-12">
+                            <label asp-for="DaysPerWeek" class="form-control-label">Días de atención por semana:</label>
+                            <input asp-for="DaysPerWeek" class="form-control m-input" required min="0" max="7">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="required-form-label">Desayuno</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="HasBreakfast" class="switch_hasBreakfast" type="checkbox" value="true" />
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="BreakfastBegin" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="BreakfastEnd" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="required-form-label">Almuerzo</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="HasLunch" class="switch_hasLunch" type="checkbox" value="true" />
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="LunchBegin" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="LunchEnd" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-6">
+                            <label class="required-form-label">Cena</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input name="HasDinner" class="switch_hasDinner" type="checkbox" value="true" />
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="DinnerBegin" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                        <div class="m-form__group-sub col-md-3">
+                            <label class="required-form-label">Hora de inicio</label>
+                            <input asp-for="DinnerEnd" class="form-control m-input" placeholder="Hora de inicio">
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>*@
+
+
+@section Scripts {
+
+    <script src="~/js/areas/admin/registerassistance/index.js" asp-append-version="true"></script>
+
+}

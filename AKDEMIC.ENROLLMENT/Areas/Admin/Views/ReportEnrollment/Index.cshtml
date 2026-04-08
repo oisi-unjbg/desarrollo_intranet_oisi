@@ -1,0 +1,71 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.ReportEnrollmentViewModels
+@model List<FacultyViewModel>
+@{
+    ViewData["Title"] = "Reportes Consolidados";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes Consolidados", Controller = "EnrollmentReport", Action = "Index", Area = "Report" },
+new BreadcrumbViewData { Name = "Matriculados por Escuela" }
+};
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        <a asp-controller="EnrollmentReport" asp-area="Report" asp-action="Index" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only"><i class="la la-arrow-left"></i></a>
+                        &nbsp;
+                        Resumen de estudiantes matriculados por escuela profesional
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-6 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Periodo Académico:</label>
+                                <select id="term_select" class="m-select2">
+                                    @*<option></option>*@
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Campus:</label>
+                                <select id="campus_select" class="m-select2">
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-6">
+                                <label>Mostrar solo con estudiantes matriculados.</label>
+                                <div class="m-checkbox-list">
+                                    <label class="m-checkbox m-checkbox--bold m-checkbox--state-primary">
+                                        <input type="checkbox" id="onlyWithStudents"> Sí
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-sm btn-brand btn-generalReport" target="_blank">Imprimir Reporte General</button>
+                        <button class="btn btn-sm btn-brand btn-detailReport" target="_blank">Imprimir Reporte Detallado</button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="m--font-boldest2 total_enrollment_text d-none">Cantidad Total de Matriculados : <span id="total_enrollment"></span></h5>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link type="text/css" rel="stylesheet" href="~/css/areas/admin/reportenrollment/index.css" />
+}
+@section Scripts{
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/reportenrollment/index.js" asp-append-version="true"></script>
+}

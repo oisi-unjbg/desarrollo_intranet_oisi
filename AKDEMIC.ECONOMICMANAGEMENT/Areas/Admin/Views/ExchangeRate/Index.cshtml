@@ -1,0 +1,153 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.ExchangeRateViewModels.ExchangeRateViewModel
+
+@{
+    ViewData["Title"] = "Gestión de Tipo de Cambio";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Tipo de Cambio" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Tipos de Cambio por Fecha
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="col-xl-4">
+                                @*   <div class="m-input m-input-icon m-input-icon--left">
+                                <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                <span><i class="la la-search"></i></span>
+                                </span>
+                                </div>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#create-modal" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo T.C.</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <table class="table table-striped table-bordered" id="data-table"></table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="create-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nuevo tipo de cambio
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-controller="ExchangeRate" asp-action="Create" asp-area="Admin" class="m-form m-form--state">
+                <div class="modal-body">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="create-alert">
+                        <div class="m-alert__text" id="create-alert-text">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group m-form__group">
+                        <label asp-for="Date"></label>
+                        <input asp-for="Date" class="form-control m-input" id="cDate" autocomplete="off" />
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="PurchasePrice"></label>
+                            <input asp-for="PurchasePrice" id="cPurchase" class="form-control m-input" required type="number" step="0.001" min="0"/>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SalePrice"></label>
+                            <input asp-for="SalePrice" id="cSale" class="form-control m-input" required type="number" step="0.001" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar tipo de cambio
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="ExchangeRate" asp-action="Edit" asp-area="Admin" class="m-form m-form--state">
+                <input asp-for="Id" id="eId" hidden />
+                <div class="modal-body">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="edit-alert">
+                    <div class="m-alert__text" id="edit-alert-text">
+                    Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                    </div>
+
+                     <div class="form-group m-form__group">
+                        <label asp-for="Date"></label>
+                        <input asp-for="Date" class="form-control m-input" id="eDate" autocomplete="off"/>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="PurchasePrice"></label>
+                            <input asp-for="PurchasePrice" id="ePurchase" class="form-control m-input" required type="number" step="0.001" min="0"/>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SalePrice"></label>
+                            <input asp-for="SalePrice" id="eSale" class="form-control m-input" required type="number" step="0.001" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/exchangerate/index.js" asp-append-version="true"></script>
+}
+

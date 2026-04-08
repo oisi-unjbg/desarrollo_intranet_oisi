@@ -1,0 +1,156 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PaymentViewModel
+@model ProofNoDebtViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link href="~/css/views/pdf/proofnodebt.css" rel="stylesheet" />
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Cambria, Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .document-header {
+            border-bottom: 1px solid black
+        }
+
+            .document-header div {
+                text-align: center;
+            }
+
+        .company-name {
+            font-size: 20px;
+            padding: 10px;
+        }
+
+        .area-name {
+            font-size: 16px;
+            padding: 5px;
+            font-weight: bold;
+        }
+
+        .office-name {
+            padding: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .address-text {
+            padding: 0 0 10px 0;
+            font-size: 10px;
+        }
+
+        .cited-text {
+            text-align: center;
+            font-size: 8px;
+            font-weight: bold;
+            padding: 20px;
+        }
+
+        .record-name {
+            padding: 30px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+
+        .register-text {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 20px 0
+        }
+
+        .subscriber-text {
+            font-weight: bold;
+        }
+
+        .header-image.left {
+            float: left;
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+        .header-image.right {
+            float: right;
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+        .student-image.right {
+            float: right;
+            max-height: 150px;
+            max-width: 130px;
+        }
+
+        .double-border {
+            padding: 2em;
+            position: relative;
+            margin: 0 auto;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="document-header">
+        <img class="header-image left" src="@Environment.CurrentDirectory/wwwroot/images/escudo.png" />
+        <img class="header-image right" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+
+        <div class="cleared">
+            <div class="company-name">
+                @GeneralHelpers.GetInstitutionName().ToUpper()
+            </div>
+            <div class="area-name center">
+                @Model.University.HeaderOffice.ToUpper()
+            </div>
+            <div class="office-name center">
+                @Model.University.Office.ToUpper()
+            </div>
+            <div class="address-text">
+                @Model.University.Campus - Télefono @Model.University.PhoneNumber - @Model.University.Address - Página Web @Model.University.WebSite
+            </div>
+        </div>
+
+    </div>
+
+    <div class="center record-name">
+        CONSTANCIA DE NO ADEUDO
+    </div>
+
+
+    <div class="double-border">
+        <p class="subscriber-text">
+            @Model.University.Sender.ToUpper() DE LA @(GeneralHelpers.GetInstitutionName().ToUpper())
+        </p>
+        <br />
+        <div class="register-text">HACE CONSTAR</div>
+        <div>
+            <p style="text-align:justify;line-height : 25px; text-rendering:geometricPrecision ; padding-top:15px;">
+                Que, <b>@Model.FullName, </b> con C&oacute;digo de Universitario N° <b>@Model.UserName,</b> de la Facultad de <b>@Model.Faculty, </b> Escuela Profesional de <b>@Model.Career, no tiene adeudo</b>
+                alguno con la Universidad a la fecha.
+            </p>
+            <p style="text-align:justify;line-height : 25px;">
+                Se expide la presente a solicitud @(Model.Sex == ConstantHelpers.SEX.MALE ? "del" : "de la") interesad@(Model.Sex == ConstantHelpers.SEX.MALE ? "o" : "a") para los fines que estime conveniente.
+            </p>
+        </div>
+    </div>
+    @*<div style="width:100%; text-align:start">
+    <img style="width:100px; height:100px !important;" src="@Model.ImageQR" />
+    </div>*@
+    @*<div class="document-footer" style="text-align:right"><div class="pull-right">C&Oacute;DIGO:@Model.PageCode</div></div>*@
+    <div class="document-footer" style="text-align:right;margin-top:20px"><div class="">@Model.Location, @Model.Date</div></div>
+</body>
+
+</html>

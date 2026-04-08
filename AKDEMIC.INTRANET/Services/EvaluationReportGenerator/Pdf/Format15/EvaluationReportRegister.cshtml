@@ -1,0 +1,327 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Intranet.Templates.EvaluationReport.EvaluationReportInformationTemplate
+@using Microsoft.AspNetCore.Hosting;
+@using AKDEMIC.CORE.Helpers
+@using AKDEMIC.CORE.Extensions;
+@inject IWebHostEnvironment _webHostEnvironment
+@{
+    Layout = null;
+    var colspan = 6 + Model.Course.CourseUnits.Count();
+    Model.Course.Section.Students = Model.Course.Section.Students.Where(x => x.Status != ConstantHelpers.STUDENT_SECTION_STATES.WITHDRAWN).ToList();
+
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>ACTA DE EVALUACIÓN FINAL</title>
+    <link href="@(System.IO.Path.Combine(_webHostEnvironment.WebRootPath, @"css/views/evaluation_report/evaluation_report_fonts.css"))" rel="stylesheet" type="text/css" />
+
+    <style>
+        .bold {
+            font-weight: bold;
+        }
+
+        .red {
+            color: red;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        body {
+            font-family: "DejaVu Sans Condensed";
+        }
+
+        .main-table {
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .footer-table {
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        table > tbody > tr {
+            page-break-inside: avoid !important;
+        }
+
+        .header-univ-logo {
+            float: left;
+        }
+
+            .header-univ-logo img {
+                height: 100px !important;
+            }
+
+
+        .header {
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+
+            .header .university-title {
+                font-size: 25px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+            }
+
+            .header .university-title2 {
+                font-size: 25px !important;
+                margin: 0px !important;
+                padding-top: 5px !important;
+                padding: 0px !important;
+                font-weight: normal !important;
+            }
+
+            .header .resolution-title {
+                font-size: 15px !important;
+                font-weight: normal !important;
+                margin: 0px !important;
+                padding: 0px !important;
+                padding-top: 5px !important;
+            }
+
+            .header .office-title {
+                font-size: 11px !important;
+            }
+
+            .header .date-title {
+                font-size: 11px !important;
+                font-weight: normal !important;
+            }
+
+            .header .header-title {
+                font-size: 18px !important;
+                margin: 0px !important;
+                padding: 0px !important;
+                padding-top: 10px !important;
+                padding-bottom: 10px !important;
+            }
+
+
+        .table-general-detail {
+            width: 100%;
+            text-align: left;
+            font-weight: normal;
+            font-size: 13px !important;
+        }
+
+            .table-general-detail td {
+                padding: 0px !important;
+                padding-top: 3px !important;
+                padding-bottom: 0px !important;
+                margin: 0px !important;
+            }
+
+
+        .report-name {
+            font-size: 19px !important;
+            /*color: red;*/
+            font-weight: bold;
+            height: 50px !important;
+        }
+
+        .act-number {
+            font-weight: bold;
+            font-size: 14px !important;
+        }
+
+        .bordered-header {
+            padding: 2px !important;
+            font-size: 13px !important;
+            font-weight: bold;
+            border: 1px solid;
+        }
+
+        .text-center{
+            text-align:center !important;        }
+
+        .bordered-detail {
+            font-size: 12px !important;
+            height: 20px !important;
+            border: 1px solid black;
+        }
+
+        .bordered-detail-empty {
+            height: 20px !important;
+            border-top: 2px solid transparent;
+            border-bottom: 2px solid transparent;
+            background-color: white;
+        }
+
+        .borderder-detail-empty-header {
+            border-top: 2px solid white;
+        }
+
+        .border-none {
+            border: 0px !important;
+            background-color: white;
+        }
+
+        .no-signature {
+            width: 5%;
+            border: 4px solid white;
+        }
+
+        .signature {
+            /*color: red;*/
+            font-size: 11px !important;
+            height: 30px !important;
+            border-top: 1px solid black;
+        }
+
+        .td-qr {
+            text-align: center;
+            height: 70px !important;
+        }
+
+            .td-qr img {
+                max-height: 40px;
+                width: 250px;
+            }
+
+        .table-statistics {
+            margin-top: 10px !important;
+            width: 100% !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+            .table-statistics td {
+                font-size: 14px !important;
+                border: 1px solid black;
+                padding: 6px !important;
+            }
+
+            .table-statistics .header-stat {
+                background-color: lightgray;
+            }
+    </style>
+</head>
+<body>
+    <table class="main-table">
+        <thead>
+            <tr>
+                <th colspan="@colspan">
+                    <table width="100%" class="table-general-detail">
+                        <tr>
+                            <td rowspan="4" style="max-width:130px !important; text-align:center !important;">
+                                <img src="@Model.Img" width="120" />
+                                <br />
+                                @GeneralHelpers.GetInstitutionName()
+                            </td>
+                            <td class="bold text-center" style="font-size:23px !important;">REGISTRO DE EVALUACIÓN</td>
+                            <td style="max-width:120px !important; text-align:center !important;">@Model.Course.Curriculum</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">
+                                Dirección de Gestión e Innovación Académica <br />
+                                @Model.Course.Career.Faculty.ToUpper()
+                            </td>
+                            <td>&emsp;</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:left !important;"> @Model.Course.Career.Name</td>
+                            <td style="text-align:right;">PER. ACAD. <br /> @Model.Term.Name</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <table width="100%">
+                                    <tr>
+                                        <td class="bold" width="100px">ASIGNATURA</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td colspan="10">@Model.Course.Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold">MODALIDAD</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td colspan="7">NORMAL</td>
+
+                                        <td class="bold">SEM. CURSO</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td>@(ConstantHelpers.ACADEMIC_YEAR.TEXT[Model.Course.AcademicYear])</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bold">SECCIÓN</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td width="50px">@Model.Course.Section.Code</td>
+
+                                        <td class="bold">CÓDIGO</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td>@Model.Course.Code</td>
+
+                                        <td class="bold">CRÉDITOS</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td>@Model.Course.Credits</td>
+
+                                        <td class="bold">FECHA</td>
+                                        <td style="width:10px !important; text-align:center !important;">:</td>
+                                        <td>@Model.BasicInformation.DateByConfiguration.ToLocalDateFormat()</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </th>
+            </tr>
+            <tr>
+                <th height="10px">
+
+                </th>
+            </tr>
+            <tr class="bordered-header">
+                <th rowspan="2" class="bordered-header">Nro</th>
+                <th rowspan="2" class="bordered-header">CÓDIGO</th>
+                <th rowspan="2" class="bordered-header">APELLIDOS Y NOMBRES</th>
+
+                <th colspan="@(Model.Course.CourseUnits.Count())" class="bordered-header">CONSOLIDADOS</th>
+
+                <th rowspan="2" class="bordered-header">P. FINAL</th>
+                <th rowspan="2" class="bordered-header">P.FINAL <br> (en letras)</th>
+                <th rowspan="2" class="bordered-header">P. ASIST.<br />(en %)</th>
+            </tr>
+
+            <tr class="bordered-header">
+                @for (int i = 1; i <= Model.Course.CourseUnits.Count(); i++)
+                {
+                    <th class="bordered-header">@(ConstantHelpers.ACADEMIC_YEAR.ROMAN_NUMERALS[i])</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Course.Section.Students.Count(); i++)
+            {
+                <tr class="bordered-detail">
+                    <td class="bordered-detail center">@((i + 1))</td>
+                    <td class="bordered-detail center">@Model.Course.Section.Students[i].UserName</td>
+                    <td class="bordered-detail">@Model.Course.Section.Students[i].FullName</td>
+
+                    @foreach (var courseUnit in Model.Course.CourseUnits)
+                    {
+                        <td class="bordered-detail center">@Model.Course.Section.Students[i].Averages.Where(x => x.Id == courseUnit.Id).Select(x => x.Average).FirstOrDefault()</td>
+                    }
+
+                    <td class="bordered-detail center">@Model.Course.Section.Students[i].FinalGrade</td>
+                    <td class="bordered-detail">@Model.Course.Section.Students[i].FinalGradeText</td>
+                    <td class="bordered-detail center">@(Model.Course.Section.Students[i].AttendancePercentage)%</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

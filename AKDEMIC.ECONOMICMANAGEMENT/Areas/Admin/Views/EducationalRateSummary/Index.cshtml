@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Resumen de Tasas Educacionales";
+    ViewBag.SubTitle = "Reporte de Tasas Educacionales";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>A&ntilde;o</label>
+                                <select class="m-select2 select2-years"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Mes</label>
+                                <select class="m-select2 select2-months">
+                                    @foreach (var item in ConstantHelpers.MONTHS.VALUES)
+                                    {
+                                        <option value="@item.Key" asp-route="@(item.Key == 0 ? "selected" : string.Empty)" >@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-danger m-btn m-btn--icon btn-download">
+                            <span>
+                                <i class="la la-file-pdf-o"></i>
+                                <span>Descargar PDF</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/educationalratesummary/index.js"></script>
+}

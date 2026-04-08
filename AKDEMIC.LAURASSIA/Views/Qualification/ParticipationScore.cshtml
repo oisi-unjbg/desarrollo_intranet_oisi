@@ -1,0 +1,91 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "ListParticipationQualification";
+    ViewBag.Section = "Qualifications";
+}
+<script src="~/js/shared.js"></script>
+<script src="~/app/Controllers/CourseController.js"></script>
+<div ng-controller="ListParticipationQualification">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{Participation.sectionId}}" ng-if="Participation">{{Participation.course}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index", "Qualification")?s={{Participation.sectionId}}">@SharedLocalizer["BreadCrumpQualification"]</a></li>
+            <li class="breadcrumb-active"><a href="#" ng-if="Participation">{{Participation.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Participation" style="width:17px;" /></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" style="height:28px" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calificaciones.svg" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["IndexQualificationTitle"]</span>
+                <a style="float: right;" class="btn btn-back btn-sm" href="@Url.Action("Index", "Qualification")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+            </div>
+            <div class="col-lg-12">
+                <table class="table table-hover" style="background: white;">
+                    <thead>
+                        <tr class="title-def" style="font-size: 15px;">
+                            <th>#</th>
+                            <th>@SharedLocalizer["QualificationCode"]</th>
+                            <th>@SharedLocalizer["QualificationName"]</th>
+                            <th>@SharedLocalizer["Qualification"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in StudentQualification">
+                            <td>{{$index+1}}</td>
+                            <td>{{item.code}}</td>
+                            <td>{{item.lastName}} {{item.mLastName}}, {{item.name}}</td>
+                            @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+                            {
+                                <td>
+                                    <input style="width:90px;display:inline;font-size:18px" data-studentId="{{item.userId}}" id="Score-{{$index}}" max="20.0" min="0.00" class="form-control text-center InputNumber" ng-blur="verify($index);" value="{{item.score.toFixed(2)}}" ng-model="item.score" />
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <input style="width:90px;display:inline;font-size:18px" max="20.0" min="0.00" class="form-control text-center InputNumber" value="{{item.score.toFixed(2)}}" ng-model="item.score" readonly />
+                                </td>
+                            }
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="!StudentQualification" colspan="4"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            <td class="text-center" ng-if="StudentQualification.length == 0" colspan="4">@SharedLocalizer["NoQualification"]</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">
+                            </td>
+                            <td style="text-align:right">
+
+                                @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+                                {
+                                    <button type="submit" ng-click="load();SaveGradesParticipations()" class="btn btn-primary">@SharedLocalizer["ScheduleIndexSave"]</button>
+                                }
+                                <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+                                    <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>
+
+@section scripts{
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexQualificationDetails.css")">
+}

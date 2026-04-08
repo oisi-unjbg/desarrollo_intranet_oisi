@@ -1,0 +1,59 @@
+﻿@model CommonReportServiceModel<QuantityOfAllPassingStudentsViewModel>
+
+@{
+    ViewBag.Title = Model.SystemName;
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+        new BreadcrumbViewData { Name = Model.SystemName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}"},
+        new BreadcrumbViewData { Name = Model.ReportName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}/{Model.ReportUrl}"},
+    };
+
+    var reportModel = Model.ReportModel;
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reportes @ViewBag.Title | @Model.ReportName
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Periodo Acad&eacute;mico</label>
+                                <select class="select2-terms" asp-items="@reportModel.TermsSelectList"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Facultad</label>
+                                <select class="select2-faculties" asp-items="@reportModel.FacultioesSelectList" disabled></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button type="button" class="btn btn-primary m-btn m-btn--air m-btn--icon btn-download-report">
+                            <span>
+                                <i class="la la-file-pdf-o"></i>
+                                <span>Descargar Reporte</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="table-container">
+                <table class="table table-hover table-striped table-bordered" id="approvedstudents-datatable"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/views/informationsystems/report/intranet/cantidad-total-de-alumnos-aprobados.js"></script>
+}

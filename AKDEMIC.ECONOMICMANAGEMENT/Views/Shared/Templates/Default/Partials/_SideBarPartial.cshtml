@@ -1,0 +1,1258 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+
+@{
+    var partialPaymentconfiguration = await _configurationService.GetByKey(ConstantHelpers.Configuration.EconomicManagement.PARTIAL_PAYMENT);
+    var hasPartialPayment = false;
+
+    if (partialPaymentconfiguration != null)
+    {
+        hasPartialPayment = bool.Parse(partialPaymentconfiguration.Value);
+    }
+
+}
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="" class="m-menu__link ">
+            <span class="m-menu__item-here"></span>
+            <i class="m-menu__link-icon flaticon-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+    || User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF)
+    || User.IsInRole(ConstantHelpers.ROLES.CASHIER) || User.IsInRole(ConstantHelpers.ROLES.INCOMES)
+    || User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT) || User.IsInRole(ConstantHelpers.ROLES.BANK_COLLECTION))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-settings"></i>
+                <span class="m-menu__link-text">Gestión</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Gestión</span>
+                        </span>
+                    </li>
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+                   || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Classifier" asp-area="Admin">
+                            <a asp-controller="Classifier" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Clasificadores</span>
+                            </a>
+                        </li>
+                    }
+
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+                   || User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AccountingPlan" asp-area="Cashier">
+                            <a asp-controller="AccountingPlan" asp-action="Index" asp-area="Cashier" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Cuentas Contables</span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CurrentAccount" asp-area="Treasury">
+                            <a asp-controller="CurrentAccount" asp-action="Index" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Cuentas Corrientes</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Dependency" asp-area="Admin">
+                            <a asp-controller="Dependency" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Centros de Costo</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+                   || User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF)
+                   || User.IsInRole(ConstantHelpers.ROLES.CASHIER) || User.IsInRole(ConstantHelpers.ROLES.INCOMES)
+                   || User.IsInRole(ConstantHelpers.ROLES.BANK_COLLECTION))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Concept" asp-area="Cashier">
+                            <a asp-controller="Concept" asp-action="Index" asp-area="Cashier" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Conceptos</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.CASHIER))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptGroup" asp-area="Cashier">
+                            <a asp-controller="ConceptGroup" asp-action="Index" asp-area="Cashier" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Agrupaciones</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SerialNumber" asp-area="Admin">
+                            <a asp-controller="SerialNumber" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Números de Serie</span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Cashier" asp-area="Admin">
+                            <a asp-controller="Cashier" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Cajeros</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.INCOMES))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptDistribution" asp-area="Admin">
+                            <a asp-controller="ConceptDistribution" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Distribuci&oacute;n de Ingresos</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplierCategory" asp-area="ProcurementsOffice">
+                            <a asp-controller="SupplierCategory" asp-action="Index" asp-area="ProcurementsOffice" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Rubros</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Supplier" asp-area="Treasury">
+                            <a asp-controller="Supplier" asp-action="Index" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Proveedores</span>
+                            </a>
+                        </li>
+                    }
+
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.CASHIER))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ExternalUser" asp-area="Admin">
+                            <a asp-controller="ExternalUser" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Usuarios Externos</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.CASHIER))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-book"></i>
+                <span class="m-menu__link-text">Caja</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Caja</span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PettyCash" asp-area="Cashier">
+                        <a asp-action="Index" asp-controller="PettyCash" asp-area="Cashier" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Caja</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PettyCashHistory" asp-area="Cashier">
+                        <a asp-action="Index" asp-controller="PettyCashHistory" asp-area="Cashier" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Historial</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PettyCashBook" asp-area="Cashier">
+                        <a asp-action="Index" asp-controller="PettyCashBook" asp-area="Cashier" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Libro Caja</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BankPayment" asp-area="Cashier">
+                        <a asp-action="Index" asp-controller="BankPayment" asp-area="Cashier" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Ingresos Banco</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Payment" asp-area="Cashier">
+
+            <a asp-controller="Payment" asp-action="Index" asp-area="Cashier" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Pagos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="InternalSale">
+            <a asp-controller="InternalSale" asp-action="Index" asp-area="Cashier" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Venta Interna
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PostulantPayment" asp-area="Cashier">
+            <a asp-controller="PostulantPayment" asp-action="Index" asp-area="Cashier" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-users"></i>
+                <span class="m-menu__link-text">
+                    Admisión
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.EXONERATE_PAYMENT))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ExoneratePayment" asp-area="Treasury">
+
+            <a asp-controller="ExoneratePayment" asp-action="Index" asp-area="Treasury" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Exonerar Pagos
+                </span>
+            </a>
+        </li>
+    }
+    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF))
+    {
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.EXONERATE_PAYMENT))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Discount" asp-area="Treasury">
+
+            <a asp-controller="Discount" asp-action="Index" asp-area="Treasury" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Descuento Pagos
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+    {
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.GENERAL_COUNTER) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.BUDGET_OFFICE) || User.IsInRole(ConstantHelpers.ROLES.COST_CENTER) || User.IsInRole(ConstantHelpers.ROLES.WINDOW) || User.IsInRole(ConstantHelpers.ROLES.RECEIPT_ORDERS))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">SIAF</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">SIAF</span>
+                        </span>
+                    </li>
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.BUDGET_OFFICE) || User.IsInRole(ConstantHelpers.ROLES.COST_CENTER))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SiafIncome" asp-area="Treasury" asp-action="Index">
+                            <a asp-action="Index" asp-controller="SiafIncome" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Ingresos</span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SiafExpense" asp-area="Treasury" asp-action="Index">
+                            <a asp-action="Index" asp-controller="SiafExpense" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Egresos</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SiafExpense" asp-area="Treasury" asp-action="SiafExpense">
+                            <a asp-action="SiafExpense" asp-controller="SiafExpense" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Comprobantes</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.WINDOW) || User.IsInRole(ConstantHelpers.ROLES.RECEIPT_ORDERS) || User.IsInRole(ConstantHelpers.ROLES.SUPPLY_OFFICE))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SiafExpense" asp-area="Window">
+                            <a asp-action="Index" asp-controller="SiafExpense" asp-area="Window" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Pagos Importados</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.GENERAL_COUNTER) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SiafExpense" asp-area="Treasury" asp-action="Derived">
+                            <a asp-action="Derived" asp-controller="SiafExpense" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Pagos derivados</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </li>
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.COST_CENTER))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Heritage" asp-area="Dependency" asp-action="Index">
+                <a asp-controller="Heritage" asp-action="Index" asp-area="Dependency" class="m-menu__link ">
+                    <span class="m-menu__item-here"></span>
+                    <i class="m-menu__link-icon flaticon-menu-1"></i>
+                    <span class="m-menu__link-text">
+                        Patrimonio
+                    </span>
+                </a>
+            </li>
+        }
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.BUDGET_OFFICE))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-statistics"></i>
+                <span class="m-menu__link-text">Presupuesto</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Presupuesto</span>
+                        </span>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BudgetFramework" asp-area="BudgetOffice" asp-action="Index">
+                        <a asp-action="Index" asp-controller="BudgetFramework" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Asignar Marco Presupuestal</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Balance" asp-area="BudgetOffice" asp-action="Index">
+                        <a asp-action="Index" asp-controller="Balance" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Saldo</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Classifier" asp-action="Index" asp-area="Report">
+            <a asp-controller="Classifier" asp-action="Index" asp-area="Report" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Ingresos por clasificador
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.STORE))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Order" asp-area="Store" asp-action="OrderListNoDelivery">
+            <a asp-controller="Order" asp-action="OrderListNoDelivery" asp-area="Store" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-attachment"></i>
+                <span class="m-menu__link-text">
+                    Órdenes por entregar
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Order" asp-area="Store" asp-action="OrderListDelivery">
+            <a asp-controller="Order" asp-action="OrderListDelivery" asp-area="Store" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-attachment"></i>
+                <span class="m-menu__link-text">
+                    Órdenes entregados
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="InternalOutput" asp-area="Store" asp-action="Index">
+            <a asp-controller="InternalOutput" asp-action="Index" asp-area="Store" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-attachment"></i>
+                <span class="m-menu__link-text">
+                    Salida de Almacén
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Payment" asp-area="Admin" asp-action="Index">
+            <a asp-controller="Payment" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Estado Pagos
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+    {
+        <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="PhantomPayment">
+            <a asp-controller="PhantomPayment" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon la la-money"></i>
+                <span class="m-menu__link-text">
+                    Pagos Por Asociar
+                </span>
+            </a>
+        </li>
+
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.BANK_COLLECTION))
+    {
+        <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="PaymentToValidate" asp-area="Admin">
+            <a asp-controller="PaymentToValidate" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-interface-1"></i>
+                <span class="m-menu__link-text">
+                    Pagos Por Validar
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-interface-1"></i>
+                <span class="m-menu__link-text">Archivos del Banco</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Archivos del Banco</span>
+                        </span>
+                    </li>
+
+                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="EntityLoadFormat" asp-area="Admin">
+                        <a asp-controller="EntityLoadFormat" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Formatos Batch</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="BankFile">
+                        <a asp-controller="BankFile" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Importar Batch</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="ExportBankFile">
+                        <a asp-controller="ExportBankFile" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Exportar Batch</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (
+    User.IsInRole(ConstantHelpers.ROLES.BUDGET_OFFICE) ||
+    User.IsInRole(ConstantHelpers.ROLES.COST_CENTER) ||
+    User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT) ||
+    User.IsInRole(ConstantHelpers.ROLES.PROGRAMMING_UNIT) ||
+    User.IsInRole(ConstantHelpers.ROLES.SELECTION_PROCESS_UNIT) ||
+    User.IsInRole(ConstantHelpers.ROLES.MARKET_RESEARCH_PROGRAMMING_A) ||
+    User.IsInRole(ConstantHelpers.ROLES.MARKET_RESEARCH_PROGRAMMING_B) ||
+    User.IsInRole(ConstantHelpers.ROLES.MARKET_RESEARCH_PROGRAMMING_C) ||
+    User.IsInRole(ConstantHelpers.ROLES.MARKET_RESEARCH_PROGRAMMING_D) ||
+    User.IsInRole(ConstantHelpers.ROLES.QUOTATIONS) ||
+    User.IsInRole(ConstantHelpers.ROLES.COMPARISON_CHART_QUOTES) ||
+    User.IsInRole(ConstantHelpers.ROLES.PURCHASE_ORDERS_A) ||
+    User.IsInRole(ConstantHelpers.ROLES.PURCHASE_ORDERS_B) ||
+    User.IsInRole(ConstantHelpers.ROLES.PURCHASE_ORDERS_C) ||
+    User.IsInRole(ConstantHelpers.ROLES.PURCHASE_ORDERS_D) ||
+    User.IsInRole(ConstantHelpers.ROLES.PREVIOUS_CONTROL) ||
+    User.IsInRole(ConstantHelpers.ROLES.LOGISTIC) ||
+    User.IsInRole(ConstantHelpers.ROLES.STORE) ||
+    User.IsInRole(ConstantHelpers.ROLES.REQUIREMENT_RECORD)
+    )
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserRequirement" asp-area="Admin">
+            <a asp-controller="UserRequirement" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-interface-1"></i>
+                <span class="m-menu__link-text">
+                    Listado de Requerimientos de usuario
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CatalogItem">
+            <a asp-controller="CatalogItem" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-book"></i>
+                <span class="m-menu__link-text">
+                    Catálogo
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CatalogGoal">
+            <a asp-controller="CatalogGoal" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-interface-3"></i>
+                <span class="m-menu__link-text">
+                    Meta
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CatalogActivity">
+            <a asp-controller="CatalogActivity" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-folder-1"></i>
+                <span class="m-menu__link-text">
+                    Actividades
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (
+    User.IsInRole(ConstantHelpers.ROLES.BUDGET_OFFICE) ||
+    User.IsInRole(ConstantHelpers.ROLES.COST_CENTER) ||
+    User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT) ||
+    User.IsInRole(ConstantHelpers.ROLES.PROGRAMMING_UNIT) ||
+    User.IsInRole(ConstantHelpers.ROLES.SELECTION_PROCESS_UNIT)
+    )
+    {
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Order" asp-area="Admin">
+            <a asp-controller="Order" asp-action="Index" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-interface-1"></i>
+                <span class="m-menu__link-text">
+                    Listado de Órdenes
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.BUDGET_OFFICE))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">Reportes</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Reportes</span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="CostByOrderAndDependency">
+                        <a asp-action="CostByOrderAndDependency" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Reporte costo por tipo de orden</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="CostByFundingSourceAndDependency">
+                        <a asp-action="CostByFundingSourceAndDependency" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Reporte de Monto Utilizado por fuente de financiamiento</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="BalanceByCostOfCenter">
+                        <a asp-action="BalanceByCostOfCenter" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Saldo en base a la recaudación de cada Centro de Costos</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="IncomeByCostOfCenter">
+                        <a asp-action="IncomeByCostOfCenter" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Ingresos a los Centro de Costos</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Classifier" asp-area="Report">
+                        <a asp-action="Index" asp-controller="Classifier" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Ingresos por clasificador
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (((User.IsInRole(ConstantHelpers.ROLES.COST_CENTER) || User.IsInRole(ConstantHelpers.ROLES.COLLECTION)
+    || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.INCOMES)
+    || User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT) || User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY)
+    || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))) || User.IsInRole(ConstantHelpers.ROLES.BANK_COLLECTION)
+    || User.IsInRole(ConstantHelpers.ROLES.CASHIER))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu m-menu__submenu--auto">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF))
+                    {
+                        if (hasPartialPayment)
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Debt" asp-area="Report">
+                                <a asp-action="Index" asp-controller="Debt" asp-area="Report" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Pagos Parciales
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="DailyIncome" asp-area="Report">
+                            <a asp-action="Index" asp-controller="DailyIncome" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Libro diario
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF)
+                   || User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.BANK_COLLECTION)
+                   || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BankPayment" asp-area="Report">
+                            <a asp-action="Index" asp-controller="BankPayment" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de Pagos en Banco
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.BANK_COLLECTION) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BankLoad" asp-area="Report">
+                            <a asp-action="Index" asp-controller="BankLoad" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de Fechas Batch
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.INCOMES))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptDistribution" asp-area="Report">
+                            <a asp-action="Index" asp-controller="ConceptDistribution" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ingresos por distribución y centro de costo
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.COLLECTION) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF)
+                   || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Classifier" asp-area="Report">
+                            <a asp-action="Index" asp-controller="Classifier" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ingresos por clasificador
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CurrentAccount" asp-area="Report">
+                            <a asp-action="Index" asp-controller="CurrentAccount" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ingresos por cuenta corriente
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AccountingPlan" asp-area="Report">
+                            <a asp-action="Index" asp-controller="AccountingPlan" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ingresos por plan contable
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF)
+                   || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Dependency" asp-area="Report">
+                            <a asp-action="Index" asp-controller="Dependency" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ingresos por centro
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Concept" asp-area="Report">
+                            <a asp-action="Index" asp-controller="Concept" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ingresos por concepto
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.CASHIER) && !User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptIncome" asp-area="Report" asp-action="Index">
+                            <a asp-action="Index" asp-controller="ConceptIncome" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Ingresos por Concepto</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BudgetBalance" asp-area="Treasury" asp-action="Kardex">
+                            <a asp-action="Kardex" asp-controller="BudgetBalance" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Auxiliar Estándar
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.INCOMES) || User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BudgetBalance" asp-area="Treasury" asp-action="Index">
+                            <a asp-action="Index" asp-controller="BudgetBalance" asp-area="Treasury" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Movimientos por centro
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="OrderSupplierReport">
+                            <a asp-area="ProcurementsOffice" asp-controller="OrderSupplierReport" asp-action="Index" asp-route-area="ProcurementsOffice" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Órdenes
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SupplierCategory">
+                            <a asp-area="Report" asp-controller="SupplierCategory" asp-action="Index" asp-route-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de Proveedores por Rubro
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.COST_CENTER) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF)
+                   || User.IsInRole(ConstantHelpers.ROLES.INCOMES) || User.IsInRole(ConstantHelpers.ROLES.PROCUREMENTS_UNIT)
+                   || User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Payment" asp-area="Report">
+                            <a asp-area="Report" asp-controller="Payment" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Recibos de Ingresos
+                                </span>
+                            </a>
+                        </li>
+                        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptIncome" asp-area="Report" asp-action="Index">
+                <a asp-action="Index" asp-controller="ConceptIncome" asp-area="Report" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                <span></span>
+                </i>
+                <span class="m-menu__link-text">Ingresos por Concepto</span>
+                </a>
+                </li>*@
+
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="PostulantPayment" asp-area="Report">
+                            <a asp-area="Report" asp-controller="PostulantPayment" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Pagos Postulantes
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_OPERATOR))
+                    {
+                        <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="StudentPayment">
+                            <a asp-area="Report" asp-controller="StudentPayment" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de pagos estudiantes
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.CASHIER))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CashierDailyIncome" asp-area="Report" asp-action="Index">
+                            <a asp-action="Index" asp-controller="CashierDailyIncome" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                    <span></span>
+                                </i>
+                                <span class="m-menu__link-text">Ingresos Diarios Partida</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </li>
+    }
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+    || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">Reportes</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Reportes</span>
+                        </span>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="InvoiceReportMenu" asp-controller="ReportMenu" asp-area="Report">
+                        <a asp-action="InvoiceReportMenu" asp-controller="ReportMenu" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">De Recibos</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="PaymentReportMenu" asp-controller="ReportMenu" asp-area="Report">
+                        <a asp-action="PaymentReportMenu" asp-controller="ReportMenu" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">De Pagos y Deudas</span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="IncomeReportMenu" asp-controller="ReportMenu" asp-area="Report">
+                        <a asp-action="IncomeReportMenu" asp-controller="ReportMenu" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">De Ingresos</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">Deudas</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Deudas</span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Debt" asp-area="Student">
+                        <a asp-action="Payed" asp-controller="Debt" asp-area="Student" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Pagadas</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY_CHIEF) || User.IsInRole(ConstantHelpers.ROLES.SUPPLY_OFFICE) || User.IsInRole(ConstantHelpers.ROLES.RECEIPT_ORDERS))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Order" asp-area="Admin">
+            <a asp-action="Index" asp-controller="Order" asp-area="Admin" class="m-menu__link ">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Ordenes de compra
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.REPORT_QUERIES))
+    {
+        <li class="m-menu__item m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <span class="m-menu__item-here"></span>
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">Reportes</span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__item-here"></span>
+                            <span class="m-menu__link-text">Reportes</span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="CostByOrderAndDependency">
+                        <a asp-action="CostByOrderAndDependency" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Reporte costo por tipo de orden</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="CostByFundingSourceAndDependency">
+                        <a asp-action="CostByFundingSourceAndDependency" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Reporte de Monto Utilizado por fuente de financiamiento</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="BalanceByCostOfCenter">
+                        <a asp-action="BalanceByCostOfCenter" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Saldo en base a la recaudación de cada Centro de Costos</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="BudgetOffice" asp-action="IncomeByCostOfCenter">
+                        <a asp-action="IncomeByCostOfCenter" asp-controller="Report" asp-area="BudgetOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Ingresos a los Centro de Costos</span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptIncome" asp-area="Report" asp-action="Index">
+                        <a asp-action="Index" asp-controller="ConceptIncome" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot">
+                                <span></span>
+                            </i>
+                            <span class="m-menu__link-text">Ingresos por Concepto</span>
+                        </a>
+                    </li>
+                    @if (hasPartialPayment)
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Debt" asp-area="Report">
+                            <a asp-action="Index" asp-controller="Debt" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Pagos Parciales
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="DailyIncome" asp-area="Report">
+                        <a asp-action="Index" asp-controller="DailyIncome" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Libro Diario
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BankPayment" asp-area="Report">
+                        <a asp-action="Index" asp-controller="BankPayment" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Pagos en Banco
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ConceptDistribution" asp-area="Report">
+                        <a asp-action="Index" asp-controller="ConceptDistribution" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Ingresos por distribución y centro de costo
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Classifier" asp-area="Report">
+                        <a asp-action="Index" asp-controller="Classifier" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Ingresos por clasificador
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CurrentAccount" asp-area="Report">
+                        <a asp-action="Index" asp-controller="CurrentAccount" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Ingresos por cuenta corriente
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Dependency" asp-area="Report">
+                        <a asp-action="Index" asp-controller="Dependency" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Ingresos por centro
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BudgetBalance" asp-area="Treasury" asp-action="Kardex">
+                        <a asp-action="Kardex" asp-controller="BudgetBalance" asp-area="Treasury" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Auxiliar Estándar
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="BudgetBalance" asp-area="Treasury" asp-action="Index">
+                        <a asp-action="Index" asp-controller="BudgetBalance" asp-area="Treasury" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Movimientos por centro
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="MonthlyIncome" asp-area="Report">
+                        <a asp-action="Index" asp-controller="MonthlyIncome" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Ingresos Mensuales
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="OrderSupplierReport">
+                        <a asp-area="ProcurementsOffice" asp-controller="OrderSupplierReport" asp-action="Index" asp-route-area="ProcurementsOffice" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Órdenes
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="IncomeReceipt">
+                        <a asp-area="Report" asp-controller="IncomeReceipt" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Recibos de Ingresos
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+</ul>

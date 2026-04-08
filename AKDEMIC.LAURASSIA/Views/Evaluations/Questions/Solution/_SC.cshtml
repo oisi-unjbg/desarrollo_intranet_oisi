@@ -1,0 +1,18 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div>
+    <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Solution/_Image_Preview.cshtml")
+    <div ng-repeat='answ in question.alternatives'>
+        <label class="checkbox-inline" style="cursor: pointer;margin: 5px 0px;">
+            <input name="{{question.questionId}}" type="radio" style="margin-right: 3px;" ng-checked="question.detail.option==answ.alternativeId" disabled>{{NumberToLetter($index)}}{{answ.description}}
+            <br ng-if="answ.imageUrl != '' && answ.imageUrl != null" />
+            <div ng-if="answ.imageUrl != '' && answ.imageUrl != null" style="margin-left: 20px;">
+                <img ng-src="{{answ.imageUrl}}" style="max-height: 150px;" />
+            </div>
+        </label>
+    </div>
+</div>
+<div ng-if="question.detail.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.detail.feedback)"></div>
+</div>

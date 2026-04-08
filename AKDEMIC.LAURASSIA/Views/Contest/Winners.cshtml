@@ -1,0 +1,119 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@using System.Globalization
+@{
+    ViewBag.Title = "Winners";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Contest";
+    var currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+@section angular{
+    <script src="~/app/Controllers/ContestController.js"></script>
+}
+
+@section scripts{
+    <script src="~/js/shared/shared-functions.js"></script>
+
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-es-ES.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-pt-BR.js"></script>
+    }
+}
+@section styles{
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+    <style>
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 75%;
+        }
+
+        table.dataTable.nowrap th, table.dataTable.nowrap td {
+            white-space: pre-line;
+        }
+
+        .note-popover .popover-content, .panel-heading.note-toolbar {
+            padding: 0 0 5px 5px !important;
+        }
+    </style>
+}
+<div ng-controller="winners">
+    <div class="row" style="padding:5px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index","Contest")">@SharedLocalizer["ContestTitle"]</a></li>
+            <li class="breadcrumb-active"><a class="text-def" href="#">{{contestName}}</a></li>
+        </ul>
+    </div>
+    <div class="page-content-inner">
+        <section class="panel" style="background:#ffffff">
+            <div class="panel-heading">
+                <div class="pull-right">
+                    <a class="btn btn-custom btn-sm" data-toggle="modal" data-target="#add">@SharedLocalizer["Create"]</a>
+                </div>
+                <h3>Postulantes del concurso: {{contestName}}</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="table-responsive">
+                        <table id="data" class="table table-hover nowrap" style="width:100% !important">
+                            <thead>
+                                <tr>
+                                    <th>@SharedLocalizer["Code"]</th>
+                                    <th>@SharedLocalizer["Student"]</th>
+                                    <th>@SharedLocalizer["Career"]</th>
+                                    <th>@SharedLocalizer["Archivos"]</th>
+                                    <th>@SharedLocalizer["Estado"]</th>
+                                    <th>@SharedLocalizer["Comentario"]</th>
+                                    <th>@SharedLocalizer["Options"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="student in students">
+                                    <td>{{student.username}}</td>
+                                    <td>{{student.fullname}}</td>
+                                    <td>{{student.career}}</td>
+                                    <td>
+                                        <a class="btn btn-sm btn-download btn-def" href="/web/contest/postulante/descargar/{{student.id}}" target="_blank"><i class="fa fa-download"></i></a>
+                                    </td>
+                                    <td>
+                                        <label class="checkbox-inline">
+                                            <input ng-model="student.approbed" type="checkbox">Ganador
+                                        </label>
+                                    </td>
+                                    <td>
+                                        <textarea class="form-control" ng-model="student.comment"></textarea>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-def"><i class="fa fa-check" ng-click="submit($index);"></i>&ensp;</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

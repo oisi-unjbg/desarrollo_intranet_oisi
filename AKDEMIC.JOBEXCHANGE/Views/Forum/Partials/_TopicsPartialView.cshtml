@@ -1,0 +1,106 @@
+﻿@model List<AKDEMIC.JOBEXCHANGE.ViewModels.ForumViewModels.CategoryViewModel>
+@if (Model != null)
+{
+    @if (Model.Count == 0)
+    {
+        <div>No se encontraron registros</div>
+    }
+    <div class="table_pagination">
+        <table id="table-topics" style="width:100%">
+            <tbody>
+                @foreach (var topic in Model)
+                {
+                    <tr class="topic-row">
+                        <td>
+                            <div class="col-md-12 topic">
+                                <div class="topic-icon">
+                                    <img class="topic-image" src="~/images/topic-icon.png" />
+                                </div>
+                                <div class="topic-content">
+                                    <div class="topic-title">
+                                        <a href="@Url.Action("Topic","Forum",new {categoryId = topic.ForumId, topicId = topic.TopicId})" onclick="">@topic.Title</a>
+                                    </div>
+                                    <div class="topic-details">
+                                        <div class="topic-entries">
+                                            <span>
+                                                @topic.PostCount <i class="fa fa-comments"></i>
+                                            </span>
+                                            @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOB_EXCHANGE_ADMIN))
+                                            {
+                                                <span style="margin-left: 10px;">
+                                                    <button data-id="@(topic.TopicId)" class=" btn btn-sm btn-danger btn-delete-topic"><i class="fa fa-trash"></i></button>
+                                                </span>
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <div class="topic-user">
+                                        Creado por :@topic.FullName
+                                        <span>
+                                            Fecha de creación: @topic.CreatedAt
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div>No se encontraron registros</div>
+}
+
+
+<script type="text/javascript">
+    var InitPartial = function(){
+        var topics = {
+            init: function(){
+                this.events();
+            },
+            delete: function(id){
+                $.ajax({
+                    type: 'POST',
+                    url: ('/foro/delete-topic').proto().parseURL(),
+                    data: {
+                        topicId: id
+                    },
+                    success: function () {
+                        toastr.success(_app.constants.toastr.message.success.task, _app.constants.toastr.title.success);
+                        InitApp.pageReload();
+                    },
+                    error: function (error) {
+                        toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+                    },
+                    complete: function () {
+                        button.removeLoader();
+                    }
+                });
+            },
+            events: function(){
+                $(".btn-delete-topic").on('click', function (e) {
+                    e.preventDefault();
+                    var button = $(this);
+                    button.addLoader();
+                    var id = $(this).data('id');
+                    topics.delete(id);
+                });
+            }
+        };
+
+        return {
+            init: function () {
+                topics.init();
+            }
+        };
+    }();
+
+    $(function () {
+        InitPartial.init();
+    })
+
+</script>

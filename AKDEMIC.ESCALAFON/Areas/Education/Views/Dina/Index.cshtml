@@ -1,0 +1,122 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.Dina.DinaViewModel
+
+@{
+    ViewBag.Title = "CTI del DINA";
+    ViewBag.SubTitle = "CTI del DINA";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Gestión", Area = "Admin", Controller = "User", Action = "Index"},
+        new BreadcrumbViewData { Name = "Detalle", Url =$"/admin/usuarios/{Model.Id}/editar"},
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null } };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageData")
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!--begin::Form-->
+        <form class="m-form m-form--fit m-form--label-align-right m-form--group" id="dina_form" method="post" asp-controller="Dina" asp-area="Education" asp-action="DinaUpdate">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label class="font-weight-bold">USUARIO : @Model.UserFullName - @Model.UserName</label>
+                    </div>
+                </div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="DinaId" />
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="OrcidCode"></label>
+                        <input class="form-control m-input" asp-for="OrcidCode" maxlength="200">
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="ThesisAdvisoryExperience"></label>
+                        <textarea class="form-control" asp-for="ThesisAdvisoryExperience" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="EvaluatorExperience"></label>
+                        <textarea class="form-control" asp-for="EvaluatorExperience" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="Publications"></label>
+                        <textarea class="form-control" asp-for="Publications" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="ResearchProjects"></label>
+                        <textarea class="form-control" asp-for="ResearchProjects" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="OrcidProjects"></label>
+                        <textarea class="form-control" asp-for="OrcidProjects" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="IntellectualPropertyRights"></label>
+                        <textarea class="form-control" asp-for="IntellectualPropertyRights" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="IndustrialDevelopmentProducts"></label>
+                        <textarea class="form-control" asp-for="IndustrialDevelopmentProducts" rows="4" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12">
+                        <label asp-for="ExperienceAsThesisSupportMember"></label>
+                        <select class="m-select2" multiple asp-for="ExperienceAsThesisSupportMember">
+                            @foreach (var item in AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DINA.THESIS_SUPPORT_MEMBER_TYPE.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                    <div class="m-form__actions m-form__actions--solid">
+                        <div class="row">
+                            <div class="col-lg-12 m--align-right">
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-save"></i>
+                                        <span>Guardar</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/education/dina/index.js" type="text/javascript"></script>
+
+}

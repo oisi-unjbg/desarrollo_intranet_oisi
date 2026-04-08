@@ -1,0 +1,130 @@
+﻿@{
+    ViewBag.Title = "Coordinadores de seguimiento";
+    ViewBag.SubTitle = "Listado de Coordinadores de seguimiento";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+};
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button type="button" class="btn btn-sm btn-success btn-excel">
+                            Exportar a excel <i style="margin-left:4px;" class="fa fa-download"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-8">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <label>Escuela Profesional:</label>
+                                    <select id="careers" class="m-select2"> </select>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4" style="margin-top: 24px;">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right" style="margin-top: 32px;">
+                        <button type="button" class="btn btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create_modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo Coordinador de Seguimiento</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="tbl-data">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Coordinador de seguimiento</th>
+                        <th>Escuela Profesional</th>
+                        <th>Teléfono</th>
+                        <th>Condición del trabajador</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="create_modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nuevo Coordinador de Seguimiento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="create-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Escuela:</label>
+                            <select id="CareerId" name="CareerId" class="form-control m-input select2-careers" required></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Usuario:</label>
+                            <select id="UserId" name="UserId" class="form-control m-input select2-teachers" required></select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="btnSubmitCreate" type="submit" class="btn btn-primary ladda-button">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/administrator/index.js"></script>
+}
+

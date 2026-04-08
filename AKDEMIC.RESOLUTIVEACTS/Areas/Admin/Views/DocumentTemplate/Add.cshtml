@@ -1,0 +1,140 @@
+﻿@model AKDEMIC.RESOLUTIVEACTS.Areas.Admin.ViewModels.DocumentTemplate.DocumentTemplateViewModel
+@{
+    ViewData["Title"] = "Nueva Plantilla";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Listado de Plantillas", Controller = "DocumentTemplate", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"].ToString()
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <form id="create-form" class="m-form" asp-action="Add" asp-controller="DocumentTemplate" asp-area="Admin">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label>Nombre de la plantilla</label>
+                        <input asp-for="Name" class="form-control m-input" placeholder="Plantilla" autocomplete="off" required maxlength="200">
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label class="col-form-label">Plantilla</label>
+                    <textarea class="summernote" id="document-html" asp-for="Html"></textarea>
+                </div>
+            </div>
+
+            <div class="m-portlet__foot">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 m--valign-middle">
+                        <a asp-action="Index" asp-area="Dependency" asp-controller="SignedDocument" class="btn btn-secondary">Volver</a>
+                    </div>
+                    <div class="col-lg-6 m--align-right">
+                        <button id="pdf-save-btn" type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Styles {
+   <style>
+       .note-editor.note-frame.note-document {
+           display: block;
+           overflow: none;
+       }
+
+           .note-editor.note-frame.note-document .note-editing-area {
+               background-color: #fafafa;
+               overflow: auto
+           }
+
+       .note-editor.note-frame .note-editing-area .note-editable {
+           overflow: auto;
+           border-radius: 0;
+           box-shadow: 0;
+           width: 100%
+       }
+
+       .note-editor.note-frame.note-document .note-editing-area .note-editable {
+           display: block;
+           margin: 40px auto 2px auto;
+           overflow: hidden;
+           overflow-y: auto;
+           border: 1px solid #d3d3d3;
+           border-radius: 5px;
+           box-shadow: 0 0 5px rgba(0,0,0,.1);
+           width: 210mm;
+           padding: 1in;
+           font-family: "Arial",sans-serif;
+           font-size: 14.6px;
+       }
+
+       .note-editor.note-frame.note-document .note-editing-area.a4:before {
+           content: "A4";
+           font-size: 32px;
+           font-weight: 700;
+           color: #aaa;
+           position: absolute;
+           top: 0;
+           left: 10px
+       }
+
+       .note-editor.note-frame.note-document .note-editing-area.a4:after {
+           /*content: "595 x 842";*/
+           font-size: 14px;
+           font-weight: 700;
+           color: #aaa;
+           position: absolute;
+           font-weight: 700;
+           color: #aaa;
+           position: absolute;
+           top: 18px;
+           left: 55px
+       }
+
+       .bit4id-sign .bit4id-signReq, .bit4id-sign .bit4id-status {
+           display: none;
+       }
+
+       .bit4id-sign .bit4-link {
+           display: inline-block;
+           font-weight: 400;
+           text-align: center;
+           white-space: nowrap;
+           vertical-align: middle;
+           -moz-user-select: none;
+           -ms-user-select: none;
+           user-select: none;
+           border: 1px solid transparent;
+           padding: .85rem 1.15rem;
+           font-size: 1rem;
+           line-height: 1.25;
+           font-family: "Poppins";
+           box-shadow: none !important;
+           cursor: pointer;
+           border-radius: .25rem;
+           background-color: #2E6AA0;
+           border-color: #2E6AA0;
+           color: #fff;
+           text-decoration: none;
+       }
+
+   </style>
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/document_template/add.js" asp-append-version="true"></script>
+}

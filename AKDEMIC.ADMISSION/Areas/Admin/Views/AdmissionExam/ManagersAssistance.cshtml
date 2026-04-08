@@ -1,0 +1,117 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.AdmissionExamViewModels
+@model ClassroomManagementViewModel
+@{
+    ViewData["Title"] = "Listado de supervisores del exámen de admisión";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de exámenes", Action="Index", Controller ="AdmissionExam", Area="Admin" },
+new BreadcrumbViewData { Name = "Asistencia encargados" }
+};
+}
+
+<div class="m-content">
+    <input asp-for="Id" hidden />
+    <h3>@Model.Exam</h3>
+    <br />
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de supervisores del exámen de admisión
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="btn btn-primary" id="btn-pdf">
+                    <span>
+                        <i class="fa fa-file-pdf"></i>
+                    </span>
+                    PDF
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary fade show" role="alert">
+                <div class="m-alert__icon">
+                    <i class="flaticon-exclamation-2"></i>
+                    <span></span>
+                </div>
+                <div class="m-alert__text">
+                    Solo se podrá tomar asistencia el dia del examen.
+                </div>
+            </div>
+
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        @if (Model.DateTime.Date == DateTime.UtcNow.Date)
+                        {
+                            <button class="btn btn-sm btn-primary m-btn m-btn--icon add" id="btn_change">
+                                <span>
+                                    <i class="la la-save"></i>
+                                    <span>Guardar Asistencia</span>
+                                </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <table class="table table-bordered" id="classroom_table">
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th>
+                        <span class="m-switch">
+                            <label>
+                                <input type="checkbox" id="checkall" name="select_all">
+                                <span></span>
+                            </label>
+                        </span>
+                    </th>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/dataTables.rowGroup.js"></script>
+<script src="~/js/areas/admin/admissionexam/assistance.js"></script>
+}
+@section Styles{
+<style>
+    table.dataTable tr.dtrg-group td {
+        background-color: #e0e0e0
+    }
+
+    table.dataTable tr.dtrg-group.dtrg-level-0 td {
+        font-weight: bold
+    }
+
+    table.dataTable tr.dtrg-group.dtrg-level-1 td, table.dataTable tr.dtrg-group.dtrg-level-2 td {
+        background-color: #f0f0f0;
+        padding-top: 0.25em;
+        padding-bottom: 0.25em;
+        padding-left: 2em;
+        font-size: 0.9em
+    }
+
+    table.dataTable tr.dtrg-group.dtrg-level-2 td {
+        background-color: #f3f3f3
+    }
+</style>
+}

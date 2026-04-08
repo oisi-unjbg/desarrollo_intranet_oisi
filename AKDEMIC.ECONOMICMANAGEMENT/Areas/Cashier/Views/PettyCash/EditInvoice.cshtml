@@ -1,0 +1,191 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PettyCashViewModels.EditInvoiceViewModel
+@{
+    ViewData["Title"] = "Módulo de venta";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Caja", Action = "Index", Controller  = "PettyCash", Area = "Cashier" },
+new BreadcrumbViewData { Name = "Editar documento" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Invoice", new { area = "Cashier" });
+}
+
+@section Styles {
+    <style>
+        table .select2-selection.select2-selection--single {
+            height: calc(2.2125rem + 2px);
+        }
+
+        table .select2-container--default .select2-selection--single .select2-selection__rendered {
+            padding: .45rem .8rem;
+            font-size: .875rem;
+            line-height: 1.5;
+            min-height: initial;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Editar documento
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools"></div>
+        </div>
+
+        <form class="m-form" id="invoice-form" asp-controller="PettyCash" asp-area="Cashier" asp-action="EditInvoice" method="post">
+            <input asp-for="InvoiceId" hidden />
+            <div class="m-portlet__body">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-4 col-form-label text-left text-md-right">TIPO DE VENTA</label>
+                            <div class="col-4 col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest"> @Model.SaleType.ToUpper() </span>
+                            </div>
+
+                            @*<label class="col-12 col-md-4 col-form-label text-left text-md-right" for="typeOfSale">TIPO DE VENTA</label>
+                            <div class="col-12 col-md-8">
+                                <select class="form-control" id="typeOfSale" name="typeOfSale" disabled>
+                                    <option value="1" selected="selected">@Model.SaleType.ToUpper()</option>
+                                </select>
+                            </div>*@
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 mt-4 mt-md-0">
+                        <div class="form-group m-form__group row">
+                            <label class="col-4 col-form-label text-left text-md-right">SERIE</label>
+                            <div class="col-4 col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest"> @Model.Invoice </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-12 col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-4 col-form-label text-left text-md-right">CLIENTE</label>
+                            <div class="col-4 col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest"> @Model.ClientName </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 ">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="issueDate">FEC. EMISIÓN</label>
+                            <div class="col-4 col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest"> @Model.Date </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dataTables_wrapper">
+                    <table id="ctsf-table-invoicedetail" class="table m-table m-table--head-separator-primary w-100 m--margin-bottom-20" data-allow-updateprice="false" data-allow-discount="false" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 430px">
+                                    Cod. Artículo - Descripción
+                                </th>
+                                <th style="width: 60px; text-align:center">
+                                    Cta.Cte.
+                                </th>
+                                <th style="width: 30px; text-align:center">
+                                    Cant.
+                                </th>
+                                <th style="width: 80px; text-align: center">
+                                    P. Unitario
+                                </th>
+                                @*<th style="width: 115px; text-align: center">
+                                        Opciones
+                                    </th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ 
+                                var count = 0;
+                            }
+                            @foreach (var item in Model.Details)
+                            {
+                                <tr id="@count">
+                                    <td>
+                                        <input name="Details[@count].PaymentId" class="form-control form-control-sm" value="@item.PaymentId" hidden />
+                                        <div class="m-typeahead">
+                                            <select name="Details[@count].ConceptId" class="form-control form-control-sm m-input concept-select">
+                                                <option value="@item.ConceptId" selected>@item.Concept</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td><input class="form-control form-control-sm text-center" type="text" value="@item.CurrentAccount" disabled /></td>
+                                    <td><input class="form-control form-control-sm text-center" type="text" value="@item.Quantity" disabled /></td>
+                                    <td><input class="form-control form-control-sm text-right" type="number" value="@item.Amount" disabled /></td>
+                                </tr>
+
+                                count++;
+                            }
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-md-4 order-2 order-md-1">
+                        <div class="form-group m-form__group">
+                            <label for="">Comentario</label>
+                            <textarea class="form-control" rows="4" id="comment" name="Comment" style="resize: none">@Model.Comment</textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 order-3 order-md-2">
+
+                    </div>
+
+                    <div class="col-12 col-md-4 order-1 order-md-3">
+                        <div class="form-group m-form__group row m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right">SUBTOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@Model.Subtotal">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right">IGV</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@Model.Igv">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iSalesTotalAmount">MONTO TOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" disabled type="text" value="@Model.Total">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="m-portlet__foot m-portlet__foot--fit container">
+                <div class="m-form__actions m-form__actions">
+                    <div class="row">
+                        <div class="col-lg-3"></div>
+                        <div class="offset-lg-2 col-lg-4">
+                            @*<a asp-controller="Invoice" asp-area="Treasury" asp-action="Index" class="btn btn-secondary"> Cancelar </a>*@
+                            <button type="submit" class="btn btn-primary btn-submit"> Actualizar </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/cashier/pettycash/editinvoice.js" asp-append-version="true"></script>
+}

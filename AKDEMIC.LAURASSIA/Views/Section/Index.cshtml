@@ -1,0 +1,91 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.SectionViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Title = "CourseManage";
+    ViewBag.Section = "Sections";
+}
+@section styles{
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+}
+
+<div class="row">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["LayoutSections"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel" style="background:#fff">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["LayoutSections"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <table id="courseTable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["Code"]</th>
+                                <th>@SharedLocalizer["Title"]</th>
+                                <th>@SharedLocalizer["Deparment"]</th>
+                                <th>@SharedLocalizer["State"]</th>
+                                <th>@SharedLocalizer["Enrollment"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.LstSection)
+                            {
+                                <tr>
+                                    <td>@item.Code</td>
+                                    <td>@item.CourseTerm.Course.Name</td>
+                                    <td>
+                                        @if (item.CourseTerm.Course.Career != null)
+                                        {
+                                            @item.CourseTerm.Course.Career.Name
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.DeletedAt == null)
+                                        {
+                                            <label class="label label-success">@SharedLocalizer["Enabled"]</label>
+                                        }
+                                        else
+                                        {
+                                            <label class="label label-danger">@SharedLocalizer["Disabled"]</label>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Index", "Course", new { s = item.Id })" class="btn btn-sm btn-success"><i class="fa fa-eye"></i></a>
+                                        <a href="@Url.Action("StudentCourseManage", "Section", new { s = item.Id })" class="btn btn-success fileinput-button btn-sm">@SharedLocalizer["Student"]</a>
+                                        <a href="@Url.Action("TeacherCourseManage", "Section", new { s = item.Id })" class="btn btn-success fileinput-button btn-sm">@SharedLocalizer["AddProfessor"]</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+    $('#courseTable').DataTable({
+        responsive: true,
+        "paging": true,
+        "language": {
+            "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+            "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_",
+            "sSearch": "@SharedLocalizer["Search"]:",
+            "infoEmpty": "@SharedLocalizer["Nodata"]",
+            "emptyTable": "@SharedLocalizer["TableNoData"]",
+            "infoFiltered": "@SharedLocalizer["Filter1"]" + " _MAX_ " + "@SharedLocalizer["Filer2"]",
+            "paginate": {
+                "previous": "@SharedLocalizer["Previous"]",
+                "next": "@SharedLocalizer["Next"]"
+            }
+        }
+    });
+</script>

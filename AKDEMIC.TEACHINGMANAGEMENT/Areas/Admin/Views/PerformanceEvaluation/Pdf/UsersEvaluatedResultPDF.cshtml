@@ -1,0 +1,207 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.TeachingManagement.Templates.PerformanceEvaluationUser.PerformanceEvaluationUserReportTemplate
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+            padding:5px !important;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Image" />
+    </div>
+    <br />
+    <br />
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px;" class="negrita">
+            @Model.PerformanceEvaluation
+        </p>
+        <p style="margin:0px;" class="negrita">
+            @Model.AcademicDepartment
+        </p>
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th colspan="2" style="background-color:lightgray" class="border"></th>
+
+                <th style="background-color:lightgray" class="border" colspan="3">Estudiantes</th>
+
+                @if (Model.Target == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                {
+                    <th style="background-color:lightgray" class="border" colspan="7">Autoridades</th>
+                }
+
+                <th style="background-color:lightgray" class="border"></th>
+
+                @if (Model.Users.Any(y => !string.IsNullOrEmpty(y.RaitingStr)))
+                {
+                    <th style="background-color:lightgray" class="border"></th>
+
+                }
+
+
+            </tr>
+
+            <tr>
+                <th style="background-color:lightgray" class="border">Código</th>
+                <th style="background-color:lightgray" class="border">Apellidos y Nombres</th>
+
+                <th style="background-color:lightgray" class="border">Tot.</th>
+                <th style="background-color:lightgray" class="border">Res.</th>
+                <th style="background-color:lightgray" class="border">PE</th>
+
+                @if (Model.Target == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                {
+                    <th style="background-color:lightgray" class="border">Decano</th>
+                    <th style="background-color:lightgray" class="border">Direc DA</th>
+                    <th style="background-color:lightgray" class="border">Direc Esc</th>
+                    <th style="background-color:lightgray" class="border">Coord RD</th>
+                    <th style="background-color:lightgray" class="border">Coord RS</th>
+                    <th style="background-color:lightgray" class="border">Coord Tut.</th>
+                    <th style="background-color:lightgray" class="border">PA</th>
+                }
+
+                <th style="background-color:lightgray; font-weight:bold;" class="border">PF</th>
+
+                @if (Model.Users.Any(y => !string.IsNullOrEmpty(y.RaitingStr)))
+                {
+                    <th style="background-color:lightgray; font-weight:bold;" class="border">ESCALA</th>
+                }
+            </tr>
+            @for (int i = 0; i < Model.Users.Count; i++)
+            {
+                <tr>
+                    <td class="border">@Model.Users[i].UserCode</td>
+                    <td class="border">@Model.Users[i].UserFullName</td>
+
+                    <td class="border">@Model.Users[i].StudentsEvaluation.Total</td>
+                    <td class="border">@Model.Users[i].StudentsEvaluation.Answered</td>
+
+                    @if (Model.VigesimalScale)
+                    {
+
+                        <td class="border">@Model.Users[i].StudentsEvaluation.VigesimalFinalGrade</td>
+
+                        @if (Model.Target == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                        {
+                            <td class="border">@Model.Users[i].VigesimalDeanFinalGrade</td>
+                            <td class="border">@Model.Users[i].VigesimalAcademicDepartmentDirectorFinalGrade</td>
+                            <td class="border">@Model.Users[i].VigesimalCareerDirectorFinalGrade</td>
+                            <td class="border">@Model.Users[i].VigesimalResearchCoordinatorFinalGrade</td>
+                            <td class="border">@Model.Users[i].VigesimalSocialResponsabilityCoordinatorFinalGrade</td>
+                            <td class="border">@Model.Users[i].VigesimalTutoringCoordinatorFinalGrade</td>
+                            <td class="border">@Model.Users[i].VigesimalFinalGradeAuthorities</td>
+
+                        }
+
+                        <td style="font-weight:bold !important;" class="border">@Model.Users[i].VigesimalFinalGrade</td>
+
+                    }
+                    else
+                    {
+                        <td class="border">@Model.Users[i].StudentsEvaluation.TotalFinalGrade</td>
+
+                        @if (Model.Target == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                        {
+                            <td class="border">@Model.Users[i].TotalDeanFinalGrade</td>
+                            <td class="border">@Model.Users[i].TotalAcademicDepartmentDirectorFinalGrade</td>
+                            <td class="border">@Model.Users[i].TotalCareerDirectorFinalGrade</td>
+                            <td class="border">@Model.Users[i].TotalResearchCoordinatorFinalGrade</td>
+                            <td class="border">@Model.Users[i].TotalSocialResponsabilityCoordinatorFinalGrade</td>
+                            <td class="border">@Model.Users[i].TotalTutoringCoordinatorFinalGrade</td>
+                            <td class="border">@Model.Users[i].TotalFinalGradeAuthorities</td>
+
+                        }
+
+                        <td style="font-weight:bold !important;" class="border">@Model.Users[i].TotalFinalGrade</td>
+                    }
+
+                    @if (Model.Users.Any(y => !string.IsNullOrEmpty(y.RaitingStr)))
+                    {
+                    <td class="border">@Model.Users[i].RaitingStr</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

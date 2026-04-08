@@ -1,0 +1,183 @@
+﻿@using AKDEMIC.JOBEXCHANGE.Areas.Company.ViewModels.JobOfferViewModels
+@model ApplicationsViewModel
+@{
+    ViewData["Title"] = "Ofertas Laborales";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Ofertas Laborales", Action = "Index", Controller = "JobOffer", Area = "Company" },
+new BreadcrumbViewData { Name = "Postulaciones" }
+};
+
+    var jobOffer = ViewData["JobOffer"] != null ? (Guid)ViewData["JobOffer"] : Guid.Empty;
+}
+
+@section Styles {
+    <style>
+        .job-selected {
+            background-color: #f7f8fa;
+        }
+
+        .company-container {
+            margin-left: -2.2rem;
+            margin-right: -2.2rem;
+            margin-top: -2.2rem;
+            margin-bottom: 10px;
+        }
+
+            .company-container .img-container {
+                width: 80px;
+                height: 70px;
+                float: left;
+            }
+
+                .company-container .img-container img {
+                    width: auto;
+                    height: 100%;
+                    margin: auto;
+                    display: block;
+                }
+
+            .company-container .info-container {
+                padding-left: 80px;
+                width: 100%;
+                height: 70px;
+            }
+
+                .company-container .info-container .info-container-bg {
+                    height: 100%;
+                    background: #53b0f8;
+                    padding-left: 10px;
+                    padding-right: 10px;
+                }
+
+                    .company-container .info-container .info-container-bg .company-name {
+                        color: white;
+                        padding-top: 14px;
+                    }
+
+                        .company-container .info-container .info-container-bg .company-name h4,
+                        .company-container .info-container .info-container-bg .company-name h6 {
+                            margin-bottom: 0;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        }
+
+        .job-selected {
+            background-color: #f7f8fa;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-3 col-lg-4 col-md-4">
+            <div class="m-portlet">
+
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Ofertas laborales
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                    </div>
+                </div>
+
+                <div class="m-portlet__body" style="position: relative">
+                    @*<div class="company-container">
+                            <div class="img-container">
+                                <img src="@Model.CompanyLogo">
+                            </div>
+                            <div class="info-container">
+                                <div class="info-container-bg">
+                                    <div class="company-name">
+                                        <h4>@Model.Company</h4>
+                                        <h6>@Model.Sector</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                    @if (Model?.JobOffers!= null)
+                    {
+                        <ul class="m-nav m-nav--hover-bg m-portlet-fit--sides m-widget1 m-widget1--paddingless">
+                            @foreach (var item in Model?.JobOffers)
+                            {
+                                <li class="m-nav__item">
+                                    <a href="javascript: void(0)" data-id="@item.Id" data-offer="@item.Position" onclick="InitApp.loadData(this)" class="m-nav__link @(item.Id == jobOffer ? "job-selected" : "")">
+                                        <div class="m-widget1__item">
+                                            <div class="row m-row--no-padding align-items-center">
+                                                <div class="col">
+                                                    <h3 class="m-widget1__title">@item.Position</h3>
+                                                    <span style="display: block;" class="m-widget1__desc">@item.Area</span>
+                                                    <span class="m-widget1__desc">@item.Type</span>
+                                                </div>
+                                                <div class="col m--align-right">
+                                                    <span class="m-widget1__number @(item.Applications > 0 ? "m--font-success" : "m--font-danger" )">
+                                                        <i class="fa fa-users"></i> @item.Applications
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-9 col-lg-8 col-md-8">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Listado de postulantes&nbsp;<span id="joboffer-position">@(jobOffer != Guid.Empty ? $"- {Model?.JobOffers.FirstOrDefault(x => x.Id == jobOffer)?.Position}" : "")</span>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="info-message" class="m-alert m-alert--icon alert alert-info" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div id="error-text" class="m-alert__text">
+                            Seleccione una oferta laboral para visualizar las postulaciones correspondientes.
+                        </div>
+                    </div>
+
+                    <input id="joboffer" value="@jobOffer" hidden />
+                    <div class="row" id="searchContainer" style="display:none">
+                        <div class="form-group m-form__group col-xl-4">
+                            <div class="m-input m-input-icon m-input-icon--left">
+                                <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                    <span><i class="la la-search"></i></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="applications-table"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/company/joboffer/applications.js" asp-append-version="true"></script>
+
+    @if (jobOffer != Guid.Empty)
+    {
+        <script>
+            $(function () {
+                InitApp.reload();
+            });
+        </script>
+    }
+}

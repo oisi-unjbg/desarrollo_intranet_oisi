@@ -1,0 +1,140 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.External.ViewModels.UserProcedureHistoryViewModels.UserProcedureViewModel
+
+@{
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Mis Trámites", Controller = "UserProcedureHistory", Action = "Index", Area="External"},
+    new BreadcrumbViewData { Name = @Model.ProcedureName},
+    };
+}
+
+<div class="m-content">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ProcedureId" />
+
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        <strong style="font-weight:bold !important;" class="m--font-primary">
+                            @Model.ProcedureName.ToUpper()
+                        </strong>
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs m-tabs-line m-tabs-line--right m-tabs-line--primary" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_portlet_tab_1" role="tab">
+                            <i class="la la-archive"></i>
+                            Detalles del Trámite
+                        </a>
+                    </li>
+                    @*  <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_tab_2" role="tab">
+                        <i class="la la-calendar"></i>
+                        Hoja de Ruta
+                        </a>
+                        </li>*@
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="m_portlet_tab_1">
+
+                    <div class="m-form__heading mb-4">
+                        <h5 class="m-form__custom-heading-subtitle"><strong>DATOS DEL TRÁMITE </strong></h5>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="ProcedureName" class="required-form-label">Fec. Solicitud:</label>
+                            <input asp-for="CreatedFormattedDate" class="form-control m-input" readonly />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="ProcedureName" class="required-form-label">Nombre del Trámite:</label>
+                            <input asp-for="ProcedureName" class="form-control m-input" readonly />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="ProcedureDuration" class="required-form-label">Duración:</label>
+                            <input class="form-control m-input" value="@Model.ProcedureDuration @(Model.ProcedureDuration == 1 ? "día" : "días")" readonly />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="Status" class="required-form-label">Estado:</label>
+                            <input class="form-control m-input m--font-boldest " readonly value="@AKDEMIC.CORE.Helpers.ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[Model.Status]" />
+                        </div>
+                    </div>
+
+                    @if (Model.Payment != null)
+                    {
+
+                        <div class="m-separator m-separator--dashed"></div>
+
+                        <div class="m-form__heading mb-4">
+                            <h5 class="m-form__custom-heading-subtitle"><strong>DATOS DEL PAGO </strong></h5>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="m-form__group-sub col-lg-3">
+                                <label asp-for="Payment.SubTotal" class="required-form-label">Sub Total:</label>
+                                <input asp-for="Payment.SubTotal" class="form-control m-input" value="S/. @Model.Payment.SubTotal" readonly />
+                            </div>
+                            <div class="m-form__group-sub col-lg-3">
+                                <label asp-for="Payment.Discount" class="required-form-label">Descuentos:</label>
+                                <input asp-for="Payment.Discount" class="form-control m-input" value="S/. @Model.Payment.Discount" readonly />
+                            </div>
+                            <div class="m-form__group-sub col-lg-3">
+                                <label asp-for="Payment.Total" class="required-form-label">Total:</label>
+                                <input asp-for="Payment.Total" class="form-control m-input" value="S/. @Model.Payment.Total" readonly />
+                            </div>
+                            <div class="m-form__group-sub col-lg-3">
+                                <label asp-for="Payment.Status" class="required-form-label">Estado:</label>
+                                <input class="form-control m-input m--font-boldest" readonly value="@AKDEMIC.CORE.Helpers.ConstantHelpers.PAYMENT.STATUS.VALUES[Model.Payment.Status]" />
+                            </div>
+                        </div>
+                    }
+
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    @if (!string.IsNullOrEmpty(Model.UrlImage))
+
+                    {
+                        <div class="m-form__heading mb-4">
+                            <h5 class="m-form__custom-heading-subtitle"><strong>FOTO ADJUNTA</strong></h5>
+                        </div>
+                        <div class="m-form__heading text-center">
+                            <img src="/pdf/@Model.UrlImage" style="border: 2px solid black" />
+                        </div>
+
+                        <div class="m-separator m-separator--dashed"></div>
+                    }
+
+                    <div class="m-form__heading mb-4">
+                        <h5 class="m-form__custom-heading-subtitle"><strong>ARCHIVOS ADJUNTOS </strong></h5>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <table class="table table-striped table-bordered" id="table_user_files"></table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane " id="m_portlet_tab_2">
+                    <div class="m-form__heading mb-4">
+                        <h5 class="m-form__custom-heading-subtitle"><strong>Historial de Derivaciones</strong></h5>
+                    </div>
+
+                    <span class="m-section__sub">Flujo actual de derivaciones</span>
+                    <div class="m--space-30"></div>
+                    <div class="m-section__content">
+                        <div class="m-scrollable m-scroller ps ps--active-y" data-scrollable="true" style="height: 100px; overflow: hidden;">
+                            <div id="user-procedure-derivation-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+<script src="~/js/areas/external/user_procedure_history/user_procedure_detail.js" asp-append-version="true"></script>
+}

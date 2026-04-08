@@ -1,0 +1,492 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CurriculumViewModels
+@model EditCurriculumViewModel
+@{
+    ViewData["Title"] = "Planes de Estudios";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "Curriculum", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Editar Plan de Estudios" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Curriculum", new { area = "Admin" });
+    ViewBag.EditModelId = Model.Id;
+}
+
+<div class="m-content">
+    <input id="current-program" value="" hidden />
+    <input id="curriculum" value="@Model.Id" hidden />
+    <input id="careerId" value="@Model.CareerId" hidden />
+    <input id="facultyId" value="@Model.FacultyId" hidden />
+    <input id="academicProgramId" value="@Model.AcademicProgramId" hidden />
+
+    <input asp-for="Id" hidden />
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR))
+    {
+        <div class="m-portlet m-portlet--responsive-mobile">
+            <form id="curriculum-form" class="m-form m-form--state m-form--fit m-form--label-align-right" asp-action="Edit" asp-controller="Curriculum" asp-area="Admin" enctype="multipart/form-data">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Información del plan de estudios - (@Model.CurriculumName)
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <button data-toggle="modal" data-target="#grade_modal" type="button" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit mr-1">
+                            <span>
+                                <i class="la la-cog"></i>
+                                <span>Grados Acad&eacute;micos</span>
+                            </span>
+                        </button>
+                        <button type="submit" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit">
+                            <span>
+                                <i class="la la-save"></i>
+                                <span>Guardar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    @await Html.PartialAsync("_CurriculumForm")
+                </div>
+            </form>
+        </div>
+    }
+
+    <div id="m_portlet_years" class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @Model.Career - Plan de estudios : @Model.CurriculumName
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="m-portlet__nav-link btn btn-sm btn-brand m-btn btn-show-all d-none"> Mostrar todo </button>&nbsp;
+                @*<button data-toggle="modal" data-target="#academicProgramModal" class="m-portlet__nav-link btn btn-sm btn-brand m-btn"> Ver programas </button>*@&nbsp;
+                @if (
+                !User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) &&
+                !User.IsInRole(ConstantHelpers.ROLES.QUERY_LIBRARY)
+                )
+                {
+                    <button data-toggle="modal" data-target="#academic-year-credits-modal" class="btn btn-sm btn-info m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-list"></i>
+                            <span>Ver ciclos</span>
+                        </span>
+                    </button>
+                }
+
+                &nbsp;
+                <button type="button" id="az_academic_program_download" class="btn btn-sm btn-success m-btn m-btn--icon btn-add">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>Descargar Reporte</span>
+                    </span>
+                </button>
+                &emsp;
+                @if (
+                !User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) &&
+                !User.IsInRole(ConstantHelpers.ROLES.QUERY_LIBRARY)
+                )
+                {
+                    <button data-toggle="modal" data-target="#addCourse" class="m-portlet__nav-link btn btn-sm btn-primary m-btn"> Agregar curso </button>
+                }
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            @*<div id="academic_program_data_row" class="row mb-3 d-none" style="border-bottom: 0.07rem dashed #ebedf2;">
+            <div class="col-12">
+            <div class="m--margin-bottom-15 m--align-center">
+            <span>Programa Académico: </span> &emsp;
+            <span id="span_academic_program_name" class="m-badge m-badge--warning m-badge--wide"></span>
+            <a id="a_academic_program_download" href="#" class="btn btn-warning m-btn m-btn--icon btn-sm m-btn--icon-only  m-btn--pill m-btn--air" style="width: 23px; height: 23px;"
+            data-container="body" data-toggle="m-tooltip" data-placement="top" title="" data-original-title="Descargar Reporte" target="_blank">
+            <i class="la la-download"></i>
+            </a>
+            </div>
+            </div>
+            </div>*@
+
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div id="filterAcademicProgramContainer" class="form-group m-form__group col-lg-3" style="display:none">
+                                <label>Programa Académico</label>
+                                <select id="academicPrograms" class="form-control select2-academicPrograms">
+                                    <option value="0" selected>Todas</option>
+                                </select>
+                            </div>
+                            @if (Model.HasCompetencies)
+                            {
+                                <div class="form-group m-form__group col-lg-4">
+                                    <label>Competencias</label>
+                                    <select id="competencies_filter" class="form-control">
+                                        <option value="0" selected>Todas</option>
+                                    </select>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Cursos</h4>
+            <table class="table table-striped table-bordered" id="courses-table"></table>
+
+            <h4>Cursos electivos</h4>
+            <table class="table table-striped table-bordered" id="elective-table"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_AddCourse", new AddCourseViewModel { CareerId = Model.CareerId, CurriculumId = Model.Id })
+
+<div class="modal fade" id="addPreRequisite" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right mb-0" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" href="#tab_prerequisites" data-toggle="tab" role="tab">
+                            <i class="fa fa-edit"></i>
+                            Gestionar Requisitos
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" href="#tab_editcourse" data-toggle="tab" role="tab">
+                            <i class="la la-pencil"></i>
+                            Editar Curso
+                        </a>
+                    </li>
+                </ul>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_prerequisites" role="tabpanel">
+                    <form id="requisite-form" asp-controller="Curriculum" asp-action="CreateCoursePreRequisites">
+                        <input type="hidden" id="text-courseid" />
+                        <div class="modal-body">
+                            <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="requisite_msg">
+                                <div class="m-alert__text" id="requisite_msg_txt">
+                                    Oh rayos! Ocurri&oacute; un error en el servidor
+                                </div>
+                                <div class="m-alert__close">
+                                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+                            <input id="cAcademicYearCourse" name="Id" hidden />
+                            <div class="d-flex">
+                                <h5 style="font-weight:bold;">Información del curso : </h5>
+                                <h5 style="font-weight:bold;" class="ml-1 course-name-prerequisites">Curso de Prueba</h5>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <div class="row">
+                                        <label class="col-lg-6 col-form-label">Creditaje requerido</label>
+                                        <div class="col-lg-6">
+                                            <input type="number" step="0.1" min="0" class="form-control m-input" placeholder="Créditos requeridos" name="Credits" id="credits-required-input">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 m-form__group-sub">
+                                    <div class="m-checkbox-list">
+                                        <label class="m-checkbox">
+                                            <input class="form-control" type="checkbox" value="true" id="IsElective" name="IsElective">   <label for="IsElective">¿El curso es electivo?</label>
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group m-form__group">
+                                <label for="Course">Cursos requeridos (debe cumplir con todos)</label>
+                                <select name="Courses" class="form-control m-select2" id="cRequisiteSearch" multiple></select>
+                            </div>
+
+                            <div class="form-group m-form__group">
+                                <label for="Course">Curso requerido opcional (solo es necesario uno)</label>
+                                <select name="OptionalCourses" class="form-control m-select2" id="cOptionalRequisiteSearch" multiple></select>
+                            </div>
+
+                            <div class="form-group m-form__group">
+                                <label for="Course">Otros requisitos</label>
+                                <select name="Certificates" class="form-control m-select2" id="certificate-select" multiple></select>
+                            </div>
+                            @if (Model.EnabledCurriculumCompetencie)
+                            {
+                                <div class="form-group m-form__group">
+                                    <label for="CompetencieId">Competencia Asignada</label>
+                                    <select name="CompetencieId" class="form-control m-select2" id="competencie-select"></select>
+                                </div>
+                            }
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                            <button id="btnCreate2" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab_editcourse" role="tabpanel">
+
+                    <form id="edit-course-form" asp-controller="Curriculum" asp-action="EditCourse" class="m-form">
+
+                        <input type="hidden" name="AcademicYearCourseId" />
+                        <div class="modal-body">
+                            <div class="m-alert m-alert--icon alert alert-primary d-none" id="container_coursedit_alert" role="alert">
+                                <div class="m-alert__icon">
+                                    <i class="la la-warning"></i>
+                                </div>
+                                <div class="m-alert__text">
+                                    <strong>No se puede editar el curso porque tiene información relacionada.</strong>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex">
+                                    <h5 style="font-weight:bold;">Información del curso : </h5>
+                                    <h5 style="font-weight:bold;" class="course-name-prerequisites ml-1">Curso de Prueba</h5>
+                                </div>
+                                <div class="form-group m-form__group row">
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>C&oacute;digo:</label>
+                                        <input name="ShortCode" class="form-control m-input" placeholder="Código">
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Nombre:</label>
+                                        <input name="Name" class="form-control m-input" placeholder="Nombre" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label> Horas Teor&iacute;a:</label>
+                                        <input name="TheoreticalHours" class="form-control m-input course-hours" placeholder="H. Teoría" required min="0">
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label>Horas Pr&aacute;ctica:</label>
+                                        <input name="PracticalHours" class="form-control m-input course-hours" placeholder="H. Prácticas" required min="0">
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label>Horas Seminario:</label>
+                                        <input name="SeminarHours" class="form-control m-input" placeholder="H. Seminario" required min="0">
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label>Horas Virtual:</label>
+                                        <input name="VirtualHours" class="form-control m-input" placeholder="H. Virtual" required min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label>Cr&eacute;ditos:</label>
+                                        <input name="Credits" class="form-control m-input" placeholder="Créditos" required min="1">
+                                    </div>
+
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label>Cr&eacute;ditos prerrequisitos:</label>
+                                        <input name="RequiredCredits" class="form-control m-input" placeholder="Créditos prerrequisitos" required min="0">
+                                        <span class="m-form__help">Cr&eacute;ditos para llevar el curso (0 = no requiere)</span>
+                                    </div>
+
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label>Ciclo:</label>
+                                        <select name="AcademicYear" class="form-control m-select2" required>
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Tipo:</label>
+                                        <select name="TypeId" class="form-control m-select2" required="">
+                                            <option></option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label for="">Condici&oacute;n:</label>
+                                        <div class="m-checkbox-inline">
+                                            <label class="m-checkbox">
+                                                <input type="checkbox" name="IsElective"> ¿Es electivo?
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Área:</label>
+                                        <select name="AreaId" class="form-control m-select2">
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Componentes del curso:</label>
+                                        <select name="ComponentId" class="form-control m-select2" required>
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label>Programa acad&eacute;mico / Mención:</label>
+                                    <select name="AcademicProgramId" class="form-control m-select2">
+                                        <option></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                            <button type="submit" class="btn btn-primary btn-edit-course-submit">Editar Curso</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="academicProgramModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Programas acad&eacute;micos relacionados
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <table class="table table-striped table-bordered" id="academicprogram-table"></table>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="grade_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Grados Acad&eacute;micos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="grades-form">
+                <div class="modal-body">
+                    <input name="Id" value="@Model.Id" hidden />
+                    <div class="form-group m-form__group">
+                        <label for="Course">Titulo Profesional:</label>
+                        <input asp-for="AcademicDegreeProfessionalTitle" class="form-control" autocomplete="off" />
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="Course">Bachiller:</label>
+                        <input asp-for="AcademicDegreeBachelor" class="form-control" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="academic-year-credits-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Listado de ciclos del plan
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="academicyearcredits-form" asp-action="UpdateAcademicYearCredits" asp-controller="Curriculum" asp-area="Admin" asp-route-id="@Model.Id">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="academicyearcredits-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="academicyearcredits-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <table class="table table-striped table-bordered" id="academicyearcredits-table"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="competencies_description_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    COMPETENCIAS GENERALES
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="competencies-description-form">
+                <div class="modal-body">
+                    <input name="Id" value="@Model.Id" hidden />
+                    <div id="competencies_container">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    <link href="~/lib/dataTables.rowGroup/rowGroup.dataTables.min.css" rel="stylesheet" type="text/css" />
+}
+@section Scripts {
+    <script>
+        var EnabledCurriculumCompetencie = @(Model.EnabledCurriculumCompetencie ? "true" : "false");
+        var enableCreditsConfiguration = @(Model.EnableCreditsConfiguration ? "true" : "false");
+        var canEditTable = @(User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.QUERY_LIBRARY) ? "false" : "true");
+        var canEditReq = @("true");
+    </script>
+    <script src="~/lib/dataTables.rowGroup/dataTables.rowGroup.min.js"></script>
+    <script src="~/js/areas/admin/curriculum/edit.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,162 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Teacher.Models.CourseViewModel
+@model IList<UnitViewModel>
+
+@if (!Model.Any())
+{
+    <p class="text-center">Este sílabo no tiene Unidades registradas</p>
+}
+
+@foreach (var unit in Model)
+{
+    <div class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-unit-portlet" id="unit_@unit.Id">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon">
+                        <i class="flaticon-folder"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        @unit.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    @if (unit.WeekNumberEnd > 0 && unit.WeekNumberStart > 0 && Model.Any(y => y.IsCoordinator))
+                    {
+                        <li class="m-portlet__nav-item">
+                            <button data-id="@unit.Id" class="m-portlet__nav-link btn btn-sm btn-success m-btn btn-add-activity">
+                                <i class="la la-plus"></i> Actividad
+                            </button>
+                        </li>
+                        <li class="m-portlet__nav-item">
+                            <button data-id="@unit.Id" class="m-portlet__nav-link btn btn-sm btn-accent m-btn btn-add-resource">
+                                <i class="la la-plus"></i> Recurso
+                            </button>
+                        </li>
+                    }
+                    @if (Model.Any(y => y.IsCoordinator))
+                    {
+                        <li class="m-portlet__nav-item">
+                            <button data-id="@unit.Id" class="m-portlet__nav-link btn btn-brand m-btn m-btn--icon m-btn--icon-only btn-edit-unit">
+                                <i class="la la-edit"></i>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                @{
+                    var listWeeks = new List<Int32>();
+                    var max = Model.OrderByDescending(x => x.WeekNumberEnd).Select(x => x.WeekNumberEnd).FirstOrDefault();
+
+                    foreach (var activity in unit.UnitActivities)
+                    {
+                        for (int i = 0; i <= max; i++)
+                        {
+                            if (activity.Week == i && !listWeeks.Contains(i))
+                            {
+                                listWeeks.Add(i);
+                            }
+                        }
+                    }
+
+                    foreach (var resouce in unit.UnitResources)
+                    {
+                        for (int i = 0; i <= max; i++)
+                        {
+                            if (resouce.Week == i && !listWeeks.Contains(i))
+                            {
+                                listWeeks.Add(i);
+                            }
+                        }
+                    }
+
+                    listWeeks.Sort();
+                }
+
+                @foreach (var week in listWeeks)
+                {
+                    <div class="col-lg-4 col-md-4">
+                        <div class="m-portlet m-portlet--info m-portlet--head-solid-bg m-portlet--head-sm m-week-portlet" m-portlet="true" id="@("week_" + unit.Id + week)">
+                            <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                    <div class="m-portlet__head-title">
+                                        <span class="m-portlet__head-icon">
+                                            <i class="flaticon-interface-1"></i>
+                                        </span>
+                                        <h3 class="m-portlet__head-text">Semana @week</h3>
+                                    </div>
+                                </div>
+                                <div class="m-portlet__head-tools">
+                                    <ul class="m-portlet__nav">
+                                        <li class="m-portlet__nav-item">
+                                            <a href="javascript:;" m-portlet-tool="toggle" class="m-portlet__nav-link m-portlet__nav-link--icon" aria-describedby="tooltip_lca38ge11x">
+                                                <i class="la la-angle-down"></i>
+                                            </a>
+                                            <div class="m-tooltip m-tooltip--portlet tooltip bs-tooltip-top" role="tooltip" id="tooltip_lca38ge11x" aria-hidden="true" x-placement="top" style="position: absolute; will-change: transform; display: none; top: 0px; left: 0px; transform: translate3d(214px, 13px, 0px);">                            <div class="tooltip-arrow arrow" style="left: 0px;"></div>                            <div class="tooltip-inner">Colapsar</div>                        </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="m-portlet__body" m-hidden-height="198" style="">
+                                <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true" data-max-height="150" style="overflow:hidden; height: 200px">
+                                    @if (unit.UnitActivities.Any(x => x.Week == week))
+                                    {
+                                    <h3 class="m-section__heading m--margin-bottom-10" style="font-size: 1em;">
+                                        Conocimientos
+                                    </h3>
+                                        @foreach (var activity in unit.UnitActivities.OrderBy(x => x.Order))
+                                        {
+                                            if (activity.Week == week)
+                                            {
+                                                <div class="m--margin-bottom-10">
+                                                    <i class="flaticon-line-graph"></i>
+                                                    @activity.Name
+                                                    @if (Model.Any(y => y.IsCoordinator))
+                                                    {
+                                                        <a href="javascript:void(0);" data-id="@activity.Id" data-unitid="@unit.Id" class="pull-right btn-delete-activity" title="Eliminar" style="text-decoration: none"><i class="la la-trash"></i></a>
+                                                        <a href="javascript:void(0);" data-id="@activity.Id" data-unitid="@unit.Id" class="pull-right btn-edit-activity" title="Editar" style="text-decoration: none"><i class="la la-edit"></i></a>
+
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                        <div class="m-separator m-separator--dashed"></div>
+                                    }
+                                    @if (unit.UnitResources.Any(x => x.Week == week))
+                                    {
+                                        <h3 class="m-section__heading m--margin-bottom-10" style="font-size: 1em;">
+                                            Recursos
+                                        </h3>
+                                        foreach (var resource in unit.UnitResources)
+                                        {
+                                            if (resource.Week == week)
+                                            {
+                                                <div class="m--margin-bottom-10">
+                                                    <i class="flaticon-folder-1"></i>
+                                                    @resource.Name
+                                                    @if (Model.Any(y => y.IsCoordinator))
+                                                    {
+                                                        <a href="javascript:void(0);" data-id="@resource.Id" data-unitid="@unit.Id" class="pull-right btn-delete-resource" title="Eliminar" style="text-decoration: none"><i class="la la-trash"></i></a>
+                                                        <a href="javascript:void(0);" data-id="@resource.Id" data-unitid="@unit.Id" class="pull-right btn-edit-resource" title="Editar" style="text-decoration: none"><i class="la la-edit"></i></a>
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="m-portlet__foot m--align-right">
+            @(unit.WeekNumberStart == unit.WeekNumberEnd ? $"Semana {unit.WeekNumberStart}" : $"Semana {unit.WeekNumberStart} a Semana {unit.WeekNumberEnd}")
+        </div>
+    </div>
+}

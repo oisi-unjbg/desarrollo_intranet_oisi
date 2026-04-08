@@ -1,0 +1,268 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.TeachingManagement.Templates.PerformanceEvaluationUser.PerformanceEvaluationUserDetail
+
+@if (Model is null)
+{
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-1"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            <strong>La evaluación no tiene registrado una plantilla para el rol seleccionado.</strong>
+        </div>
+    </div>
+}
+else
+{
+
+    <input type="hidden" value="@ViewBag.FromRoleId" id="FromRoleId" />
+    <input type="hidden" value="@ViewBag.ToUserId" id="ToUserIdRE" />
+    <input type="hidden" value="@ViewBag.TemplateId" id="TemplateId" />
+
+    <div class="d-flex">
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Reportes
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" x-placement="bottom-start" style="position: absolute; transform: translate3d(0px, 40px, 0px); top: 0px; left: 0px; will-change: transform;">
+                <a class="dropdown-item" target="_blank" asp-controller="PerformanceEvaluation" asp-action="ExportTeacherResultPDF" asp-area="Admin" asp-route-evaluationId="@ViewBag.TemplateId" asp-route-teacherId="@ViewBag.ToUserId" asp-route-fromRoleId="@ViewBag.FromRoleId" asp-route-sectionId="@Model.SectionId"><i class="la la-file-pdf-o"></i> Exportar PDF</a>
+                <a class="dropdown-item" target="_blank" asp-controller="PerformanceEvaluation" asp-action="ExportTeacherResultExcel" asp-area="Admin" asp-route-evaluationId="@ViewBag.TemplateId" asp-route-teacherId="@ViewBag.ToUserId" asp-route-fromRoleId="@ViewBag.FromRoleId" asp-route-sectionId="@Model.SectionId"><i class="la la-file-excel-o"></i> Exportar EXCEL</a>
+            </div>
+        </div>
+
+
+        @if (Model.SectionId != null)
+        {
+            <div class="dropdown ml-1">
+                <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Detallado
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" x-placement="bottom-start" style="position: absolute; transform: translate3d(0px, 40px, 0px); top: 0px; left: 0px; will-change: transform;">
+                    <a class="dropdown-item" target="_blank" asp-controller="PerformanceEvaluation" asp-action="ExportTeacherResultDetailedQuestionBySectionPDF" asp-area="Admin" asp-route-evaluationId="@ViewBag.TemplateId" asp-route-teacherId="@ViewBag.ToUserId" asp-route-fromRoleId="@ViewBag.FromRoleId" asp-route-sectionId="@Model.SectionId"><i class="la la-file-pdf-o"></i> Exportar PDF</a>
+                    <a class="dropdown-item" target="_blank" asp-controller="PerformanceEvaluation" asp-action="ExportTeacherResultDetailedQuestionBySectionExcel" asp-area="Admin" asp-route-evaluationId="@ViewBag.TemplateId" asp-route-teacherId="@ViewBag.ToUserId" asp-route-fromRoleId="@ViewBag.FromRoleId" asp-route-sectionId="@Model.SectionId"><i class="la la-file-excel-o"></i> Exportar EXCEL</a>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <br />
+    <br />
+    <div class="form-group row">
+        <div class="form-group m-form__group col-lg-12">
+            <b>Profesor(a): </b>&ensp;<label class="teacher-name"></label>
+        </div>
+        <div class="form-group m-form__group col-lg-4">
+            <b>Departamento Acad&eacute;mico: </b>&ensp;<label class="teacher-career"></label>
+        </div>
+        <div class="form-group m-form__group col-lg-4">
+            <b>Sexo: </b>&ensp;<label class="teacher-sex"></label>
+        </div>
+        <div class="form-group m-form__group col-lg-4">
+            <b>Fecha: </b>&ensp;<label class="teacher-date"></label>
+        </div>
+    </div>
+    <div class="m-stack m-stack--ver m-stack--desktop">
+        <div class="col-lg-12 m--align-center" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+            CALIFICACIÓN SEGÚN ROL
+        </div>
+    </div>
+    <div class="m-stack m-stack--ver m-stack--desktop m-stack--demo">
+        @for (byte i = 0; i < Model.Roles.Count; i++)
+        {
+            <div class="m-stack__item m-stack__item--center m-stack__item--middle">
+                <strong>@Model.Roles[i].Name</strong>
+            </div>
+        }
+        <div class="m-stack__item m-stack__item--center m-stack__item--middle">
+            <strong>Promedio Final : </strong>
+            <strong> @Model.Total.ToString("0.00") (@Model.Qualification.ToString("0.00"))</strong>
+        </div>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.Description))
+    {
+        <div class="m-stack m-stack--ver m-stack--desktop m-stack--demo">
+            @*@for (byte i = 0; i < Model.Roles.Count; i++)
+                {
+                <div class="m-stack__item m-stack__item--center m-stack__item--middle">
+                <strong>Evaluadores:&emsp;</strong>@Model.Roles[i].Count<br />
+                <strong>Promedio:&emsp;</strong>@Model.Roles[i].Value.ToString("0.00")<br />
+                <strong>Peso:&emsp;</strong>@Model.Roles[i].Weight.ToString("0.00")%
+                </div>
+                }*@
+            <div class="m-stack__item m-stack__item--center m-stack__item--middle">
+                <strong>@Model.Description</strong>
+            </div>
+        </div>
+    }
+
+    <div class="m-form__section m-form__section--first m--margin-15">
+        <div class="form-group m-form__group row margin">
+            <div class="col-lg-5 m--align-center" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                PREGUNTAS
+            </div>
+            <div class="col-lg-7 m--align-center" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                <div class="row">
+
+                    @if (Model.RaitingScales != null && Model.RaitingScales.Any())
+                    {
+                        @for (var j = Model.Questions[0].Max; j > 0; j--)
+                        {
+                            var entiScale = Model.RaitingScales.Where(x => x.Value == j).FirstOrDefault();
+
+                            <div class="col">
+                                @(entiScale.Description)
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        @for (var j = Model.Questions[0].Max; j > 0; j--)
+                        {
+                            <div class="col">
+                                @ConstantHelpers.PERFORMANCE_EVALUATION.RATING_SCALE.GET_NAME(Model.Questions[0].Max, (byte)j)
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+        @if (Model.Criterions != null && Model.Criterions.Any())
+        {
+            var counter = 1;
+            @foreach (var criterion in Model.Criterions)
+            {
+                <div class="form-group m-form__group row margin">
+                    <div class="col-lg-12 m--align-left" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                        @criterion.Name.ToUpper()
+                    </div>
+                </div>
+
+                var questions = Model.Questions.Where(x => x.CriterionId == criterion.Id).ToList();
+
+                @for (byte i = 0; i < questions.Count; i++)
+                {
+                    <div class="form-group m-form__group row">
+                        <label class="col-lg-5 col-form-label">
+                            <b>@(counter). </b>@questions[i].Description
+                        </label>
+                        <div class="col-lg-7">
+                            <div class="row">
+                                @for (var j = questions[i].Max; j > 0; j--)
+                                {
+                                    <div class="col m--align-center">
+                                        <span class="m-option__title">@questions[i].Responses[(j - 1)].Count</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                counter++;
+            }
+        }
+        else
+        {
+            @for (byte i = 0; i < Model.Questions.Count; i++)
+            {
+                <div class="form-group m-form__group row">
+                    <label class="col-lg-5 col-form-label">
+                        <b>@(i + 1). </b>@Model.Questions[i].Description
+                    </label>
+                    <div class="col-lg-7">
+                        <div class="row">
+                            @for (var j = Model.Questions[i].Max; j > 0; j--)
+                            {
+                                <div class="col m--align-center">
+                                    <span class="m-option__title">@Model.Questions[i].Responses[(j - 1)].Count</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+
+
+    </div>
+    <input type="hidden" asp-for="ChartDataJSON" />
+    <div id="chart_container">
+    </div>
+    <script>
+        var userId = $("#ToUserIdRE").val();
+        $.ajax({
+            url: `/admin/evaluacion-desempenio/encuesta/info/${userId}`,
+            type: "GET"
+        }).done(function (data) {
+            $(".teacher-sex").text(data.sex);
+            $(".teacher-name").text(data.name);
+            $(".teacher-date").text(data.date);
+            $(".teacher-career").text(data.academicDepartment);
+        });
+
+        var data = JSON.parse($("#ChartDataJSON").val());
+
+        var lang = function () {
+            Highcharts.setOptions({
+                lang: {
+                    contextButtonTitle: "Opciones",
+                    viewFullscreen: "Ver en pantalla completa",
+                    printChart: "Imprimir",
+                    downloadPNG: "Descargar PNG",
+                    downloadJPEG: "Descargar JPEG",
+                    downloadPDF: "Descargar PDF",
+                    downloadSVG: "Descargar SVG",
+                    downloadCSV: "Descargar CSV",
+                    downloadXLS: "Descargar XLS",
+                    openInCloud: "Abrir editor online"
+                }
+            });
+        };
+
+        var buttons = {
+            contextButton: {
+                menuItems: ["viewFullscreen", "printChart", "separator", "downloadPNG", "downloadJPEG", "downloadPDF", "downloadSVG", "separator", "downloadCSV", "downloadXLS"]
+            }
+        };
+
+        var higchartoptions = Highcharts.chart('chart_container', {
+            title: {
+                text: 'Gráfico de barras por Frecuencia'
+            },
+            chart: {
+                type: 'column'
+            },
+            xAxis: {
+                type: 'category'
+            },
+            yAxis: {
+                min: 0,
+                title: {
+                    text: 'Cantidad'
+                }
+            },
+            legend: {
+                enabled: false
+            },
+            credits: {
+                text: '',
+                href: ''
+            },
+            tooltip: {
+                pointFormat: 'Cant. Evaluadores: <b>{point.y}</b>'
+            },
+            series: [{
+                name: "Evaluadores",
+                data:
+                    data
+            }],
+            exporting: {
+                buttons: buttons
+            },
+        });
+
+
+        CurrentSvgGraph = higchartoptions.getSVGForExport();
+    </script>
+}

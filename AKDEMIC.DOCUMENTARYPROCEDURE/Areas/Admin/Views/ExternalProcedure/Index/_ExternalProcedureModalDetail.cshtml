@@ -1,0 +1,84 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.ExternalProcedureViewModels
+@model ExternalProcedureViewModel
+
+<div id="external-procedure-modal-detail" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Detalle del Trámite Externo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="external-procedure-modal-detail-form" class="m-form m-form--label-align-right m-form--state">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="external-procedure-modal-detail-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="detail_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="Id" type="hidden">
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Name">Nombre</label>
+                            <input name="Name" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Code">Código</label>
+                            <input name="Code" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label for="ClassifierName">Clasificador</label>
+                            <input name="ClassifierName" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label for="DependencyName">Dependencia</label>
+                            <input name="DependencyName" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        @if (Model.HasConcept)
+                        {
+                            <div class="col-lg-5 m-form__group-sub">
+                                <label asp-for="ConceptId">Concepto</label>
+                                <input name="ConceptId" class="form-control m-input m-select2" disabled readonly />
+                            </div>
+                        }
+                        <div class="col-lg-3 m-form__group-sub">
+                            <label asp-for="Cost" class="required-form-label">Costo</label>
+                            <input name="Cost" type="number" class="form-control m-input cost" placeholder="Costo del Trámite" min="0" step="0.01" required disabled readonly>
+                        </div>
+                        <div class="col-lg-3 m-form__group-sub">
+                            <label asp-for="IsTransparency">&nbsp;</label>
+                            <div class="m-checkbox-list">
+                                <label class="m-checkbox">
+                                    <input name="IsTransparency" type="checkbox" disabled readonly> ¿Es Transparencia?
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="Comment">Sustento</label>
+                        <textarea name="Comment" class="form-control m-input disable-resize" rows="5" disabled readonly></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

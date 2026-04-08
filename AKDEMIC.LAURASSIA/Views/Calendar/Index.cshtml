@@ -1,0 +1,298 @@
+﻿@model AKDEMIC.ENTITIES.Models.Generals.ApplicationUser
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewBag.Section = "Schedule";
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+
+@section angular {
+    <script src="~/app/Controllers/CalendarController.js"></script>
+}
+
+@section scripts {
+    <script>
+        $("document").ready(function () {
+            loadDatePicker('@currentCultureName');
+        });
+    </script>
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/assets/vendors/jquery-mousewheel/jquery.mousewheel.min.js"></script>
+    <script src="~/assets/vendors/jscrollpane/script/jquery.jscrollpane.min.js"></script>
+    <script src="~/assets/vendors/fullcalendar/dist/fullcalendar.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/fullcalendar/lang/es.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/fullcalendar/lang/pt-br.js"></script>
+    }
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/jscrollpane/style/jquery.jscrollpane.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/jscrollpane.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/fullcalendar.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/fullcalendar/dist/fullcalendar.min.css">
+    <link rel="stylesheet" type="text/css" href="~/css/views/calendar/calendar.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/components/modal.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" />
+}
+@section extendedscripts {
+    <script>
+        $("document").ready(function () {
+            $('#DateBegin').data("DateTimePicker").minDate(moment());
+
+            $("#DateBegin").on("dp.change", function (e) {
+                $('#DateEnd').data("DateTimePicker").minDate($('#DateBegin').data("DateTimePicker").date());
+            });
+        })
+    </script>
+}
+<div id="CalendarView" ng-controller="ScheduleController" ng-init="setLangCalendar('@currentCultureName')">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li ng-if="NoSection == false"><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li class="breadcrumb-active"><a href="#" onclick="return false;">@SharedLocalizer["Calendar"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-md-12" ng-class="{ 'col-lg-9': NoSection==false, 'col-lg-12': NoSection!=false }" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calendario.svg" style="height:30px" />
+                <span class="title-header title-def">&nbsp; @SharedLocalizer["Calendar"]</span>
+                <div class="pull-right">
+                    <a id="btn-back" href="javascript:history.back()" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div id="thousand_one_element_to_target" class="col-lg-12 grafic-schedule thousand_element_to_target">
+                    <div class="text-center" ng-if="!ListDates" style="margin-top:165px"><img src="~/images/loadingball.svg" style="width: 125px;" />{{Schedule}}</div>
+                    <div class="lr-calendar"></div>
+                </div>
+                @*<div ng-click="handleAuthClick()" id="authorize-button" style="display: none;">
+                <span class="icon"></span>
+                <span class="buttonText">Google</span>
+                </div>*@
+                @*<div id="signout-button" style="display: none;">
+                <span class="icon"></span>
+                <span class="buttonText">Cerrar Sesión</span>
+                </div>*@
+                @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+                {
+                    <div id="thousand_two_element_to_target" class="col-xs-12 col-md-2 pull-right item-dates" @*ng-if="NoSection == false" *@>
+                        <a ng-click="AddSchedule()" style="cursor:pointer">
+                            <div style="text-align: center;">
+                                <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calendar-add.svg" />
+                                <h3>@SharedLocalizer["IndexHomeAddMore"]<br /> @SharedLocalizer["IndexHomeImportantDate"]</h3>
+                            </div>
+                        </a>
+                    </div>
+                    @*<div id="signout-button" class="col-xs-12 col-md-2  pull-right item-dates" style="margin-right:10px;display: none;">
+                <a ng-click="handleSignoutClick()" style="cursor:pointer">
+                <div style="text-align: center;">
+                <img src="@Url.Content("~/images/calendar/gcalendar.png")" style="margin:auto" />
+                <h3><br /> @SharedLocalizer["Logout"]</h3>
+                </div>
+                </a>
+                </div>*@
+                    <div id="authorize-button" class="col-xs-12 col-md-2  pull-right item-dates g-calendar">
+                        <a ng-click="handleAuthClick()" style="cursor:pointer">
+                            <div style="text-align: center;">
+                                <img src="@Url.Content("~/images/calendar/gcalendar.png")" style="margin:auto" />
+                                <h3><br /> @SharedLocalizer["Synchronize"]</h3>
+                            </div>
+                        </a>
+                        <span class="notify-bubble" ng-if="unsyncevents" style="display: inline-block;">{{unsyncevents}}</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="modal fade modal-size-large" id="CalendarModal" role="dialog" aria-labelledby="" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <form id="CalendarForm" name="CalendarForm" class="form-horizontal">
+                    <div class="modal-content">
+                        <div class="modal-header" clas="background-def">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <h4 class="modal-title" id="myModalLabel" style="color: #FFF"><i class="fa fa-calendar"></i>&nbsp;&nbsp;@SharedLocalizer["ScheduleIndexImportantDate"]</h4>
+                        </div>
+                        <div class="modal-body" style="max-height: 345px;">
+                            <input name="UserId" id="SectionId" value="@Model.Id" type="text" hidden>
+                            <input name="s" id="SectionId" value="{{SectionId}}" type="text" hidden>
+                            <input name="CalendarId" id="CalendarId" value="{{CalendarId}}" type="text" hidden>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["ScheduleIndexDescription"]</label>
+                                </div>
+                                <div class="col-md-9" ng-if="calendarevent.isOwner == true || isAdding">
+                                    <input name="Title" id="Title" class="form-control" ng-model="calendarevent.Title" ng-class="{'input-validation-error' : CalendarForm.Title.$invalid && (CalendarForm.Title.$touched || submitted)}" ng-blur="UpdateModel()" type="text" placeholder='@SharedLocalizer["AddHomeworkWriteDescription"].Value' required />
+                                    <div class="msg-block" ng-if="CalendarForm.Title.$invalid && (CalendarForm.Title.$touched || submitted)" ng-messages="CalendarForm.Title.$error" style="color:red; display: inline-block;">
+                                        <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-9" ng-if="calendarevent.isOwner == false">
+                                    <label class="form-control-label">{{calendarevent.Title}}</label>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["ScheduleIndexDateTime"]</label>
+                                </div>
+                                <div class="col-md-9" ng-show="calendarevent.isOwner == true || isAdding">
+                                    <input type="text" name="DateBegin" id="DateBegin" class="form-control datepicker-init" ng-model="calendarevent.DateBegin" ng-class="{'input-validation-error' : CalendarForm.DateBegin.$invalid && (CalendarForm.DateBegin.$touched || submitted)}" ng-blur="UpdateModel()" placeholder='@SharedLocalizer["SelectDate"].Value' required />
+                                    <div class="msg-block" ng-if="CalendarForm.DateBegin.$invalid && (CalendarForm.DateBegin.$touched || submitted)" ng-messages="CalendarForm.DateBegin.$error" style="color:red; display: inline-block;">
+                                        <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-9" ng-if="calendarevent.isOwner == false">
+                                    <label class="form-control-label">{{ calendarevent.DateBegin }}</label>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["ScheduleIndexDateEndTime"]</label>
+                                </div>
+                                <div class="col-md-9" ng-show="calendarevent.isOwner == true || isAdding">
+                                    <input type="text" name="DateEnd" id="DateEnd" class="form-control datepicker-init" ng-model="calendarevent.DateEnd" ng-class="{'input-validation-error' : CalendarForm.DateEnd.$invalid && (CalendarForm.DateEnd.$touched || submitted)}" ng-blur="UpdateModel()" placeholder='@SharedLocalizer["SelectDate"].Value' />
+                                </div>
+                                <div class="col-md-9" ng-if="calendarevent.isOwner == false">
+                                    <label class="form-control-label">{{ calendarevent.DateEnd == null ? "-" : calendarevent.DateEnd }}</label>
+                                </div>
+                            </div>
+                            <div class="form-group row" ng-if="CalendarId">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Author"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="form-control-label">{{ calendarevent.Author }}</label>
+                                </div>
+                            </div>
+                            <div class="form-group row" ng-show="hasHangout">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">Hangout</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <a href="#" id="HangoutLink" style="outline: none" target="_blank">
+                                        <img style="width: 30px;" class="img-responsive" src="~/images/calendar/conference-solutions/hangout.svg" />
+                                    </a>
+                                </div>
+                            </div>
+                            <div ng-if="!calendarevent.Url.includes('evaluations')" class="form-group row" ng-show="calendarevent.Url != ''">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">Actividad</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <a ng-href="{{calendarevent.Url}}" style="outline: none" target="_blank"><i class="fa fa-external-link"></i></a>
+                                </div>
+                            </div>
+                            <div class="form-group row" ng-show="CalendarId && calendarevent.isOwner == true">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Options"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <i class="fa fa-trash delete-element" data-answer="@SharedLocalizer["DeleteAnswer"]" data-subtitle="@SharedLocalizer["DeleteSubtitle"]" data-title="@SharedLocalizer["DeleteTitle"]" data-url="@Url.Action("Delete", "Calendar")?cd={{CalendarId}}&s={{SectionId}}" style="font-size: 20px;cursor:pointer"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                            @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+                            {
+                                <button ng-if="calendarevent.isOwner == true || isAdding" type="button" ng-disabled="submitting" ng-click="submitEvent()" class="btn btn-sm btn-def">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            }
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+        {
+                <div class="modal fade modal-size-large" id="SynchronizeEventsModal" role="dialog" aria-labelledby="" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <form class="form-horizontal" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="modal-content">
+                                <div class="modal-header" clas="background-def">
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                    <h4 class="modal-title" style="color: #FFF"><i class="fa fa-google"></i>&nbsp;&nbsp;@SharedLocalizer["SynchronizeEvents"]</h4>
+
+                                </div>
+                                <div class="modal-body">
+                                    <input name="s" id="SectionId" value="{{SectionId}}" type="text" hidden>
+                                    <input name="CalendarId" id="CalendarId" type="text" hidden>
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="list-group">
+                                                    <a class="list-group-item active">
+                                                        @SharedLocalizer["UnsynchronizedEvents"]
+                                                        <div style="float:right;float: right;padding: 5px 10px;">
+                                                            <input title="@SharedLocalizer["SelectAll"]" type="checkbox" ng-model="isAllSelected" onclick="event.stopPropagation()" ng-click="toggleAll(); optionToggled()" class="all pull-right" />
+                                                        </div>
+                                                    </a>
+
+                                                    <a href="#" class="list-group-item" ng-repeat="event in events" data-toggle="collapse" data-target="#{{event.id}}" ng-click="event.open = !event.open">
+                                                        <i ng-class="{ 'fa-caret-right': !event.open, 'fa-caret-down': event.open }" class="fa fa-caret-right" data-toggle="collapse" data-target="#{{event.id}}" style="padding:10px"></i>
+                                                        {{event.summary != null ? event.summary : "@SharedLocalizer["NoTitle"]" }}
+                                                        <div style="float:right;padding:10px" ng-click="event.selected = !event.selected; optionToggled()">
+                                                            <input type="checkbox" class="pull-right" onclick="event.stopPropagation()" ng-model="event.selected" ng-change="optionToggled()">
+                                                        </div>
+
+                                                        <div id="{{event.id}}" class="collapse" style="font-size: 12px;padding-left: 28px;color: #afafaf;">
+                                                            <span ng-if="event.start.dateTime">@SharedLocalizer["EventBegins"]: {{formatDateTime(event.start.dateTime)}}<br /></span>
+                                                            <span ng-if="event.start.date">@SharedLocalizer["EventBegins"]: {{formatDateTime(event.start.date)}}<br /></span>
+                                                            <span ng-if="event.end.dateTime">@SharedLocalizer["EventEnds"]: {{formatDateTime(event.end.dateTime)}}<br /></span>
+                                                            <span ng-if="event.end.date">@SharedLocalizer["EventEnds"]: {{formatDateTime(event.end.date)}}<br /></span>
+                                                            <span ng-if="event.organizer.email">@SharedLocalizer["EventOrganizer"]: {{event.organizer.email}}<br /></span>
+                                                            <span ng-if="event.attendees">@SharedLocalizer["EventAttendees"]: {{event.attendees.length}}<br /></span>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div style="margin-top:15px;margin-bottom:5px">
+                                                    <small style="color: #b5b3b3;margin-top: 20px">@SharedLocalizer["CalendarGmailAdvices"]</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                                    <button lr-submitting="submit()" lr-submitting-exp="selectedEvents" class="btn btn-sm btn-def">@SharedLocalizer["ScheduleIndexSave"]</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+        }
+        <div class="col-lg-3 col-md-12" ng-if="Section" style="display:grid;">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+    <ul id="tlyPageGuide" data-tourtitle="@SharedLocalizer["GuideSubtitle"]">
+        <li ng-if="NoSection == true" class="tlypageguide_left" data-tourtarget=".thousand_element_to_target">
+            @SharedLocalizer["TourScheduleIndexSection"]
+        </li>
+        <li ng-if="NoSection == false" class="tlypageguide_left" data-tourtarget="#thousand_one_element_to_target">
+            @SharedLocalizer["TourScheduleIndexHome"]
+        </li>
+        <li ng-if="NoSection == false" class="tlypageguide_left" data-tourtarget="#thousand_two_element_to_target">
+            @SharedLocalizer["TourScheduleIndexAdd"]
+        </li>
+    </ul>
+</div>

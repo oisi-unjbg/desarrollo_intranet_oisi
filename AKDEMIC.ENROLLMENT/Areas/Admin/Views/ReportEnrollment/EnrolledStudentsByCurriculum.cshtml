@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Matriculados por Plan de Estudio";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes Consolidados", Controller = "EnrollmentReport", Action = "Index", Area = "Report" },
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        <a asp-controller="EnrollmentReport" asp-area="Report" asp-action="Index" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only"><i class="la la-arrow-left"></i></a>
+                        &nbsp;
+                        Resumen estudiantes matriculados por plan de estudio
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-2">
+                                <label>Periodo Académico:</label>
+                                <select id="term_select" class="m-select2">
+                                    <option></option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Escuela Profesional:</label>
+                                <select id="career_select" class="m-select2">
+                                    <option value="0" selected disabled>Seleccione una Escuela Profesional</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-5">
+                                <label>Plan de Estudio:</label>
+                                <select id="curriculum_select" class="m-select2" multiple disabled>
+                                    <option></option>
+                                </select>
+                            </div>
+                            <div class="col-xl-2">
+                                <label style="display:block">&emsp;</label>
+                                <button id="btn-apply" class="btn btn-primary ladda-button" data-style="slide-down" title="Aplicar">
+                                    <span class="ladda-label">Aplicar</span>
+                                    <span class="ladda-spinner"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered" id="data-table"></table>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/plugins/datatables/datatables.buttons.min.js"></script>
+    <script src="~/assets/plugins/datatables/buttons.html5.min.js"></script>
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/reportenrollment/enrolledstudentsbycurriculum.js" asp-append-version="true"></script>
+}

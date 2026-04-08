@@ -1,0 +1,122 @@
+﻿@model AKDEMIC.TUTORING.Areas.Admin.ViewModels.TutorViewModels.NewTutorViewModel
+
+<div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Nuevo Tutor de Profesor Existente
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-existing-form" asp-controller="Tutor" asp-action="Create" asp-area="Coordinator" class="m-form m-form--state">
+                <div class="modal-body">
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="createAlert">
+                        <div class="m-alert__text" id="createAlertText">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="Type"></label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            <input type="radio" asp-for="Type" id="Type1" value="1" checked />
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                Docente
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            <input type="radio" asp-for="Type" id="Type2" value="2" />
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                Alumno
+                                            </span>
+                                            <span class="m-option__focus">
+                                            </span>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="academicDepartment-div" class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label asp-for="AcademicDepartmentId" class="required-form-label"></label>
+                            <select asp-for="AcademicDepartmentId" class="form-control m-select2 select2-academicDepartment">
+                                <option value="0" disabled selected>Selecciona un Departamento Académico</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    @if (ViewBag.IsCoordinatorAdmin)
+                    {
+                        <div id="career-div" class="form-group m-form__group row" style="display:none">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label asp-for="CareerId" class="required-form-label"></label>
+                                <select asp-for="CareerId" class="form-control m-select2 select2-careers2" required>
+                                    <option value="0" disabled selected>Selecciona una Escuela Profesional</option>
+                                </select>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div id="career-div" class="form-group m-form__group row" style="display:none">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label asp-for="CareerId" class="required-form-label"></label>
+                                <select asp-for="CareerId" class="form-control m-select2 select2-careers2" disabled>
+                                    <option value="@ViewBag.career" id="@ViewBag.career">@ViewBag.careerName</option>
+                                </select>
+                            </div>
+                        </div>
+                    }
+
+                    <div id="teacher-div" class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label asp-for="TeacherId" class="required-form-label"></label>
+                            <select asp-for="TeacherId" class="form-control m-select2 select2-teachers"></select>
+                        </div>
+                    </div>
+                    <div id="student-div" class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label asp-for="StudentId" class="required-form-label"></label>
+                            <select asp-for="StudentId" class="form-control m-select2 select2-students"></select>
+                        </div>
+                    </div>
+                    <input type="hidden" asp-for="CareerHiddenId" value="@ViewBag.career" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreateExisting" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

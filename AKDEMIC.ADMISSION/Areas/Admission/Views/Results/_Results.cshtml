@@ -1,0 +1,210 @@
+﻿@model List<AKDEMIC.ADMISSION.Areas.Admission.ViewModels.ResultsViewModels.PostulantResultViewModel>
+
+<div class="row">
+    <div class="offset-md-3 col-md-6">
+
+        <div class="row container-info">
+            <div class="col-12 col-lg-5 col-info">
+                <div class="row">
+                    <div class="col-4 col-lg-12">
+                        <div class="m-portlet">
+                            <div class="m-portlet__body m-portlet__body-profile">
+                                <div class="student-profile-section text-center">
+                                    <img src="@Model.FirstOrDefault().Image" class="m--img-rounded m--img-centered" alt="" id="student-picture">
+
+                                    <label class="fullname" id="student-fullname">
+                                        @Model.FirstOrDefault().FullName
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-7 col-lg-12">
+                        <div class="m-portlet">
+                            <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                    <div class="m-portlet__head-title">
+                                        <h3 class="m-portlet__head-text">
+                                            DATOS GENERALES
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-portlet__body">
+                                <div class="student-info-block">
+                                    <label class="title">Nombres:</label>
+                                    <label class="description" id="">@Model.FirstOrDefault().Name</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">
+                                        Apellido Paterno:
+                                    </label>
+                                    <label class="description" id="">@Model.FirstOrDefault().PaternalSurname</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Apellido Materno:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.MaternalSurname ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Tipo de documento:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.DocumentType ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">N&uacute;m. de documento:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.Document ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Nacionalidad:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.NationalityCountry ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Sexo:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.Sex ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Fecha de nacimiento:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.BirthDate ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Estado civil:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.MaritalStatus ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Tel&eacute;fono:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.Phone1 ?? "-")</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Correo:</label>
+                                    <label class="description" id="">@(Model.FirstOrDefault()?.Email ?? "-")</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7 col-options">
+                @foreach (var item in Model)
+                {
+                    <div class="m-portlet">
+                        <div class="m-portlet__head">
+                            <div class="m-portlet__head-caption">
+                                <div class="m-portlet__head-title">
+                                    <h3 class="m-portlet__head-text">
+                                        @item.ApplicationTerm
+                                    </h3>
+                                </div>
+                            </div>
+                            @*<div class="m-portlet__head-tools">
+                                    <a href="/inscripcion/declaracion-jurada/@Model.FirstOrDefault().Id" class="btn btn-brand btn-sm m-btn m-btn--icon btn-inscription"><span><i class="fa fa-file-pdf" title="Declaración Jurada"></i><span>Declaraci&oacute;n jurada</span></span></a>
+                                </div>*@
+                        </div>
+                        <div class="m-portlet__body nobottompadding">
+                            <div class="student-info-block">
+                                <label class="title">Modalidad:</label>
+                                <label class="description" id="">@item.AdmissionType</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">
+                                    Escuela:
+                                </label>
+                                <label class="description" id="">@item.Career</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Estado de pago:</label>
+                                <label class="description" id="">@item.PaidAdmission</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Estado admisi&oacute;n:</label>
+                                <label class="description" id="">@item.AdmissionState</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Estado:</label>
+                                <label class="description" id="">@item.IsVerified</label>
+                            </div>
+
+                            @if (item.ShowPaymentOrder)
+                            {
+                                <div class="student-info-block">
+                                    <a asp-action="PaymentOrderPdf" asp-controller="Inscription" asp-area="Postulant" asp-route-postulantId="@item.Id" class="btn btn-info btn-sm m-btn m-btn--icon" target="_blank"><span><i class="fa fa-file-pdf" title="Orden de Pago"></i><span>Descargar orden de pago</span></span></a>
+                                </div>
+                            } 
+
+                            @if (item.ShowDeclaration)
+                            {
+                                <div class="student-info-block">
+                                    <a asp-action="SwornDeclarationPdf" asp-controller="Inscription" asp-area="Postulant" asp-route-postulantId="@item.Id" class="btn btn-success btn-sm m-btn m-btn--icon" target="_blank"><span><i class="fa fa-file-pdf" title="Declaración Jurada"></i><span>Descargar declaraci&oacute;n jurada</span></span></a>
+                                </div>
+                            }
+
+                            @if (item.ShowReinscription)
+                            {
+                                <div class="student-info-block">
+                                    <button class="btn btn-info btn-sm m-btn m-btn--icon btn-reinscription" data-id="@item.Id">
+                                        <span>
+                                            <i class="fa fa-file-pdf" title="Reinscripción"></i>
+                                            <span>Reinscripción</span>
+                                        </span>
+                                    </button>
+                                </div>
+
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(item.AdmissionExamDate) || !string.IsNullOrEmpty(item.ClassRoom))
+                        {
+                            <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                    <div class="m-portlet__head-title">
+                                        <h3 class="m-portlet__head-text">
+                                            Ex&aacute;men @item.ApplicationTerm
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-portlet__body nobottompadding">
+                                <div class="student-info-block">
+                                    <label class="title">Aula:</label>
+                                    <label class="description" id="">@item.ClassRoom</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Sede:</label>
+                                    <label class="description" id="">@item.Campus</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Fecha:</label>
+                                    <label class="description" id="">@item.AdmissionExamDate</label>
+                                </div>
+                            </div>
+                        }
+                        @if (item.ResultPublished)
+                        {
+                            <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                    <div class="m-portlet__head-title">
+                                        <h3 class="m-portlet__head-text">
+                                            Resultados @item.ApplicationTerm
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-portlet__body nobottompadding">
+                                <div class="student-info-block">
+                                    <label class="title">Puntaje final:</label>
+                                    <label class="description" id="">@item.FinalScore Pts.</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Orden de M&eacute;rito:</label>
+                                    <label class="description" id="">@item.OrderMerit</label>
+                                </div>
+                                <div class="student-info-block">
+                                    <label class="title">Condici&oacute;n:</label>
+                                    <label class="description" id="">@item.Condition</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

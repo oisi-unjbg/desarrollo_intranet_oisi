@@ -1,0 +1,227 @@
+﻿@using AKDEMIC.CORE.Extensions;
+@using Microsoft.AspNetCore.Hosting;
+
+@inject IWebHostEnvironment _webHostEnvironment
+
+@model AKDEMIC.PDF.Services.AcademicRecordGenerator.Models.AcademicRecordModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>RECORD ACADÉMICO</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            line-height: inherit;
+            text-align: left;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+            table > tr {
+                page-break-inside: avoid;
+            }
+
+
+            table.list {
+                margin-top: 5px;
+                border-collapse: collapse;
+            }
+
+                table.list,
+                table.list th,
+                table.list td {
+                    border: 1px solid black;
+                    padding: 0px !important;
+                }
+
+                    table.list th {
+                        font-size: 12px;
+                        text-align: center;
+                    }
+
+        .sign {
+            max-width: 95%;
+            text-align: center;
+            border: 1px solid black;
+            padding-top: 100px;
+        }
+
+            .sign.left {
+                margin-right: auto;
+            }
+
+            .sign.center {
+                margin: auto;
+            }
+
+            .sign.right {
+                margin-left: auto;
+            }
+
+            .sign span {
+                border-top: 1px solid black;
+                width: 95%;
+                display: block;
+                margin: auto;
+                padding: 2px 0;
+            }
+
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <td style="text-align:center">
+                <img src="@Model.LogoImg" style="max-height: 80px;" />
+            </td>
+            <td>
+                <div class="title">
+                    @AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()<br />
+                    <span>DIRECCIÓN DE REGISTRO, MATRÍCULA Y ESTADÍSTICA</span>
+                    <br />
+                    <br />
+                    RECORD ACAD&Eacute;MICO
+                </div>
+            </td>
+            <td style="text-align:center">
+                <img src="@Model.LogoImg" style="max-height: 80px; visibility:hidden;" />
+            </td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td colspan="2">
+                <table style="margin-top:10px !important;">
+                    <tr>
+                        <td class="subtitle">ESTUDIANTE:</td>
+                        <td>@Model.Student.FullName </td>
+                        <td class="subtitle">C&Oacute;DIGO / DNI:</td>
+                        <td>@Model.Student.UserName / @Model.Student.Document</td>
+                    </tr>
+                    <tr>
+                        <td class="subtitle">FACULTAD:</td>
+                        <td>@Model.Student.Faculty</td>
+                        <td class="subtitle">ESCUELA PROF.:</td>
+                        <td>@Model.Student.Career</td>
+                    </tr>
+                    <tr>
+                        <td class="subtitle">PERIODO DE EMISI&Oacute;N:</td>
+                        <td>@Model.CurrentTermName</td>
+                        <td class="subtitle">FECHA DE EMISI&Oacute;N:</td>
+                        <td>@DateTime.UtcNow.ToLocalDateFormat()</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        @foreach (var term in Model.Terms)
+        {
+            <tr>
+                <td colspan="2">
+                    <table style="margin-top:20px !important;">
+                        <tr>
+                            <td class="subtitle">
+                                <strong>@term.Name - @Model.Student.Career</strong>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <table class="list">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" width="64%">CURSO</th>
+                                <th rowspan="2" width="5%">NIVEL</th>
+                                <th rowspan="2" width="8%">CR&Eacute;DITOS</th>
+                                <th colspan="2" width="15%">PROMEDIO FINAL</th>
+                                <th rowspan="2" width="8%">N&ordm; DE VECES</th>
+                            </tr>
+                            <tr>
+                                <th width="5%">NUM.</th>
+                                <th>LETRAS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in term.Courses)
+                            {
+                                <tr>
+                                    <td>@item.Code - @item.Name</td>
+                                    <td align="center">@item.AcademicYear</td>
+                                    <td align="center">@item.Credits.ToString("0.0")</td>
+                                    <td align="center" style="@(item.Approved ? string.Empty : "color:red;")">@item.FinalGrade</td>
+                                    <td align="center" style="@(item.Approved ? string.Empty : "color:red;")">@item.FinalGradeText</td>
+                                    <td align="center">@item.Try</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <table class="list" style="margin-top:10px !important;">
+                        <thead class="text-center">
+                            <tr>
+                                <th rowspan="2">Ciclo</th>
+                                <th colspan="2">Cr&eacute;ditos</th>
+                                <th colspan="2">Ponderado</th>
+                            </tr>
+                            <tr>
+                                <th>Totales</th>
+                                <th>Aprobados</th>
+                                <th>Actual</th>
+                                <th>Acumulado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="text-center">
+                                <td align="center">@term.AcademicSummary.StudentAcademicYear</td>
+                                <td align="center">@term.AcademicSummary.TotalCredits</td>
+                                <td align="center">@term.AcademicSummary.ApprovedCredits.ToString("0.0")</td>
+                                <td align="center">@term.AcademicSummary.WeightedAverageGrade</td>
+                                <td align="center">@term.AcademicSummary.WeightedAverageCumulative</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        }
+        <tr>
+            <td height="20px"></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:right !important;">
+
+                @{
+                    var lastEvaluationReportDate = Model.Terms.SelectMany(x => x.Courses).OrderByDescending(x => x.EvaluationReport?.Date).Select(x => x.EvaluationReport?.Date).FirstOrDefault().ToLocalDateFormat();
+                }
+
+                Fecha de Última Acta : @(string.IsNullOrEmpty(lastEvaluationReportDate) ? "-" : lastEvaluationReportDate)
+            </td>
+        </tr>
+
+    </table>
+</body>
+</html>

@@ -1,0 +1,1210 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CourseSyllabusViewModels.CourseTermSyllabusViewModel
+
+@{
+    var title = $"{Model.GeneralInformation.CourseCode} - {Model.GeneralInformation.CourseName} ({Model.GeneralInformation.TermName})";
+    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+    {
+        ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Solicitud de Silabo", Area = "Admin", Controller = "Syllabus", Action = "IndexTeacher"},
+        new BreadcrumbViewData { Name = $"Silabo {title}", Controller = null, Action = null }
+        };
+    }
+    else
+    {
+        ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Solicitud de Sílabo", Area = "Admin", Controller = "Syllabus", Action = "Index"},
+        new BreadcrumbViewData { Name = "Reporte de Cumplimiento", Url=$"/admin/curso-silabo/cumplimiento/{Model.TermId}"},
+        new BreadcrumbViewData { Name = $"Silabo {title}", Controller = null, Action = null }
+        };
+    }
+}
+
+<style>
+    .m-form .m-form__section {
+        margin: 20px 0 20px 0 !important;
+    }
+
+    .note-editor.note-frame {
+        width: 100%;
+    }
+
+    .syllabus_wizard .m-wizard.m-wizard--3 .m-wizard__head .m-wizard__nav .m-wizard__steps .m-wizard__step .m-wizard__step-info .m-wizard__step-number > span {
+        border-radius: 8px;
+    }
+
+    .syllabus_wizard .m-wizard__step-number span span {
+        font-size: 32px !important;
+    }
+
+    .syllabus_wizard .m-wizard.m-wizard--3 .m-wizard__head .m-wizard__nav .m-wizard__steps .m-wizard__step .m-wizard__step-info a.m-wizard__step-number > span {
+        background-color: white;
+    }
+
+    .m-accordion .m-accordion__item {
+        border-radius: 0px !important;
+    }
+
+        .m-accordion .m-accordion__item .m-accordion__item-body > span, .m-accordion .m-accordion__item .m-accordion__item-body .m-accordion__item-content {
+            padding: 0;
+        }
+
+    .table {
+        width: 100%;
+        margin-bottom: 0;
+        background-color: rgba(0,0,0,0);
+    }
+
+    .m-table.m-table--border-primary, .m-table.m-table--border-primary td, .m-table.m-table--border-primary th {
+        border-color: #d2d3d4;
+    }
+
+    .table th, .table td {
+        padding: 1.5rem;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: white !important;
+    }
+
+    .table-striped tbody tr:nth-of-type(even) {
+        background-color: #f4f5f8 !important;
+    }
+
+    .m-accordion.m-accordion--default .m-accordion__item {
+        margin-bottom: 2rem;
+    }
+
+    .m-accordion .m-accordion__item .m-accordion__item-head .m-accordion__item-title {
+        display: table-cell;
+        vertical-align: middle;
+        width: 100%;
+        font-size: 1.2rem;
+        line-height: 42px;
+    }
+
+    .m-accordion.m-accordion--solid .m-accordion__item .m-accordion__item-head, .m-accordion.m-accordion--solid .m-accordion__item .m-accordion__item-head:hover {
+        cursor: default;
+    }
+
+    .label-toedit {
+        background-color: #ffc9038c;
+        margin: 2px;
+        cursor: pointer;
+    }
+
+    .label-toedit-example {
+        background-color: #ffc9038c;
+        margin: 2px;
+        cursor: pointer;
+    }
+
+    .temp_input {
+        border-color: black;
+    }
+
+    .note-editor.note-frame {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .LearningAchievement_ReadOnly {
+        border: 2px dashed black;
+        padding: 20px !important;
+    }
+
+    @@media (min-width: 1200px) {
+        .col-xl-2 {
+            -webkit-box-flex: 0;
+            -ms-flex: 0 0 16.66667%;
+            flex: 0 0 16.66667%;
+            max-width: 12%;
+        }
+    }
+</style>
+
+<input type="hidden" asp-for="CourseSyllabusId" />
+
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-1"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            El estado de la solicitud de S&iacute;labo es
+            <strong>@ConstantHelpers.SYLLABUS_TEACHER.STATUS.VALUES[Model.SyllabusTeacherRequest.Status].</strong>
+            @if (Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.PRESENTED)
+            {
+                <label>La fecha de la presentación fue @Model.SyllabusTeacherRequest.PresentationDate</label>
+            }
+        </div>
+        @if (Model.SyllabusTeacherRequest != null && Model.CanEdit)
+        {
+            if (Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.OBSERVED || Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.IN_VALIDATION)
+            {
+                <div class="m-alert__actions">
+                    <button data-toggle="modal" data-target="#modal_coursesyllabus_observations" type="button" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon m-btn--pill">
+                        <span>
+                            <i class="la la-list"></i>
+                            <span>Observaciones</span>
+                        </span>
+                    </button>
+                </div>
+            }
+        }
+
+    </div>
+    <div class="m-portlet m-portlet--full-height">
+
+        <!--begin: Portlet Head-->
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        SILABO DEL CURSO
+                    </h3>
+                </div>
+            </div>
+
+            <div class="m-portlet__head-tools">
+                @if (Model.SyllabusTeacherRequest != null && Model.CanEdit)
+                {
+                    if (Model.EnabledSyllabusValidation)
+                    {
+                        if (Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.IN_PROCESS)
+                        {
+                            <button type="button" id="confirm_syllabus" title="Confirmar" class="ml-1 btn btn-primary m-btn--icon btn-sm">
+                                <span>
+                                    <i class="la la-check"></i>
+                                    <span>Presentar Sílabo</span>
+                                </span>
+                            </button>
+                        }
+                        else if (Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.IN_VALIDATION)
+                        {
+                            if (Model.CanValidate)
+                            {
+                                <button type="button" id="confirm_syllabus" title="Validar" class="ml-1 btn btn-primary m-btn--icon btn-sm">
+                                    <span>
+                                        <i class="la la-check"></i>
+                                        <span>Validar Sílabo</span>
+                                    </span>
+                                </button>
+                            }
+                        }
+                        else if (Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.OBSERVED)
+                        {
+                            if (Model.IsCoordinator)
+                            {
+                                <button type="button" id="revalidation_coursesyllabus" title="Validar" class="ml-1 btn btn-primary m-btn--icon btn-sm">
+                                    <span>
+                                        <i class="la la-check"></i>
+                                        <span>Observaciones Listas</span>
+                                    </span>
+                                </button>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (Model.SyllabusTeacherRequest.Status == ConstantHelpers.SYLLABUS_TEACHER.STATUS.IN_PROCESS)
+                        {
+                            <button type="button" id="confirm_syllabus" title="Confirmar" class="ml-1 btn btn-primary m-btn--icon btn-sm">
+                                <span>
+                                    <i class="la la-check"></i>
+                                    <span>Presentar Sílabo</span>
+                                </span>
+                            </button>
+                        }
+                    }
+
+
+                }
+                <a id="print_pdf" asp-action="CourseTermSyllabusPdf" asp-controller="CourseSyllabus" asp-area="Admin" asp-route-courseId="@Model.CourseId" asp-route-termId="@Model.TermId" asp-route-curriculumId="@Model.CurriculumId" target="_blank" title="Imprimir" class="btn btn-primary m-btn--icon ml-1 btn-sm">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>Imprimir</span>
+                    </span>
+                </a>
+
+                @if (Model.CanEdit)
+                {
+                    <button type="button" id="save_data" title="Guardar" class="ml-1 btn btn-primary m-btn--icon btn-sm">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>Guardar Datos</span>
+                        </span>
+                    </button>
+                }
+            </div>
+        </div>
+
+
+        <!--end: Portlet Head-->
+        <!--begin: Portlet Body-->
+        <div class="m-portlet__body m-portlet__body--no-padding syllabus_wizard">
+
+            <!--begin: Form Wizard-->
+            <div class="m-wizard m-wizard--3 m-wizard--primary m-wizard--step-between" id="m_wizard">
+
+                <!--end: Message container -->
+                <div class="row m-row--no-padding">
+                    <div class="col-xl-2 col-lg-2 col-md-2 col-sm-12">
+
+                        <!--begin: Form Wizard Head -->
+                        <div class="m-wizard__head">
+                            <div class="m-wizard__nav d-flex justify-content-center">
+                                <div class="m-wizard__steps">
+                                    <div class="m-wizard__step m-wizard__step--done" m-wizard-target="m_form_syllabus_1">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="1">
+                                                <span><span>I</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_2">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="2">
+                                                <span><span>II</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_3">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="3">
+                                                <span><span>III</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_4">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="4">
+                                                <span><span>IV</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_5">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="5">
+                                                <span><span>V</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_6">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="6">
+                                                <span><span>VI</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_7">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="7">
+                                                <span><span>VII</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_8">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="8">
+                                                <span><span>VIII</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="m-wizard__step" m-wizard-target="m_form_syllabus_9">
+                                        <div class="m-wizard__step-info">
+                                            <a href="#" class="m-wizard__step-number" data-step="9">
+                                                <span><span>IX</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--end: Form Wizard Nav -->
+                        </div>
+
+                        <!--end: Form Wizard Head -->
+                    </div>
+                    <div class="col-xl-10 col-lg-10 col-md-10 col-sm-12">
+
+                        <!--begin: Form Wizard Form-->
+                        <div class="m-wizard__form" style="height:100%;">
+
+                            <form class="m-form m-form--label-align-left- m-form--state-" id="main_form" novalidate="novalidate">
+                                <input type="hidden" asp-for="CourseId" />
+                                <input type="hidden" asp-for="TermId" />
+                                <input type="hidden" asp-for="SyllabusTeacherRequest.Id" />
+                                <input type="hidden" id="TotalWeeks" asp-for="GeneralInformation.TotalWeeks" />
+                                <!--begin: Form Body -->
+                                <div class="m-portlet__body m-portlet__body--no-padding">
+
+                                    <!--begin: Form Wizard Step 1-->
+                                    <div class="m-wizard__form-step" id="m_form_syllabus_1">
+
+                                        @if (Model.CanEdit)
+                                        {
+                                            <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary" role="alert">
+                                                <div class="m-alert__icon">
+                                                    <i class="flaticon-exclamation-1"></i>
+                                                    <span></span>
+                                                </div>
+                                                <div class="m-alert__text">
+                                                    Una vez confirmado los cambios en los <span class="label-toedit-example">recuadros</span> es necesario presionar el bot&oacute;n
+                                                    <strong>GUARDAR DATOS</strong> de la parte superior.
+                                                </div>
+                                            </div>
+                                        }
+
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h4 class="m--font-primary m--font-boldest">I. INFORMACIÓN GENERAL</h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">1.1. Identificación Académica</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">a) Curso</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@Model.GeneralInformation.CourseName</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">b) C&oacute;digo</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@Model.GeneralInformation.CourseCode</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">c) Prerequisito</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@Model.GeneralInformation.Prerequisites</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">d) N&uacute;mero de Horas</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">
+                                                        @{
+                                                            var hours = new List<string>
+                                                        {
+                                                        (Model.GeneralInformation.TheoreticalHours == "00" ? "" : $"{Model.GeneralInformation.TheoreticalHours}h teóricas"),
+                                                        (Model.GeneralInformation.PracticalHours == "00" ? "" : $"{Model.GeneralInformation.PracticalHours}h prácticas"),
+                                                        (Model.GeneralInformation.SeminarHours == "00" ? "" : $"{Model.GeneralInformation.SeminarHours}h prácticas"),
+                                                        (Model.GeneralInformation.VirtualHours == "00" ? "" : $"{Model.GeneralInformation.VirtualHours}h virtuales"),
+                                                        (Model.GeneralInformation.TotalHours == "00" ? "" : $"Total {Model.GeneralInformation.TotalHours} horas")
+                                                        };
+                                                        }
+
+                                                        @(string.Join(", ", hours.Where(x => !string.IsNullOrEmpty(x)).ToList()))
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">e) N° de Cr&eacute;ditos</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@Model.GeneralInformation.Credits</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">f) N° de horas virtuales</label>
+
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.VirtualHours) ? "-" : Model.GeneralInformation.VirtualHours)</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">g) &Aacute;rea Curricular</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    @if (Model.CanEdit)
+                                                    {
+                                                        <select class="m-select2" asp-for="GeneralInformation.AreaId"></select>
+                                                    }
+                                                    else
+                                                    {
+                                                        <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.Area) ? "-" : Model.GeneralInformation.Area)</label>
+                                                    }
+                                                </div>
+                                                <input type="hidden" value="@Model.GeneralInformation.AreaId" id="GeneralInformation_AreaId_Data" />
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">h) Ciclo de Plan de Estudio</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@(ConstantHelpers.ACADEMIC_YEAR.ROMAN_NUMERALS[Model.GeneralInformation.Cycle])</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">i) Caracter&iacute;sticas del Curso</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    @if (Model.CanEdit)
+                                                    {
+                                                        <label class="col-12 col-form-label label-toedit">@(string.IsNullOrEmpty(Model.GeneralInformation.Features) ? "Haz click para editar" : Model.GeneralInformation.Features)</label>
+                                                    }
+                                                    else
+                                                    {
+                                                        <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.Features) ? "-" : Model.GeneralInformation.Features)</label>
+                                                    }
+                                                    <div class="temp_div d-none">
+                                                        <input class="form-control temp_input" asp-for="GeneralInformation.Features" placeholder="Ingresar características del curso" data-param="tempFeatures" />
+                                                        <input type="hidden" id="GeneralInformation_Features_Data" value="@Model.GeneralInformation.Features" />
+                                                        <span class="m-form__help">Presionar enter para guardar cambios.</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">j) Duraci&oacute;n</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">
+                                                        @($"Del {Model.GeneralInformation.TermClassStart.Day} de " +
+                                                        $"{ConstantHelpers.MONTHS.VALUES[Model.GeneralInformation.TermClassStart.Month]} " +
+                                                        $"al {Model.GeneralInformation.TermClassEnd.Day} de " +
+                                                        $"{ConstantHelpers.MONTHS.VALUES[Model.GeneralInformation.TermClassEnd.Month]} del {Model.GeneralInformation.TermClassEnd.Year} ({Model.GeneralInformation.TotalWeeks} semanas)")
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <label class="col-xl-3 col-lg-3 col-form-label">k)Año y Semestre Acad&eacute;mico</label>
+                                                <div class="col-xl-9 col-lg-9">
+                                                    <label class="col-12 col-form-label">@Model.GeneralInformation.TermName</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">1.2.@(Model.GeneralInformation.Teachers.Count() > 1 ? "Docentes" : "Docente")</span>
+                                            </div>
+                                            <input type="hidden" id="teacherQuantity" value="@Model.GeneralInformation.Teachers.Count()" />
+                                            @for (int i = 0; i < Model.GeneralInformation.Teachers.Count(); i++)
+                                            {
+                                                <input asp-for="GeneralInformation.Teachers[i].TeacherId" type="hidden" />
+                                                <div class="form-group m-form__group row p-0">
+                                                    <label class="col-xl-3 col-lg-3 col-form-label">a) Apellidos y Nombres </label>
+                                                    <div class="col-xl-9 col-lg-9">
+                                                        @if (Model.CanEdit && (string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].Name) || Model.GeneralInformation.Teachers[i].IsTemporalName))
+                                                        {
+                                                            <label class="col-12 col-form-label label-toedit">@(string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].Name) ? "Haz click para editar" : Model.GeneralInformation.Teachers[i].Name)</label>
+                                                            <div class="temp_div d-none">
+                                                                <input class="form-control temp_input" asp-for="GeneralInformation.Teachers[i].Name" placeholder="Ingresar nombre y apellidos" />
+                                                                <input type="hidden" id="GeneralInformation_Teacher_Name_@(i)_Data" value="@Model.GeneralInformation.Teachers[i].Name" />
+                                                                <span class="m-form__help">Presionar enter para guardar cambios.</span>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].Name) ? "-" : Model.GeneralInformation.Teachers[i].Name)</label>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row p-0">
+                                                    <label class="col-xl-3 col-lg-3 col-form-label">b) Condici&oacute;n y Categor&iacute;a</label>
+                                                    <div class="col-xl-9 col-lg-9">
+                                                        @if (Model.CanEdit && (string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].TeacherCondition) || Model.GeneralInformation.Teachers[i].IsTemporalCondition))
+                                                        {
+                                                            <label class="col-12 col-form-label label-toedit">@(string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].TeacherCondition) ? "Haz click para editar" : Model.GeneralInformation.Teachers[i].TeacherCondition)</label>
+                                                            <div class="temp_div d-none">
+                                                                <input class="form-control temp_input" asp-for="GeneralInformation.Teachers[i].TeacherCondition" placeholder="Ingresar condición y categoría" data-param="tempCondition" />
+                                                                <input type="hidden" id="GeneralInformation_Teacher_TeacherCondition_@(i)_Data" value="@Model.GeneralInformation.Teachers[i].TeacherCondition" />
+                                                                <span class="m-form__help">Presionar enter para guardar cambios.</span>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].TeacherCondition) ? "-" : Model.GeneralInformation.Teachers[i].TeacherCondition)</label>
+                                                        }
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group m-form__group row p-0">
+                                                    <label class="col-xl-3 col-lg-3 col-form-label">c) Especialidad</label>
+                                                    <div class="col-xl-9 col-lg-9">
+                                                        @if (Model.CanEdit && (string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].TeacherSpeciality) || Model.GeneralInformation.Teachers[i].IsTemporalSpeciality))
+                                                        {
+                                                            <label class="col-12 col-form-label label-toedit">@(string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].TeacherSpeciality) ? "Haz click para editar" : Model.GeneralInformation.Teachers[i].TeacherSpeciality)</label>
+                                                            <div class="temp_div d-none">
+                                                                <input class="form-control temp_input" asp-for="GeneralInformation.Teachers[i].TeacherSpeciality" placeholder="Ingresar especialidad" data-param="tempSpeciality" />
+                                                                <input type="hidden" id="GeneralInformation_Teacher_TeacherSpeciality_@(i)_Data" value="@Model.GeneralInformation.Teachers[i].TeacherSpeciality" />
+                                                                <span class="m-form__help">Presionar enter para guardar cambios.</span>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.Teachers[i].TeacherSpeciality) ? "-" : Model.GeneralInformation.Teachers[i].TeacherSpeciality)</label>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <br>
+                                            }
+
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">1.3. Ambiente donde se realiz&oacute; el aprendizaje</span>
+                                            </div>
+                                            @if (Model.CanEdit)
+                                            {
+                                                <label class="col-12 col-form-label label-toedit">@(string.IsNullOrEmpty(Model.GeneralInformation.LearningEnvironment) ? "Haz click para editar" : Model.GeneralInformation.LearningEnvironment)</label>
+                                                <div class="temp_div d-none w-100">
+                                                    <input class="form-control temp_input" asp-for="GeneralInformation.LearningEnvironment" placeholder="Ingresar ambiente" data-param="tempClassroom" />
+                                                    <input type="hidden" id="GeneralInformation_LearningEnvironment_Data" value="@Model.GeneralInformation.LearningEnvironment" />
+                                                    <span class="m-form__help">Presionar enter para guardar cambios.</span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group m-form__group row p-0">
+                                                    <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.LearningEnvironment) ? "Sin Asignar" : Model.GeneralInformation.LearningEnvironment)</label>
+                                                </div>
+                                            }
+                                            @*@if (!Model.GeneralInformation.Classrooms.Any() && Model.CanEdit)
+                                                {
+                                                <label class="col-12 col-form-label label-toedit">@(string.IsNullOrEmpty(Model.GeneralInformation.LearningEnvironment) ? "Haz click para editar" : Model.GeneralInformation.LearningEnvironment)</label>
+                                                <div class="temp_div d-none w-100">
+                                                <input class="form-control temp_input" asp-for="GeneralInformation.LearningEnvironment" placeholder="Ingresar ambiente" data-param="tempClassroom" />
+                                                <input type="hidden" id="GeneralInformation_LearningEnvironment_Data" value="@Model.GeneralInformation.LearningEnvironment" />
+                                                <span class="m-form__help">Presionar enter para guardar cambios.</span>
+                                                </div>
+                                                }
+
+                                                @if (!Model.GeneralInformation.Classrooms.Any() && !Model.CanEdit)
+                                                {
+                                                <div class="form-group m-form__group row p-0">
+                                                <label class="col-12 col-form-label">@(string.IsNullOrEmpty(Model.GeneralInformation.LearningEnvironment) ? "Sin Asignar" : Model.GeneralInformation.LearningEnvironment)</label>
+                                                </div>
+                                                }
+
+                                                @foreach (var classroom in Model.GeneralInformation.Classrooms)
+                                                {
+                                                <div class="form-group m-form__group row p-0">
+                                                <label class="col-12 col-form-label">Aula @classroom.Classroom - @(string.IsNullOrEmpty(classroom.Building) ? "Pabellón sin especificar" : classroom.Building), Campus : @(string.IsNullOrEmpty(classroom.Campus) ? "Sede sin especificar" : classroom.Campus)</label>
+                                                </div>
+                                                }*@
+                                        </div>
+                                    </div>
+
+                                    <!--end: Form Wizard Step 1-->
+                                    <!--begin: Form Wizard Step 2-->
+                                    <div class="m-wizard__form-step" id="m_form_syllabus_2">
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h4 class="m--font-primary m--font-boldest">II. SUMILLA</h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary" role="alert">
+                                            <div class="m-alert__icon">
+                                                <i class="flaticon-exclamation-1"></i>
+                                                <span></span>
+                                            </div>
+                                            <div class="m-alert__text">
+                                                Expresa el área del curso (Estudios generales, estudios específicos, estudios de especialidad),
+                                                la naturaleza (teórico, teórico-práctico o práctico), el propósito (como el curso coadyuva al logro del perfil del egresado y competencia) y organizado en unidades de aprendizaje.
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="Summary"></div>
+                                                <input type="hidden" value="@Model.Summary" id="Summary_Data" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--end: Form Wizard Step 2-->
+                                    <!--begin: Form Wizard Step 3-->
+                                    <div class="m-wizard__form-step" id="m_form_syllabus_3">
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h4 class="m--font-primary m--font-boldest">III. PERFIL DEL EGRESADO EN RELACIÓN AL CURSO</h4>
+                                            </div>
+                                        </div>
+                                        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary" role="alert">
+                                            <div class="m-alert__icon">
+                                                <i class="flaticon-exclamation-1"></i>
+                                                <span></span>
+                                            </div>
+                                            <div class="m-alert__text">
+                                                Copiar la competencia codificada de la carta descriptiva
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="GraduateProfile"></div>
+                                                <input type="hidden" value="@Model.GraduateProfile" id="GraduateProfile_Data" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--end: Form Wizard Step 3-->
+                                    <!--end: Form Wizard Step 4-->
+                                    <!--begin: Form Wizard Step 4-->
+                                    <div class="m-wizard__form-step" id="m_form_syllabus_4">
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h4 class="m--font-primary m--font-boldest">IV. LOGRO DEL APRENDIZAJE DEL CURSO</h4>
+                                            </div>
+                                        </div>
+                                        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary" role="alert">
+                                            <div class="m-alert__icon">
+                                                <i class="flaticon-exclamation-1"></i>
+                                                <span></span>
+                                            </div>
+                                            <div class="m-alert__text">
+                                                Copiar de la carta descriptiva
+                                            </div>
+                                        </div>
+                                        <div class="m-form__section m-form__section">
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="LearningAchievement"></div>
+                                                <input type="hidden" value="@Model.LearningAchievement" id="LearningAchievement_Data" />
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--end: Form Wizard Step 4-->
+                                    <!--begin: Form Wizard Step 5-->
+                                    <div class="m-wizard__form-step" id="m_form_syllabus_5">
+                                        <div class="row">
+                                            <div class="form-group m-form__group col-xl-6">
+                                                <label>Cantidad de Unidades</label>
+                                                <select class="m-select2" id="course_components_select"></select>
+                                            </div>
+                                            <div class="form-group col-xl-6 d-flex align-items-end">
+                                                @if (Model.CanEdit)
+                                                {
+                                                    <button type="button" id="change_course_components" class="btn btn-primary m-btn--icon">
+                                                        <span>
+                                                            <i class="la la-save"></i>
+                                                            <span>Aplicar</span>
+                                                        </span>
+                                                    </button>
+                                                }
+
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h4 class="m--font-primary m--font-boldest">V. TRATAMIENTO DE LAS UNIDADES DID&Aacute;CTICAS</h4>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" asp-for="CourseComponentId" />
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="m-accordion m-accordion--default m-accordion--solid" id="m_accordion_3" role="tablist">
+                                                @for (int i = 0; i < Model.CourseUnits.Count(); i++)
+                                                {
+                                                    <div class="m-accordion__item" id="@Model.CourseUnits[i].Id">
+                                                        <div class="m-accordion__item-head" role="tab" id="@($"m_accordion_3_item_{i+1}_head")" href="@($"#m_accordion_3_item_{i+1}_body")" aria-expanded="true">
+                                                            <div class="m-accordion__item-title text-center">
+                                                                <span class="text-center m--font-boldest">UNIDAD @Model.CourseUnits[i].Number : @Model.CourseUnits[i].Name </span>
+                                                                @if (Model.CanEdit)
+                                                                {
+                                                                    <a href="javascript:;" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only m-btn--custom m-btn--pill pull-right btn-edit-courseunit" data-id="@Model.CourseUnits[i].Id" data-name="@Model.CourseUnits[i].Name">
+                                                                        <i class="la la-edit"></i>
+                                                                    </a>
+                                                                }
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="m-accordion__item-body collapse show" id="@($"m_accordion_3_item_{i+1}_body")" role="tabpanel" aria-labelledby="@($"m_accordion_3_item_{i+1}_head")" data-parent="#m_accordion_3" style="">
+                                                            <div class="m-accordion__item-content">
+                                                                <table class="table table-striped m-table--border-primary m-table">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td class="w-25">Logros de Aprendizaje de la unidad</td>
+                                                                            <td name="LearningAchievements">
+                                                                                @Model.CourseUnits[i].LearningAchievements
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="w-25">Tiempo de Desarrollo</td>
+                                                                            <td name="DevelopmentTime">
+                                                                                @Model.CourseUnits[i].DevelopmentTime
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="w-25">Horas de Enseñanza Virtual/Unidad</td>
+                                                                            <td name="VirtualHours">
+                                                                                @Model.CourseUnits[i].VirtualHours
+                                                                            </td>
+                                                                        </tr>
+                                                                        @*<tr>
+                                                                            <td class="w-25">Fecha de Ingreso de Notas al Sistema</td>
+                                                                            <td name="GradeEntryDate">
+                                                                            @Model.CourseUnits[i].GradeEntryDate
+                                                                            </td>
+                                                                            </tr>*@
+                                                                        @*<tr>
+                                                                            <td class="w-25 m--font-boldest">CRITERIO DE DESEMPEÑO</td>
+                                                                            <td name="PerformanceCriterion">
+                                                                            @Model.CourseUnits[i].PerformanceCriterion
+                                                                            </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                            <td class="w-25 m--font-boldest">CONOCIMIENTO Y COMPRENSi&Oacute;N ESENCIALES</td>
+                                                                            <td name="EssentialKnowledge">
+                                                                            @Model.CourseUnits[i].EssentialKnowledge
+                                                                            </td>
+                                                                            </tr>*@
+                                                                        <tr>
+                                                                            <td class="w-25">Porcentaje de Avance Acad&eacute;mico de la Unidad</td>
+                                                                            <td name="Weighing">
+                                                                                @Model.CourseUnits[i].Weighing%
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @if (Model.CourseUnits[i].WeekNumberStart != 0 && Model.CourseUnits[i].WeekNumberEnd != 0)
+                                                    {
+                                                        <div class="mb-5">
+                                                            <ul class="nav nav-tabs" role="tablist">
+                                                                @for (int w = Model.CourseUnits[i].WeekNumberStart; w <= Model.CourseUnits[i].WeekNumberEnd; w++)
+                                                                {
+                                                                    var active = Model.CourseUnits[i].WeekNumberStart == w ? "active show" : "";
+                                                                    <li class="nav-item">
+                                                                        <a class="nav-link @active" data-toggle="tab" href="@($"#m_tabs_{Model.CourseUnits[i].Id}_{w}")">Semana @w</a>
+                                                                    </li>
+                                                                }
+                                                            </ul>
+                                                            <div class="tab-content">
+                                                                @for (int w = Model.CourseUnits[i].WeekNumberStart; w <= Model.CourseUnits[i].WeekNumberEnd; w++)
+                                                                {
+                                                                    var active = Model.CourseUnits[i].WeekNumberStart == w ? "active show" : "";
+                                                                    var value = Model.CourseSyllabusWeek.Where(x => x.Week == w).FirstOrDefault();
+
+                                                                    <div class="tab-pane @active" id="@($"m_tabs_{Model.CourseUnits[i].Id}_{w}")" role="tabpanel">
+                                                                        <div class="m-form__section m-form__section">
+                                                                            <div class="form-group m-form__group row p-0">
+                                                                                <div class="col-6">
+                                                                                    <div class="m-form__section m-form__section">
+                                                                                        <div class="pb-3 text-center">
+                                                                                            <span class="m--font-primary m--font-bolder">CRITERIOS DE DESEMPEÑO</span>
+                                                                                        </div>
+                                                                                        <div class="form-group m-form__group row p-0">
+                                                                                            <div class="summernote" id="@($"CourseSyllabusWeek_PerformanceCriterion_{w}")"></div>
+                                                                                            <input type="hidden" value="@(value == null ? "" : value.PerformanceCriterion)" id="@($"CourseSyllabusWeek_PerformanceCriterion_{w}_Data")" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="col-6">
+                                                                                    <div class="m-form__section m-form__section">
+                                                                                        <div class="pb-3 text-center">
+                                                                                            <span class="m--font-primary m--font-bolder">CONOCIMIENTOS</span>
+                                                                                        </div>
+                                                                                        <div class="form-group m-form__group row p-0">
+                                                                                            <div class="summernote summenote_week" id="@($"CourseSyllabusWeek_EssentialKnowledge_{w}")"></div>
+                                                                                            <input type="hidden" value="@(value == null ? "" : value.EssentialKnowledge)" id="@($"CourseSyllabusWeek_EssentialKnowledge_{w}_Data")" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--end: Form Wizard Step 5-->
+                                    <!--begin: Form Wizard Step 6-->
+                                    <div class="m-wizard__form-step" id="m_form_syllabus_6">
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h4 class="m--font-primary m--font-boldest">VI. ESTRATEGIAS METODOL&Oacute;GICAS</h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">6.1. De enseñanza</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="MethodologicalStrategiesTeaching"></div>
+                                                <input type="hidden" value="@Model.MethodologicalStrategies.Teaching" id="MethodologicalStrategiesTeaching_Data" />
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">6.2. De aprendizaje</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="MethodologicalStrategiesLearning"></div>
+                                                <input type="hidden" value="@Model.MethodologicalStrategies.Learning" id="MethodologicalStrategiesLearning_Data" />
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">6.3. De investigaci&oacute;n formativa</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="MethodologicalStrategiesResearch"></div>
+                                                <input type="hidden" value="@Model.MethodologicalStrategies.Research" id="MethodologicalStrategiesResearch_Data" />
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">6.4. Responsabilidad social universitaria</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="MethodologicalStrategiesSocialResponsability"></div>
+                                                <input type="hidden" value="@Model.MethodologicalStrategies.SocialResponsability" id="MethodologicalStrategiesSocialResponsability_Data" />
+                                            </div>
+                                        </div>
+
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">6.5. De enseñanza virtual</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="MethodologicalStrategiesVirtualTeaching"></div>
+                                                <input type="hidden" value="@Model.MethodologicalStrategies.VirtualTeaching" id="MethodologicalStrategiesVirtualTeaching_Data" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--end: Form Wizard Step 6-->
+                                </div>
+
+                                <!--begin: Form Wizard Step 7-->
+                                <div class="m-wizard__form-step" id="m_form_syllabus_7">
+                                    <div class="m-form__section m-form__section--first">
+                                        <div class="m-form__heading">
+                                            <h4 class="m--font-primary m--font-boldest">VII. MEDIOS Y MATERIALES DID&Aacute;CTICOS</h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="m-form__section m-form__section">
+                                        <div class="form-group m-form__group row p-0">
+                                            <div class="summernote" id="DidacticMaterials"></div>
+                                            <input type="hidden" value="@Model.DidacticMaterials" id="DidacticMaterials_Data" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--end: Form Wizard Step 7-->
+                                <!--begin: Form Wizard Step 8-->
+                                <div class="m-wizard__form-step" id="m_form_syllabus_8">
+                                    <div class="m-form__section m-form__section--first">
+                                        <div class="m-form__heading">
+                                            <h4 class="m--font-primary m--font-boldest">VIII. EVALUACI&Oacute;N DEL APRENDIZAJE</h4>
+                                        </div>
+                                    </div>
+                                    <div class="m-form__section m-form__section">
+                                        <div class="pb-3">
+                                            <span class="m--font-primary m--font-bolder">8.1. Logro de aprendizaje, evidencias de desempeño, ponderación, técnicas e instrumentos de evaluación</span>
+                                        </div>
+                                        <div class="m-form__section m-form__section">
+                                            <div class="m-accordion m-accordion--default m-accordion--solid" id="m_accordion_3_2" role="tablist">
+                                                @for (int i = 0; i < Model.CourseUnits.Count(); i++)
+                                                {
+                                                    <div class="m-accordion__item" id="@($"{Model.CourseUnits[i].Id}_v2")">
+                                                        <div class="m-accordion__item-head" role="tab" id="@($"m_accordion_3_item_{i+1}_head_2")" href="@($"#m_accordion_3_item_{i+1}_body_2")" aria-expanded="true">
+                                                            <div class="m-accordion__item-title text-center">
+                                                                <span class="text-center m--font-boldest">UNIDAD @Model.CourseUnits[i].Number : @Model.CourseUnits[i].Name </span>
+                                                                @if (Model.CanEdit)
+                                                                {
+                                                                    <a href="javascript:;" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only m-btn--custom m-btn--pill pull-right btn-edit-courseunit" data-id="@Model.CourseUnits[i].Id" data-name="@Model.CourseUnits[i].Name">
+                                                                        <i class="la la-edit"></i>
+                                                                    </a>
+                                                                }
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="m-accordion__item-body collapse show" id="@($"m_accordion_3_item_{i+1}_body_2")" role="tabpanel" aria-labelledby="@($"m_accordion_3_item_{i+1}_head_2")" data-parent="#m_accordion_3_2" style="">
+                                                            <div class="m-accordion__item-content">
+                                                                <table class="table table-striped m-table--border-primary m-table">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td class="w-25">LOGRO DE APRENDIZAJE</td>
+                                                                            <td name="LearningAchievements">
+                                                                                @Model.CourseUnits[i].LearningAchievements
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="w-25">EVIDENCIAS DE DESEMPEÑO Acci&oacute;n/objeto/producto(%)</td>
+                                                                            <td name="PerformanceEvidence">
+                                                                                @Model.CourseUnits[i].PerformanceEvidence
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="w-25">PONDERACI&Oacute;N (obligatorio en base a 100%)</td>
+                                                                            <td name="AcademicProgressPercentage">
+                                                                                @*@Model.CourseUnits[i].Weighing*@
+                                                                                @(Model.CourseUnits.All(y => y.AcademicProgressPercentage == 0M) ? Math.Round((100M / Model.CourseUnits.Count()), 2, MidpointRounding.AwayFromZero) : Model.CourseUnits[i].AcademicProgressPercentage)
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="w-25">T&Eacute;CNICAS</td>
+                                                                            <td name="Techniques">
+                                                                                @Model.CourseUnits[i].Techniques
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="w-25">INSTRUMENTOS</td>
+                                                                            <td name="Tools">
+                                                                                @Model.CourseUnits[i].Tools
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="pb-3">
+                                            <span class="m--font-primary m--font-bolder">8.2. Evidencias de aprendizaje del semestre académico</span>
+                                        </div>
+                                        <div class="form-group m-form__group row p-0">
+                                            <div class="col-12">
+                                                <div class="m-form__section m-form__section">
+                                                    <div class="pb-3 text-center">
+                                                        <span class="m--font-primary m--font-bolder">LOGRO DE APRENDIZAJE DEL CURSO</span>
+                                                    </div>
+                                                    <p class="LearningAchievement_ReadOnly"></p>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-6">
+                                                <div class="m-form__section m-form__section">
+                                                    <div class="pb-3 text-center">
+                                                        <span class="m--font-primary m--font-bolder">EVIDENCIAS</span>
+                                                    </div>
+                                                    <div class="form-group m-form__group row p-0">
+                                                        <div class="summernote" id="LearningProductProduct"></div>
+                                                        <input type="hidden" value="@Model.LearningProduct.Product" id="LearningProductProduct_Data" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-6">
+                                                <div class="m-form__section m-form__section">
+                                                    <div class="pb-3 text-center">
+                                                        <span class="m--font-primary m--font-bolder">FECHA DE PRESENTACI&Oacute;N</span>
+                                                    </div>
+                                                    <div class="form-group m-form__group row p-0">
+                                                        <div class="summernote" id="LearningProductPresentationDate"></div>
+                                                        <input type="hidden" value="@Model.LearningProduct.PresentationDate" id="LearningProductPresentationDate_Data" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="m-form__section m-form__section">
+                                            <div class="pb-3">
+                                                <span class="m--font-primary m--font-bolder">8.3. Calificaci&oacute;n</span>
+                                            </div>
+                                            <div class="form-group m-form__group row p-0">
+                                                <div class="summernote" id="Raiting"></div>
+                                                <input type="hidden" value="@Model.Raiting" id="Raiting_Data" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--end: Form Wizard Step 8-->
+                                <!--begin: Form Wizard Step 9-->
+                                <div class="m-wizard__form-step" id="m_form_syllabus_9">
+                                    <div class="m-form__section m-form__section--first">
+                                        <div class="m-form__heading">
+                                            <h4 class="m--font-primary m--font-boldest">IX. REFERENCIAS BIBLIOGR&Aacute;FICAS</h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="m-form__section m-form__section">
+                                        <div class="pb-3">
+                                            <span class="m--font-primary m--font-bolder">9.1. B&aacute;sica</span>
+                                        </div>
+                                        <div class="form-group m-form__group row p-0">
+                                            <div class="summernote" id="BasicBibliographicReferences"></div>
+                                            <input type="hidden" value="@Model.BibliographicReferences.Basic" id="BasicBibliographicReferences_Data" />
+
+                                        </div>
+                                    </div>
+
+                                    <div class="m-form__section m-form__section">
+                                        <div class="pb-3">
+                                            <span class="m--font-primary m--font-bolder">9.2. Complementarias</span>
+                                        </div>
+                                        <div class="form-group m-form__group row p-0">
+                                            <div class="summernote" id="ComplementaryBibliographicReferences"></div>
+                                            <input type="hidden" value="@Model.BibliographicReferences.Complementary" id="ComplementaryBibliographicReferences_Data" />
+
+                                        </div>
+                                    </div>
+
+                                    <div class="m-form__section m-form__section">
+                                        <div class="pb-3">
+                                            <span class="m--font-primary m--font-bolder">9.3. Electr&oacute;nicas</span>
+                                        </div>
+                                        <div class="form-group m-form__group row p-0">
+                                            <div class="summernote" id="ElectronicBibliographicReferences"></div>
+                                            <input type="hidden" value="@Model.BibliographicReferences.Electronic" id="ElectronicBibliographicReferences_Data" />
+
+                                        </div>
+                                    </div>
+                                    <div class="m-form__section m-form__section">
+                                        <div class="pb-3">
+                                            <span class="m--font-primary m--font-bolder">9.4. Producci&oacute;n intelectual del docente con el curso (autor y coautor)</span>
+                                        </div>
+                                        <div class="form-group m-form__group row p-0">
+                                            <div class="summernote" id="IntellectualProductionBibliographicReferences"></div>
+                                            <input type="hidden" value="@Model.BibliographicReferences.IntellectualProduction" id="IntellectualProductionBibliographicReferences_Data" />
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--end: Form Wizard Step 9-->
+                                <!--end: Form Body -->
+                            </form>
+                        </div>
+
+                        <!--end: Form Wizard Form-->
+                    </div>
+                </div>
+            </div>
+
+            <!--end: Form Wizard-->
+        </div>
+
+        <!--end: Portlet Body-->
+    </div>
+</div>
+
+<div class="modal fade" id="edit_course_unit_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold">Editar</h5>
+            </div>
+            <form id="edit_course_unit_form">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group">
+                        <label for="Description">Logros de Aprendizaje de la Unidad</label>
+                        <textarea name="LearningAchievements" class="form-control" rows="5"></textarea>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="WeekNumberStart">Semana de Inicio</label>
+                        <select class="m-select2" name="WeekNumberStart" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="WeekNumberEnd">Semana Fin</label>
+                        <select class="m-select2" name="WeekNumberEnd" required></select>
+                    </div>
+                    @*<div class="form-group m-form__group">
+                        <label for="Description">Criterio de Desempeño</label>
+                        <textarea name="PerformanceCriterion" class="form-control" maxlength="200" rows="3"></textarea>
+                        </div>*@
+                    <div class="form-group m-form__group">
+                        <label for="VirtualHours">Horas Virtuales</label>
+                        <input required step="1" max="99" min="0" name="VirtualHours" class="form-control" />
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="Weighing">Porcentaje de avance Aced&eacute;mico de la Unidad</label>
+                        <input type="number" max="100" min="0" step="1" class="form-control m-input" name="Weighing" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit_course_unit_modal_v2" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold">Editar</h5>
+            </div>
+            <form id="edit_course_unit_form_v2">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group">
+                        <label for="PerformanceEvidence">Evidencias de Desempeño</label>
+                        <textarea name="PerformanceEvidence" class="form-control" maxlength="200" rows="3"></textarea>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="EquivalentUnits">Unidades Equivalentes</label>
+                        <select class="m-select2" name="EquivalentUnits">
+                            <option value="true">Sí</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="AcademicProgressPercentage">Ponderaci&oacute;n</label>
+                        <input type="number" max="100" min="0" step="1" class="form-control m-input" name="AcademicProgressPercentage" />
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="Techniques">T&eacute;cnicas</label>
+                        <textarea name="Techniques" class="form-control" maxlength="200" rows="3"></textarea>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="Tools">Instrumentos</label>
+                        <textarea name="Tools" class="form-control" maxlength="200" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_coursesyllabus_observations" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Observaciones</h5>
+            </div>
+            <div class="modal-body">
+
+                @if (Model.CanValidate)
+                {
+                    <form id="form_coursesyllabus_observation">
+                        <div class="form-group m-form__group">
+                            <label>Agregar Observación</label>
+                            <div class="input-group">
+                                <textarea class="form-control" required name="Description" placeholder="Ingresar Observación" rows="4" maxlength="400"></textarea>
+                                <div class="input-group-append">
+                                    <button class="btn btn-primary" type="submit">Guardar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                }
+
+
+                <table class="table table-hover table-striped table-bordered" id="table_coursesyllabus_observation"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/coursesyllabus/coursetermsyllabus.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,94 @@
+﻿@model Dictionary<string, string>
+
+@{
+    ViewBag.Title = ViewBag.ReportName;
+    //ViewBag.SubTitle = "Listado de alumnos con préstamos por Periodo y Facultad";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+        new BreadcrumbViewData { Name = ViewBag.SystemName},
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reportes @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            @foreach (var item in Model)
+            {
+                <div class="row">
+                    <div class="col-12 section-container">
+                        <div class="index-section bg-secondary" data-url-target="@($"/sistemas-de-informacion/{ViewBag.SystemUrl}/{item.Key}")">
+                            <div class="index-section-title-container">
+                                <p class="index-section-title text-primary">@item.Value</p>
+                            </div>
+                            <div class="index-section-arrowbutton-container">
+                                <a href="javascript:;" class="btn btn-sm m-btn m-btn--icon btn-lg m-btn--icon-only m-btn--pill bg-primary text-white">
+                                    <i class="la la-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+
+    <style>
+
+        .section-container {
+            padding: 15px;
+        }
+
+        .index-section {
+            width: 100%;
+            height: 70px;
+            border-bottom-right-radius: 20px;
+            padding-left: 20px;
+            padding-right: 90px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .index-section-title-container {
+            width: 100%;
+        }
+
+        .index-section-title {
+            font-size: 13px;
+            margin: 0;
+            line-height: 70px;
+            font-weight: 500;
+        }
+
+        .index-section-arrowbutton-container {
+            position: absolute;
+            bottom: 21px;
+            right: 20px;
+        }
+    </style>
+
+}
+
+@section Scripts {
+    <script>
+
+        $(".index-section").click(function () {
+            var url = $(this).data("url-target");
+            window.location.href = url;
+        });
+
+    </script>
+
+}

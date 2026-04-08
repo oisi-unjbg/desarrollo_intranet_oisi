@@ -1,0 +1,119 @@
+﻿
+@{
+    ViewData["Title"] = "Historial de citas";
+
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+    // ViewData["BackUrl"] = Url.Action("Index", "HistoricalMedicalAppointmentDoctor", new { area = "Doctor" });
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Historial de consultas
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="form-group m-form__group col-xl-4">
+                    <label>&emsp;</label>
+                    <div class="m-input m-input-icon m-input-icon--left">
+                        <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                            <span><i class="la la-search"></i></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="m-datatable" id="report-datatable"></div>
+        </div>
+    </div>
+</div>
+
+
+<!--begin::Modal-->
+<div class="modal fade" id="send-modal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Referir Cita
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="send-form" class="m-form m-form--state">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="send-msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="send-msg-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input hidden id="Id" name="Id" />
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Usuario de la Oficina de Servicio</label>
+                            <select id="UserSpecialtiesId" name="UserSpecialtiesId" class="form-control m-input m-select2 select2-user-specialty" required></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Observaci&oacute;n</label>
+                            <textarea id="Observation" name="Observation" class="form-control m-input" maxlength="200" required> </textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnSave" type="submit" class="btn btn-primary btn-submit"> Referir </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::Modal-->
+<div class="modal fade" id="history-modal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Historial de citas referidas
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m--margin-top-20"></div>
+                <table class="table table-hover table-striped table-bordered history-datatable"></table>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+@section Scripts {
+
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/nutrition/historicalnutritional/index.js"></script>
+
+
+}

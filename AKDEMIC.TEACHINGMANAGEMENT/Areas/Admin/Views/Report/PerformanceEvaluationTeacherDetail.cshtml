@@ -1,0 +1,100 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.ReportViewModel.PerformanceEvaluationTeacherDetailViewModel
+
+@{
+    ViewData["Title"] = "Detalle del Docente";
+
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Reporte de Satisfacción Docente" ,Area="Admin",Controller="Report", Action="PerformanceEvaluationTeacher" },
+    new BreadcrumbViewData { Name = "Detalle del Docente" }
+    };
+}
+
+<div class="m-content">
+    <input asp-for="TeacherId" type="hidden" />
+    <input asp-for="TermId" type="hidden" />
+    <input asp-for="PerformanceEvaluationId" type="hidden" />
+
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button id="export_excel" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Exportar EXCEL</span>
+                    </span>
+                </button>
+
+                <button id="export_pdf" class="ml-1 btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>Exportar PDF</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-sm-2">
+                    <label><b>Periodo: </b></label>
+                </div>
+                <div class="col-sm-5">
+                    <label>@Model.TermName</label>
+                </div>
+                <div class="col-sm-2">
+                    <label><b>Docente: </b></label>
+                </div>
+                <div class="col-sm-3">
+                    <label>@Model.TeacherFullName</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label><b>Departamento Acad&eacute;mico: </b></label>
+                </div>
+                <div class="col-sm-5">
+                    <label>@Model.AcademicDepartment</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label><b>Evaluación de Desempeño: </b></label>
+                </div>
+                <div class="col-sm-5">
+                    <label>@Model.PerformanceEvaluationName</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label><b>Curso: </b></label>
+                </div>
+                <div class="col-sm-5">
+                    <select class="m-select2" id="course_select2"></select>
+                </div>
+                <div class="col-sm-2">
+                    <label><b>Secci&oacute;n:</b></label>
+                </div>
+                <div class="col-sm-3">
+                    <select class="m-select2" id="section_select2"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__body">
+            <div id="detailed_by_section"></div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/report/performanceevalutionteacherdetail.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,347 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admission.ViewModels.AdmittedViewModels.ProofOfIncomeViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 13px;
+        }
+
+
+        .bold {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table style="width: 100%;">
+        <tbody>
+            <tr>
+                <td style="border: 2px solid black;" width="48%">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <tr style="background-color:#ff841a; font-size:17px; color: white; font-weight:bold;">
+                            <td style="padding:15px; background-color:white;">
+                                <img style="max-width: 100%; height: 40px; float:left;" src="@Model.Image" />
+                            </td>
+                            <td style="text-align:right; padding-right:10px;">
+                                DIRECCIÓN
+                                <br />
+                                DE ADMISIÓN
+                            </td>
+                        </tr>
+                        <tr style="background-color:red; font-size:17px; color: white; font-weight:bold;">
+                            <td colspan="2" style="text-align:center; padding:8px;">
+                                CONSTANCIA DE INGRESO
+                            </td>
+                        </tr>
+                        <tr style="background-color:#ffe100; font-size:17px; color: black; font-weight:bold;">
+                            <td colspan="2" style="text-align:center; padding:8px;">
+                                PROCESO DE ADMISIÓN @Model.Term
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:center; color:#b2866d; font-weight:bold;">
+                                <br />
+                                @*Resolución Rectoral Nº 3515-2022-R-UNICA*@
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="text-align:center; padding:5px;" width="50%" colspan="2">
+                                CÓDIGO :
+                                <span style="font-weight:bold; font-size:18px">
+                                    @Model.UserName
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:justify;padding-left:25px; padding-right:25px; padding-top:10px;">
+                                La Directora de la Dirección de Admisión, hace constar que de acuerdo al Padrón de Resultados del Proceso de Admisión @Model.Term,
+                                el(la) Postulante ha ingresado a esta Casa Superior de Estudios.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" height="40px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <table style="width:100%; font-size:10px; margin-left:10px;">
+                                    <tr>
+                                        <td>CÓDIGO</td>
+                                        <td class="bold">@Model.Document</td>
+                                        <td rowspan="20">
+                                            @if (string.IsNullOrEmpty(Model.PostulantPicture))
+                                            {
+                                                <div style="line-height:130px">FOTO</div>
+                                            }
+                                            else
+                                            {
+                                                <img style="height:130px;width:110px;object-fit: cover;" src="@Model.PostulantPicture" />                                          
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>APELLIDO PATERNO</td>
+                                        <td class="bold">@Model.PaternalSurname</td>
+                                    </tr>
+                                    <tr>
+                                        <td>APELLIDO MATERNO</td>
+                                        <td class="bold">@Model.MaternalSurname</td>
+                                    </tr>
+                                    <tr>
+                                        <td>NOMBRES</td>
+                                        <td class="bold">@Model.Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td>FACULTAD</td>
+                                        <td class="bold">
+                                            <div style="max-width:300px">
+                                                @Model.Faculty.Trim()
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>ESCUELA</td>
+                                        <td class="bold">
+                                            <div style="max-width:300px">
+                                                @Model.Career.Trim()
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>MODALIDAD</td>
+                                        <td class="bold">@Model.Modality</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PUNTAJE</td>
+                                        <td class="bold">@Model.Score</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ORDEN DE MÉRITO</td>
+                                        <td class="bold">@(Model.MeritOrder == -1 ? "-" : Model.MeritOrder.ToString())</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" height="50px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <img src="@Model.BarCodePostulantCode" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" height="10px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div style="width:100%; height:90px;">
+                                    <table width="50%" style="border: 1px solid;  border-collapse: collapse; float:left !important; margin-left:10px;">
+                                        <tr>
+                                            <td style="border: 1px solid; height: 140px;" width="40%"></td>
+                                            <td style="border: 1px solid;"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border: 1px solid; text-align:center;">Huella</td>
+                                            <td style="border: 1px solid; text-align:center;">Firma</td>
+                                        </tr>
+                                    </table>
+                                    <table width="45%" style="float:right !important;">
+                                        <tr>
+                                            <td>
+                                                <div style="text-align:center; width: 280px; border-top: 1px solid black; margin-top:60px">
+                                                    <strong style="font-size:12px;">Abog. Maria Ynes RUPAY SALVATIERRA</strong><br />
+                                                    <span style="font-size:10px;">Directora</span><br />
+                                                    <span style="font-size:10px;">Dirección de Admisión</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div style="border:1px solid; height:40px; padding-top:15px; text-align:center; margin-top:10px">
+                                                    Fecha de entrega: ____ / ____ / ____
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+
+                <td>
+                </td>
+                <td style="border: 2px solid black;" width="48%">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <tr style="background-color:#ff841a; font-size:17px; color: white; font-weight:bold;">
+                            <td style="padding:15px; background-color:white;">
+                                <img style="max-width: 100%; height: 40px; float:left;" src="@Model.Image" />
+                            </td>
+                            <td style="text-align:right; padding-right:10px;">
+                                DIRECCIÓN
+                                <br />
+                                DE ADMISIÓN
+                            </td>
+                        </tr>
+                        <tr style="background-color:red; font-size:17px; color: white; font-weight:bold;">
+                            <td colspan="2" style="text-align:center; padding:8px;">
+                                CONSTANCIA DE INGRESO
+                            </td>
+                        </tr>
+                        <tr style="background-color:#ffe100; font-size:17px; color: black; font-weight:bold;">
+                            <td colspan="2" style="text-align:center; padding:8px;">
+                                PROCESO DE ADMISIÓN @Model.Term
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:center; color:#b2866d; font-weight:bold;">
+                                <br />
+                                @*Resolución Rectoral Nº 3515-2022-R-UNICA*@
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="text-align:center; padding:5px;" width="50%" colspan="2">
+                                Número :
+                                <span style="font-weight:bold; font-size:18px">
+                                    @Model.UserName
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:justify;padding-left:25px; padding-right:25px; padding-top:10px;">
+                                La Directora de la Dirección de Admisión, hace constar que de acuerdo al Padrón de Resultados del Proceso de Admisión @Model.Term,
+                                el(la) Postulante ha ingresado a esta Casa Superior de Estudios.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" height="40px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <table style="width:100%; font-size:10px; margin-left:10px;">
+                                    <tr>
+                                        <td>CÓDIGO</td>
+                                        <td class="bold">@Model.Document</td>
+                                        <td rowspan="20">
+                                            @if (string.IsNullOrEmpty(Model.PostulantPicture))
+                                            {
+                                                <div style="line-height:130px">FOTO</div>
+                                            }
+                                            else
+                                            {
+                                                <img style="height:130px;width:110px;object-fit: cover;" src="@Model.PostulantPicture" />
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>APELLIDO PATERNO</td>
+                                        <td class="bold">@Model.PaternalSurname</td>
+                                    </tr>
+                                    <tr>
+                                        <td>APELLIDO MATERNO</td>
+                                        <td class="bold">@Model.MaternalSurname</td>
+                                    </tr>
+                                    <tr>
+                                        <td>NOMBRES</td>
+                                        <td class="bold">@Model.Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td>FACULTAD</td>
+                                        <td class="bold">
+                                            <div style="max-width:300px">
+                                                @Model.Faculty.Trim()
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>ESCUELA</td>
+                                        <td class="bold">
+                                            <div style="max-width:300px">
+                                                @Model.Career.Trim()
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>MODALIDAD</td>
+                                        <td class="bold">@Model.Modality</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PUNTAJE</td>
+                                        <td class="bold">@Model.Score</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ORDEN DE MÉRITO</td>
+                                        <td class="bold">@(Model.MeritOrder == -1 ? "-" : Model.MeritOrder.ToString())</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" height="45px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <img src="@Model.BarCodePostulantCode" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" height="10px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div style="width:100%; height:90px;">
+                                    <table width="50%" style="border: 1px solid;  border-collapse: collapse; float:left !important; margin-left:10px;">
+                                        <tr>
+                                            <td style="border: 1px solid; height: 140px;" width="40%"></td>
+                                            <td style="border: 1px solid;"></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border: 1px solid; text-align:center;">Huella</td>
+                                            <td style="border: 1px solid; text-align:center;">Firma</td>
+                                        </tr>
+                                    </table>
+                                    <table width="45%" style="float:right !important;">
+                                        <tr>
+                                            <td>
+                                                <div style="text-align:center; width: 280px; border-top: 1px solid black; margin-top:60px">
+                                                    <strong style="font-size:12px;">Abog. Maria Ynes RUPAY SALVATIERRA</strong><br />
+                                                    <span style="font-size:10px;">Directora</span><br />
+                                                    <span style="font-size:10px;">Dirección de Admisión</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div style="border:1px solid; height:40px; padding-top:15px; text-align:center; margin-top:10px">
+                                                    Fecha de entrega: ____ / ____ / ____
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+</body>
+</html>

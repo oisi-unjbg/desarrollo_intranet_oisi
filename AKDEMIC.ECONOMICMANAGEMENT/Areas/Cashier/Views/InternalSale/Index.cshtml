@@ -1,0 +1,646 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.InternalSaleViewModels.SaleViewModel
+@{
+    ViewData["Title"] = "Módulo de venta";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Módulo de venta" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Invoice", new { area = "Cashier" });
+}
+
+@section Styles {
+    <style>
+        table .select2-selection.select2-selection--single {
+            height: calc(2.2125rem + 2px);
+        }
+
+        table .select2-container--default .select2-selection--single .select2-selection__rendered {
+            padding: .45rem .8rem;
+            font-size: .875rem;
+            line-height: 1.5;
+            min-height: initial;
+        }
+    </style>
+}
+    <div class="m-content">
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Módulo de venta interna
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools"></div>
+            </div>
+
+            <form class="m-form" id="invoice-form" asp-controller="InternalSale" asp-area="Cashier" asp-action="Sale" method="post">
+                <div class="m-portlet__body">
+                    <div class="form-group m-form__group row">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group m-form__group row">
+                                <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="typeOfSale">TIPO DE VENTA</label>
+                                <div class="col-12 col-md-8">
+                                    <select class="form-control" id="typeOfSale" name="typeOfSale" disabled>
+                                        @foreach (var item in ConstantHelpers.Treasury.DocumentType.NAMES)
+                                    {
+                                        if (item.Key == Model.DocumentType)
+                                        {
+                                            <option value="@item.Key" selected="selected">@item.Value.ToUpper()</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Key">@item.Value.ToUpper()</option>
+                                        }
+
+                                    }
+                                    @*<option value="1" selected="selected">BOLETA INTERNA</option>*@
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 mt-4 mt-md-0">
+                        <div class="form-group m-form__group row">
+                            <label class="col-4 col-form-label text-left text-md-right">SERIE</label>
+                            <div class="col-4 text-center col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest"> - </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right"></label>
+
+                            <div class="col-12 col-md-6">
+                                <div class="m-radio-inline">
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserType" value="1"> Usuario
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserType" id="UserType2" value="2" checked> Externo
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 ">
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6">
+                        <div class="m--hide" id="user-search-container">
+                            <div class="form-group m-form__group m-form__group--first row">
+                                <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="rucBusinessName">USUARIO</label>
+                                <div class="col-12 col-md-8">
+                                    <select asp-for="UserId" class="form-control form-control-sm m-select2" placeholder="Buscar usuario...">
+                                        <option></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="client-search-container">
+                            <div class="form-group m-form__group row">
+                                <div class="col-12 col-md-4 col-form-label text-left text-md-right">
+                                    <label for="ExternalUserId">CLIENTE</label>
+                                </div>
+                                <div class="col-12 col-md-8">
+                                    <div class="input-group" style="flex-wrap:initial">
+                                        <select asp-for="ExternalUserId" class="form-control form-control-sm m-select2" placeholder="Ingresar ruc o razón social">
+                                            <option></option>
+                                        </select>
+                                        <div class="input-group-append">
+                                            <button data-toggle="modal" data-target="#client-register-modal" class="btn btn-primary" type="button">+</button>
+                                        </div>
+                                        <div class="input-group-append">
+                                            <button id="btn-edit-client" class="btn btn-secondary" type="button"><i class="la la-edit"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 ">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="issueDate">FEC. EMISIÓN</label>
+                            <div class="col-12 col-md-4">
+                                <input asp-for="Date" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <button id="btn-new" type="button" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Concepto</span>
+                            </span>
+                        </button>
+                        &nbsp;
+                        <button id="btn-new-group" type="button" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#group-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agrupación</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="dataTables_wrapper">
+                    <table id="ctsf-table-invoicedetail" class="table m-table m-table--head-separator-primary w-100 m--margin-bottom-50" data-allow-updateprice="false" data-allow-discount="false" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 430px">
+                                    Cod. Artículo - Descripción
+                                </th>
+                                <th style="width: 60px; text-align:center">
+                                    Cta.Cte.
+                                </th>
+                                <th style="width: 30px; text-align:center">
+                                    Cant.
+                                </th>
+                                <th style="width: 80px; text-align: center">
+                                    P. Unitario
+                                </th>
+                                <th style="width: 115px; text-align: center">
+                                    Opciones
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="-">
+                                <td colspan="4" align="center">
+                                    <span>-- Seleccione un concepto --</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-md-4 order-3 order-md-1">
+                        @*<div class="form-group m-form__group">
+                        <label for="">Tipo de pago</label>
+                        <div class="m-radio-inline">
+                        <label class="m-radio">
+                        <input type="radio" name="PaymentType" value="1" required="" checked> Efectivo
+                        <span></span>
+                        </label>
+                        <label class="m-radio">
+                        <input type="radio" name="PaymentType" value="2" required=""> Voucher de pago
+                        <span></span>
+                        </label>
+                        </div>
+
+                        <div class="collapse" id="m_datatable_vouchers">
+                        <div class="row">
+                        <div class="col-6">
+                        <span class="m-form__help">Nro. de voucher u operación bancaria</span>
+                        <input class="form-control" id="voucher" name="Voucher" type="text" autocomplete="off" />
+                        </div>
+
+                        <div class="col-6">
+                        <span class="m-form__help">Fecha de pago en banco</span>
+                        <input class="form-control" id="voucher-date" name="VoucherDate" type="text" autocomplete="off" />
+                        </div>
+                        <div class="col-6">
+                        <span class="m-form__help">Monto total del voucher</span>
+                        <input class="form-control text-right" id="voucher-amount" name="VoucherAmount" type="number" placeholder="0.00" step="0.01" min="0" autocomplete="off" />
+                        </div>
+                        </div>
+                        </div>
+                        </div>*@
+
+                        @if (Model.AllowDependencySelection)
+                        {
+                            <div class="form-group m-form__group">
+                                <label class="col-form-label">Centro de Costo</label>
+                                <select asp-for="DependencyId" class="form-control form-control-sm m-select2"></select>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-12 col-md-4 order-2 order-md-2">
+                        <div class="form-group m-form__group">
+                            <label for="">Comentario</label>
+                            <textarea class="form-control" rows="4" id="comment" style="resize: none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 order-1 order-md-3">
+                        <div class="form-group m-form__group row m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIscTotalAmount">SUBTOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field ISC must be a number." id="iIscTotalAmount" name="iIscTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field iscTotalAmount must be a number." id="iscTotalAmount" name="iscTotalAmount" value="">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIgvTotalAmount">IGV</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field IGV must be a number." id="iIgvTotalAmount" name="iIgvTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field igvTotalAmount must be a number." id="igvTotalAmount" name="igvTotalAmount" value="0.00">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iSalesTotalAmount">MONTO TOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field MONTO TOTAL must be a number." id="iSalesTotalAmount" name="iSalesTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field salesTotalAmount must be a number." data-val-required="El campo monto toal debe tener el valor mínimo de 0.00." id="salesTotalAmount" name="salesTotalAmount" value="0.00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 offset-md-4">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="amount-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="amount-alert-txt">
+                                Alerta: Operación afecta a Detracción
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__foot m-portlet__foot--fit container">
+                <div class="m-form__actions m-form__actions">
+                    <div class="row">
+                        <div class="col-lg-3"></div>
+                        <div class="offset-lg-2 col-lg-4">
+                            @*<a asp-controller="Invoice" asp-area="Treasury" asp-action="Index" class="btn btn-secondary"> Cancelar </a>*@
+                            <button type="submit" class="btn btn-primary btn-submit"> Registrar </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="concept-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar concepto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create_msg">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create_msg_txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <label for="input-search-concept" class="col-md-3 col-xl-2 col-form-label">Buscar</label>
+                    <div class="col-md-6 col-xl-4">
+                        <input id="input-search-concept" name="input-search-concept" class="form-control m-input" autocomplete="off">
+                    </div>
+                </div>
+
+                <table class="table table-striped table-bordered nowrap" id="concepts_table" style="width: 100%">
+                    <thead>
+                        <tr>
+                            <th>Cuenta</th>
+                            <th>Concepto</th>
+                            <th>Costo</th>
+                            <th>Gravado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+
+                <div class="form-group m-form__group row mt-4">
+                    @*<div class="col-md-6">
+
+                    </div>*@
+                    <div class="offset-md-6 col-md-6">
+                        <div class="row">
+                            <label for="quantity" class="col-md-6 col-form-label">Cantidad</label>
+                            <div class="col-xl-3 col-md-6">
+                                <input id="quantity" class="form-control m-input m--align-right" required type="number" min="1" autocomplete="off" value="1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="client-register-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <form asp-area="Cashier" asp-controller="InternalSale" asp-action="CreateClient" class="m-form m-form--state" id="client-register-form">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Nuevo usuario externo
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            &times;
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true" data-max-height="400">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="client-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="client-alert-text">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group m-form__group">
+                                    <label for="IdentificationDocumentType" class="required-form-label">TIPO DE DOCUMENTO DE IDENTIFICACIÓN </label>
+                                    <select class="form-control" id="IdentificationDocumentType" name="DocumentType">
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.DNI">DNI</option>
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.RUC">RUC</option>
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.FOREIGN_RESIDENT_IDENTIFICATION_CARD">CARNÉ DE EXTRANJERÍA</option>
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.PASSPORT">PASAPORTE</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group m-form__group">
+                                    <label for="DocumentNumber" class="required-form-label">DOCUMENTO DE IDENTIFICACIÓN </label>
+                                    <input name="DocumentNumber" id="DocumentNumber" class="form-control" required maxlength="8" onkeypress="return isNumberKey(event)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label id="Name-label" for="Name" class="required-form-label">NOMBRE</label>
+                            <input name="Name" id="Name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group m-form__group row" id="create-surnames-container">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="PaternalSurname" class="">APELLIDO PATERNO</label>
+                                <input name="PaternalSurname" id="PaternalSurname" class="form-control">
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="MaternalSurname" class="">APELLIDO MATERNO</label>
+                                <input name="MaternalSurname" id="MaternalSurname" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="Email">CORREO ELECTRÓNICO</label>
+                                <input name="Email" id="Email" class="form-control">
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="Phonenumber">TELÉFONO</label>
+                                <input name="Phonenumber" id="Phonenumber" class="form-control" maxlength="9" onkeypress="return isNumberKey(event)">
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Address">DIRECCIÓN</label>
+                            <input name="Address" id="Address" class="form-control">
+                        </div>
+
+                        <div class="form-group m-form__group row m--hide" id="create-sector-container">
+                            <div class="col-auto m-form__group-sub">
+                                <div class="m-checkbox-list">
+                                    <label class="m-checkbox">
+                                        <input id="IsPublicSector" name="IsPublicSector" class="form-control" type="checkbox" value="true" />   <label for="IsPublicSector">¿Es del Sector Público?</label>
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Crear
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="file-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="m-portlet m-portlet--tabs m-portlet--unair m-0">
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-caption">
+                            <div class="m-portlet__head-title">
+                                <h3 id="tile-file-modal" class="m-portlet__head-text">
+                                    Recibo de Pago Realizado con Exito
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div class="tab-content" id="file-container">
+                            <div id="fileContainerLoading" style="text-align:center">Cargando...</div>
+                            <iframe id="fileData" style="width:100%;height:500px;display:none" src=""></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="client-edit-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar usuario externo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">
+                        &times;
+                    </span>
+                </button>
+            </div>
+            <form asp-area="Cashier" asp-controller="InternalSale" asp-action="EditClient" class="m-form m-form--state" id="client-edit-form">
+                <div class="modal-body">
+                    <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true" data-max-height="400">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-client-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="edit-client-alert-text">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group m-form__group">
+                                    <label for="IdentificationDocumentType" class="required-form-label">TIPO DE DOCUMENTO DE IDENTIFICACIÓN </label>
+                                    <select class="form-control" id="eIdentificationDocumentType" name="DocumentType">
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.DNI">DNI</option>
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.RUC">RUC</option>
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.FOREIGN_RESIDENT_IDENTIFICATION_CARD">CARNÉ DE EXTRANJERÍA</option>
+                                        <option value="@ConstantHelpers.DOCUMENT_TYPES.PASSPORT">PASAPORTE</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group m-form__group">
+                                    <label for="DocumentNumber" class="required-form-label">DOCUMENTO DE IDENTIFICACIÓN </label>
+                                    <input name="DocumentNumber" id="eDocumentNumber" class="form-control" required maxlength="8" onkeypress="return isNumberKey(event)">
+                                </div>
+                            </div>
+                        </div>
+                        <input name="Id" id="eId" class="form-control" required hidden>
+
+                        <div class="form-group m-form__group">
+                            <label id="eName-label" for="Name" class="required-form-label">NOMBRE</label>
+                            <input name="Name" id="eName" class="form-control" required>
+                        </div>
+
+                        <div class="form-group m-form__group row" id="edit-surnames-container">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="PaternalSurname" class="">APELLIDO PATERNO</label>
+                                <input name="PaternalSurname" id="ePaternalSurname" class="form-control">
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="MaternalSurname" class="">APELLIDO MATERNO</label>
+                                <input name="MaternalSurname" id="eMaternalSurname" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="Email">CORREO ELECTRÓNICO</label>
+                                <input name="Email" id="eEmail" class="form-control">
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="Phonenumber">TELÉFONO</label>
+                                <input name="Phonenumber" id="ePhonenumber" class="form-control" maxlength="9" onkeypress="return isNumberKey(event)">
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Address">DIRECCIÓN</label>
+                            <input name="Address" id="eAddress" class="form-control">
+                        </div>
+
+                        <div class="form-group m-form__group row m--hide" id="edit-sector-container">
+                            <div class="col-auto m-form__group-sub">
+                                <div class="m-checkbox-list">
+                                    <label class="m-checkbox">
+                                        <input id="eIsPublicSector" name="IsPublicSector" class="form-control" type="checkbox" value="true" />   <label for="IsPublicSector">¿Es del Sector Público?</label>
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Actualizar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="group-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agrupaciones de conceptos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="group-modal-alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="group-modal-alert-txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="m-form m-form--label-align-right m--margin-bottom-30">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="form-group m-form__group row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="m-input-icon m-input-icon--left">
+                                        <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search3">
+                                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                                            <span><i class="la la-search"></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="group-table"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var accounts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Accounts));
+    </script>
+    <script src="~/js/areas/cashier/internalsale/index.js" asp-append-version="true"></script>
+}

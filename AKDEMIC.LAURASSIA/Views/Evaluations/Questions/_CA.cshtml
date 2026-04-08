@@ -1,0 +1,305 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    th, td {
+        border: #072d3e 1px inset;
+    }
+
+    tr {
+        color: black;
+    }
+</style>
+<div ng-if="question.type=='CA'&& !SavingExam" class="col-lg-12 add-test-block title-def">
+    <script src="~/js/Mathjs/math-3.20.1.min.js"></script>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_CA_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["Calculated"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-CAL-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+        <a style="float: right;" data-toggle="modal" data-target="#guide" title="@SharedLocalizer["MCExample"]"><i class="fa fa-info-circle" style="margin-top: 10px;margin-right: 10px;"></i></a>
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div ng-repeat="var in question.variables">
+        <div class="form-group row">
+            <div class="col-md-12">
+                <label style="font-size:22px;margin-top: 6px;margin-right: 10px;">
+                    @SharedLocalizer["QuestionLabelVariable"]: {{var.name}}
+                </label>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Max.</label>
+                <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DesciptionMax"
+                   data-content="@SharedLocalizer["QuestionDescriptionMax"]">
+                    <i class="fa fa-question-circle-o"></i>
+                </a>
+                <script>
+                    $(function () {
+                        $("[data-toggle=DesciptionMax]").popover();
+                    });
+                </script>
+            </div>
+            <div class="col-md-4">
+                <input ng-model="var.max" ng-class="{'input-validation-error' : var.max*1 < var.min*1}" class="form-control" type="text" ng-blur="RefreshNumberCA($index,1);" />
+            </div>
+            <div class="col-md-4" ng-if="var.max*1 < var.min*1">
+                <label class="input-validation-error" style="color:red;position:absolute">@SharedLocalizer["ErrorMinisOnTop"]</label>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Min.</label>
+                <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="QuestionLabelFormato2"
+                   data-content="@SharedLocalizer["QuestionLabelFormato"]">
+                    <i class="fa fa-question-circle-o"></i>
+                </a>
+                <script>
+                    $(function () {
+                        $("[data-toggle=QuestionLabelFormato2]").popover();
+                    });
+                </script>
+            </div>
+            <div class="col-md-4">
+                <input ng-model="var.min" ng-class="{'input-validation-error' : var.max*1 < var.min*1}" class="form-control" type="text" ng-blur="RefreshNumberCA($index,0);" />
+            </div>
+        </div>
+    </div>
+    <div ng-repeat="cal in question.alternativesCalc">
+        <div class="form-group row">
+            <div class="col-lg-push-12">
+                <label style="font-size:22px;margin-top: 6px;margin-right: 10px;" class="form-control-label">
+                    @SharedLocalizer["ForumAnswer"]
+                    <label style="font-size:22px;margin-top: 6px;margin-right:5px">{{$index+1}}</label>
+                </label>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                {
+                    <i ng-show="question.alternativesCalc.length>2" style="float: right;font-size: 22px;margin-top: 20px;cursor: pointer;margin-right: 13px;" ng-click="DeleteAlternativeCalc($index);" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                }
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">@SharedLocalizer["Formula"]</label>
+                <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DesciptionFormula" data-content="@SharedLocalizer["DesciptionFormula"]">
+                    <i class="fa fa-question-circle-o"></i>
+                </a>
+                <script>
+                    $(function () {
+                        $("[data-toggle=DesciptionFormula]").popover();
+                    });
+                </script>
+            </div>
+            <div class="col-md-8">
+                <input ng-model="cal.formula" class="form-control" ng-class="{'input-validation-error' : cal.formula==''||cal.valid==false}" ng-blur="VerifyFormula($index)" />
+                <div ng-if="cal.formula==''" style="color:red; display: inline-block;">@SharedLocalizer["QuestionFromulaEmptyorBadWrite"]</div>
+                <div ng-if="cal.valid==false" style="color:red; display: inline-block;">@SharedLocalizer["InvalidFormula"]</div>
+            </div>
+        </div>
+        <div class="form-group row" ng-if="question.alternativesCalc.length>1">
+            <div class="col-md-4">
+                <label class="form-control-label">@SharedLocalizer["Qualification"]</label>
+                <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DesciptionCalificacion" data-content="@SharedLocalizer["DesciptionCalificacion"]">
+                    <i class="fa fa-question-circle-o"></i>
+                </a>
+                <script>
+                    $(function () {
+                        $("[data-toggle=DesciptionCalificacion]").popover();
+                    });
+                </script>
+            </div>
+            <div class="col-md-8">
+                <select ng-model="cal.calification" class="form-control" ng-change="VerifyCalification();">
+                    <option value="100" ng-selected="cal.calification=='100'">100%</option>
+                    <option value="90" ng-selected="cal.calification== '90'">90%</option>
+                    <option value="80" ng-selected="cal.calification== '80'">80%</option>
+                    <option value="70" ng-selected="cal.calification== '70'">70%</option>
+                    <option value="60" ng-selected="cal.calification== '60'">60%</option>
+                    <option value="50" ng-selected="cal.calification== '50'">50%</option>
+                    <option value="40" ng-selected="cal.calification== '40'">40%</option>
+                    <option value="30" ng-selected="cal.calification== '30'">30%</option>
+                    <option value="20" ng-selected="cal.calification== '20'">20%</option>
+                    <option value="10" ng-selected="cal.calification== '10'">10%</option>
+                    <option value="0" ng-selected="cal.calification== '0'">0%</option>
+                </select>
+                @*<div ng-if="VerifyCalification();">
+                    @SharedLocalizer["QuestionCalificacionoEmpty"]
+                </div>*@
+            </div>
+        </div>
+        <div ng-if="!VerifyCalification()" class="form-group row">
+            <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4 input-validation-error">@SharedLocalizer["CalMcoBL"]</div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">@SharedLocalizer["Error"]</label>
+                <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DescriptionError" data-content="@SharedLocalizer["CalculatedError"]">
+                    <i class="fa fa-question-circle-o"></i>
+                </a>
+                <script>
+                    $(function () {
+                        $("[data-toggle=DescriptionError]").popover();
+                    });
+                </script>
+            </div>
+            <div class="col-md-8">
+                <input ng-model="cal.error" class="form-control" type="text" ng-class="{'input-validation-error' : cal.error==''&&cal.error!=0}" ng-blur="VerifyError($index);" />
+            </div>
+        </div>
+        @*<div class="row" ng-if="multiple">
+                <div class="col-md-4">
+                    <label class="form-control-label">@SharedLocalizer["ValidAnswer"]</label>
+                    <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="ValidAnswer" data-content="@SharedLocalizer["DesciptionValidAnswer"]">
+                        <i class="fa fa-question-circle-o"></i>
+                    </a>
+                    <script>
+                        $(function () {
+                            $("[data-toggle=ValidAnswer]").popover();
+                        });
+                    </script>
+                </div>
+                <div class="col-md-8">
+                    <input ng-checked="cal.elegido" ng-click="cal.elegido?cal.elegido=false:cal.elegido=true;" type="checkbox" style="margin-top:13px" />
+                </div>
+            </div>
+            <div ng-if="multiple?!VerifyMultple():false" class="form-group row">
+                <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4 input-validation-error">@SharedLocalizer["CalMcoBL"]</div>
+            </div>*@
+    </div>
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <input type="button" class="btn btn-sm btn-def" ng-click="AddAlternativeCalc();" value="+">
+            }
+            </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="form-control-label">@SharedLocalizer["Format"]</label>
+            <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DesciptionFormaton" data-content="@SharedLocalizer["QuestionLabelFormaton"]">
+                <i class="fa fa-question-circle-o"></i>
+            </a>
+            <script>
+                $(function () {
+                    $("[data-toggle=DesciptionFormaton]").popover();
+                });
+            </script>
+        </div>
+        <div class="col-md-8">
+            <select ng-model="question.format" class="form-control">
+                <option value="Decimales">@SharedLocalizer["Decimals"]</option>
+                <option value="Cifras">@SharedLocalizer["SignificantNumbers"]</option>
+            </select>
+            <div style="color:red; display: inline-block;" ng-if="question.format==''">
+                @SharedLocalizer["QuestionFormatoEmpty"]
+            </div>
+        </div>
+    </div>
+    <div ng-if="question.format!=''" class="form-group row">
+        <div class="col-md-4">
+            <label ng-if="question.format=='Decimales'" class="form-control-label">@SharedLocalizer["Decimals"]</label>
+            <label ng-if="question.format=='Cifras'" class="form-control-label">@SharedLocalizer["SignificantNumbers"]</label>
+            <a style="float: right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DesciptionNumDecimals" data-content="@SharedLocalizer["DesciptionNumDecimals"]">
+                <i class="fa fa-question-circle-o"></i>
+            </a>
+            <script>
+                $(function () {
+                    $("[data-toggle=DesciptionNumDecimals]").popover();
+                });
+            </script>
+        </div>
+        <div class="col-md-8">
+            <input ng-model="question.count" ng-class="{'input-validation-error' : question.count<1 || question.count>9}" class="form-control" ng-blur="VerifyCount();" />
+        </div>
+    </div>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-if="Examen.canEdit" ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+    <div id="guide" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div ng-init="type=''" style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">@SharedLocalizer["MCExample"]</h4>
+                </div>
+                <div id="modal-body" class="modal-body" style="margin-left: 15px;">
+                    <table class="table-responsive">
+                        <thead>
+                            <tr>
+                                <td style="text-align:center">@SharedLocalizer["EvaluationsAddQuestionsLabelType"]</td>
+                                <td style="text-align:center">@SharedLocalizer["Sample"]</td>
+                                <td style="text-align:center">@SharedLocalizer["Results"]</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCBasicOperators"]</th>
+                                <th style="text-align:center">-2*3+10/5</th>
+                                <th style="text-align:center">-4</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCAbsolute"]</th>
+                                <th style="text-align:center">abs(-30)</th>
+                                <th style="text-align:center">30</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCExp"]</th>
+                                <th style="text-align:center">2^3+pow(-1,2)-pow(8,1/3) </th>
+                                <th style="text-align:center">7</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCImaginary"]</th>
+                                <th style="text-align:center">pow(-4,1/2)-3i</th>
+                                <th style="text-align:center">-i</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCLogic"]</th>
+                                <th style="text-align:center">2>3</th>
+                                <th style="text-align:center">false</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCLogarithm"]</th>
+                                <th style="text-align:center">log(e)+log10(10)</th>
+                                <th style="text-align:center">2</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCTrigonometric"]</th>
+                                <th style="text-align:center">tan(pi/4)+sec(60deg)+sin(100grad)</th>
+                                <th style="text-align:center">4</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCConvertion"]</th>
+                                <th style="text-align:center">180deg to rad</th>
+                                <th style="text-align:center">3.1415926535898rad</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCFractions"]</th>
+                                <th style="text-align:center">fraction(0.5)</th>
+                                <th style="text-align:center">1/2</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center">@SharedLocalizer["MCMatrix"]</th>
+                                <th style="text-align:center">[2,1]+[3,3]+abs([-3,-4])-factorial([2,3])</th>
+                                <th style="text-align:center">[6,2]</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">@SharedLocalizer["ButtonCancelMessageAlert"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

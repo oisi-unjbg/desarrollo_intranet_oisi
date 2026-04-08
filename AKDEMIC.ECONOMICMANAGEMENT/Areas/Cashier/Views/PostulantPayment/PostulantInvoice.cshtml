@@ -1,0 +1,213 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PostulantPaymentViewModels
+@model PostulantInvoiceViewModel
+@{
+    ViewData["Title"] = "Generar recibo de pago";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Pagos", Controller = "PostulantPayment", Action = "Index", Area = "Cashier" },
+new BreadcrumbViewData { Name = "Generar recibo" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "PostulantPayment", new { area = "Cashier" });
+}
+
+@section Styles {
+    <style>
+        .m-invoice__body .input-group {
+            margin-left: auto;
+        }
+
+        .m-invoice__footer {
+            margin-right: -30px;
+            margin-left: -30px;
+        }
+
+        .m-invoice-2 .m-invoice__wrapper .m-invoice__footer {
+            margin-top: 4rem;
+            padding: 3rem 0 4rem 0;
+        }
+
+        body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) {
+            height: auto;
+            overflow-y: hidden;
+        }
+
+        .m-invoice-2 .m-invoice__wrapper .m-invoice__head .m-invoice__container .m-invoice__items {
+            border-top: none;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Recibo de pago
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools"></div>
+        </div>
+
+        <form class="m-form" id="invoice-form" asp-controller="PostulantPayment" asp-area="Cashier" asp-action="CancelInvoice">
+            <div class="m-portlet__body">
+
+                <input id="invoice" name="Id" value="@Model.Id" hidden />
+                <input id="canceled" value="@Model.Canceled" hidden />
+                <input id="PostulantId" name="PostulantId" value="@Model.PostulantId" hidden />
+
+
+                <div class="m-invoice-2">
+                    <div class="m-invoice__wrapper">
+                        <div class="m-invoice__head">
+                            <div class="m-invoice__container m-invoice__container--centered">
+                                <div class="m-invoice__items">
+                                    <div class="m-invoice__item">
+                                        <span class="m-invoice__subtitle">FECHA</span>
+                                        <span class="m-invoice__text">@Model.Date</span>
+                                    </div>
+                                    <div class="m-invoice__item">
+                                        <span class="m-invoice__subtitle">NRO. RECIBO</span>
+                                        <span class="m-invoice__text">@Model.Number</span>
+                                    </div>
+                                    <div class="m-invoice__item">
+                                        <span class="m-invoice__subtitle">PARA</span>
+                                        <span class="m-invoice__text">@Model.FullName<br>@Model.Document</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-invoice__body m-invoice__body--centered">
+
+                            <div id="detail_table"></div>
+
+                        </div>
+                        <div class="m-invoice__footer">
+                            <div class="m-invoice__table  m-invoice__table--centered table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            @*<th>Monto</th>*@
+                                            @*<th>Descuento</th>*@
+                                            <th>Monto Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td></td>
+                                            @*<td>@Model.TotalAmountRequired</td>*@
+                                            @*<td>@Model.Descuento</td>*@
+                                            <td id="total_amount" class="m--font-danger">S/. @Model.Total</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-invoice-2">
+                    <div class="m-invoice__wrapper">
+                        <div class="m-invoice__head">
+                            <div class="m-invoice__container m-invoice__container--centered">
+                                <div class="m-invoice__items">
+                                    <div class="m-invoice__item form-group m-form__group">
+                                        <label for="">Tipo de pago</label>
+                                        <div class="m-radio-inline">
+                                            <label class="m-radio">
+                                                <input type="radio" name="PaymentType" value="1" required="" @(Model.PaymentType == 1 ? "checked" : "") @(Model.Canceled ? @"disabled" : "")> Efectivo
+                                                <span></span>
+                                            </label>
+                                            <label class="m-radio">
+                                                <input type="radio" name="PaymentType" value="2" required="" @(Model.PaymentType == 2 ? @"checked" : "") @(Model.Canceled ? @"disabled" : "")> Voucher de pago
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                        <span class="m-form__help">En caso de seleccionar voucher deberá ingresarlo</span>
+                                    </div>
+                                    <div class="m-invoice__item">
+                                        <div class="collapse @(Model.PaymentType == 2 ? "show" : "")" id="m_datatable_vouchers">
+                                            <div class="m--align-right m--margin-bottom-15">
+                                                <button id="btn-new" type="button" class="btn btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#voucher_modal" @( Model.Canceled ? "disabled" : "" )>
+                                                    <span>
+                                                        <i class="la la-plus"></i>
+                                                        <span>Nuevo voucher</span>
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                            <div id="voucher_table"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__foot m-portlet__foot--fit container">
+                <div class="m-form__actions m-form__actions">
+                    <div class="row">
+                        <div class="col-lg-3"></div>
+                        <div class="offset-lg-2 col-lg-4">
+                            @if (!Model.Canceled)
+                            {
+                                <a asp-controller="PostulantPayment" asp-area="Cashier" asp-action="Index" class="btn btn-secondary"> Cancelar </a>
+                                <button type="submit" class="btn btn-primary"> Generar recibo </button>
+                            }
+                            else
+                            {
+                                <a asp-controller="PostulantPayment" asp-area="Cashier" asp-action="Index" class="btn btn-secondary"> Volver </a>
+                                <a asp-action="GeneratePdf" asp-controller="PostulantPayment" asp-area="Cashier" asp-route-id="@Model.Id" class="btn btn-primary" download> Imprimir recibo </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Canceled)
+{
+    <div class="modal fade" id="voucher_modal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        Agregar nuevo voucher
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="voucher_form">
+                    <div class="modal-body">
+                        <div class="form-group m-form__group">
+                            <label for="code">C&oacute;digo</label>
+                            <input type="text" id="code" name="code" class="form-control m-input" placeholder="Código de voucher" required>
+                        </div>
+                        <div class="form-group m-form__group">
+                            <label>Monto</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend"><span class="input-group-text" id="">S/.</span></div>
+                                <input name="amount" type="text" class="form-control m-input" placeholder="0.00" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cancelar </button>
+                        <button type="submit" class="btn btn-primary"> Guardar </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/areas/cashier/postulantpayment/postulantinvoice.js"></script>
+}

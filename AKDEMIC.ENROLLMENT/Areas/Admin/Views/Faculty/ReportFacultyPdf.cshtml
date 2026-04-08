@@ -1,0 +1,191 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.FacultyViewModels.FacultyViewModelPdf
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte</title>
+
+    <style>
+        /*CSS VIEW*/
+        /*body.A4 .sheet {
+            width: 210mm;
+            height: 296mm
+        }
+
+        body.A4.landscape .sheet {
+            width: 297mm;
+            height: 209mm
+        }
+
+        @@media screen {
+            body {
+                background: #e0e0e0
+            }
+
+            .sheet {
+                background: white;
+                box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);
+                margin: 5mm;
+            }
+        }*/
+    </style>
+
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0;
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+
+        body {
+            font-family: sans-serif;
+        }
+
+        h1 {
+            /*font-family: serif;*/
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0px;
+        }
+
+        .table > thead {
+            font-size: 12px;
+            background-color: #E0E0E0;
+        }
+
+        .table > tbody {
+            font-size: 12px;
+        }
+
+            .table > tbody > tr {
+                page-break-inside: avoid;
+            }
+
+                .table > thead > tr > th,
+                .table > tbody > tr > th,
+                .table > tbody > tr > td {
+                    line-height: 1.4;
+                    vertical-align: middle;
+                    border: 1px solid black;
+                    padding: 2px 3px;
+                }
+
+        .table > thead > tr > th {
+            text-align: center;
+        }
+
+        .table > tbody > tr > td.td-name {
+            width: 33mm;
+            max-width: 33mm;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        .table > tbody > tr > td.td-cost {
+            width: 25mm;
+            text-align: right;
+        }
+    </style>
+
+
+    <style>
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                position: absolute;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                    width: 60px
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                margin-left: 65px;
+            }
+
+                .report-header .title-container label {
+                    display: block;
+                }
+
+                .report-header .title-container .title {
+                    font-size: 14px;
+                }
+
+                .report-header .title-container label {
+                    font-size: 11px;
+                }
+    </style>
+</head>
+
+<body class="A4">
+    <section class="sheet">
+
+        <div class="report-header">
+            <div class="logo-container" style="">
+                <img src="@Model.Logo" />
+            </div>
+
+            <div class="title-container">
+                <label class="title">@GeneralHelpers.GetInstitutionName().ToUpper()</label>
+            </div>
+        </div>
+
+        <h2 style="text-align: center">FACULTADES</h2>
+
+        <div class="row table-container">
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>CÓDIGO</th>
+                        <th>NOMBRE</th>
+                        <th>RESOLUCIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.Faculties)
+                    {
+                        <tr>
+                            <td> <span> @detail.Code</span> </td>
+                            <td> <span> @detail.Name</span> </td>
+                            <td> <span> @detail.DecanalResolution</span> </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

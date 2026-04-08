@@ -1,0 +1,154 @@
+﻿
+@inject IViewLocalizer Localizer
+ 
+@model AKDEMIC.ESCALAFON.Areas.User.ViewModels.Vacation.IndexViewModel
+
+@{
+    ViewBag.Title = "Licencias, Vacaciones y Permisos";
+    ViewBag.SubTitle = "Licencias, Vacaciones y Permisos";
+
+    ViewBag.BackUrl = Url.Action("Detail", "User");
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Detalle de Personal", Area = "User", Controller = "User", Action = "Detail"},
+new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null }
+};
+}
+
+<input type="hidden" asp-for="Id" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageDataNotAdmin")
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                <div class="form-group m-form__group col-xl-12">
+                    <div class="m-form__custom-heading-subtitle">
+                        Usuario: <span class="grey-color">@Model.UserName</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="license-container" class="m--padding-top-10">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Licencias
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-license">
+                    <thead>
+                        <tr>
+                            <th>Número de Resolución</th>
+                            <th>Motivo</th>
+                            <th>Expedición</th>
+                            <th>Documento PDF</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="vacation-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Vacaciones
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-vacation">
+                    <thead>
+                        <tr>
+                            <th>Número de Resolución</th>
+                            <th>Motivo</th>
+                            <th>Expedición</th>
+                            <th>Documento PDF</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="permit-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Permisos
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-permit">
+                    <thead>
+                        <tr>
+                            <th>Número de Resolución</th>
+                            <th>Motivo</th>
+                            <th>Expedición</th>
+                            <th>Documento PDF</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script type="text/javascript">
+
+        _app.localizer = {
+            deleteMessage: {
+                licenceDeleteConfirmMessage: '@Localizer["LicenseDeleteConfirmMessage"]',
+                vacationDeleteConfirmMessage: '@Localizer["VacationDeleteConfirmMessage"]',
+                permitDeleteConfirmMessage: '@Localizer["PermitDeleteConfirmMessage"]'
+            }
+        };
+
+    </script>
+
+    <script src="~/js/areas/user/license/list.js"></script>
+    <script src="~/js/areas/user/vacation/list.js"></script>
+    <script src="~/js/areas/user/permit/list.js"></script>
+
+}

@@ -1,0 +1,80 @@
+﻿@model Tuple<string, int, string[], List<Tuple<string, string,string>>,string>
+
+@{
+    ViewBag.Title = "Gestión por Grupos";
+    ViewBag.SubTitle = "Reporte de Estudiantes por Sección";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = (string)ViewBag.Title }
+    };
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="form-group m-form__group col-lg-4">
+                    <label>Curso:</label>
+                    <input class="form-control m-input" readonly value="@Model.Item5" />
+                </div>
+                <div class="form-group m-form__group col-lg-4">
+                    <label>Sección: </label>
+                    <input class="form-control m-input" readonly value="@Model.Item1" />
+                </div>
+                <div class="form-group m-form__group col-lg-4">
+                    <label>Cant. Estudiantes: </label>
+                    <input class="form-control m-input" readonly value="@Model.Item2" />
+                </div>
+                <div class="form-group m-form__group col-lg-12">
+                    <label>Profesores: </label>
+                    <textarea rows="2" class="form-control" spellcheck="false">@string.Join("; ",Model.Item3)</textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group m-form__group col-lg-12">
+                    <label>Estudiantes: </label>
+                    <table id="courses-datatable" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Nombre</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Item4)
+                            {
+                            <tr>
+                                <td>@item.Item1</td>
+                                <td>@item.Item2</td>
+                                <td>@item.Item3</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section  Scripts {
+<script>
+    $("#courses-datatable").Datatable({
+        serverSide: false,
+        dom: 'Bfrtip',
+        buttons: [
+            'excel', 'pdf'
+        ]
+    });
+</script>
+}

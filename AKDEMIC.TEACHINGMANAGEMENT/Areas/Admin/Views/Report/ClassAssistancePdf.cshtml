@@ -1,0 +1,164 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.ReportViewModel.ReportClassAssistanceViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        table tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px; width: 60px" src="@Model.image" />
+        <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@Model.HeaderText</P>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px;" class="negrita">
+            CONTROL DEL DESARROLLO DE COMPONENTES CURRICULARES
+            @*RELACIÓN DE ASIGNATURAS QUE DICTAN LOS DOCENTES EN EL @Model.Cycle° SEMESTRE*@
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left" class="negrita">FACULTAD:&emsp;@(string.IsNullOrEmpty(Model.Faculty) ? "Todas" : Model.Faculty)</p>
+        <p style="margin:0px;text-align:left" class="negrita">ESCUELA PROFESIONAL:&emsp;@(string.IsNullOrEmpty(Model.Career) ? "Todas" : Model.Career)</p>
+        @*<p style="margin:0px;text-align:left" class="negrita">SEMESTRE:&emsp;@Model.Cycle</p>*@
+        @*<p style="margin:0px;text-align:left" class="negrita">TURNO:&emsp; </p>*@
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">HORARIO</th>
+                <th style="background-color:lightgray" class="border">ESCUELA</th>
+                <th style="background-color:lightgray" class="border">COMPONENTE CURRICULAR</th>
+                <th style="background-color:lightgray" class="border">CICLO</th>
+                <th style="background-color:lightgray" class="border">GRUPO</th>
+                <th style="background-color:lightgray" class="border">AULA</th>
+                <th style="background-color:lightgray" class="border">N° EST.</th>
+                <th style="background-color:lightgray" class="border">DOCENTE</th>
+                <th style="background-color:lightgray" class="border">TEMA DESARROLLADO</th>
+                <th style="background-color:lightgray" class="border">VIDEOCONFERENCIA ASOCIADA</th>
+                <th style="background-color:lightgray" class="border">¿DICTADA?</th>
+                <th style="background-color:lightgray" class="border">FEC. DICTADA</th>
+            </tr>
+            @for (int i = 0; i < Model.Details.Count; i++)
+            {
+                <tr>
+                    <td class="border">@Model.Details[i].schedule</td>
+                    <td class="border">@Model.Details[i].career</td>
+                    <td class="border">@Model.Details[i].course</td>
+                    <td class="border">@Model.Details[i].cycle</td>
+                    <td class="border">@Model.Details[i].section</td>
+                    <td class="border">@Model.Details[i].classroom</td>
+                    <td class="border">@Model.Details[i].students</td>
+                    <td class="border">@Model.Details[i].teacher</td>
+                    <td class="border">@Model.Details[i].subject</td>
+                    <td class="border">@Model.Details[i].VirtualClass</td>
+                    <td class="border">@(Model.Details[i].IsDictated ? "Sí" : "No")</td>
+                    <td class="border">@Model.Details[i].DictatedDate</td>
+                </tr>
+            }
+            @if (Model.Details.Count == 0)
+            {
+                <tr>
+                    <td colspan="10" class="border">No hay resultados</td>
+                </tr>
+            }
+            <tr style="height:200px">
+                <td colspan="5" class="" style="text-align:center">
+                    <div style="border-top:1px solid black;width:70%;margin: 0 auto;">
+                        DIRECTOR DE DEPARTAMENTO ACADÉMICO
+                    </div>
+                </td>
+                <td colspan="5" class="" style="text-align:center">
+                    <div style="border-top:1px solid black;width:70%;margin: 0 auto;">
+                        DIRECTOR DE ESCUELA PROFESIONAL
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

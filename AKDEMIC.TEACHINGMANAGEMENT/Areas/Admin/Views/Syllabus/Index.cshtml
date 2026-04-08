@@ -1,0 +1,160 @@
+﻿@{
+    ViewBag.Title = "Solicitud de Sílabo";
+    ViewBag.SubTitle = "Listado de Solicitudes";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+                        {
+                            <button class="btn btn-primary m-btn m-btn--icon btn-add" data-toggle="modal" data-target="#syllabus-modal-create">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nueva Solicitud</span>
+                                </span>
+                            </button>
+                        }
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="ajax_data"></table>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="modal fade" id="syllabus-modal-create" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nueva solicitud</h5>
+            </div>
+            <form id="syllabus-modal-create-form" method="post">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label for="Name">Nombre*</label>
+                        <input id="NameCreate" name="Name" class="form-control m-input" placeholder="Nombre" autocomplete="off" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Periodo Acad&eacute;mico*</label>
+                        <select id="TermIdCreate" name="TermId" class="form-control m-select2" placeholder="Periodo Academico" autocomplete="off" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Tipo de S&iacute;labo</label>
+                        <select id="TypeCreate" name="Type" class="form-control m-select2" placeholder="Tipo de Sílabo" autocomplete="off" required>
+                            <option selected disabled>Seleccionar tipo</option>
+                            @foreach (var item in ConstantHelpers.SYLLABUS_REQUEST.TYPE.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group ">
+                        <label class="form-control-label">Fecha de inicio*</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input id="StartCreate" name="Start" class="form-control" type="text" placeholder="Fecha de inicio" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group ">
+                        <label class="form-control-label">Fecha de fin*</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input id="EndCreate" name="End" class="form-control" type="text" placeholder="Fecha de fin" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="syllabus-modal-edit" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar solicitud</h5>
+            </div>
+            <form id="syllabus-modal-edit-form" method="post">
+                <input type="hidden" name="Id" />
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label for="Name">Nombre*</label>
+                        <input id="NameEdit" name="Name" class="form-control m-input" placeholder="Nombre" autocomplete="off" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Periodo Acad&eacute;mico*</label>
+                        <select id="TermIdEdit" name="TermId" class="form-control m-select2" placeholder="Periodo Academico" autocomplete="off" disabled></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Tipo de S&iacute;labo</label>
+                        <input id="TypeEdit" name="TypeEdit" class="form-control m-input" placeholder="Nombre" autocomplete="off" disabled>
+                    </div>
+                    <div class="form-group m-form__group ">
+                        <label class="form-control-label">Fecha de inicio*</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input id="StartEdit" name="Start" class="form-control m-input" placeholder="Fecha de inicio" autocomplete="off" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group ">
+                        <label class="form-control-label">Fecha de fin*</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input id="EndEdit" name="End" class="form-control m-input" autocomplete="off" placeholder="Fecha de fin" required>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var isCareerDirector = @(User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ? "true" : "false");
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/areas/admin/syllabus/index.js" asp-append-version="true"></script>
+}
+

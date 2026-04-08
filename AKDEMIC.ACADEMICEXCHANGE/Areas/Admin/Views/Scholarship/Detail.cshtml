@@ -1,0 +1,119 @@
+﻿@model AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Scholarship.ScholarshipViewModel
+
+@{
+    ViewData["Title"] = "Detalle de Convocatoria";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Convocatorias", Area ="Admin" ,Controller = "Scholarship",Action ="Index"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+<div class="m-content">
+    <div class="m-portlet" id="new__portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button type="button" data-toggle="modal" data-target="#modal_banner" class="btn btn-primary btn-sm m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-image"></i>
+                        <span>Ver Banner</span>
+                    </span>
+                </button>
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item m-dropdown m-dropdown--inline m-dropdown--arrow m-dropdown--align-right m-dropdown--align-push" m-dropdown-toggle="hover">
+                        <a href="#" class="m-portlet__nav-link btn btn-primary m-btn m-btn--air m-btn--icon m-btn--icon-only m-btn--pill   m-dropdown__toggle">
+                            <i class="la la-ellipsis-h m--font-light"></i>
+                        </a>
+                        <div class="m-dropdown__wrapper">
+                            <span class="m-dropdown__arrow m-dropdown__arrow--right m-dropdown__arrow--adjust"></span>
+                            <div class="m-dropdown__inner">
+                                <div class="m-dropdown__body">
+                                    <div class="m-dropdown__content">
+                                        <ul class="m-nav">
+                                            <li class="m-nav__item">
+                                                <a href="#" class="m-nav__link btn-gallery" data-id="@Model.Id">
+                                                    <i class="m-nav__link-icon flaticon-tabs"></i>
+                                                    <span class="m-nav__link-text">Galer&iacute;a</span>
+                                                </a>
+                                            </li>
+                                            <li class="m-nav__item">
+                                                <a href="#" class="m-nav__link btn-questionnaire" data-id="@Model.Id">
+                                                    <i class="m-nav__link-icon flaticon-questions-circular-button"></i>
+                                                    <span class="m-nav__link-text">Cuestionario</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <form id="detail_scholarship">
+            <input asp-for="Id" type="hidden" />
+            <div class="m-portlet__body">
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control m-input letters" autocomplete="off" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Programs"></label>
+                        <input class="form-control m-input letters" value="@AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.PROGRAMS.VALUES[Model.Programs]"  readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Target"></label>
+                        <input class="form-control m-input letters" value="@AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.SCHOLARSHIPTARGET.VALUES[Model.Target]" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="TermId"></label>
+                        <input asp-for="TermName" class="form-control m-imput" autocomplete="off" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="StartDate"></label>
+                        <input asp-for="StartDate" class="form-control m-imput" autocomplete="off" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="EndDate"></label>
+                        <input asp-for="EndDate" class="form-control m-imput" autocomplete="off" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Requirements"></label>
+                        <textarea asp-for="Requirements" class="form-control m-imput" rows="3" readonly></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h5>Documentos de Requisitos</h5>
+                    <div class="form-group m-form__group col-lg-12" id="scholarship_files">
+                        <ul id="ul_files"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row col-12">
+                    <div class="col-6">
+                        <a asp-action="Index" asp-controller="Scholarship" asp-area="Admin" class="btn btn-secondary">Atrás</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_PartialBanner")
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/scholarship/detail.js"></script>
+}

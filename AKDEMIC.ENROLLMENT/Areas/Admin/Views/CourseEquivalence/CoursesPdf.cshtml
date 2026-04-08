@@ -1,0 +1,206 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.CourseEquivalence.CoursesPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+            padding:5px
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <div class="unk-header" style="font-size:14px;">
+        <table style="text-align:left">
+            <tr>
+                <td>
+                    <div><strong>Facultad</strong></div>
+                    <div><span>@Model.Faculty</span></div>
+                </td>
+                <td>
+                    <div><strong>Escuela Profesional</strong></div>
+                    <div><span>@Model.Career</span></div>
+                </td>
+                <td>
+                    <div><strong>Programa Académico</strong></div>
+                    <div><span>@Model.AcademicProgram</span></div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div><strong>Malla Curricular</strong></div>
+                    <div><span>@Model.NewCurriculumTerm</span></div>
+                </td>
+                <td>
+                    <div><strong>Malla Curricular Anterior @(Model.OldCurriculumIsActive ? "(Activa)" : "")</strong></div>
+                    <div><span>@Model.OldCurriculumTerm</span></div>
+                </td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th style="background-color:lightgray" class="border">CICLO</th>
+                <th style="background-color:lightgray" class="border">CÓD</th>
+                <th style="background-color:lightgray" class="border">CURSO</th>
+                <th style="background-color:lightgray" class="border">PROGRAMA</th>
+                <th style="background-color:lightgray" class="border">CÓD</th>
+                <th style="background-color:lightgray" class="border">CURSO</th>
+                <th style="background-color:lightgray" class="border">CICLO</th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center;">
+            @for (int i = 0; i < Model.List.Count(); i++)
+            {
+                <tr>
+                    @if (Model.List[i].Duplicated)
+                    {
+                        <td class="border"></td>
+                        <td class="border"></td>
+                        <td class="border"></td>
+                        <td class="border"></td>
+                    }
+                    else
+                    {
+                        <td class="border">@Model.List[i].AcademicYear</td>
+                        <td class="border">@Model.List[i].Code</td>
+                        <td class="border" style="text-align:left">@Model.List[i].Name</td>
+                        <td class="border" style="text-align:left">@Model.List[i].AcademicProgram</td>
+                    }
+                    <td class="border">@Model.List[i].OldCode</td>
+                    @if (Model.List[i].Replace)
+                    {
+                        <td class="border" style="text-align:left">@Model.List[i].OldName <span style="color:firebrick"> (RE)</span></td>
+                    }
+                    else
+                    {
+                        <td class="border" style="text-align:left">@Model.List[i].OldName</td>
+                    }
+                    <td class="border">@(Model.List[i].OldAcademicYear==-1 ? "" : Model.List[i].OldAcademicYear.ToString())</td>
+                </tr>
+            }
+            @if (Model.List.Count == 0)
+            {
+                <tr>
+                    <td colspan="10" class="border">No se encontraron estudiantes.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

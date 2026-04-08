@@ -1,0 +1,159 @@
+﻿@model AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Postulation.PostulationViewModel
+@{
+    ViewData["Title"] = $"Detalles Postulación";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Postulaciones", Area ="Admin" ,Controller = "Postulation",Action ="Index"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+
+<div class="m-content">
+    <form id="edit_postulation">
+        <input type="hidden" asp-for="Id" />
+        <div class="m-portlet" id="edit_postulation">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <button type="button" data-id="@Model.Id" id="view_questionnaire" class="btn btn-primary btn-sm m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-question-circle"></i>
+                            <span>Ver Cuestionario</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+                @if (Model.ExternalUser)
+                {
+                    <div class="m-alert m-alert--icon m-alert--air alert alert-dismissible fade show mb-5" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text">
+                            Esta postulación ha sido realizado por un <strong>Usuario Externo</strong>. Para mas información del usuario, revisar el cuestionario.
+                        </div>
+                    </div>
+                }
+
+                @if (Model.HasUserResponse)
+                {
+                    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show mb-5" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-exclamation"></i>
+                        </div>
+                        <div class="m-alert__text">
+                            El usuario ha <strong>actualizado</strong> su ficha de postulación.
+                        </div>
+                    </div>
+                }
+
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ScholarshipName"></label>
+                        <input asp-for="ScholarshipName" class="form-control" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ApplicationDate"></label>
+                        <input asp-for="ApplicationDate" class="form-control" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="TargetName"></label>
+                        <input asp-for="TargetName" class="form-control" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ProgramName"></label>
+                        <input asp-for="ProgramName" class="form-control" readonly />
+                    </div>
+                </div>
+                @if (Model.ExternalUser && !string.IsNullOrEmpty(Model.CareerApply))
+                {
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label asp-for="CareerApply"></label>
+                            <input asp-for="CareerApply" class="form-control" readonly />
+                        </div>
+                    </div>
+                }
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="State"></label>
+                        <select asp-for="State" class="form-control m-select2">
+                            <option></option>
+                            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.SCHOLARSHIP.POSTULATION.States.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row collapse" id="admitted_section">
+                    <input type="hidden" id="admitted_input" value="@Model.Admitted.ToString()" />
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Admitted" class="mr-4">¿El usuario ganó la beca?</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="Admitted" value="null"> Pendiente de Resultados
+                                <span></span>
+                            </label>
+                            <label class="m-radio m-radio--bold m-radio--state-success">
+                                <input type="radio" name="Admitted" value="True"> Sí
+                                <span></span>
+                            </label>
+                            <label class="m-radio m-radio--bold m-radio--state-danger">
+                                <input type="radio" name="Admitted" value="False"> No
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row collapse" id="commentary_section">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Commentary"></label>
+                        <textarea asp-for="Commentary" class="form-control m-input" rows="4" maxlength="800"></textarea>
+                    </div>
+                </div>
+                <div class="form-group row" style="margin-top:0px !important;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label>Documentos Adjuntados</label>
+                        <div class="form-group m-form__group col-lg-12" id="postulation_files">
+                            <ul id="ul_files"></ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row col-12">
+                    <div class="col-6">
+                        <button type="button" id="btn-back" class="btn btn-secondary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-angle-left"></i>
+                                <span>Atrás</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" href="#" class="pull-right btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-save"></i>
+                                <span>Guardar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/postulation/detail.js"></script>
+}

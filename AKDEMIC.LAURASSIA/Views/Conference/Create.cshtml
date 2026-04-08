@@ -1,0 +1,150 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.Utils.Classroom.CreateClassRequest
+
+@{
+    ViewBag.Section = "Conference";
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+
+@section angular {
+    <script src="~/app/Controllers/ConferenceController.js"></script>
+}
+
+@section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    @*<script src="~/assets/vendors/moment/min/moment.min.js"></script>*@
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script>
+        $("document").ready(function () {
+            loadDateOnlyPicker('@currentCultureName');
+        });
+    </script>
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/conference/conference.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" />
+}
+@section extendedscripts {
+    <script src="~/js/views/conference/conference.js"></script>
+    <script>
+        $("document").ready(function () {
+            loadDateOnlyPicker('@currentCultureName');
+            $('.timepicker-init').datetimepicker({
+                widgetPositioning: {
+                    horizontal: 'left'
+                },
+                date: new Date(),
+                icons: {
+                    time: "fa fa-clock-o",
+                    date: "fa fa-calendar",
+                    up: "fa fa-arrow-up",
+                    down: "fa fa-arrow-down"
+                },
+                format: 'LT'
+            });
+        })
+    </script>
+    <script>
+        $("document").ready(function () {
+            var format = getDateFormat('@currentCultureName')
+            $("#date").data("DateTimePicker").minDate(moment());
+            $("#date").on("dp.change", function (e) {
+                if ($("#date").data('date') > moment().format(format))
+                    $("#start_time").data("DateTimePicker").minDate(false);
+                else
+                    $("#start_time").data("DateTimePicker").minDate(moment());
+            });
+        });
+    </script>
+}
+<div class="row">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="~/images/loadingText.svg" ng-if="!Section" class="loader-text" /></li>
+        <li><a href="@Url.Action("IndexTeacher","Conference")?s={{SectionId}}">@SharedLocalizer["VirtualClass"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Create"]</a></li>
+    </ul>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="col-lg-9 col-md-12">
+            <div class="row row-header col-lg-12 dots-1-lines">
+                <img class="img-header" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-clasevirtual.svg" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["Create"]</span>
+                <div class="btn-group pull-right">
+                    <a href="@Url.Action("IndexTeacher","Conference")?s={{SectionId}}" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="row row-body col-lg-12">
+                <div class="row panel-bg padding-15">
+                    <form asp-controller="Conference" asp-action="Create" class="form-horizontal" method="post" id="SubmittingForm">
+                        @Html.AntiForgeryToken()
+                        <input name="sectionId" value="{{SectionId}}" type="hidden" />
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Title"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(x => x.title, new { @class = "form-control", @placeholder = SharedLocalizer["TitleConference"].Value })
+                                @Html.ValidationMessageFor(x => x.title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Description"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextAreaFor(x => x.description, new { @class = "form-control", @placeholder = SharedLocalizer["Description"].Value })
+                                @Html.ValidationMessageFor(x => x.description, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Date"]*</label>
+                            </div>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(x => x.date, new { @class = "form-control datepicker-only-init", @autocomplete = "off" })
+                                @Html.ValidationMessageFor(x => x.date, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-2">
+                                @Html.TextBoxFor(x => x.start_time, new { @class = "form-control timepicker-init", @autocomplete = "off" })
+                                @Html.ValidationMessageFor(x => x.start_time, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-2">
+                                @Html.TextBoxFor(x => x.minutes, new { @class = "form-control", type = "number", step = "5", min = "5", max = "90" })
+                                @Html.ValidationMessageFor(x => x.minutes, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["Minutes"]</label>
+                            </div>
+
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">Url*</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(x => x.joinUrl, new { @class = "form-control", @placeholder = "Url" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="form-group col-md-offset-3 col-md-9">
+                                <button type="submit" id="SubmittingButton" class="btn btn-sm btn-def">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="row title-header-sidebar col-lg-12 dots-1-lines">
+                <img class="img-header" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/sidebar/icon-course.svg" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}">{{Section.name}}</span><img src="~/images/loadingText.svg" ng-if="!Section" class="loader-text" />
+            </div>
+            @(await Html.PartialAsync("~/Views/Shared/_sidebarCourseTeacher.cshtml"))
+        </div>
+    </div>
+</div>

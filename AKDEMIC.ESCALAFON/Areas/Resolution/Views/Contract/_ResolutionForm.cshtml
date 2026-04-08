@@ -1,0 +1,152 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Resolution.ViewModels.Contract.ResolutionViewModel
+
+<input type="hidden" asp-for="ResolutionId" />
+<input type="hidden" asp-for="UserId" />
+<input type="hidden" asp-for="ResolutionTypeId" />
+<input type="hidden" id="resolutionType" value="@(!string.IsNullOrEmpty(Model.ResolutionTypeName)? Model.ResolutionTypeName : "")" />
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.FullName</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="DocumentType" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="DocumentType" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.SCALERESOLUTION_DOCUMENT_TYPE.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ResolutionNumber" class="required-form-label"></label>
+        <input asp-for="ResolutionNumber" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label class="required-form-label">Dedicación</label>
+        <select asp-for="TeacherDedicationId" class="form-control m-input m-select2" required>
+            <option value="0" disabled selected>Selecciona una Dedicación</option>
+        </select>
+        <input type="hidden" id="TeacherDedicationIdDefault" value="@Model.TeacherDedicationId" />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="IssueAgency" class="form-control-label"></label>
+        <input asp-for="IssueAgency" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ResolutionDocument" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+
+            @if (Model.ResolutionId.HasValue)
+            {
+                <input asp-for="ResolutionDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            }
+            else
+            {
+                <input asp-for="ResolutionDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ExpeditionDate" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="ExpeditionDate" class="form-control m-input" required />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    @if (Model.ResolutionTypeName != "Cese por fallecimiento")
+    {
+        <div class="m-form__group-sub col-lg-4">
+            <label asp-for="BeginDate" class="form-control-label"></label>
+            <div class="m-input-icon m-input-icon--right">
+                <input asp-for="BeginDate" class="form-control m-input" />
+                <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+            </div>
+        </div>
+    }
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="EndDate" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="EndDate" class="form-control m-input" />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="LaborPositionType" class="form-control-label"></label>
+        <input asp-for="LaborPositionType" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="LaborPosition" class="form-control-label"></label>
+        <input asp-for="LaborPosition" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="CategoryId" class="form-control-label"></label>
+        <select asp-for="CategoryId" class="form-control m-input m-select2">
+            <option value="0" disabled selected>Selecciona una Categoria</option>
+        </select>
+        <input type="hidden" id="CategoryIdDefault" value="@Model.CategoryId" />
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ConditionId" class="form-control-label"></label>
+        <select asp-for="ConditionId" class="form-control m-input m-select2">
+            <option value="0" disabled selected>Selecciona una Condición</option>
+        </select>
+        <input type="hidden" id="ConditionIdDefault" value="@Model.ConditionId" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="Dependency" class="form-control-label"></label>
+        <select asp-for="Dependency" class="form-control m-input m-select2">
+            <option value=""></option>
+        </select>
+        <input type="hidden" id="DependencyDefault" value="@Model.Dependency" />
+    </div>
+</div>
+<div id="ExternalOrganizationContainer" class="form-group m-form__group row" style="display:none">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Funciones</label>
+        <input asp-for="Functions" placeholder="Funciones" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Es Actividad Academica</label>
+        <div class="m-input-icon m-input-icon--right m--padding-left-25">
+            <input asp-for="IsAcademicActivity" type="checkbox" />
+        </div>
+    </div>
+</div>
+<div id="TeacherActivityContainer" class="form-group m-form__group row" style="display:none">
+    <div class="m-form__group-sub col-lg-12">
+        <label class="form-control-label">Investigaciones</label>
+        <input asp-for="Investigations" placeholder="Investigaciones" class="form-control m-input" />
+    </div>
+</div>
+
+
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <label class="form-control-label">Observaciones</label>
+        <input asp-for="Observation" class="form-control m-input" />
+    </div>
+</div>

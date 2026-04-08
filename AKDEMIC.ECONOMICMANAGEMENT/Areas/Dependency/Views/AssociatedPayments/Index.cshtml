@@ -1,0 +1,161 @@
+﻿@{
+    ViewData["Title"] = "Seguimiento de Trámites";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Seguimiento de Trámites" }
+};
+}
+<style>
+    table.table-striped.table-bordered {
+        margin: 0 auto;
+        width: 100%;
+        clear: both;
+        border-collapse: collapse;
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+</style>
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Seguimientos de Trámites
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 ">
+                        <div class="row">
+                            <div class="col-xl-4">
+                                <div class="form-group m-form__group row">
+                                    <div class="m-form__group-sub col-lg-12">
+                                        <label for="PaymentStatus" class="form-control-label">Estado</label>
+                                        <select id="PaymentStatus" name="PaymentStatus" class="form-control m-input">
+                                            <option value="">Todo</option>
+                                            <option value="1">Pendiente</option>
+                                            <option value="2">Pagado</option>
+                                            <option value="3">Anulado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4">
+                                <div class="form-group m-form__group row">
+                                    <div class="m-form__group-sub col-lg-12">
+                                        <label for="" class="form-control-label"></label>
+                                        <div class="m-input m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        var InitApp = function () {
+            var datatable = {
+
+                payments: {
+                    object: null,
+                    options: {
+                        data: {
+                            source: {
+                                read: {
+                                    method: "GET",
+                                    url: "/admin/estado-pagos/get".proto().parseURL()
+                                }
+                            }
+                        },
+                        columns: [
+                            {
+                                field: "type",
+                                title: "Tipo",
+                                width: 100,
+                                template: function (row) {
+                                    return `<span class="m-badge m-badge--brand m-badge--wide">${row.type}</span>`;
+                                }
+                            },
+                            {
+                                field: "concept",
+                                title: "Concepto"
+                            },
+                            {
+                                field: "issueDate",
+                                title: "Fecha emisión"
+                            },
+                            {
+                                field: "totalamount",
+                                title: "Monto Total",
+                                textAlign: "right",
+                                template: function (row) {
+                                    return "S/. " + row.totalamount.toFixed(2);
+                                }
+                            },
+                            {
+                                field: "status",
+                                title: "ESTADO",
+                                sortable: false,
+                                width: 100,
+                                textAlign: "center",
+                                template: function (row) {
+                                    switch (row.status) {
+                                        case 1: return "<span class='m-badge m-badge--warning m-badge--wide'>Pendiente</span>";
+                                        case 2: return "<span class='m-badge m-badge--success m-badge--wide'>Pagado</span>";
+                                        case 3: return "<span class='m-badge m-badge--danger m-badge--wide'>Anulado</span>";
+                                        default:
+                                            return "<span class='m-badge m-badge--secundary m-badge--wide'>--</span>";
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    load: function () {
+
+                        var selectedStatus = $("#PaymentStatus").val();
+
+                        if (datatable.payments.object !== undefined && $.trim($(".m-datatable").html()).length) datatable.payments.object.destroy();
+                        datatable.payments.options.data.source.read.url = `/seguimiento-tramites/pagos-asociados?status=${selectedStatus}`.proto().parseURL();
+                        datatable.payments.object = $("#ajax_data").mDatatable(datatable.payments.options);
+                    },
+                    destroy: function () {
+                        if (datatable.payments.object !== undefined && $.trim($(".m-datatable").html()).length) datatable.payments.object.destroy();
+                    }
+                },
+                init: function () {
+                    datatable.payments.load();
+
+                    $("#PaymentStatus").change(function () {
+                        datatable.payments.load();
+                    });
+                }
+            };
+
+            return {
+                init: function () {
+                    datatable.init();
+                }
+            }
+        }();
+
+        $(function () {
+            InitApp.init();
+        })
+
+    </script>
+}

@@ -1,0 +1,360 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.ScaleReport.ScaleReportPdfViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <div>
+        <img style="width:100px; float: left;" src="@Model.ImagePathLogo" />
+        <p class="sign-name-title" style="text-transform: uppercase">
+            @GeneralHelpers.GetInstitutionName()
+        </p>
+    </div>
+
+    <div style="text-align:center;">
+        <p class="sign-name-subtitle">
+            INFORME ESCALAFONARIO
+        </p>
+    </div>
+
+    <table style="padding-top: 20px;">
+        <tr class="created-font">
+            <td>ASUNTO</td>
+            <td>:</td>
+            <td width="10%"></td>
+            <td width="100%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                Pago de Beneficios por años de Servicios
+            </td>
+        </tr>
+        <tr class="created-font">
+            <td>FECHA</td>
+            <td>:</td>
+            <td width="10%"></td>
+            <td width="100%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @GeneralHelpers.GetInstitutionLocation() , @Model.Today
+            </td>
+        </tr>
+    </table>
+
+<hr />
+
+<table>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 20px">1.</td>
+        <td width="30%" style="padding-left: 20px; text-decoration: underline;">DATOS PERSONALES</td>
+        <td width="10%"></td>
+        <td width="55%" style="text-align: justify;"></td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">1.1</td>
+        <td width="30%" style="padding-left: 20px">APELLIDOS Y NOMBRES</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.UserName
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">1.2</td>
+        <td width="30%" style="padding-left: 20px;">ESTADO CIVIL</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.CivilStatus
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">1.3</td>
+        <td width="30%" style="padding-left: 20px;">FECHA DE NACIMIENTO</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.Birthday
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">1.4</td>
+        <td width="30%" style="padding-left: 20px;">LUGAR DE NACIMIENTO</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.Birthplace
+        </td>
+    </tr>
+
+</table>
+
+<table style="padding-top: 20px">
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 20px">2.</td>
+        <td width="30%" style="padding-left: 20px; text-decoration: underline;">Grados y/o títulos</td>
+        <td width="10%"></td>
+        <td width="55%" style="text-align: justify;"></td>
+    </tr>
+
+</table>
+
+<table>
+
+    @foreach (var item in Model.LstTechnicalStudies)
+    {
+        <tr class="created-font">
+            <td style="padding-left: 85px; font-weight: 200; text-transform: initial;">
+                @("Técnico en " + item.Specialty + ". " + item.Institution + ": " + item.ExpeditionFormattedDate)
+            </td>
+        </tr>
+    }
+
+    @foreach (var item in Model.LstBachelorDegrees)
+    {
+        <tr class="created-font">
+            <td style="padding-left: 85px; font-weight: 200; text-transform: initial;">
+                @("Bachiller en " + item.Specialty + ". " + item.Institution + ": " + item.ExpeditionFormattedDate)
+            </td>
+        </tr>
+    }
+
+    @foreach (var item in Model.LstProfessionalTitles)
+    {
+        <tr class="created-font">
+            <td style="padding-left: 85px; font-weight: 200; text-transform: initial;">
+                @("Titulado en " + item.Specialty + ". " + item.Institution + ": " + item.ExpeditionFormattedDate)
+            </td>
+        </tr>
+    }
+
+    @foreach (var item in Model.LstSecondSpecialties)
+    {
+        <tr class="created-font">
+            <td style="padding-left: 85px; font-weight: 200; text-transform: initial;">
+                @("Especialidad en " + item.Specialty + ". " + item.Institution + ": " + item.ExpeditionFormattedDate)
+            </td>
+        </tr>
+    }
+
+    @foreach (var item in Model.LstMasterDegrees)
+    {
+        <tr class="created-font">
+            <td style="padding-left: 85px; font-weight: 200; text-transform: initial;">
+                @("Maestro en " + item.Specialty + ". " + item.Institution + ": " + item.ExpeditionFormattedDate)
+            </td>
+        </tr>
+    }
+
+    @foreach (var item in Model.LstDoctoralDegrees)
+    {
+        <tr class="created-font">
+            <td style="padding-left: 85px; font-weight: 200; text-transform: initial;">
+                @("Doctor en " + item.Specialty + ". " + item.Institution + ": " + item.ExpeditionFormattedDate)
+            </td>
+        </tr>
+    }
+
+</table>
+    
+<table style="padding-top: 20px">
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 20px">3.</td>
+        <td width="30%" style="padding-left: 20px; text-decoration: underline;">Situación Laboral</td>
+        <td width="10%"></td>
+        <td width="55%" style="text-align: justify;"></td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">3.1</td>
+        <td width="30%" style="padding-left: 20px;">Tipo de Labor</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.LaborType
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">3.2</td>
+        <td width="30%" style="padding-left: 20px">Departamento Académico</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.AcademicDepartment
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">3.3</td>
+        <td width="30%" style="padding-left: 20px">Régimen Laboral</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.LaborRegime
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">3.4</td>
+        <td width="30%" style="padding-left: 20px">Sistema de Pensión</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.RetirementSystem
+        </td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">3.5</td>
+        <td width="30%" style="padding-left: 20px">Condición Laboral</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+            @Model.LaborCondition
+        </td>
+    </tr>
+
+</table>
+
+<table style="padding-top: 20px">
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 20px">4.</td>
+        <td width="95%" style="padding-left: 20px; text-decoration: underline;">Record Laboral</td>
+    </tr>
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">4.1</td>
+        <td width="95%" style="padding-left: 20px">Del ingreso y otras acciones de personal</td>
+    </tr>
+
+</table>
+
+@if (Model.LstLaborRecord.Count > 0)
+{
+    <table class="minimalistBlack">
+
+        <thead>
+        <tr>
+            <th>Resolución</th>
+            <th>Fecha</th>
+            <th>Periodos</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model.LstLaborRecord)
+        {
+            <tr>
+                <td>@item.ResolutionNumber</td>
+                <td>@item.ExpeditionFormattedDate</td>
+                <td>@(!string.IsNullOrWhiteSpace(item.FormattedBeginDate) ? (!string.IsNullOrWhiteSpace(item.FormattedEndDate) ? (item.FormattedBeginDate + " al " + item.FormattedEndDate) : item.FormattedBeginDate) : item.ExpeditionFormattedDate)</td>
+            </tr>
+        }
+        </tbody>
+    
+    </table>
+}
+else
+{
+    <table class="minimalistBlack">
+
+        <tr class="created-font">
+            <td style="text-align: center; font-weight: 200; text-transform: none;">
+                No existen registros
+            </td>
+        </tr>
+
+    </table>
+}
+
+<table style="padding-top: 10px">
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 40px">4.2</td>
+        <td width="30%" style="padding-left: 20px">Tiempo de servicio</td>
+        <td width="10%">:</td>
+        <td width="55%" style="text-align: justify; font-weight: 200; text-transform: none;">
+            @("Son " + Model.TotalYears + " años, " + Model.TotalMonths + " meses y " + Model.RemainingDays + " días de servicios prestados a la institución como servidor al " + Model.Today + ".")
+        </td>
+    </tr>
+</table>
+
+<table style="padding-top: 20px">
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 20px">5.</td>
+        <td width="95%" style="padding-left: 20px;">Bonificación por tiempo de servicios</td>
+    </tr>
+
+</table>
+
+@if (Model.LstQuinquenniums.Count > 0)
+{
+    <table class="minimalistBlack">
+
+        <thead>
+        <tr>
+            <th>Resolución</th>
+            <th>Fecha</th>
+            <th>Periodos</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model.LstQuinquenniums)
+        {
+            <tr>
+                <td>@item.ResolutionNumber</td>
+                <td>@item.ExpeditionFormattedDate</td>
+                <td>@(!string.IsNullOrWhiteSpace(item.FormattedBeginDate) ? (!string.IsNullOrWhiteSpace(item.FormattedEndDate) ? (item.FormattedBeginDate + " al " + item.FormattedEndDate) : item.FormattedBeginDate) : item.ExpeditionFormattedDate)</td>
+            </tr>
+        }
+        </tbody>
+
+    </table>
+}
+else
+{
+    <table class="minimalistBlack">
+
+        <tr class="created-font">
+            <td style="text-align: center; font-weight: 200; text-transform: none;">
+                No existen registros
+            </td>
+        </tr>
+
+    </table>
+}
+
+<table style="padding-top: 20px">
+
+    <tr class="created-font">
+        <td width="5%" style="padding-left: 20px; text-decoration: underline;">NOTA:</td>
+        <td width="95%" style="padding-left: 20px; text-align: justify; font-weight: 200; text-transform: none;">
+            El presente Informe Escalafonario, se emite en base a las Resoluciones Rectorales que obran en los archivos
+            de Escalafón; por lo que al no coincidir con las Constancias de haberes, se toman en cuenta solo como
+            Reconocimiento de Años de Servicios mas no como Aportación al Sistema de Pensiones al que corresponde por no
+            figurar pago de Remuneraciones.
+        </td>
+    </tr>
+
+</table>
+
+<table style="padding-top: 20px">
+
+    <tr class="created-font">
+        <td width="55%"></td>
+        <td width="45%" style="text-align: right; font-weight: 200; text-transform: none;">
+            Es cuanto informo a Ud. para los fines convenientes.
+        </td>
+    </tr>
+    <tr class="created-font">
+        <td width="55%"></td>
+        <td width="45%" style="text-align: justify; font-weight: 200; text-transform: none; text-align: right;">
+            Atentamente,
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

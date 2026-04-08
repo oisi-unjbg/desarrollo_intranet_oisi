@@ -1,0 +1,183 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.ProfessionalTitle.ProfessionalTitleViewModel
+ 
+
+<input type="hidden" asp-for="StudyId" />
+<input type="hidden" asp-for="UserId" />
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.FullName</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="Abbreviation" class="form-control-label">Abreviatura</label>
+        <input asp-for="Abbreviation" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-8">
+        <label asp-for="Name" class="required-form-label"></label>
+        <input asp-for="Name" class="form-control m-input" required />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Specialty" class="form-control-label"></label>
+        <input asp-for="Specialty" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Modalidad de Estudio</label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="WorkerStudyModality" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.SCALE_WORKER_STUDY_MODALITY.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value="-1" disabled selected>Selecciona un Modalidad de Estudio</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="InstitutionType" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="InstitutionType" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.INSTITUTION_TYPES.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="IsApprovedBySunedu" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right m--padding-left-25">
+            <input asp-for="IsApprovedBySunedu" type="checkbox" />
+        </div>
+    </div>
+</div>
+
+<div id="SuneduFileContainer" class="form-group m-form__group row" style="display:none">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Comentario Validación</label>
+        <input asp-for="ValidationText" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label class="form-control-label">Documento de Validación</label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="StudyValidationDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+            <label class="custom-file-label selected">
+                Seleccione un Documento
+            </label>
+        </div>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-3">
+        <label class="required-form-label">Es Complementario</label>
+        <div class="m-input-icon m-input-icon--right m--padding-left-25">
+            <input asp-for="IsComplementary" type="checkbox" value="true" />
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-3">
+        <label class="form-label">Nro. de libro</label>
+        <input asp-for="BookNumber" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-3">
+        <label class="form-label">Código de Diploma</label>
+        <input asp-for="DiplomaNumber" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-3">
+        <label class="form-label">Nro. de registro de hojas</label>
+        <input asp-for="FolioNumber" class="form-control m-input" />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="InstitutionId" class="required-form-label"></label>
+        <div class="input-group" style="flex-wrap:initial">
+            <select asp-for="InstitutionId" class="form-control m-input m-select2" required>
+                <option value="0" disabled selected>Selecciona un Instituto</option>
+            </select>
+            <div class="input-group-append">
+                <button id="btnInstitutionAdd" class="btn btn-primary" type="button">+</button>
+            </div>
+        </div>
+        <input type="hidden" id="InstitutionDefault" value="@Model.InstitutionId" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="Document" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+
+            @if (Model.StudyId.HasValue)
+            {
+                <input asp-for="Document" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            }
+            else
+            {
+                <input asp-for="Document" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ExpeditionDate" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="ExpeditionDate" class="form-control m-input" required />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="BeginDate" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="BeginDate" class="form-control m-input" />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="EndDate" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="EndDate" class="form-control m-input" />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+</div>
+
+<div class="m--margin-top-10">
+    <div class="m-form__heading m--margin-bottom-5">
+        <div class="m-form__custom-heading-subtitle">
+            Lugar de expedición del estudio
+            @*<i data-toggle="m-tooltip" data-width="auto" data-html="true" class="m-form__heading-help-icon flaticon-info" title="" data-original-title="<strong>Departamento</strong>, <strong>provincia</strong> y <strong>distrito</strong> hábil solo para <strong>Perú</strong>"></i>*@
+        </div>
+    </div>
+    <div class="form-group m-form__group row">
+        <div class="col-lg-3 m-form__group-sub">
+            <label asp-for="StudyCountryCode" class="required-form-label"></label>
+            <select asp-for="StudyCountryCode" class="form-control m-input m-select2 select2-country" disabled required></select>
+            <input type="hidden" id="StudyCountryCodeDefault" value="@Model.StudyCountryCode" />
+        </div>
+        <div class="col-lg-3 m-form__group-sub">
+            <label asp-for="StudyDepartmentId" class="form-control-label"></label>
+            <select asp-for="StudyDepartmentId" class="form-control m-input m-select2 select2-departments" disabled></select>
+            <input type="hidden" id="StudyDepartmentIdDefault" value="@Model.StudyDepartmentId" />
+        </div>
+        <div class="col-lg-3 m-form__group-sub">
+            <label asp-for="StudyProvinceId" class="form-control-label"></label>
+            <select asp-for="StudyProvinceId" class="form-control m-input m-select2 select2-provinces" disabled></select>
+            <input type="hidden" id="StudyProvinceIdDefault" value="@Model.StudyProvinceId" />
+        </div>
+        <div class="col-lg-3 m-form__group-sub">
+            <label asp-for="StudyDistrictId" class="form-control-label"></label>
+            <select asp-for="StudyDistrictId" class="form-control m-input m-select2 select2-districts" disabled></select>
+            <input type="hidden" id="StudyDistrictIdDefault" value="@Model.StudyDistrictId" />
+        </div>
+    </div>
+</div>

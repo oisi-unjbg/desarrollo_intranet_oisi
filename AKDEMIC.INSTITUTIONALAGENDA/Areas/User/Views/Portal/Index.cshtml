@@ -1,0 +1,61 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="content-row">
+    <input type="hidden" id="target" value="@ViewData["MenuUrl"]" />
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="content-title">
+                <p>@ViewData["MenuName"]</p>
+            </div>
+            <div class="content-body">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section  Scripts {
+
+    <script>
+
+        InitApp = function () {
+    var offers = {
+        buildUrl: function () {
+            var target = $("#target").val();
+            return `/portal/${target}/get`;
+        },
+        refresh: function () {
+            mApp.block(".content-body");
+
+            $.ajax({
+                url: offers.buildUrl()
+            }).done(function (data) {
+                $(".content-body").html(data);
+            }).fail(function () {
+                toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+            }).always(function () {
+                mApp.unblock(".content-body");
+            });
+        },
+        init: function () {
+            offers.refresh();
+        }
+    };
+
+    return {
+        init: function () {
+            offers.init();
+        }
+    };
+}();
+
+$(function () {
+    InitApp.init();
+});
+
+    </script>
+
+}

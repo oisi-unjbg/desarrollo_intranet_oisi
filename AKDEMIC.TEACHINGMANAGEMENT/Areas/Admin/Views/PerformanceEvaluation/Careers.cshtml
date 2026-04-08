@@ -1,0 +1,123 @@
+﻿@{
+    ViewData["Title"] = "Departamentos Académicos";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Action = "Index", Controller = "PerformanceEvaluation", Area ="Admin" ,Name = "Evaluación de desempeño" },
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() },
+    };
+}
+
+<input type="hidden" value="@ViewBag.TemplateId" id="TemplateId" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+
+                @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN))
+                {
+
+                    @if (bool.Parse(ViewBag.IsQualified.ToString()) && !bool.Parse(ViewBag.IsPublished.ToString()))
+                    {
+                        <button id="publish_results" type="button" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-upload"></i>
+                                <span>Publicar Resultados</span>
+                            </span>
+                        </button>
+                    }
+
+                    @if (bool.Parse(ViewBag.IsQualified.ToString()) && bool.Parse(ViewBag.IsPublished.ToString()))
+                    {
+                        <a href="/admin/evaluacion-desempenio/resultados-publicados/@ViewBag.TemplateId"  class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-bar-chart"></i>
+                                <span>Ver Resultados</span>
+                            </span>
+                        </a>
+                    }
+
+
+                    <a href="/admin/evaluacion-desempenio/escala-valorativa/@ViewBag.TemplateId" class="ml-1 btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-cog"></i>
+                            <span>Escala Valorativa</span>
+                        </span>
+                    </a>
+                }
+            </div>
+
+
+        </div>
+        <div class="m-portlet__body">
+            <h5 class="m--font-boldest">@ViewBag.EvaluationName</h5>
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table id="careers-datatable" class="table table-striped mt-2"></table>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">Plantillas Asociadas</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table id="templates-datatable" class="table table-striped"></table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" id="modal_template_preview">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vista previa</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="container_preview">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" value="@ViewBag.EnabledCriterions" />
+<div id="chart_container" class="d-none"></div>
+
+@section Scripts {
+<script>
+    var IsAdmin = @((User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN)) ?"true" : "false");
+    var EnabledCriterions = @(ViewBag.EnabledCriterions.ToString().ToLower());
+</script>
+<script src="~/js/lib/highcharts/highcharts.js"></script>
+<script src="~/js/lib/highcharts/highcharts-more.js"></script>
+<script src="~/js/lib/highcharts/exporting.js"></script>
+<script src="~/js/lib/highcharts/export-data.js"></script>
+<script src="~/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+<script src="~/js/areas/admin/performance-evaluation/careers.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,59 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserInternalProcedureDateRangeReportViewModels.PdfViewModels
+@model ReportViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <table class="mainTable">
+        <tr>
+            <td colspan="3">
+                <div class="title">REPORTES DE TR&Aacute;MITES INTERNOS POR RANGO DE FECHAS</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p> <span class="boldWord">FECHA DE INICIO: </span> @Model.StartDate</p>
+            </td>
+            <td>
+                <p><span class="boldWord">FECHA DE FIN: </span> @Model.EndDate</p>
+            </td> 
+        </tr>
+         
+        <tr>
+            <td colspan="3">
+                <table class="firstChildTable">
+                    <tr>
+                        <td>ASUNTO DEL TRÁMITE</td>
+                        <td>NOMBRE DEL REMITENTE</td>
+                        <td>DEPENDENCIA ACTUAL</td>
+                        <td>ESTADO</td>
+                        <td>CÓDIGO</td>
+                        <td>DURACIÓN</td>
+                        <td>FECHA DE SOLICITUD</td>
+                    </tr>
+                    @foreach (var userInternalProcedureViewModel in Model.UserInternalProcedureViewModels)
+                    {
+                    <tr>
+                        <td>@userInternalProcedureViewModel.InternalProcedureViewModel.Subject</td>
+                        <td>@userInternalProcedureViewModel.UserViewModel.FullName</td>
+                        <td>@userInternalProcedureViewModel.DependencyViewModel?.Name</td>
+                        <td>@ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.VALUES[userInternalProcedureViewModel.Status]</td>
+                        <td>@userInternalProcedureViewModel.InternalProcedureViewModel.Code</td>
+                        <td>@userInternalProcedureViewModel.InternalProcedureViewModel.Duration</td>
+                        <td>@userInternalProcedureViewModel.ParsedCreatedAt</td>
+                    </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"></td>
+        </tr>
+    </table>
+</body>
+</html> 

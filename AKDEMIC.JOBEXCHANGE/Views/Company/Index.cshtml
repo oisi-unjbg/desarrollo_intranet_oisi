@@ -1,0 +1,142 @@
+﻿@model bool
+@{
+    ViewBag.Title = "Directorio de Empresas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Empresas" },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+<style>
+    .box-reporte {
+        margin-top: 12px;
+        margin-bottom: 12px;
+        background-color: white;
+        box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .hr-box-reporte {
+        border-top: 4px dotted #827ca1;
+        width: 90% !important;
+    }
+
+    .box-oferta-datos {
+        margin: 15px;
+        text-align: left;
+    }
+
+    .description {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    .pagination {
+        text-align: center;
+    }
+
+        .pagination li {
+            width: 35px;
+            height: 35px;
+            text-align: center;
+            padding: 9px 0px;
+            margin: 0px 5px;
+            cursor: pointer;
+        }
+
+            .pagination li.btn-primary {
+                cursor: auto;
+                pointer-events: none;
+            }
+</style>
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            @if (Model)
+            {
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <button class="btn btn-success" id="invite-enterprise"> Invitar empresa</button>
+                        </li>
+                    </ul>
+                </div>
+            }
+
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-1 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-2 order-xl-2 m--align-right">
+                        <button id="btnSearchCompanies" class="btn btn-primary m-btn m-btn--air">Buscar</button>
+                        @if (Model)
+                        {
+                            <button id="btnPdf" class="btn btn-success m-btn m-btn--air">PDF</button>
+                            <button id="btnExcel" class="btn btn-success m-btn m-btn--air">Excel</button>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="company-data"></div>
+            <div class="row" id="pagination">
+                <ul class="pagination"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="ModalInviteEnterprise" class="modal fade" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Invitar empresa
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form-invite-enterprise">
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="form-control-label" for="EnterpriseEmail">Correo electrónico de la empresa</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input id="Email" name="Email" class="form-control m-input" placeholder="Correo electrónico" type="text" required autocomplete="off" />                              
+                            </div>
+                        </div>
+                    </div>                   
+                </div>
+                <div class="modal-footer">
+                    <button id="sendInvite" type="submit" class="btn btn-info">
+                        Enviar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/general/index.js" asp-append-version="true"></script>
+}

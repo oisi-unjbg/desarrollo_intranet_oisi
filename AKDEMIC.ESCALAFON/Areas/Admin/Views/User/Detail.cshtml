@@ -1,0 +1,172 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Admin.ViewModels.UserViewModels.UserViewModel
+
+@inject IViewLocalizer Localizer
+ 
+
+@{
+    ViewBag.Title = Localizer["PageTitle"].Value;
+    ViewBag.SubTitle = Localizer["PageSubtitle"].Value;
+
+    ViewBag.BackUrl = Url.Action("Index", "User");
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = Localizer["Breadcrumb01"].Value, Area = "Admin", Controller = "User", Action = "Index"},
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            @if (ViewBag.Deleted != 1)
+            {
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            @await Html.PartialAsync("_UserManageData", Model)
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+        <div class="m-form m-form--state m-form--fit">
+            <div class="m-portlet__body">
+                <input hidden asp-for="Id" />
+
+                <div class="m-card-profile">
+                    @*<div class="m-card-profile__title">
+                @Localizer["Photo"]
+            </div>*@
+                    <div class="m-card-profile__pic">
+                        <div class="m-card-profile__pic-wrapper">
+                            <img id="current-picture" src="@(string.IsNullOrEmpty(Model.PictureUrl) ? "/images/demo/user.png" : $"/documentos/{Model.PictureUrl}")" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-label">Estado</label>
+                        @switch (Model.State)
+                        {
+                            case 1:
+                                <input class="form-control m-input" placeholder='Activo' disabled />
+                                break;
+                            case 2:
+                                <input class="form-control m-input" placeholder='Activo Temporal' disabled />
+                                break;
+                            case 3:
+                                <input class="form-control m-input" placeholder='Inactivo' disabled />
+                                break;
+                            default:
+                                <input class="form-control m-input" placeholder='' disabled />
+                                break;
+                        }
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Usuario</label>
+                        <input value="@Model.UserName" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["Dni"]</label>
+                        <input asp-for="Dni" class="form-control m-input" placeholder='@Localizer["Dni"]' type="text" disabled />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["Name"]</label>
+                        <input asp-for="Name" class="form-control m-input" placeholder='@Localizer["Name"]' disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["PaternalSurname"]</label>
+                        <input asp-for="PaternalSurname" class="form-control m-input" placeholder='@Localizer["PaternalSurname"]' disabled />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["MaternalSurname"]</label>
+                        <input asp-for="MaternalSurname" class="form-control m-input" placeholder='@Localizer["MaternalSurname"]' disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["Sex"]</label>
+                        <input value="@ConstantHelpers.SEX.VALUES[Model.Sex]" class="form-control m-input" type="text" disabled />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Teléfono</label>
+                        <input asp-for="PhoneNumber" class="form-control m-input" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Teléfono 2</label>
+                        <input asp-for="PhoneNumber2" class="form-control m-input" disabled />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["Roles"]</label>
+                        <input asp-for="SelectedRoles" class="form-control m-input" type="text" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">@Localizer["Email"]</label>
+                        <input asp-for="Email" class="form-control m-input" placeholder='@Localizer["Email"]' type="email" disabled />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Régimen Laboral</label>
+                        <input id="LaborRegime" class="form-control m-input" type="text" disabled />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Condición Laboral</label>
+                        <input id="LaborCondition" class="form-control m-input" type="text" disabled />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Categoría Laboral</label>
+                        <input id="LaborCategory" class="form-control m-input" type="text" disabled />
+                    </div>
+                    <div id="dedicationContainer" class="m-form__group-sub col-lg-6" style="display:none">
+                        <label class="form-control-label">Dedicación</label>
+                        <input id="Dedication" class="form-control m-input" type="text" disabled />
+                    </div>
+                </div>
+                <div id="teacherAcademicDepartmentContainer" class="form-group m-form__group row" style="display:none">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Departamento Académico</label>
+                        <input id="AcademicDepartmentId" class="form-control m-input" type="text" disabled />
+                    </div>
+                </div>
+                <div id="administrativeContainer" class="form-group m-form__group row" style="display:none">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Dependencia(s)</label>
+                        <input id="Dependencies" class="form-control m-input" type="text" disabled />
+                    </div>
+                </div>
+
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+                <div class="m-form__actions">
+                    <a asp-area="Admin" asp-controller="User" asp-action="Index" class="btn btn-secondary m-btn m-btn--custom m-btn--icon m--margin-right-5">
+                        Regresar
+                    </a>
+                    <a asp-area="Admin" asp-action="Edit" asp-controller="User" asp-route-id="@Model.Id" class="btn btn-primary m-btn m-btn--custom m-btn--icon">
+                        <i class="la la-edit"></i>&nbsp;Editar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/user/detail.js"></script>
+}

@@ -1,0 +1,239 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserExternalProcedureViewModels.UserExternalProcedureUpViewModel
+@{
+    ViewData["Title"] = "MESA DE PARTES VIRTUAL SECRETARÍA GENERAL";
+    Layout = "~/Views/Shared/Templates/Default/_PublicLayout.cshtml";
+    ViewBag.BackUrl = Url.Action("Index", "UserExternalProcedure", new { area = "Dependency" });
+}
+
+
+
+@section Styles {
+<style>
+    #portlet-title {
+        font-size: 2rem;
+        padding-top: 3vh;
+        padding-bottom: 3vh;
+        text-align: center;
+        display: block;
+    }
+
+    .portlet-subtitle {
+        font-size: 0.75rem;
+        color: black;
+        display: block;
+        font-weight: lighter;
+    }
+
+    .form-control-feedback {
+        color: #f4516c;
+    }
+
+    .m-wizard.m-wizard--2 .m-wizard__head {
+        position: relative;
+        margin: 2rem 0 3rem 0;
+        padding: 0 62rem;
+    }
+
+    .mx-auto {
+        margin-left: 300px;
+        margin-right: auto !important;
+    }
+</style>
+
+}
+
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-content">
+        <!--Begin::Main Portlet-->
+        <div class="m-portlet m-portlet--full-height">
+            <!--begin: Portlet Head-->
+
+            <div class="m-portlet__head" style="text-align:center;">
+                <h4 style="text-align:left;margin-top:20px;">
+                    Detalle de la solicitud de tr&aacute;mite externo
+                </h4>
+                <div class="m-portlet__head-caption" style="margin-left:300px; margin-right: auto !important;">
+                    <div class="m-portlet__head-title">
+                        <span class="m-portlet__head-icon m--hide">
+                            <i class="la la-gear"></i>
+                        </span>
+                        <h1 id="portlet-title" class="m-portlet__head-text text-primary">
+                            MESA DE PARTES VIRTUAL SECRETAR&Iacute;A GENERAL<br />
+                        </h1>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <a class="m-portlet__nav-link m-portlet__nav-link--icon">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="m-stack__item m-stack__item--middle m-brand__tools mt-3">
+                    <a href="@ViewBag.BackUrl" class="btn m-btn--pill btn-outline-primary">
+                        <span>Volver al Inicio</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card card-custom">
+                <div class="card-header" style="padding-left:800px;">
+                    <div class="card-toolbar">
+                        <ul class="nav nav-light-success nav-bold nav-pills tabs">
+
+                            <li class="nav-item">
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+            <form id="create-external-procedure" asp-area="" asp-controller="ExternalProcedure" asp-action="CreateExternalProcedure" enctype="multipart/form-data" class="m-form m-form--state m-form--fit">
+                <div class="card-body">
+                    <input type="hidden" asp-for="UserExternalProcedureRecordId"/>
+                    <input type="hidden" asp-for="UserExternalProcedureId"/>
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    <div class="m-form__heading">
+                        <h5 class="m-form__custom-heading-subtitle">DATOS DEL REMITENTE </h5>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="DocumentType"></label>
+                            <select asp-for="DocumentType" class="form-control m-input m-select2 document-type-select2" disabled>
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.VALUES.Where(x => x.Key != AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.BIRTH_CERTIFICATE))
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="NroDocument"></label>
+                            <input asp-for="NroDocument" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="Names"></label>
+                            <input asp-for="Names" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="PaternalName"></label>
+                            <input asp-for="PaternalName" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="MaternalName"></label>
+                            <input asp-for="MaternalName" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="BirthDate"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="BirthDate" class="form-control m-input BirthDate" readonly="readonly" disabled />
+                                <div asp-validation-for="EntryDate" class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Address"></label>
+                            <textarea asp-for="Address" class="form-control m-input disable-resize" rows="6" disabled></textarea>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Email"></label>
+                            <input asp-for="Email" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Phone1"></label>
+                            <input asp-for="Phone1" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Phone2" class=""></label>
+                            <input asp-for="Phone2" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+
+
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    <div class="m-form__heading">
+                        <h5 class="m-form__custom-heading-subtitle">DATOS DEL DOCUMENTO </h5>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="ExternalProcedureType"></label>
+                            <select asp-for="ExternalProcedureType" class="form-control m-input m-select2  external-procedure-select2" disabled>
+                                <option selected>@Model.ExternalProcedureTypeName</option>
+                            </select>
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="ExternalProcedureCost"> </label>
+                            <input asp-for="ExternalProcedureCost" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="Dependency">Dependencia </label>
+                            <input asp-for="Dependency" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-3">
+                            <label asp-for="DocumentTypeDependency">Tipo de Documento </label>
+                            <input asp-for="DocumentTypeDependency" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-4">
+                            <label asp-for="EntryDate">Fecha de Ingreso</label>
+                            <input asp-for="EntryDate" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-4">
+                            <label asp-for="Page">Folio</label>
+                            <input asp-for="Page" class="form-control m-input" disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-4">
+                            <label asp-for="Priority">Prioridad de Asunto</label>
+                            <input asp-for="Priority" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="Subject"></label>
+                            <textarea asp-for="Subject" class="form-control m-input disable-resize" rows="6" disabled></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <table class="table table-striped table-bordered" id="tbl-files">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre de Archivo</th>
+                                        <th>Tamaño</th>
+                                        <th>Opción</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/modules/file.js"></script>
+    <script src="~/js/views/externalprocedure/index.js" asp-append-version="true"></script>
+}

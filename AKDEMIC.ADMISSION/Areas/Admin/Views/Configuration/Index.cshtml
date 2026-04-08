@@ -1,0 +1,1212 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admin.ViewModels.ConfigurationViewModels.ConfigurationViewModel
+@{
+    ViewData["Title"] = "Configuración del sistema";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+
+    var index = 1;
+}
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-2"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            <strong>Advertencia</strong> Las variables de configuración mostradas son utilizadas en las distintas funcionalidades.
+            <br />Los cambios realizados se aplicar&aacute;n de manera instantanea en el sistema.
+        </div>
+        <div class="m-alert__close">
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Información del sistema
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <form id="configForm" class="m-form m-form--state">
+            <div class="m-portlet__body">
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Configuración de pago:</h3>
+                    </div>
+
+                    <h5 class="m-form__heading-title" style="padding-bottom: 10px;">Modalidad de pago</h5>
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.PaymentBank == 1)
+                                            {
+                                                <input type="radio" id="PaymentBank-1" asp-for="PaymentBank" value="1" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" id="PaymentBank-1" asp-for="PaymentBank" value="1" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Pago Previo</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            Comentario acerca del pago previo
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="col-lg-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.PaymentBank == 0)
+                                            {
+                                                <input type="radio" id="PaymentBank-2" asp-for="PaymentBank" value="0" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" id="PaymentBank-2" asp-for="PaymentBank" value="0" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Pago Posterior</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            Comentario acerca del pago posterior
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6 previous-payment-type-div" style="display:@(Model.PaymentBank==1?"block":"none")">
+                            <label asp-for="PreviousPaymentType"></label>
+                            @if (Model.PaymentBank == 1)
+                            {
+                                <select asp-for="PreviousPaymentType" asp-items="Model.PreviousPaymentTypes" required class="form-control m-select2 select2-previous-payment-type">
+                                </select>
+                            }
+                            else
+                            {
+                                <select asp-for="PreviousPaymentType" asp-items="Model.PreviousPaymentTypes" class="form-control m-select2 select2-previous-payment-type">
+                                </select>
+                            }
+                        </div>
+                    </div>
+
+                    <h5 class="m-form__heading-title" style="padding-bottom: 10px;">Código de banco y universidad</h5>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-3 m-form__group-sub">
+                            <label class="">C&oacutedigo de banco :</label>
+                            <input asp-for="BankCode" class="form-control m-input m--align-left" type="text" />
+                        </div>
+                        <div class="col-md-3 m-form__group-sub row">
+                            <label class="">C&oacutedigo de universidad :</label>
+                            <input asp-for="UniversityCode" class="form-control m--align-left" type="text" />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="PaymentOrderText"></label>
+                        <textarea asp-for="PaymentOrderText" class="form-control m-input" type="text" rows="5"></textarea>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Diferenciaci&oacute;n de pago por tipo de colegio:</h3>
+                    </div>
+                    <div class="row">
+                        <label class="col-md-3 col-form-label"> Pago diferente :</label>
+                        <div class="col-xs-5 col-md-3">
+                            <span class="m-switch m-switch--icon">
+                                <label>
+                                    @if (Model.FolderForUsersImages)
+                                    {
+                                        <input asp-for="TypeOfSchoolPayment" type="checkbox" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="TypeOfSchoolPayment" type="checkbox">
+                                    }
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Test vocacional:</h3>
+                    </div>
+
+                    <div class="row">
+                        <label class="col-lg-2 col-md-3 col-form-label"> Visibilidad :</label>
+                        <div class="col-xs-5 col-md-3">
+                            <span class="m-switch m-switch--icon">
+                                <label>
+                                    @if (Model.VocacionalTestVisibilityFlag)
+                                    {
+                                        <input asp-for="VocacionalTestVisibilityFlag" type="checkbox" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="VocacionalTestVisibilityFlag" type="checkbox">
+                                    }
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                        <label class="col-md-2 col-form-label"> Obligatorio :</label>
+                        <div class="col-xs-5 col-md-3">
+                            <span class="m-switch m-switch--icon">
+                                <label>
+                                    @if (Model.VocacionalTestRequiredFlag)
+                                    {
+                                        <input asp-for="VocacionalTestRequiredFlag" type="checkbox" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="VocacionalTestRequiredFlag" type="checkbox">
+                                    }
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Configuraci&oacute;n del c&oacute;digo de postulante:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label class="col-lg-5 col-md-3 col-form-label"> Usar dni como código de postulante :</label>
+                            <div class="col-xs-5 col-md-3">
+                                <span class="m-switch m-switch--icon">
+                                    <label>
+                                        @if (Model.postulationCodeUsingDNI)
+                                        {
+                                            <input asp-for="postulationCodeUsingDNI" type="checkbox" checked>
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="postulationCodeUsingDNI" type="checkbox">
+                                        }
+                                        <span></span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub row">
+
+
+                            <div class="col-md-4 m-form__group-sub">
+                                @if (Model.postulationCodeUsingDNI)
+                                {
+                                    <label asp-for="PostulantCodeFormat" class="col-form-label"></label>
+                                    <input asp-for="PostulantCodeFormat" id="postulant-user-format" class="form-control" disabled />
+                                    <span class="m-form__help">Ej: yyyypprrrr</span>
+                                }
+                                else
+                                {
+                                    <label asp-for="PostulantCodeFormat" class="col-form-label"></label>
+                                    <input asp-for="PostulantCodeFormat" id="postulant-user-format" class="form-control" />
+                                    <span class="m-form__help">Ej: yyyypprrrr</span>
+                                }
+                            </div>
+
+                            <div class="col-md-4 m-form__group-sub">
+                                <label class="col-form-label">Vista previa</label>
+                                <div id="format-example" style=" font-size: 16px; font-weight: 500;"></div>
+                            </div>
+
+                            <div class="col-md-4 m-form__group-sub">
+                                <label class="col-form-label"></label>
+                                <ul>
+                                    <li>y: año de ingreso</li>
+                                    <li>p: periodo de ingreso</li>
+                                    <li>f: código de facultad</li>
+                                    <li>c: código de escuela</li>
+                                    <li>a: código de programa académico</li>
+                                    <li>m: modalidad de ingreso</li>
+                                    <li>o: identidad racial</li>
+                                    <li>r: correlativo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Resultados de admisi&oacute;n:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="AdmissionTiebreakerModality"></label>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.AdmissionTiebreakerModality == 1)
+                                            {
+                                                <input type="radio" asp-for="AdmissionTiebreakerModality" value="1" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="AdmissionTiebreakerModality" value="1" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Ingresan todos los postulantes</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            En caso de un empate en la última vacante disponible, ingresarán todos los postulantes
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="col-lg-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.AdmissionTiebreakerModality == 2)
+                                            {
+                                                <input type="radio" asp-for="AdmissionTiebreakerModality" value="2" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="AdmissionTiebreakerModality" value="2" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label asp-for="AdmissionTiebreakerModality">Selección manual del postulante admitido</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            En caso de un empate en la última vacante disponible, la selección del postulante admitido será manual
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <label class="col-md-3 col-form-label" asp-for="EnableRandomTeacherAssignment"></label>
+                        <div class="col-xs-5 col-md-3">
+                            <span class="m-switch m-switch--icon">
+                                <label>
+                                    @if (Model.EnableRandomTeacherAssignment)
+                                    {
+                                        <input asp-for="EnableRandomTeacherAssignment" type="checkbox" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="EnableRandomTeacherAssignment" type="checkbox">
+                                    }
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Tiempo de recojo de constancia de ingreso:</h3>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="form-group m-form__group row">
+                                <div class="col-md-3 m-form__group-sub">
+                                    <div class="row">
+                                        <label class="col-md-6 col-form-label">Tiempo :</label>
+
+                                        <div class="col-xs-5 col-md-6">
+                                            <div class="input-group">
+                                                <input asp-for="ProofOfIncomePickUpTime" class="form-control m--align-left" type="text" />
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">
+                                                        <i>días.</i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Carpeta de Imágenes de Estudiantes:</h3>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <label class="col-md-3 col-form-label"> Usar Ruta de carpeta :</label>
+                                <div class="col-xs-5 col-md-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.FolderForUsersImages)
+                                            {
+                                                <input asp-for="FolderForUsersImages" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+
+                                                <input asp-for="FolderForUsersImages" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <label class="col-md-3 col-form-label">Ruta carpeta :</label>
+                                <div class="col-xs-5 col-md-3">
+                                    @if (Model.FolderForUsersImages)
+                                    {
+                                        <input asp-for="FolderForUsersImagesPath" class="form-control m--align-left" required type="text" placeholder="Ej: C:\carpeta-imagenes\" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="FolderForUsersImagesPath" class="form-control m--align-left" type="text" placeholder="Ej: C:\carpeta-imagenes\" required disabled />
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <label class="col-md-3 col-form-label">Extensi&oacute;n de Im&aacute;genes:</label>
+                                <div class="col-xs-5 col-md-3">
+                                    @if (Model.FolderForUsersImages)
+                                    {
+                                        <select asp-for="FolderForUsersImagesExtension" class="form-control m-input" required>
+                                            @foreach (var item in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.ImagesExtensionConstants.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+                                    }
+                                    else
+                                    {
+
+                                        <select asp-for="FolderForUsersImagesExtension" class="form-control m-input" required disabled>
+                                            @foreach (var item in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.ImagesExtensionConstants.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+
+                                    }
+                                </div>
+                            </div>
+                            <br />
+
+                            <div class="form-group m-form__group row">
+                                <label class="col-md-3 col-form-label">Ruta huellas dactilares :</label>
+                                <div class="col-xs-5 col-md-3">
+                                    @if (Model.FolderForUsersImages)
+                                    {
+                                        <input asp-for="FolderForFingerprintImagesPath" class="form-control m--align-left" required type="text" placeholder="Ej: C:\carpeta-huellas\" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="FolderForFingerprintImagesPath" class="form-control m--align-left" type="text" placeholder="Ej: C:\carpeta-huellas\" disabled />
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <label class="col-md-3 col-form-label">Extensi&oacute;n de Im&aacute;genes:</label>
+                                <div class="col-xs-5 col-md-3">
+                                    @if (Model.FolderForUsersImages)
+                                    {
+                                        <select asp-for="FolderForFingerprintImagesExtension" class="form-control m-input" required>
+                                            @foreach (var item in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.ImagesExtensionConstants.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+                                    }
+                                    else
+                                    {
+
+                                        <select asp-for="FolderForFingerprintImagesExtension" class="form-control m-input" required disabled>
+                                            @foreach (var item in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.ImagesExtensionConstants.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        </select>
+
+                                    }
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Carpeta de Admisi&oacute;n (Prospecto):</h3>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <label class="col-md-2 col-form-label"> Habilitar costo por prospecto:</label>
+                                <div class="col-xs-5 col-md-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.ProspectConceptEnabled)
+                                            {
+                                                <input asp-for="ProspectConceptEnabled" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="ProspectConceptEnabled" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+
+                                <label class="col-md-3 col-form-label"> Validar Carpeta de Admisi&oacute;n :</label>
+                                <div class="col-xs-5 col-md-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.ValidateAdmissionFolder)
+                                            {
+                                                <input asp-for="ValidateAdmissionFolder" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="ValidateAdmissionFolder" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                                <br />
+                            </div>
+                            <div class="form-group m-form__group row" id="prospect_concept_enabled_div">
+                                <input type="hidden" id="ProspectConceptId_Value" value="@Model.ProspectConcept" />
+                                <label class="col-md-3 col-form-label">Costo por Prospecto:</label>
+                                <div class="col-xs-5 col-md-3">
+                                    <select asp-for="ProspectConcept" class="form-control m-input" required>
+                                        <option selected disabled>Seleccionar concepto</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Ficha de Inscripci&oacute;n:</h3>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group m-form__group row">
+                                <label class="col-8 col-form-label"> Habilitar selección de canal en inscripci&oacute;n :</label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.EnableChannelForPostulant)
+                                            {
+                                                <input asp-for="EnableChannelForPostulant" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="EnableChannelForPostulant" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group m-form__group row">
+                                <label class="col-8 col-form-label"> Solicitar Documentos :</label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.EnablePostulantUploadDocument)
+                                            {
+                                                <input asp-for="EnablePostulantUploadDocument" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="EnablePostulantUploadDocument" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group m-form__group row">
+                                <label class="col-8 col-form-label">Permitir al postulante subir su foto :</label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.PostulantPictureFlag)
+                                            {
+                                                <input asp-for="PostulantPictureFlag" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="PostulantPictureFlag" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-md-6 @(!Model.PostulantPictureFlag ? "m--hide" : "")" id="postulantPictureRequiredContainer">
+                            <div class="form-group m-form__group row">
+
+                                <label class="col-8 col-form-label">La foto del postulante es requerida :</label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.PostulantPictureRequired)
+                                            {
+                                                <input asp-for="PostulantPictureRequired" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="PostulantPictureRequired" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 @(!Model.PostulantPictureFlag ? "m--hide" : "")" id="postulant-picture-size">
+
+                            <div class="form-group m-form__group">
+                                <label>Configurar tamaño de la imagen</label>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group m-form__group row pb-3">
+                                            <div class="col-md-6">
+                                                <input asp-for="InscriptionImageWidth" class="form-control text-right" min="1" step="1">
+                                            </div>
+                                            <label class="col-md-6 col-form-label" asp-for="InscriptionImageWidth"></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group m-form__group row pb-3">
+                                            <div class="col-md-6">
+                                                <input asp-for="InscriptionImageHeight" class="form-control text-right" min="1" step="1">
+                                            </div>
+                                            <label class="col-md-6 col-form-label" asp-for="InscriptionImageHeight"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <label class="col-8 col-form-label">Permitir la inscripci&oacute;n de estudiantes matriculados :</label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.EnableStudentInscription)
+                                            {
+                                                <input asp-for="EnableStudentInscription" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="EnableStudentInscription" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="row">
+                                <label asp-for="ValidateGraduateAdmissionType" class="col-8 col-form-label"></label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.ValidateGraduateAdmissionType)
+                                            {
+                                                <input asp-for="ValidateGraduateAdmissionType" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="ValidateGraduateAdmissionType" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <label class="col-8 col-form-label" asp-for="InscriptionRequireAcademicProgram"></label>
+                                <div class="col-4">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            @if (Model.InscriptionRequireAcademicProgram)
+                                            {
+                                                <input asp-for="InscriptionRequireAcademicProgram" type="checkbox" checked>
+                                            }
+                                            else
+                                            {
+                                                <input asp-for="InscriptionRequireAcademicProgram" type="checkbox">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Términos y Condiciones:</h3>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <textarea asp-for="TermsAndConditions" class="form-control m-input" type="text" required rows="5"></textarea>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Declaración jurada de inscripción:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SwornDeclarationFormat" class="form-label"></label>
+                            <select asp-for="SwornDeclarationFormat" class="form-control m-input" required>
+                                <option value="1">Formato 1</option>
+                                <option value="2">Formato Carne</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SwornDeclarationOfficeTitle" class="form-label"></label>
+                            <input asp-for="SwornDeclarationOfficeTitle" class="form-control" type="text" autocomplete="off">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SwornDeclarationOfficeText" class="form-label"></label>
+                            <input asp-for="SwornDeclarationOfficeText" class="form-control" type="text" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SwornDeclarationFingerPrint1" class="form-label"></label>
+                            <input asp-for="SwornDeclarationFingerPrint1" class="form-control" type="text" autocomplete="off">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="SwornDeclarationFingerPrint2" class="form-label"></label>
+                            <input asp-for="SwornDeclarationFingerPrint2" class="form-control" type="text" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Declaración jurada de no tener antecedentes penales:</h3>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <textarea asp-for="SwornDeclarationNoCriminalRecordDescription" class="form-control m-input" type="text" required rows="5"></textarea>
+                    </div>
+                </div>
+
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Examen de Admisi&oacute;n:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ExamnPostulantAssignmentType"></label>
+
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.ExamnPostulantAssignmentType == 1)
+                                            {
+                                                <input type="radio" asp-for="ExamnPostulantAssignmentType" id="OrdinaryAdmissionResultsType1" value="1" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="ExamnPostulantAssignmentType" id="OrdinaryAdmissionResultsType1" value="1" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Asignaci&oacute;n aleatoria a las aulas</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            Los postulantes ser&aacute;n asignados de manera aleatoria a las aulas y se tomar&aacute; en cuenta el parentezco entre postulantes
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="col-lg-4">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.ExamnPostulantAssignmentType == 2)
+                                            {
+                                                <input type="radio" asp-for="ExamnPostulantAssignmentType" id="OrdinaryAdmissionResultsType2" value="2" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="ExamnPostulantAssignmentType" id="OrdinaryAdmissionResultsType2" value="2" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Asignaci&oacute;n alfab&eacute;tica de postulantes</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            Los postulantes ser&aacute;n asignados en orden alfab&eacute;tico hasta completar las vacantes de cada aula
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="col-lg-4">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.ExamnPostulantAssignmentType == 3)
+                                            {
+                                                <input type="radio" asp-for="ExamnPostulantAssignmentType" id="OrdinaryAdmissionResultsType2" value="3" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="ExamnPostulantAssignmentType" id="OrdinaryAdmissionResultsType2" value="3" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Asignaci&oacute;n por Excel</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            Los postulantes ser&aacute;n asignados según el aula y asiento indicados en el formato Excel
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <label class="col-md-3 col-form-label" asp-for="EnableRandomTeacherAssignment"></label>
+                        <div class="col-xs-5 col-md-3">
+                            <span class="m-switch m-switch--icon">
+                                <label>
+                                    @if (Model.EnableRandomTeacherAssignment)
+                                    {
+                                        <input asp-for="EnableRandomTeacherAssignment" type="checkbox" checked>
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="EnableRandomTeacherAssignment" type="checkbox">
+                                    }
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="OrdinaryAdmissionResultsType"></label>
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.OrdinaryAdmissionResultsType == 1)
+                                            {
+                                                <input type="radio" asp-for="OrdinaryAdmissionResultsType" id="OrdinaryAdmissionResultsType1" value="1" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="OrdinaryAdmissionResultsType" id="OrdinaryAdmissionResultsType1" value="1" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Indicar el resultado de admisión en el formato</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            El formato de carga de resultados de admsión ordinaria requerirá indicar el estado de admitido o no del postulante. En este caso se admitiran los postulantes según lo indicado y se ignorará el puntaje final que obtuvieron.
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="col-lg-6">
+                                <label class="m-option">
+                                    <span class="m-option__control">
+                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                            @if (Model.OrdinaryAdmissionResultsType == 2)
+                                            {
+                                                <input type="radio" asp-for="OrdinaryAdmissionResultsType" id="OrdinaryAdmissionResultsType2" value="2" checked="" />
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" asp-for="OrdinaryAdmissionResultsType" id="OrdinaryAdmissionResultsType2" value="2" />
+                                            }
+                                            <span></span>
+                                        </span>
+                                    </span>
+                                    <span class="m-option__label">
+                                        <span class="m-option__head">
+                                            <span class="m-option__title">
+                                                <label>Calcular el resultado de admisión automaticamente</label>
+                                            </span>
+                                            <span class="m-option__focus">
+
+                                            </span>
+                                        </span>
+                                        <span class="m-option__body">
+                                            El formato de carga solo requerira indicar el puntaje final del postulante. El sistema calculará de manera automática y según las vacantes, quienes son admitidos.
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <label asp-for="ExamAllowChannelSelection" class="col-6 col-form-label"></label>
+                            <div class="col-4">
+                                <span class="m-switch m-switch--icon">
+                                    <label>
+                                        @if (Model.ExamAllowChannelSelection)
+                                        {
+                                            <input asp-for="ExamAllowChannelSelection" type="checkbox" checked>
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="ExamAllowChannelSelection" type="checkbox">
+                                        }
+                                        <span></span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="AdminDaysToShowClassroom" class="col-form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="AdminDaysToShowClassroom" class="form-control m--align-left" type="number" />
+                                <div class="input-group-append">
+                                    <span class="input-group-text">
+                                        <i>días</i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="PostulantDaysToShowClassroom" class="col-form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="PostulantDaysToShowClassroom" class="form-control m--align-left" type="number" />
+                                <div class="input-group-append">
+                                    <span class="input-group-text">
+                                        <i>días</i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Constancia de admisi&oacute;n:</h3>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="form-group m-form__group row">
+                                <label class="col-md-3 col-form-label form-control-label">Encabezado constancia:</label>
+                                <div class="col-xs-9 col-md-9">
+                                    <input asp-for="HeaderAdmissionRecord" class="form-control m-input" type="text" required />
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <label class="col-md-3 col-form-label form-control-label">Sub-encabezado constancia:</label>
+                                <div class="col-xs-9 col-md-9">
+                                    <input asp-for="SubheaderAdmissionRecord" class="form-control m-input" type="text" required />
+                                </div>
+                            </div>
+                            @*//m--align-left*@
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Conceptos de inscripción adicionales:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <input type="hidden" id="ExContemporaryConceptInput" value="@Model.ExContemporaryConcept" />
+                            <label asp-for="ExContemporaryConcept" class="col-form-label"></label>
+                            <select asp-for="ExContemporaryConcept" class="form-control"></select>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <input type="hidden" id="ReinscriptionConcept" value="@Model.ReinscriptionConceptId" />
+                            <label asp-for="ReinscriptionConceptId" class="col-form-label"></label>
+                            <select asp-for="ReinscriptionConceptId" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Fondo de pantalla del Login:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            @*<label asp-for="AdmissionLoginBackgroundImage"></label>*@
+                            <div class="custom-file">
+                                <input asp-for="AdmissionLoginBackgroundImage" class="custom-file-input" accept="image/*" lang="es" type="file" autocomplete="off">
+                                <label class="custom-file-label" for="DocumentLogoPath">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.AdmissionLoginBackgroundImagePath))
+                            {
+                                <span class="m-form__help">Descargue la imagen actual <a href="/documentos/@Model.AdmissionLoginBackgroundImagePath" target="_blank">aqu&iacute;</a></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Manual del Postulante en PDF:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <div class="custom-file">
+                                <input asp-for="PostulantHandbook" class="custom-file-input" accept="application/pdf" lang="es" type="file" autocomplete="off">
+                                <label class="custom-file-label" for="DocumentLogoPath">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.PostulantHandbookPath))
+                            {
+                                <span class="m-form__help">Descargue el manual del postulante actual <a href="/documentos/@Model.PostulantHandbookPath" target="_blank">aqu&iacute;</a></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Mensaje para menor de edad:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <div class="form-group m-form__group">
+                                <textarea asp-for="MessageForYounger" class="form-control m-input" type="text" required rows="5"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">@(index++). Mensajes para envío de correos:</h3>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ApprovedEmailText" class="col-form-label"></label>
+                        <textarea asp-for="ApprovedEmailText" class="form-control m-input" type="text" required rows="5"></textarea>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ObservedEmailText" class="col-form-label"></label>
+                        <textarea asp-for="ObservedEmailText" class="form-control m-input" type="text" required rows="5"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-md-6 offset-md-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar cambios</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Accesos rápidos a jobs de prueba
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th> </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Carga masiva de imágenes de perfil de estudiantes</td>
+                            <td>Job encargado de generar el registro de nuevos postulantes al periodo de admisión actual. Puede incluirse <b>/{cantidad}</b> al final para especificar un número de postulantes.</td>
+                            <td>
+                                <a asp-action="CreatePostulants" asp-controller="Job" class="btn btn-sm btn-primary m-btn" target="_blank">
+                                    <span class="m-nav__link-text">
+                                        Ejecutar
+                                    </span>
+                                </a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/configuration/index.js" asp-append-version="true"></script>
+}

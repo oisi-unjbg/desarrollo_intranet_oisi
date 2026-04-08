@@ -1,0 +1,203 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.ConfigurationViewModels.ConfigurationViewModel
+@{
+    ViewData["Title"] = "Configuración del sistema";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+
+}
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-2"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            <strong>Advertencia</strong> Las variables de configuración mostradas son utilizadas en las distintas funcionalidades.
+            <br />Los cambios realizados se aplicar&aacute;n de manera instantánea en el sistema.
+        </div>
+        <div class="m-alert__close">
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Información del sistema
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <form id="configForm" class="m-form m-form--state" asp-action="UpdateConfigurations" asp-controller="Configuration" asp-area="Admin">
+            <div class="m-portlet__body">
+
+                <div class="m-form__section m-form__section--first">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">1. Configuraci&oacute;n general:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        @if (Model.IntegrationTutoring)
+                        {
+                            <div class="col-xl-12">
+                                <div class="row">
+                                    <input type="hidden" id="supportOfficeIdHi" value="@Model.SupportOfficeId" />
+                                    <div class="col-xs-6 col-md-6 m-form__group-sub">
+                                        <label class="form-label">Asociar Psicología a una Oficina de Soporte</label>
+                                        <select asp-for="SupportOfficeId" class="form-control m-select2">
+                                            <option value="0" disabled selected>Seleccione una oficina de soporte</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="m-form__section m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">2. Ficha socioeconómica:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-xl-12">
+                            <div class="row">
+                                <label class="col-3 col-form-label">Solicitar ficha socioeconómica</label>
+                                <div class="col-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            <input asp-for="StudentInformationVisibility" type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                                <label class="col-3 col-form-label">Solicitar ficha de evaluación</label>
+                                <div class="col-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            <input asp-for="InstitutionalWelfareSurveyVisibility" type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-12" id="studentInformationContainer" style="display:none">
+                            <div class="form-group m-form__group row">
+                                <label class="col-3 col-form-label">Ficha socioeconómica reiterativa</label>
+                                <div class="col-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            <input asp-for="StudentInformationReiterative" type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <label class="form-control-label">Ficha socioeconómica de estudiante:</label>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <label class="m-option">
+                                            <span class="m-option__control">
+                                                <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                    @if (!Model.StudentInformationAllStudent)
+                                                    {
+                                                        <input type="radio" asp-for="StudentInformationAllStudent" value="false" checked="" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" asp-for="StudentInformationAllStudent" value="false" />
+                                                    }
+                                                    <span></span>
+                                                </span>
+                                            </span>
+                                            <span class="m-option__label">
+                                                <span class="m-option__head">
+                                                    <span class="m-option__title">
+                                                        Solo ingresantes
+                                                    </span>
+                                                    <span class="m-option__focus">
+
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__body">
+                                                    La ficha socioeconómica estará habilitada solo para los ingresantes
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="m-option">
+                                            <span class="m-option__control">
+                                                <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                    @if (Model.StudentInformationAllStudent)
+                                                    {
+                                                        <input type="radio" asp-for="StudentInformationAllStudent" value="true" checked="" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" asp-for="StudentInformationAllStudent" value="true" />
+                                                    }
+                                                    <span></span>
+                                                </span>
+                                            </span>
+                                            <span class="m-option__label">
+                                                <span class="m-option__head">
+                                                    <span class="m-option__title">
+                                                        Todos los estudiantes
+                                                    </span>
+                                                    <span class="m-option__focus">
+
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__body">
+                                                    La ficha socioeconómica estará habilitada para todos los estudiantes
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-12" id="institutionalWelfareSurveyContainer" style="display:none">
+                            <div class="form-group m-form__group row">
+                                <label class="col-3 col-form-label">Comedor</label>
+                                <div class="col-3">
+                                    <span class="m-switch m-switch--icon">
+                                        <label>
+                                            <input asp-for="InstitutionalWelfareCafeteriaBenefit" type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-md-6 offset-md-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar cambios</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/configuration/index.js"></script>
+}

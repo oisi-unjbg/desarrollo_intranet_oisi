@@ -1,0 +1,128 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='MC' && !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_MC_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["EvaluationAddQuestionsLabelMCOption"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-MCO-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div class="form-group">
+        <div style="margin-bottom: 15px" ng-repeat="answer in question.alternatives">
+            <div class="row" style="margin-bottom: 15px">
+                <div class="col-md-8 col-md-offset-4">
+                    <div class="col-md-1">
+                        <input class="form-control" ng-model="answer.alternativeId" hidden />
+                        <input name="isValid" type="checkbox" style="margin-top:13px" ng-checked="answer.isValid" @*ng-model="answer.isValid"*@ ng-click="optionChecked($index,this.value);">
+                    </div>
+                    <div class="col-md-10">
+                        <textarea type="text" maxlength="500" class="form-control" ng-model="answer.description" ng-class="{'input-validation-error':answer.description==undefined||answer.description==''}" required></textarea>
+                    </div>
+                    <div ng-if="question.alternatives.length>2" class="col-md-1">
+                        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                        {
+                            <a style="float: right;margin-top: 6px;cursor: pointer;">
+                                <i style="font-size:22px;" ng-click="DeleteCheckAnswers($index);" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-bottom: 15px">
+                <div class="col-md-4" ng-if="answer.isValid">
+                    @SharedLocalizer["SuccessPercentage"]
+                </div>
+                <div class="col-md-4" ng-if="!answer.isValid">
+                    @SharedLocalizer["FailPercentage"]
+                </div>
+                <div class="col-md-8 ">
+                    <div class="col-md-1">
+                    </div>
+                    <div class="col-md-10">
+                        <select ng-model="answer.percentage" class="form-control" id="sel1">
+                            <option ng-selected="answer.percentage=='0'" value="0">Ninguno</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='100'" value="100">100%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='90'" value="90">90%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='83.33333'" value="83.33333">83,33333%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='80'" value="80">80%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='75'" value="75">75%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='70'" value="70">70%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='66.66667'" value="66.66667">66,66667%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='60'" value="60">60%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='50'" value="50">50%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='40'" value="40">40%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='33.33333'" value="33.33333">33,33333%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='30'" value="30">30%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='25'" value="25">25%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='20'" value="20">20%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='16.66667'" value="16.66667">16,66667%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='14.28571'" value="14.28571">14,28571%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='12.5'" value="12.5">12,5%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='11.11111'" value="11.11111">11,11111%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='10'" value="10">10%</option>
+                            <option ng-if="answer.isValid" ng-selected="answer.percentage=='5'" value="5">5%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-5'" value="-5">-5%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-10'" value="-10">-10%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-11.11111'" value="-11.11111">-11,11111%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-12.5'" value="-12.5">-12,5%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-14.28571'" value="-14.28571">-14,28571%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-16.66667'" value="-16.66667">-16,66667%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-20'" value="-20">-20%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-25'" value="-25">-25%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-30'" value="-30">-30%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-33.33333'" value="-33.33333">-33,33333%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-40'" value="-40">-40%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-50'" value="-50">-50%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-60'" value="-60">-60%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-66.66667'" value="-66.66667">-66,66667%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-70'" value="-70">-70%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-75'" value="-75">-75%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-80'" value="-80">-80%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-83.33333'" value="-83.33333">-83,33333%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-90'" value="-90">-90%</option>
+                            <option ng-if="!answer.isValid" ng-selected="answer.percentage=='-100'" value="-100">-100%</option>
+                        </select>
+                        @*<div ng-show="!answer.isValid" style="color:blue; display: inline-block;">@SharedLocalizer["FailPercentageNote"]</div>*@
+                    </div>
+                    <div class="col-md-1">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-if="optionsChecked==[]||optionsChecked.length < 1" class="form-group input-validation-error">
+        <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4">
+            @SharedLocalizer["BusinnesLogicMco"]
+        </div>
+    </div>
+    <div ng-if="!AllValid();" class="form-group input-validation-error">
+        <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4">
+            @SharedLocalizer["InvalidPercentageSum"]
+        </div>
+    </div>
+    <div class="form-group row">
+        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+        {
+            <div class="col-md-8 col-md-offset-4">
+                <input type="button" class="btn btn-sm btn-def" ng-click="AddCheckAnswers();" value="+">
+            </div>
+        }
+    </div>
+
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');"
+                        type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,122 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Report.ViewModels.DailyIncome.DailyIncomePdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+    <div class="comapany-name">
+        @*<span>@GeneralHelpers.GetInstitutionName()</span><br />*@
+        <span style="font-size:14px">@GeneralHelpers.GetInstitutionName().ToUpper()</span><br />
+        <span style="font-size:14px">DIRECCIÓN GENERAL DE ADMINISTRACIÓN</span><br />
+        <span style="font-size:14px">OFICINA DE TESORERIA</span><br />
+
+        @*<img src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo.png" />*@
+    </div>
+    @*<div class="title">
+            <span>CAJA</span>
+        </div>*@
+    <div class="title2">
+        <span style="font-size:24px">CAJA</span>
+        <div style="width:80%;float:right">
+            <p><span style="font-size:16px">@Model.StartDate</span></p>
+            <p><span style="font-size:12px">@Model.EndDate</span></p>
+        </div>
+    </div>
+    @*<div class='invoiceDataWrapper'>
+            <div class='first-col'>
+                <p><span>Fecha : </span>@DateTime.UtcNow.ToDefaultTimeZone().ToString("dd-MM-yyyy")</p>
+                <p><span>Desde: </span>@Model.StartDate</p>
+                <p><span>Hasta: </span>@Model.EndDate</p>
+            </div>
+            <div class='second-col'>
+            </div>
+        </div>*@
+    <br />
+
+    @{var num = 1;
+        var total = 0M;
+    }
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>FECHA</th>
+                    <th></th>
+                    <th>CONCEPTO</th>
+                    <th>Comprobante N°</th>
+                    <th>ENTRADA</th>
+                    <th>SALIDA</th>
+                    <th>Cuenta N°</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.List)
+                {
+                    <tr>
+                        <td>@num.ToString("D2")</td>
+                        <td>@item.date</td>
+                        <td>@item.invoice</td>
+                        <td>@item.concept</td>
+                        <td></td>
+                        <td class="rght">@item.income</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    num++;
+                    total += item.income;
+                }
+            </tbody>
+            <tfooter class="foooooter tfooot">
+                <tr class="foooooter">
+                    <td class="foooooter" rowspan="4"></td>
+                    <td class="foooooter">El encargado V°. B°.</td>
+                    <td class="foooooter">DIARIO</td>
+                    <td class="foooooter">MOVIMIENTO</td>
+                    <td class="foooooter">S/.</td>
+                    <td class="foooooter rght">@total.ToString("0.00")</td>
+                    <td class="foooooter"></td>
+                    <td class="foooooter" rowspan="4"></td>
+                </tr>
+                <tr class="foooooter">
+                    @*<td>9</td>*@
+                    <td style="border:unset !important"> </td>
+                    <td class="foooooter" rowspan="3"></td>
+                    <td class="foooooter lft" colspan="2">Saldo Anterior / Nuevo ó vienen de pág. Anterior</td>
+                    @*<td>13</td>*@
+                    <td class="foooooter"></td>
+                    <td class="foooooter"></td>
+                    @*<td></td>*@
+                </tr>
+                <tr class="foooooter"> 
+                    @*<td class="foooooter"></td>*@
+                    <td style="border:unset !important">  </td>
+                    @*<td></td>*@
+                    <td class="foooooter lft" colspan="2">Control de sumas    ó van a próxima pág.</td>
+                    @*<td>5</td>*@
+                    <td class="foooooter"></td>
+                    <td class="foooooter"></td>
+                    @*<td></td>*@
+                </tr>
+                <tr class="foooooter">
+                    @*<td class="foooooter"></td>*@
+                    <td class="foooooter"></td>
+                    @*<td></td>*@
+                    <td class="foooooter">TOTAL S/.</td>
+                    <td class="foooooter"></td>
+                    <td class="foooooter rght">@total.ToString("0.00")</td>
+                    <td class="foooooter">-</td>
+                    @*<td></td>*@
+                </tr>
+            </tfooter>
+        </table>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Topic.Models.ClinicHistoryViewModels
+@model ClinicHistoryViewModel
+@{
+    ViewData["Title"] = "Detalle Historia Clínica";
+
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Historiales clínicos" , Url = Url.Action("Index","ClinicHistory") , Area="Topic" },
+new BreadcrumbViewData { Name = "Detalle Historia Clínica"}
+
+};
+    ViewData["BackUrl"] = Url.Action("Index", "ClinicHistory", new { area = "Topic" });
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Detalle Historia Clínica
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <input id="Id" name="Id" type="hidden" value="@Model.Id" />
+            <h3 class="m-form__heading-title" style="margin-left:15px;">Datos Generales</h3>
+            <div class="form-group m-form__group">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <label for="FullName">Nombres y Apellidos:</label>
+                            <input asp-for="FullName" class="form-control m-input" disabled/>
+                        </div>
+                        <div class="col-lg-4">
+                            <label for="Age">Edad:</label>
+                            <input asp-for="Age" class="form-control m-input" disabled/>
+                        </div>
+                        <div class="col-lg-4">
+                            <label for="Birthday"> Fecha de nacimiento:</label>
+                            <input asp-for="Birthday" class="form-control m-input" disabled/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <label for="ComeFrom">Lugar de Nacimiento</label>
+                            <input asp-for="ComeFrom"class="form-control m-input" disabled/>
+                        </div>
+                        <div class="col-lg-4">
+                            <label for="HomeAddress">Domicilio Actual:</label>
+                            <input asp-for="HomeAddress"class="form-control m-input" disabled/>
+                        </div>
+                        <div class="col-lg-4">
+                            <label for="Phone"> Teléfono fijo o celular:</label>
+                            <input asp-for="Phone"class="form-control m-input" disabled/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group">
+                <div class="col-lg-12">
+                    <div class="row">
+                        @if (Model.UserType == ConstantHelpers.USER_TYPES.STUDENT)
+                        {
+                            <div class="col-lg-4">
+                                <label for="ComeFrom">Escuela Profesional:</label>
+                                <input asp-for="CareerName" class="form-control m-input" disabled />
+                            </div>
+
+                        }
+                        else if (Model.UserType == ConstantHelpers.USER_TYPES.TEACHER)
+                        {
+                            <div class="col-lg-4">
+                                <label for="ComeFrom">Departamento Académico:</label>
+                                <input asp-for="AcademicDepartment" class="form-control m-input" disabled />
+                            </div>
+                        }
+                        <div class="col-lg-4">
+                            <label for="HomeAddress">Lugar de trabajo:</label>
+                            <input asp-for="WorkPlace" class="form-control m-input" disabled />
+                        </div>
+                        <div class="col-lg-4">
+                            <label for="Phone"> Tipo de Seguro:</label>
+                            <input asp-for="TypeInsurance" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group">
+                <div class="col-lg-12">
+                    
+                        <div class="m-datatable"></div>
+                    
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+<script src="~/js/areas/topic/clinichistory/details.js"></script>
+    
+}

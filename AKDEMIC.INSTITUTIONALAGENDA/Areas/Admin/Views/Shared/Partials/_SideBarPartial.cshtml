@@ -1,0 +1,50 @@
+﻿@inject AKDEMIC.INSTITUTIONALAGENDA.Services.DynamicMenu.IDynamicMenuService _dynamicMenu
+@{
+    var menu = _dynamicMenu.GetMenu();
+}
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Home" asp-action="Index">
+        <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-area="User">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="User" class="m-menu__link ">
+            <i class="m-menu__link-icon la 	la-calendar"></i>
+            <span class="m-menu__link-text">
+                Calendario
+            </span>
+        </a>
+    </li>
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.INSTITUTIONAL_AGENDA_ADMIN))
+    {
+        @foreach (var item in menu)
+        {
+            <li class="m-menu__item @(ViewData["MenuUrl"] != null ? item.Item3 == ViewData["MenuUrl"].ToString() ? "m-menu__item--active" : "" : "")" aria-haspopup="true" data-id="@item.Item1">
+                <a href="@($"/admin/gestion-de-menu/{item.Item3}")" class="m-menu__link ">
+                    <i class="m-menu__link-icon la @item.Item4 "></i>
+                    <span class="m-menu__link-text">
+                        @item.Item2
+                    </span>
+                </a>
+            </li>
+        }
+        <li class="m-menu__section ">
+            <h4 class="m-menu__section-text">CONFIGURACIÓN</h4>
+            <i class="m-menu__section-icon flaticon-more-v2"></i>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true">
+            <a id="trigger_menuitemsmodal" href="javascript:;" class="m-menu__link" data-toggle="modal" data-target="#menuitems_modal">
+                <i class="m-menu__link-icon la 	la-list-ul"></i>
+                <span class="m-menu__link-text">
+                    Menú
+                </span>
+            </a>
+        </li>
+    }
+</ul>

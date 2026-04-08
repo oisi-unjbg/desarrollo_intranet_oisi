@@ -1,0 +1,159 @@
+﻿@model decimal
+@{
+    ViewBag.Title = "Creación de orden de compra";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Home" , Action ="Index", Controller= "PurchaseOrder" , Area ="admin" },new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+<div class="m-content">
+
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--primary m-tabs-line--2x" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active show" data-toggle="tab" href="#m_tabs_6_1" role="tab" aria-selected="true">
+                            <i class="la la-cog"></i> Proveedor
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_6_2" role="tab" aria-selected="false">
+                            <i class="la la-briefcase"></i> Insumos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <form id="add_unit_measure_form" method="post">
+            <div class="m-portlet__body">
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="m_tabs_6_1" role="tabpanel">
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label for="providerId">Proveedor:</label>
+                                <select class="form-control" id="providerId" name="providerId" required></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label>Razón Social:</label>
+                                <input class="form-control" disabled id="provider_businessname" />
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label>RUC:</label>
+                                <input class="form-control" disabled id="provider_ruc" />
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label>Dirección:</label>
+                                <input class="form-control" disabled id="provider_address" />
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label>Usuario:</label>
+                                <input class="form-control" disabled id="provider_username" />
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label>Nombre de Contacto:</label>
+                                <input class="form-control" disabled id="provider_contactname"/>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label>Teléfono:</label>
+                                <input class="form-control" disabled id="provider_contactphone" />
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label>Número de Celular:</label>
+                                <input class="form-control" disabled id="provider_phonenumber" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="m_tabs_6_2" role="tabpanel">
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-4 m-form__group-sub">
+                                <label for="supplyId">Fecha de inicio:</label>
+                                <input class="form-control" id="startDate" name="startDate" autocomplete="off" required />
+                            </div>
+                            <div class="col-md-4 m-form__group-sub">
+                                <label for="supplyId">Fecha de finalización:</label>
+                                <input class="form-control" id="endDate" name="endDate" autocomplete="off" required />
+                            </div>
+                            <div class="col-md-4 m-form__group-sub">
+                                <label for="number">Número:</label>
+                                <input class="form-control" id="number" name="number" required />
+                            </div>
+                        </div>
+                        <input type="hidden" name="Id" />
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label for="supplyId">Insumo:</label>
+                                <select class="form-control" id="supplyId" name="supplyId" required></select>
+                            </div>
+                            <div class="col-md-2 m-form__group-sub">
+                                <label>Cantidad:</label>
+                                <input class="form-control" id="quantity" name="quantity" type="number" required />
+                            </div>
+                            <div class="col-md-2 m-form__group-sub">
+                                <label>Precio unitario:</label>
+                                <input class="form-control" id="unitPrice" name="unitPrice" type="number" required />
+                            </div>
+                            <div class="col-md-2 m-form__group-sub">
+                                <label>&nbsp;</label>
+                                <button style="display: block;" type="submit" class="btn btn-success"><i class="flaticon-add-circular-button"></i></button>
+                            </div>
+                        </div>
+
+                        <table class="table table-bordered" id="tbl-data-order-detail">
+                            <thead>
+                                <tr>
+                                    <th hidden>supplyPackageName</th>
+                                    @*<th>Item</th>*@
+                                    <th>Insumo</th>
+                                    <th>Unidad de medida</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio unitario</th>
+                                    <th>Precio</th>
+                                    <th>IGV</th>
+                                    <th>Importe</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    @*<th colspan="5" style="text-align:right; color:blue">IGV@("(" + (Model * 100) + ")"):</th>*@
+                                    <th colspan="6"></th>
+                                    <th id="igv" style="text-align:left; color:blue"></th>
+                                    @*<th colspan="1" style="text-align:right; color:green">Total importe:</th>*@
+                                    <th id="result" style="text-align:left; color:green"></th>
+                                    <th></th>
+                                    @*<th></th>*@
+                                    @*<th style="text-align:left; color:red" id="totalsum"></th>*@
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div style="text-align:end;margin-top: 35px !important;border-top: 0.5px solid #ebedf2;padding-top: 26px;">
+                            <button class="btn btn-primary" id="btnSave">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/dataTables.rowGroup.js"></script>
+    <script type="text/javascript">
+        var IGV_CONSTANT = 0.18;
+    </script>
+    <script src="~/js/areas/admin/purchaseorder/create.js" asp-append-version="true"></script>
+}

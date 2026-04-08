@@ -1,0 +1,45 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    .drop-DDT {
+        height: 25px;
+        background-color: #ffecdc;
+        border-color: #ffecdc;
+        border-style: solid;
+        display: -webkit-inline-box;
+        padding: 0px 10px 0px 9px;
+        margin: 2px;
+    }
+
+        .drop-DDT:hover {
+            background-color: #ffd6b4;
+            border-color: #ffd6b4;
+        }
+
+    .drop {
+        width: 100px;
+        height: 25px;
+        background-color: #ffecdc;
+        border-color: #ffecdc;
+        border-style: solid;
+        display: -webkit-inline-box;
+        margin: 0px 4px -6px 0px;
+    }
+</style>
+<div style="text-align:-webkit-center;">
+    <div ng-repeat="frag in question.frags" style="display:inline-block">
+        <div ng-if="(frag.type=='text')" style="margin: 5px 1px;">
+            {{frag.data}}
+        </div>
+        <div ng-if="(frag.type=='group')">
+            <div ng-if="frag.data.choice.choiceId!=''" class="dropzone drop" style="display: inline; background-color: rgb(241, 242, 242); border-width: 0px;">
+                <div class="drop-DDT">{{frag.data.choice.description}}</div>
+            </div>
+            <div ng-if="frag.data.choice.choiceId==''" class="dropzone drop"></div>
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("~/Views/Evaluations/Questions/Solution/_Image_Preview.cshtml")
+<div ng-if="question.detail.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.detail.feedback)"></div>
+</div>

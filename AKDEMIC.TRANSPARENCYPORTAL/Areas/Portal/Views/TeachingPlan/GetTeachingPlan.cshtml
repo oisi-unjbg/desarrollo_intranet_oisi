@@ -1,0 +1,141 @@
+﻿@{
+    Layout = "~/Views/Shared/Portal/_Layout.cshtml";
+    ViewData["Title"] = "Index";
+}
+@section Styles
+{
+    <link href="~/css/areas/admission/index.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/areas/portal/sidebar.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+<div class="m-subheader mb-3">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title ">Plana Docente</h3>
+        </div>
+    </div>
+</div>
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-2 col-lg-2">
+            <ul class="m-nav">
+                <li class="m-nav__item" is-active-route asp-controller="TeachingPlan" asp-area="Portal" asp-action="GetTeachingPlan">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="TeachingPlan" asp-area="Portal" asp-action="GetTeachingPlan">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">PLANA DOCENTE</span>
+                    </a>
+                </li>
+
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+                <li class="m-nav__item" is-active-route asp-controller="Competition" asp-area="Portal" asp-action="Index">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="Competition" asp-area="Portal" asp-action="Index">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">CONCURSO DE SELECCIÓN DE DOCENTES</span>
+                    </a>
+                </li>
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="col-xl-10 col-lg-10 col-md-12">
+            <div class="m-portlet " id="m_portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption mx-auto">
+                        <div class="m-portlet__head-title">
+                            <h1>
+                                Plana Docente
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="m-form--label-align-right m--margin-bottom-20">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-3">
+                                        <label>Periodo Académico:</label>
+                                        <select id="term-select" class="m-select2"></select>
+                                    </div>
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="data-table"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Add Modal-->
+<!--Report Modal-->
+<div class="modal fade" id="infoModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Información Laboral del Docente
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div id="TeacherName" class="col-md-6 order-sm-1">
+                        Nombre Completo:
+                    </div>
+                    <div id="StudySpecialty" class="col-md-6 order-sm-3">
+                        Especialidad:
+                    </div>
+                    <div id="StudyInstitution" class="col-md-6 order-sm-2">
+                        Institución:
+                    </div>
+                    <div id="StudyInstitutionType" class="col-md-6 order-sm-4">
+                        Tipo de Institución:
+                    </div>
+                    <div id="StudyExpeditionDate" class="col-md-6 order-sm-5">
+                        Fecha de Expedición:
+                    </div>
+                    <div id="StudyCountry" class="col-md-6 order-sm-6">
+                        Pais:
+                    </div>
+                    <div id="StudyDepartment" class="col-md-6 order-sm-7">
+                        Departamento:
+                    </div>
+                    <div id="StudyProvince" class="col-md-6 order-sm-8">
+                        Provincia:
+                    </div>
+                    <div id="StudyDistrict" class="col-md-6 order-sm-9">
+                        Distrito:
+                    </div>
+                     <div id="law30220" class="col-md-12 order-sm-10">
+                        ¿ERA DOCENTE UNIVERSITARIO A LA ENTRADA EN VIGENCIA DE LA LEY #30220?:
+                    </div>
+                </div>
+                <div class="m-form__custom-heading-subtitle" style="margin-top:30px">
+                    Carrera Laboral:
+                </div>
+                <input type="hidden" id="current_userId_selected" />
+                <table class="table table-striped table-bordered" id="report_records_datatble"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/js/areas/portal/teachingplan/index.js" type="text/javascript" asp-append-version="true"></script>
+}

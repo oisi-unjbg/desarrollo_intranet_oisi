@@ -1,0 +1,298 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PostulantPaymentViewModels.PrePaymentViewModel
+@{
+    ViewData["Title"] = "Admisión";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Admisión" }
+    };
+    ViewData["BackUrl"] = Url.Action("Index", "Invoice", new { area = "Cashier" });
+}
+
+@section Styles {
+    <style>
+        table .select2-selection.select2-selection--single {
+            height: calc(2.2125rem + 2px);
+        }
+
+        table .select2-container--default .select2-selection--single .select2-selection__rendered {
+            padding: .45rem .8rem;
+            font-size: .875rem;
+            line-height: 1.5;
+            min-height: initial;
+        }
+    </style>
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Pago previo de Admisión
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools"></div>
+        </div>
+
+        <form class="m-form" id="invoice-form" asp-controller="PostulantPayment" asp-area="Cashier" asp-action="ProcessPrePayment" method="post">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-6 col-form-label text-lg-right" for="typeOfSale">TIPO DE VENTA</label>
+                            <div class="col-lg-6">
+                                <select class="form-control" id="typeOfSale" name="typeOfSale" disabled>
+                                    <option value="@ConstantHelpers.Treasury.DocumentType.INTERNAL_TICKET" selected="selected">BOLETA INTERNA</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-5 col-form-label text-lg-right">SERIE</label>
+                            <div class="col-lg-6 text-left col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest"> - </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-md-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-12 col-lg-4 col-form-label text-lg-right" for="typeOfSale">FEC. EMISIÓN</label>
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <input asp-for="Date" class="form-control" required />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-12 col-md-4 m-form__group-sub">
+                        <div class="row">
+
+                            <label class="col-lg-6 col-form-label text-lg-right" for="typeOfSale">PERIODO DE ADMISIÓN</label>
+                            <div class="col-lg-6">
+                                <select class="form-control m-select2" asp-for="ApplicationTermId" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-5 col-form-label text-lg-right" for="typeOfSale">PROCESO DE ADMISIÓN</label>
+                            <div class="col-lg-6">
+                                <select class="form-control m-select2" asp-for="AdmisionTypeId" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-4 col-form-label text-lg-right" for="typeOfSale">TIPO DE ESCUELA</label>
+                            <div class="col-lg-6">
+                                <select class="form-control m-select2" asp-for="SchoolType" required>
+                                    <option disabled selected>Seleccionar</option>
+                                    <option value="1">Colegio Público</option>
+                                    <option value="2">Colegio Privado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 col-lg-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-6 col-form-label text-lg-right" for="typeOfSale">TIPO DE DOCUMENTO</label>
+                            <div class="col-12 col-lg-5">
+                                <select class="form-control" asp-for="Client.DocumentType" required>
+                                    <option value="@ConstantHelpers.DOCUMENT_TYPES.DNI">DNI</option>
+                                    <option value="@ConstantHelpers.DOCUMENT_TYPES.RUC">RUC</option>
+                                    <option value="@ConstantHelpers.DOCUMENT_TYPES.FOREIGN_RESIDENT_IDENTIFICATION_CARD">CARNÉ DE EXTRANJERÍA</option>
+                                    <option value="@ConstantHelpers.DOCUMENT_TYPES.PASSPORT">PASAPORTE</option>
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-lg-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-5 col-form-label text-lg-right" for="typeOfSale">DOCUMENTO</label>
+                            <div class="col-12 col-lg-6">
+                                <input asp-for="Client.Document" class="form-control" required type="number" maxlength="11" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-4 col-lg-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-4 col-form-label text-lg-right" for="typeOfSale">NOMBRES</label>
+                            <div class="col-lg-8">
+                                <input asp-for="Client.Name" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-lg-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-4 col-form-label text-lg-right" for="typeOfSale">AP. PATERNO</label>
+                            <div class="col-lg-8">
+                                <input asp-for="Client.PaternalSurname" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-lg-4 m-form__group-sub">
+                        <div class="row">
+                            <label class="col-lg-4 col-form-label text-lg-right" for="typeOfSale">AP. MATERNO</label>
+                            <div class="col-lg-8">
+                                <input asp-for="Client.MaternalSurname" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="row">
+                        <div class="col-12">
+                            <button id="btn-new" type="button" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Concepto</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>*@
+                <div class="dataTables_wrapper">
+                    <table id="ctsf-table-invoicedetail" class="table m-table m-table--head-separator-primary w-100 m--margin-bottom-50" data-allow-updateprice="false" data-allow-discount="false" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 430px">
+                                    Cod. Artículo - Descripción
+                                </th>
+                                <th style="width: 60px; text-align:center">
+                                    Cta.Cte.
+                                </th>
+                                @*<th style="width: 60px; text-align:center">
+                                        Plan Contable
+                                    </th>*@
+                                <th style="width: 30px; text-align:center">
+                                    Cant.
+                                </th>
+                                <th style="width: 80px; text-align: center">
+                                    P. Unitario
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="-">
+                                <td colspan="4" align="center">
+                                    <span>-- Seleccione tipo de escuela --</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-md-4 order-3 order-md-1">
+                        <div class="form-group m-form__group">
+                            <label for="">Dirección del Cliente</label>
+                            <textarea class="form-control" rows="4" id="address" style="resize: none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 order-2 order-md-2">
+                        <div class="form-group m-form__group">
+                            <label for="">Comentario</label>
+                            <textarea class="form-control" rows="4" id="comment" style="resize: none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 order-1 order-md-3">
+                        <div class="form-group m-form__group row m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIscTotalAmount">SUBTOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field ISC must be a number." id="iIscTotalAmount" name="iIscTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field iscTotalAmount must be a number." id="iscTotalAmount" name="iscTotalAmount" value="">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIgvTotalAmount">IGV</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field IGV must be a number." id="iIgvTotalAmount" name="iIgvTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field igvTotalAmount must be a number." id="igvTotalAmount" name="igvTotalAmount" value="0.00">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iSalesTotalAmount">MONTO TOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field MONTO TOTAL must be a number." id="iSalesTotalAmount" name="iSalesTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field salesTotalAmount must be a number." data-val-required="El campo monto toal debe tener el valor mínimo de 0.00." id="salesTotalAmount" name="salesTotalAmount" value="0.00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="m-portlet__foot m-portlet__foot--fit container">
+                <div class="m-form__actions m-form__actions">
+                    <div class="row">
+                        <div class="col-lg-3"></div>
+                        <div class="offset-lg-2 col-lg-4">
+                            @*<a asp-controller="Invoice" asp-area="Treasury" asp-action="Index" class="btn btn-secondary"> Cancelar </a>*@
+                            <button type="submit" class="btn btn-primary btn-submit"> Registrar </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="file-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="m-portlet m-portlet--tabs m-portlet--unair m-0">
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-caption">
+                            <div class="m-portlet__head-title">
+                                <h3 id="tile-file-modal" class="m-portlet__head-text">
+                                    Recibo de Pago Realizado con Exito
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div class="tab-content" id="file-container">
+                            <div id="fileContainerLoading" style="text-align:center">Cargando...</div>
+                            <iframe id="fileData" style="width:100%;height:500px;display:none" src=""></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        var accounts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Accounts));
+    </script>
+    <script src="~/js/areas/cashier/postulantpayment/index_prepayment.js" asp-append-version="true"></script>
+}

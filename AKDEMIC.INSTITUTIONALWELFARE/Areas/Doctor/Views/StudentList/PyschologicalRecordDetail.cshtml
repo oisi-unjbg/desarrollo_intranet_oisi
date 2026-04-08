@@ -1,0 +1,177 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstitutionalWelfareViewModels
+@model PsychologicalRecordViewModel
+@{
+    ViewData["Title"] = "Ficha Psicológica del alumno";
+
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Listado de estudiantes" , Url = Url.Action("Index","StudentList") },
+new BreadcrumbViewData { Name = "Ficha Psicológica del alumno"}
+
+};
+    ViewData["BackUrl"] = Url.Action("Index", "StudentList", new { area = "Doctor" });
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Ficha Psicológica
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <form id="medical-form">
+                <input id="Id" name="Id" type="hidden" value="@Model.Id" />
+                <input id="CurrentPsychologicalDiagnostic" type="hidden" name="CurrentPsychologicalDiagnostic" value="@Model.currenthistoricaldiagnostic" />
+                <h3 class="m-form__heading-title">1. Datos Generales</h3>
+
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <label for="fullname">Apellidos y Nombres:</label>
+                                <input id="Fullname" name="Fullname" type="text" class="form-control m-input" autocomplete="off" value="@Model.FullName" disabled>
+                            </div>
+                            <div class="col-lg-2">
+                                <label for="Age">Edad:</label>
+                                <input id="Age" name="Age" type="text" class="form-control m-input" autocomplete="off" value="@Model.Age" disabled>
+                            </div>
+                            <div class="col-lg-2">
+                                <label for="Sex"> Sexo:</label>
+                                <input id="Sex" name="Sex" type="text" class="form-control m-input" autocomplete="off" value="@Model.Sex" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <label for="BirthDay">Fecha de Nacimiento:</label>
+                                <input id="BirthDay" name="BirthDay" type="text" class="form-control m-input" autocomplete="off" value="@Model.Birthday" disabled>
+                            </div>
+                            <div class="col-lg-4">
+                                <label for="DNI:">DNI:</label>
+                                <input id="DNI" name="DNI" type="text" class="form-control m-input" autocomplete="off" value="@Model.DNI" disabled>
+                            </div>
+                            <div class="col-lg-4">
+                                <label for="UserName"> Código:</label>
+                                <input id="UserName" name="UserName" type="text" class="form-control m-input" autocomplete="off" value="@Model.UserName" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <label for="ComeFrom">Lugar de Nacimiento:</label>
+                                <input id="ComeFrom" name="ComeFrom" type="text" class="form-control m-input" autocomplete="off" value="@Model.ComeFrom" disabled>
+                            </div>
+                            <div class="col-lg-6">
+                                <label for="CurrentAddress:">Domicilio Actual:</label>
+                                <input id="CurrentAddress" name="CurrentAddress" type="text" class="form-control m-input" autocomplete="off" value="@Model.CurrentAddress" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <label for="CareerName">Escuela Profesional:</label>
+                                <input id="CareerName" name="CareerName" type="text" class="form-control m-input" value="@Model.CareerName" autocomplete="off" disabled>
+                            </div>
+                            <div class="col-lg-4">
+                                <label for="Cycle:">Ciclo:</label>
+                                <input id="Cycle" name="Cycle" type="text" class="form-control m-input" value="@Model.Cycle" autocomplete="off" disabled>
+                            </div>
+                            <div class="col-lg-4">
+                                <label for="Phone"> Celular:</label>
+                                <input id="Phone" name="Phone" type="text" class="form-control m-input" value="@Model.Phone" autocomplete="off" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="padding:15px; display:inline-block;" class="m-form__heading-title">2. Motivo de Consulta</h3>
+
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+
+                        <div class="m-datatable_consult_reason"></div>
+
+                    </div>
+                </div>
+
+
+
+                <h3 style="padding:15px; display:inline-block;" class="m-form__heading-title">3. Antecedentes Personales</h3>
+
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="m-datatable_personal_history"></div>
+                    </div>
+                </div>
+
+                <h3 style="padding:15px; display:inline-block;" class="m-form__heading-title">4. Historia Familiar</h3>
+
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="m-datatable_family_history"></div>
+                    </div>
+                </div>
+
+                <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">5. Observación de la conducta</h3>
+
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="m-datatable_observations"></div>
+                    </div>
+                </div>
+
+
+                <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">6. Impresión Diagnóstica</h3>
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="m-datatable_diagnostic_impressions"></div>
+                    </div>
+                </div>
+
+                <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">7. Historial de diagnósticos psicológicos</h3>
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="m-datatable_historical_diagnostics"></div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-lg-12" style="text-align:left">
+                                <h3 style="display:inline-block;" class="m-form__heading-title">8. Diagnóstico Actual</h3>
+                                <select class="m-select2" id="select-historical-diagnostics" disabled></select>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script src="~/js/areas/admin/institutionalwelfare/indexpsychological.js"></script>
+}

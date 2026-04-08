@@ -1,0 +1,166 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserExternalProcedureDependencyReportViewModels.PdfViewModels
+@model ReportViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+
+                .report-header .title-container label {
+                    display: block;
+                }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Img" />
+        </div>
+    </div>
+    <div class="unk-header" style="font-size:16px;">
+        <p style="margin:0px;" class="negrita">
+            REPORTE DE TRÁMITE INTERNO POR DEPENDENCIA
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left" class="negrita">DEPENDENCIA ACTUAL :&emsp;@Model.DependencyViewModel.Name</p>
+    </div>
+
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">NOMBRE DEL TRÁMITE</th>
+                <th style="background-color:lightgray" class="border">NOMBRE DEL SOLICITANTE</th>
+                <th style="background-color:lightgray" class="border">ESTADO</th>
+                <th style="background-color:lightgray" class="border">PERIODO ACADÉMICO</th>
+                <th style="background-color:lightgray" class="border">ESTADO DEL PAGO</th>
+                <th style="background-color:lightgray" class="border">TOTAL</th>
+                <th style="background-color:lightgray" class="border">FECHA DE SOLICITUD</th>
+            </tr>
+
+            @foreach (var userExternalProcedureViewModel in Model.UserExternalProcedureViewModels)
+            {
+                <tr>
+                    <td class="border">@userExternalProcedureViewModel.ExternalProcedureViewModel.Name</td>
+                    <td class="border">@userExternalProcedureViewModel.ExternalUserViewModel.FullName</td>
+                    <td class="border">@ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[userExternalProcedureViewModel.Status]</td>
+                    <td class="border">@userExternalProcedureViewModel.TermViewModel?.Name</td>
+                    <td class="border">@(userExternalProcedureViewModel.PaymentViewModel?.Status != null ? ConstantHelpers.PAYMENT.STATUS.VALUES[(int)userExternalProcedureViewModel.PaymentViewModel?.Status] : null)</td>
+                    <td class="border">@userExternalProcedureViewModel.PaymentViewModel?.Total</td>
+                    <td class="border">@userExternalProcedureViewModel.ParsedCreatedAt</td>
+                </tr>
+            }
+
+
+            @if (Model.UserExternalProcedureViewModels.Count == 0)
+            {
+                <tr>
+                    <td colspan="7" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

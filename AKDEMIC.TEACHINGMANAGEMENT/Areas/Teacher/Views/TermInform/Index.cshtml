@@ -1,0 +1,153 @@
+﻿@{
+    ViewBag.Title = "Informes de Docente";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+     
+        <div class="m-portlet__body">
+            <div class="d-none alert alert-primary m-alert m-alert--icon m-alert--air m-alert--square m--margin-bottom-30" role="alert" id="any_terminform">
+                <div class="m-alert__icon">
+                    <i class="flaticon-exclamation-1"></i>
+                </div>
+                <div class="m-alert__text">
+                    No se han registrado solicitudes para este periodo.
+                </div>
+            </div>
+
+            <div class="d-none alert alert-primary m-alert m-alert--icon m-alert--air m-alert--square m--margin-bottom-30" role="alert" id="finished_halftterm">
+                <div class="m-alert__icon">
+                    <i class="flaticon-exclamation-1"></i>
+                </div>
+                <div class="m-alert__text">
+                    Se han enviado todos los informes solicitados para medio ciclo.
+                </div>
+            </div>
+
+            <div class="d-none alert alert-primary m-alert m-alert--icon m-alert--air m-alert--square m--margin-bottom-30" role="alert" id="finished_endterm">
+                <div class="m-alert__icon">
+                    <i class="flaticon-exclamation-1"></i>
+                </div>
+                <div class="m-alert__text">
+                    Se han enviado todos los informes solicitados para fin de ciclo.
+                </div>
+            </div>
+
+
+            <div id="terminform_halftterm" class="d-none">
+                <div class="alert alert-primary m-alert m-alert--icon m-alert--air m-alert--square m--margin-bottom-30" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="flaticon-exclamation-1"></i>
+                    </div>
+                    <div class="m-alert__text">
+                        <span class="m--font-boldest2">SOLICITUD DE <span class="type"></span></span><br />
+                        Tipo de Solicitud : <span class="request_type"></span><br />
+                        Fecha de Entrega : <span class="date"></span>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-halfterm"></table>
+                <form id="form_terminform_teacher" class="d-none">
+                    <input type="hidden" name="TermInformId" />
+                    <label>Informe de Docente</label>
+                    <div class="form-group m-form__group">
+                        <div class="custom-file">
+                            <input type="file" name="File" class="custom-file-input" accept="application/pdf" lang="es" required />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary m-btn  m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-upload"></i>
+                                <span>Subir Archivo</span>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <br />
+            <div id="terminform_endterm" class="d-none">
+                <div class="alert alert-primary m-alert m-alert--icon m-alert--air m-alert--square m--margin-bottom-30" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="flaticon-exclamation-1"></i>
+                    </div>
+                    <div class="m-alert__text">
+                        <span class="m--font-boldest2">SOLICITUD DE <span class="type"></span></span><br />
+                        Tipo de Solicitud : <span class="request_type"></span><br />
+                        Fecha de Entrega : <span class="date"></span>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-endterm"></table>
+                <form id="form_terminform_teacher_2" class="d-none">
+                    <input type="hidden" name="TermInformId" />
+                    <label>Informe de Docente</label>
+                    <div class="form-group m-form__group">
+                        <div class="custom-file">
+                            <input type="file" name="File" class="custom-file-input" accept="application/pdf" lang="es" required />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary m-btn  m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-upload"></i>
+                                <span>Subir Archivo</span>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_upload_file" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <form id="upload_file_form">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Subir Archivo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="TermInformId" />
+                    <input type="hidden" name="SectionId"/>
+                    <div class="form-group m-form__group">
+                        <div id="file-selector-container" class="custom-file">
+                            <input type="file" name="File" class="custom-file-input" accept="application/pdf" lang="es" required />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/teacher/terminform/index.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Solicitudes de convalidación de prácticas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Solicitudes de convalidación de prácticas" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button id="download-template" type="button" class="btn btn-info m-btn m-btn--icon m--margin-right-10">
+                    <span>
+                        <i class="la la-download"></i>
+                        <span>Excel</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-6">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <label class="form-control-label">Tipo de Convalidaci&oacute;n</label>
+                                    <select id="convalidationType" name="ConvalidationType" class="form-control m-input m-select2">
+                                        <option value="0" selected>Todos</option>
+                                        @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.INTERNSHIPREQUEST.Type.VALUES)
+                                        {
+                                            <option value="@item.Key">@item.Value</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group col-xl-6">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left" style="margin-top: 25px;">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="tbl-data"></table>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/internshiprequest/index.js" asp-append-version="true"></script>
+}
+
+

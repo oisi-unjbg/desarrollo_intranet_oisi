@@ -1,0 +1,19 @@
+﻿using System;
+using AKDEMIC.ENTITIES.Models.Generals;
+
+namespace AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.TeacherViewModels
+{
+    public class TeacherExperienceViewModel
+    {
+        public Guid Id { get; set; }
+        public int LaborType { get; set; }
+        public int LevelPedagogy { get; set; }
+        public string InstituteDescription { get; set; }
+        public bool State { get; set; }
+        public Guid CountryId { get; set; }
+        public Country Country { get; set; }
+        public string TimeFrame { get; set; }
+        public int Relation { get; set; }
+        public string FilePath { get; set; }
+    }
+}

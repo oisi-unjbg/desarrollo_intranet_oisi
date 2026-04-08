@@ -1,0 +1,185 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Forums";
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+@section angular {
+    <script src="~/app/Controllers/ForumController.js" asp-append-version="true"></script>
+}
+@section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/shared.js"></script>
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-es-ES.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-pt-BR.js"></script>
+    }
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/forum/forum.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/upload/uploadbutton.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/upload/jquery.fileupload.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+}
+<div ng-controller="AddEditForumController">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index", "Forum")?s={{SectionId}}">@SharedLocalizer["BreadCrumpsForums"]</a></li>
+            <li class="breadcrumb-active">
+                <a href="#" ng-if="!forumId"> @SharedLocalizer["Add"]</a>
+                <a href="#" ng-if="forumId"> @SharedLocalizer["Edit"]</a>
+            </li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" style="height:28px" />
+                <span class="title-header">&nbsp; @SharedLocalizer["ForumsTitle"]</span>
+                <div class="pull-right">
+                    <a class="btn btn-back btn-sm" href="@Url.Action("IndexTeacher", "Forum")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="col-lg-12 panel-bg" style="padding:22px 6px;">
+                    <div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["ForumName"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input class="form-control" ng-class="{'input-validation-error':forum.title == null}" ng-model="forum.title" placeholder="@SharedLocalizer["ForumNameWrite"].Value" />
+                                <span class="text-danger field-validation-error">
+                                    <span ng-if="forum.title == null">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["ForumDescription"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                <textarea class="form-control summernote" ng-class="{'input-validation-error':forum.description == null}" ng-model="forum.description" placeholder="@SharedLocalizer["ForumWriteDescription"].Value" rows="6"></textarea>
+                                <span class="text-danger field-validation-error">
+                                    <span ng-if="forum.description == null">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["AddReadingUnit"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                <select class="form-control" ng-model="forum.contentId" required ng-options="content.contentId as content.name for content in listContents"></select>
+                                <span class="text-danger field-validation-error">
+                                    <span ng-if="forum.contentId == null">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["ForumDate"]*</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input id="date_begin" ng-model="forum.dateBeginString" class="form-control datepicker" placeholder="Fecha inicio" autocomplete="off" />
+                            </div>
+                            <div class="col-md-4">
+                                <input id="date_end" ng-model="forum.dateEndString" class="form-control datepicker" placeholder="Fecha inicio" autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["EvaluationsAddQuestionsLabelType"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="checkbox-inline">
+                                    <input ng-model="forum.qualification" type="radio" name="type" value="true" ng-checked="forum.qualification == true">&nbsp;Nota máxima
+                                </label>
+                                <label class="checkbox-inline">
+                                    <input ng-model="forum.qualification" type="radio" name="type" value="false" ng-checked="forum.qualification == false">&nbsp;Nota promedio
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Attempts"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="checkbox-inline">
+                                    <input ng-model="forum.hasLimit" type="checkbox" ng-change="!forum.hasLimit ? forum.maxComments = null : forum.maxComments = 1">&nbsp;@SharedLocalizer["Limitar"]
+                                </label>
+                                <input ng-if="forum.hasLimit" ng-model="forum.maxComments" class="form-control" type="number" placeholder="@SharedLocalizer["Attempts"].Value" min="1" ng-change="verify();" />
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["AddReadingFile"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <span class="btn btn-success fileinput-button">
+                                    <i class="fa fa-plus" style="margin-right:7px;"></i>
+                                    <span>@SharedLocalizer["AddFile"]</span>
+                                    <input id="file" type="file" multiple>
+                                </span>
+                                <div ng-repeat="file in forum.files" ng-show="file.deleted != true">
+                                    <small>{{file.name}}</small>
+                                    <a ng-if="file.id != null" href="/web/forum/descarga/{{file.id}}" target="_blank" class="fa fa-download"></a>
+                                    <a ng-click="deleteFile($index);" class="fa fa-times"></a>
+                                </div>
+                                <small>@SharedLocalizer["HomeworkFileSize"]</small>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["ForumState"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="checkbox-inline">
+                                    <input ng-model="forum.show" type="checkbox" ng-checked="forum.show == true">&nbsp;@SharedLocalizer["AddHomeworkEnabled"]
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row" ng-if="progressBar">
+                            <div class="col-md-3">
+                            </div>
+                            <div class="col-md-9" style="display:flex;">
+                                <progress class="progress progress-success progress-striped progress-animated" value="{{progressBar}}" max="100"></progress>
+                                <span style="text-align: center; position: absolute; width: 100%; font-size: 10px;"><b>{{progressCounter}}%</b></span>
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-12 row">
+                            <div class="form-group col-md-offset-3 col-md-9">
+                                <button type="submit" class="btn btn-sm btn-def" ng-click="submit();">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>
+<script>
+    function unloader() {
+        var loader = document.getElementById("loader");
+        loader.style.display = "none";
+    }
+</script>

@@ -1,0 +1,211 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.ViewModels.ScholarshipViewModels
+@model RespondQuestionnaireViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Registrar Postulación";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Publicaciones",Controller = "Publication", Action = "Guest"},
+    new BreadcrumbViewData { Name = Model.ScholarshipName, Url = $"/publicaciones/get/{Model.ScholarshipId}"},
+    new BreadcrumbViewData { Name = "Responder formulario" }
+};
+}
+
+<div class="m-content">
+
+    <!--Begin::Main Portlet-->
+    <div class="m-portlet m-portlet--full-height">
+
+        <!--begin: Portlet Head-->
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <a href="#" data-toggle="m-tooltip" class="m-portlet__nav-link m-portlet__nav-link--icon" data-direction="left" data-width="auto" title="El formulario solo puede ser enviado una vez.">
+                            <i class="flaticon-info m--icon-font-size-lg3"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!--end: Portlet Head-->
+        <!--begin: Form Wizard-->
+        <div class="m-wizard m-wizard--2 m-wizard--warning" id="m_wizard">
+
+            <!--begin: Message container -->
+            <div class="m-portlet__padding-x">
+                <!-- Here you can put a message or alert -->
+            </div>
+
+            <!--end: Message container -->
+            <!--begin: Form Wizard Head -->
+            <div class="m-wizard__head m-portlet__padding-x" style="margin-bottom:0px !important">
+
+                <!--begin: Form Wizard Progress -->
+                <div class="m-wizard__progress">
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <!--end: Form Wizard Progress -->
+                <!--begin: Form Wizard Nav -->
+                <div class="m-wizard__nav">
+                    <div class="m-wizard__steps">
+                        <div class="m-wizard__step m-wizard__step--current" m-wizard-target="m_wizard_form_step_1">
+                            <a href="#" class="m-wizard__step-number">
+                                <span><i class="fa  fa-question"></i></span>
+                            </a>
+                            <div class="m-wizard__step-info">
+                                <div class="m-wizard__step-title">
+                                    Cuestionario
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-wizard__step" m-wizard-target="m_wizard_form_step_2">
+                            <a href="#" class="m-wizard__step-number">
+                                <span><i class="fa  flaticon-file"></i></span>
+                            </a>
+                            <div class="m-wizard__step-info">
+                                <div class="m-wizard__step-title">
+                                    Archivos de <br />Requerimientos
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--end: Form Wizard Nav -->
+            </div>
+
+            <!--end: Form Wizard Head -->
+            <!--begin: Form Wizard Form-->
+            <div class="m-wizard__form">
+
+                <!--
+                1) Use m-form--label-align-left class to alight the form input lables to the right
+                2) Use m-form--state class to highlight input control borders on form validation
+                -->
+                <form class="m-form m-form--label-align-left- m-form--state " id="m_form" asp-controller="Publication" asp-action="SendAnswers" autocomplete="off">
+                    <input type="hidden" asp-for="ScholarshipId" />
+                    <input type="hidden" asp-for="QuestionnaireId"/>
+                    <!--begin: Form Body -->
+                    <div class="m-portlet__body">
+
+                        <!--begin: Form Wizard Step 1-->
+                        <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="m-form__section m-form__section--first">
+                                        <div id="questions"></div>
+                                    </div>
+                                    <div class="m-form__section"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--end: Form Wizard Step 1-->
+                        <!--begin: Form Wizard Step 2-->
+                        <div class="m-wizard__form-step" id="m_wizard_form_step_2">
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <h5>Documentos de Requisitos</h5>
+                                    <div class="row" id="scholarship_files">
+                                        <ul id="ul_files"></ul>
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <h5 class="mb-3">Adjuntar Archivos</h5>
+                                    <div class="row">
+                                        <div class="col-lg-10 col-sm-12">
+                                            <div class="document-file custom-file">
+                                                <input name="requirementFile" type="file" class="document-file-input custom-file-input" accept="image/jpg, image/jpeg, image/png, application/pdf" id="requirementFile" />
+                                                <label class="document-file-label custom-file-label" for="requirementFile">
+                                                    Seleccione un archivo
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-sm-12">
+                                            <button type="button" class="btn btn-primary" id="add_file">Adjuntar</button>
+                                        </div>
+                                    </div>
+                                    <div class="m-section mt-5 collapse" style="margin-bottom:0px !important;" id="table_collapse">
+                                        <div class="m-section__content pl-lg-5 pr-lg-5 pl-md-0 pr-md-0">
+                                            <table class="table table-sm m-table m-table--head-bg-primary "
+                                                   id="table_Files">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="text-center">Nombre</th>
+                                                        <th class="text-center">Opciones</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--end: Form Wizard Step 2-->
+
+                    </div>
+
+                    <!--end: Form Body -->
+                    <!--begin: Form Actions -->
+                    <div class="m-portlet__foot m-portlet__foot--fit m--margin-top-10">
+                        <div class="m-form__actions">
+                            <div class="row">
+                                <div class="col-lg-6 m--align-left">
+                                    <a href="#" class="btn btn-secondary m-btn m-btn--custom m-btn--icon" data-wizard-action="prev">
+                                        <span>
+                                            <i class="la la-arrow-left"></i>&nbsp;&nbsp;
+                                            <span>Atrás</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="col-lg-6 m--align-right">
+                                    <button href="#" class="btn btn-primary m-btn m-btn--custom m-btn--icon" data-wizard-action="submit" id="send_requeriments">
+                                        <span>
+                                            <i class="la la-check"></i>&nbsp;&nbsp;
+                                            <span>Enviar Postulación</span>
+                                        </span>
+                                    </button>
+
+                                    <bu href="#" class="btn btn-warning m-btn m-btn--custom m-btn--icon btn-send" data-wizard-action="next">
+                                        <span>
+                                            <span>Siguiente</span>&nbsp;&nbsp;
+                                            <i class="la la-arrow-right"></i>
+                                        </span>
+                                    </bu>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--end: Form Actions -->
+                </form>
+            </div>
+
+            <!--end: Form Wizard Form-->
+        </div>
+
+        <!--end: Form Wizard-->
+    </div>
+
+    <!--End::Main Portlet-->
+</div>
+
+@section Styles{
+    <link href="~/css/views/publication/respondQuestionaire.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/views/publication/respondQuestionaire.js"></script>
+}

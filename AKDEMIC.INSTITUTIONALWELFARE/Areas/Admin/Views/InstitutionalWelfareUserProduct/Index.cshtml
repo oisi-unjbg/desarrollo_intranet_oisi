@@ -1,0 +1,230 @@
+﻿@{
+    ViewData["Title"] = "Gestión préstamos de bienes";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Gestión préstamos de bienes", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-object-group">&ensp;</i>Gestión préstamos de bienes</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button id="addProduct" class="btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo préstamo</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="tbl-data"></table>
+        </div>
+    </div>
+</div>
+<div id="AddModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar préstamo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="" class="form-control-label">Usuario:</label>
+                            <select class="form-control m-select2" id="UserId" name="UserId" required></select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="InstitutionalWelfareProductId" class="form-control-label">Bien:</label>
+                            <select class="form-control m-select2" id="InstitutionalWelfareProductId" name="InstitutionalWelfareProductId" required></select>
+                        </div>
+                        @*<div class="form-group m-form__group col-md-12">
+                            <label for="Quantity" class="form-control-label">Cantidad:</label>
+                            <input class="form-control" type="number" min="0" id="Quantity" name="Quantity" autocomplete="off" required />
+                        </div>*@
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="StartTime" class="form-control-label">Fecha inicio:</label>
+                            <input class="form-control" type="text" id="StartTime" name="StartTime" autocomplete="off" required />
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="EndTime" class="form-control-label">Fecha fin:</label>
+                            <input class="form-control" type="text" id="EndTime" name="EndTime" autocomplete="off" required />
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar préstamo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="edit-form">
+                <div class="modal-body">
+
+                    <input type="hidden" name="Id" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="InstitutionalWelfareProductId" class="form-control-label">Bien:</label>
+                            <select class="form-control m-select2 products" id="InstitutionalWelfareProductId_e" name="InstitutionalWelfareProductId" required></select>
+                        </div>
+                        @*<div class="form-group m-form__group col-md-12">
+                            <label for="Quantity" class="form-control-label">Cantidad:</label>
+                            <input class="form-control" type="number" min="0" id="Quantity_e" name="Quantity" autocomplete="off" required />
+                        </div>*@
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="StartTime" class="form-control-label">Fecha inicio:</label>
+                            <input class="form-control" type="text" id="StartTime_e" name="StartTime" autocomplete="off" required />
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label for="EndTime" class="form-control-label">Fecha fin:</label>
+                            <input class="form-control" type="text" id="EndTime_e" name="EndTime" autocomplete="off" required />
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <div style="text-align:right;">
+                            <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                                <span class="ladda-label">Guardar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+
+<div id="ChangeStatusModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Actualizar estado
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="change-state-form">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group col-md-12">
+                        <label for="Commentary" class="form-control-label">Comentario:</label>
+                        <textarea maxlength="500" class="form-control" type="text" id="Commentary" name="Commentary" autocomplete="off" required></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <div style="text-align:right;">
+                            <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                                <span class="ladda-label">Guardar</span>
+                            </button>
+                        </div>
+                    </div>
+                 </div>
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="PaymentModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar Deuda
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="payment-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <input type="hidden" id="InstitutionalWelfareUserProductId" name="InstitutionalWelfareUserProductId" autocomplete="off" required />
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripción</label>
+                            <input class="form-control" type="text" id="PaymentDescription" disabled />
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Monto</label>
+                            <input class="form-control" type="number" id="PaymentAmount" name="PaymentAmount" placeholder="0.00" autocomplete="off" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="~/js/areas/admin/institutionalwelfareuserproduct/index.js"></script>
+}

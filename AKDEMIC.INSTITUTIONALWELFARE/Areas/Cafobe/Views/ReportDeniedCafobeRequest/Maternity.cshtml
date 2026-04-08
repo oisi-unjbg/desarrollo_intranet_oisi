@@ -1,0 +1,35 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Cafobe.ViewModels.ReportCafobeRequestViewModels
+@model MaternityViewModel
+@{
+    ViewData["Title"] = "Reportes de cafobe Aprobados";
+    ViewData["SubTitle"] = "Solicitud por Maternidad";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData {Name="Reportes de cafobe Aprobados",Action="Index", Controller="ReportApprovedCafobeRequest",Area="Cafobe"},
+new BreadcrumbViewData { Name = ViewData["SubTitle"].ToString() }
+
+};
+    ViewData["BackUrl"] = Url.Action("Index", "ReportApprovedCafobeRequest", new { area = "Cafobe" });
+}
+<div class="m-content">
+    <input id="Id" type="hidden" value="@Model" />
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="create-form" enctype="multipart/form-data" asp-controller="CafobeRequest" asp-action="UpdateMaternity">
+                @await Html.PartialAsync("Forms/_MaternityForm", Model);
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+        <link href="~/css/views/cafobe/add.css" rel="stylesheet" />
+}

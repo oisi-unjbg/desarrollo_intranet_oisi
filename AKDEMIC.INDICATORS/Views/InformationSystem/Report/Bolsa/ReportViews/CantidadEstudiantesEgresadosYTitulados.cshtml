@@ -1,0 +1,95 @@
+﻿@model CommonReportServiceModel<JobsForCompaniesViewModel>
+
+@{
+    ViewBag.Title = Model.SystemName;
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+new BreadcrumbViewData { Name = Model.SystemName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}"},
+new BreadcrumbViewData { Name = Model.ReportName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}/{Model.ReportUrl}"},
+};
+
+    var reportModel = Model.ReportModel;
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reportes @ViewBag.Title | @Model.ReportName
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Estudiante</label>
+                                <select class="m-select2 select2-studentStates">
+                                    <option value="0" disabled selected>Seleccione un Tipo</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Escuela Profesional</label>
+                                <select class="m-select2 select2-careers">
+                                    <option value="0">Todas</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-lg-3">
+                                <label>Fecha de Inicio</label>
+                                <div class="input-group">
+                                    <input id="startSearchDate" placeholder="Fecha de Inicio" class="form-control datepicker-input" />
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group col-lg-3">
+                                <label>Fecha de Fin</label>
+                                <div class="input-group">
+                                    <input id="endSearchDate" placeholder="Fecha de Fin" class="form-control datepicker-input" />
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <div id="chart-report-container">
+                <div id="chart-report" class="chart" style="height:500px"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/report/charts.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/helpers.js"></script>
+
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>
+
+    <script src="~/js/views/informationsystems/report/bolsa/graduatedsandqualified.js"></script>
+}

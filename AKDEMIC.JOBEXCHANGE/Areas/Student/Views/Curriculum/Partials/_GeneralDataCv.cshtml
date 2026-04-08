@@ -1,0 +1,126 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Student.ViewModels.CurriculumViewModels.CurriculumGeneralInformationViewModel
+
+<input name="CurriculumVitaeId" value="@Model.CurriculumVitaeId" hidden />
+<input name="StudentId" value="@Model.StudentId" hidden />
+
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Nombre:</label>
+        <input asp-for="Name" class="form-control m-input" placeholder="Nombre" disabled>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Apellido Paterno:</label>
+        <input asp-for="PaternalSurName" class="form-control m-input" placeholder="Apellido Paterno" disabled>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Apellido Materno:</label>
+        <input asp-for="MaternalSurName" class="form-control m-input" placeholder="Apellido Materno" disabled>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Sexo:</label>
+        <input asp-for="Sex" class="form-control m-input" placeholder="Sexo" disabled>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Dni:</label>
+        <input asp-for="Dni" class="form-control m-input" placeholder="Dni" disabled>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Fecha de Nacimiento:</label>
+        <input asp-for="Birthday" class="form-control m-input" placeholder="Fecha de Nacimiento" disabled>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Escuela Profesional:</label>
+        <input asp-for="Career" class="form-control m-input" placeholder="Escuela Profesional" disabled>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Departamento:</label>
+        <input asp-for="Department" class="form-control m-input" placeholder="Departamento" disabled>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Provincia:</label>
+        <input asp-for="Province" class="form-control m-input" placeholder="Provincia" disabled>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Distrito:</label>
+        <input asp-for="District" class="form-control m-input" placeholder="Distrito" disabled>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Licencia de conducir:</label>
+        <input asp-for="DriverLicenseCode" class="form-control m-input" placeholder="Licencia de conducir">
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Categoría de brevete:</label>
+        <input asp-for="DriverLicenseCategory" class="form-control m-input" placeholder="Categoría de brevete">
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Estado de colegiatura:</label>
+        <select asp-for="TiutionStatus" class="form-control m-input m-select2">
+            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.CURRICULUM_VITAE.TIUTIONSTATUS.VALUES)
+            {
+                <option value="@item.Key">@item.Value</option>
+            }
+        </select>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Número de colegiatura:</label>
+        <input asp-for="TiutionNumber" class="form-control m-input" placeholder="Número de colegiatura">
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Número de celular:</label>
+        <input asp-for="PhoneNumber" class="form-control m-input" placeholder="Número de celular">
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        @if (!string.IsNullOrEmpty(Model.DisabilityCertificatePath))
+        {
+            <label class="form-control-label">Constancia de egreso en digital</label>
+            <a href="/documentos/@Model.DisabilityCertificatePath" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                <i class="la la-download custom--document-download"></i>
+            </a>
+            <div class="custom-file">
+                <input name="DisabilityCertificateFile" type="file" class="custom-file-input" accept="application/pdf , application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <label class="custom-file-label">
+                    Seleccione un archivo
+                </label>
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            </div>
+        }
+        else
+        {
+            <label class="form-control-label">Constancia de egreso en digital</label>
+            <div class="custom-file">
+                <input name="DisabilityCertificateFile" type="file" class="custom-file-input" accept="application/pdf , application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <label class="custom-file-label">
+                    Seleccione un archivo
+                </label>
+            </div>
+        }
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Descripción Personal:</label>
+        <textarea asp-for="Description" style="height: 160px;max-height:160px;resize:none;" type="text" class="form-control m-input" autocomplete="off"></textarea>
+    </div>
+    <div class="col-lg-6 m-form__group-sub">
+        <label class="form-control-label">Perfil de LinkedIn:</label>
+        <input asp-for="Linkedin" class="form-control m-input" placeholder="Perfil de LinkedIn:">
+    </div>
+</div>
+
+<script type="text/javascript">
+    $("#TiutionStatus").select2();
+</script>

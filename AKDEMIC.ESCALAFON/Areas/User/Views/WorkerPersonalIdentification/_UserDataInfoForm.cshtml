@@ -1,0 +1,625 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.User.ViewModels.WorkerPersonalIdentificationViewModels.DataInfoViewModel
+
+@inject IViewLocalizer Localizer
+ 
+@*<ul class="nav nav-pills nav-fill" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active show" data-toggle="tab" href="#m_tabs_5_1">adasd</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#m_tabs_5_2">asd</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#m_tabs_5_3">asd</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#m_tabs_5_4">asd</a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane active show" id="m_tabs_5_1" role="tabpanel">
+
+
+        </div>
+        <div class="tab-pane" id="m_tabs_5_2" role="tabpanel">
+        </div>
+        <div class="tab-pane" id="m_tabs_5_3" role="tabpanel">
+        </div>
+        <div class="tab-pane" id="m_tabs_5_4" role="tabpanel">
+        </div>
+    </div>*@
+
+<div class="row">
+    <div class="form-group m-form__group col-xl-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.UserName</span>
+        </div>
+        @if (Model.WorkerStatus.HasValue)
+        {
+            @if (Model.WorkerStatus.Value == ConstantHelpers.WORKERSTATUS.UNEMPLOYED)
+            {
+                <div class="m-form__custom-heading-subtitle">
+                    Estado: <span class="grey-color">@ConstantHelpers.WORKERSTATUS.VALUES[Model.WorkerStatus.Value]</span>
+                </div>
+                <div class="m-form__custom-heading-subtitle">
+                    Motivo: <span class="grey-color">@Model.WorkerStatusDescription</span>
+                </div>
+            }
+            else if (Model.WorkerStatus.Value == ConstantHelpers.WORKERSTATUS.ACTIVE)
+            {
+                <div class="m-form__custom-heading-subtitle">
+                    Estado: <span class="grey-color">@ConstantHelpers.WORKERSTATUS.VALUES[Model.WorkerStatus.Value]</span>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="m-form__custom-heading-subtitle">
+                Estado: <span class="grey-color">Inactivo</span>
+            </div>
+        }
+    </div>
+</div>
+
+<form class="m-form m-form--state m-form--fit m--margin-top-10">
+
+    <input type="hidden" asp-for="Id" />
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" data-toggle="tab" href="#m_tabs_1_1" data-target="#m_tabs_1_1">@Localizer["TabPersonalInformation"]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#m_tabs_1_2">@Localizer["TabLaborInformation"]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" href="#m_tabs_1_3">Informaci&oacute;n Familiar</a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <div class="tab-pane active" id="m_tabs_1_1" role="tabpanel">
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="BloodType" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <select asp-for="BloodType" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.BLOOD_TYPE.VALUES, "Key", "Value"))" class="form-control m-input m-select2" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-6">
+                    <label class="form-control-label">Documento Tipo de Sangre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="BloodFile" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                        <label class="custom-file-label selected">
+                            Selecciona un Archivo
+                        </label>
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.BloodFileUrl))
+                {
+                    <div class="m-form__group-sub col-lg-1">
+                        <label>&emsp;</label>
+                        <div class="text-center m--margin-top-10">
+                            <a href="@Model.BloodFileUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                                <i class="la la-download custom--document-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-6">
+                    <label asp-for="Ruc"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="Ruc" class="form-control m-input" type="number" pattern="^[\w\-\.\_]+$" onkeydown="return event.keyCode !== 69" minlength="11" maxlength="11" />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-6">
+                    <label asp-for="Address" class="required-form-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="Address" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="BirthDate" class="required-form-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="BirthDate" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-4">
+                    <label class="required-form-label">Licencia de Conducir</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="DrivingLicense" class="form-control m-input" minlength="9" maxlength="9" />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="DrivingLicenseCategory" class="required-form-label">Categor&iacute;a Brevete</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <select id="DrivingLicenseCategory" asp-for="DrivingLicenseCategory" asp-items="@(new SelectList(ConstantHelpers.DRIVERS_LICENSE_TYPE.VALUES, "Key", "Value"))" class="form-control m-input m-select2" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label class="required-form-label">Teléfono de Casa</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="HomeNumber" class="form-control m-input" type="number" onkeydown="return event.keyCode !== 69" pattern="^(0|[1-9][0-9]*)$" minlength="7" maxlength="7" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-phone"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-4">
+                    <label class="required-form-label">Celular</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="PhoneNumber" class="form-control m-input" type="number" onkeydown="return event.keyCode !== 69" pattern="^(0|[1-9][0-9]*)$" minlength="9" maxlength="9" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-phone"></i></span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-3">
+                    <div class="m-input-icon m-input-icon--right">
+                        <label style="display:block">Tiene discapacidad</label>
+                        <label class="m-checkbox m-checkbox--bold m-checkbox--state-brand" style="margin-bottom:8px ; margin-top:8px">
+                            <input asp-for="HasDiscapacity" type="checkbox">
+                            Si
+                            <span style="margin-bottom:8px ; margin-top:2px"></span>
+                        </label>
+                    </div>
+                </div>
+                <div id="DiscapacityCarnetTypeContainer" class="m-form__group-sub col-lg-5" style="display:none">
+                    <label class="required-form-label">Certificado de Discapacidad</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <select id="DiscapacityCarnetType" asp-for="DiscapacityCarnetType" asp-items="@(new SelectList(ConstantHelpers.DISCAPACITYCARNETTYPE.VALUES, "Key", "Value"))" class="form-control m-input m-select2" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m--margin-top-10">
+                <div class="m-form__heading">
+                    <h5 class="m-form__heading-title">
+                        Lugar de Nacimiento
+                        @*<i data-toggle="m-tooltip" data-width="auto" data-html="true" class="m-form__heading-help-icon flaticon-info" title="" data-original-title="<strong>Departamento</strong>, <strong>provincia</strong> y <strong>distrito</strong> hábil solo para <strong>Perú</strong>"></i>*@
+                    </h5>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="BirthCountryCode" class="form-control-label"></label>
+                        <select asp-for="BirthCountryCode" class="form-control m-input m-select2 select2-country" disabled></select>
+                        <input type="hidden" id="BirthCountryCodeDefault" value="@Model.BirthCountryCode" />
+                    </div>
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="BirthDepartmentId" class="form-control-label"></label>
+                        <select asp-for="BirthDepartmentId" class="form-control m-input m-select2 select2-departments" disabled></select>
+                        <input type="hidden" id="BirthDepartmentIdDefault" value="@Model.BirthDepartmentId" />
+                    </div>
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="BirthProvinceId" class="form-control-label"></label>
+                        <select asp-for="BirthProvinceId" class="form-control m-input m-select2 select2-provinces" disabled></select>
+                        <input type="hidden" id="BirthProvinceIdDefault" value="@Model.BirthProvinceId" />
+                    </div>
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="BirthDistrictId" class="form-control-label"></label>
+                        <select asp-for="BirthDistrictId" class="form-control m-input m-select2 select2-districts" disabled></select>
+                        <input type="hidden" id="BirthDistrictIdDefault" value="@Model.BirthDistrictId" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="m--margin-top-20">
+                <div class="m-form__heading">
+                    <h5 class="m-form__heading-title">
+                        Lugar de Residencia Actual
+                        @*<i data-toggle="m-tooltip" data-width="auto" data-html="true" class="m-form__heading-help-icon flaticon-info" title="" data-original-title="<strong>Departamento</strong>, <strong>provincia</strong> y <strong>distrito</strong> hábil solo para <strong>Perú</strong>"></i>*@
+                    </h5>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="ResidenceCountryCode" class="form-control-label"></label>
+                        <select asp-for="ResidenceCountryCode" class="form-control m-input m-select2 select2-country" disabled></select>
+                        <input type="hidden" id="ResidenceCountryCodeDefault" value="@Model.ResidenceCountryCode" />
+                    </div>
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="ResidenceDepartmentId" class="form-control-label"></label>
+                        <select asp-for="ResidenceDepartmentId" class="form-control m-input m-select2 select2-departments" disabled></select>
+                        <input type="hidden" id="ResidenceDepartmentIdDefault" value="@Model.ResidenceDepartmentId" />
+                    </div>
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="ResidenceProvinceId" class="form-control-label"></label>
+                        <select asp-for="ResidenceProvinceId" class="form-control m-input m-select2 select2-provinces" disabled></select>
+                        <input type="hidden" id="ResidenceProvinceIdDefault" value="@Model.ResidenceProvinceId" />
+                    </div>
+                    <div class="col-lg-3 m-form__group-sub">
+                        <label asp-for="ResidenceDistrictId" class="form-control-label"></label>
+                        <select asp-for="ResidenceDistrictId" class="form-control m-input m-select2 select2-districts" disabled></select>
+                        <input type="hidden" id="ResidenceDistrictIdDefault" value="@Model.ResidenceDistrictId" />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-5">
+                        <label class="form-control-label">Tipo de Residencia</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <select id="ResidenceType" asp-for="ResidenceType" asp-items="@(new SelectList(ConstantHelpers.RESIDENCETYPE.VALUES, "Key", "Value"))" class="form-control m-input m-select2" disabled>
+                                <option value="0" disabled selected>Seleccione un Tipo de Residencia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-7">
+                        <label class="form-control-label">Barrio</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="Neighborhood" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-pane" id="m_tabs_1_2" role="tabpanel">
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="WorkerCode" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="WorkerCode" class="form-control m-input" />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="PlaceCode" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="PlaceCode" class="form-control m-input" />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="EntryDate" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="EntryDate" class="form-control m-input" />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-6">
+                    <label asp-for="SelectedDependencies" class="form-control-label"></label>
+                    <select asp-for="SelectedDependencies" class="form-control m-input m-select2 select2-dependencies" multiple></select>
+                    <span asp-validation-for="SelectedDependencies" class="text-danger"></span>
+                </div>
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="EntryFile" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="EntryFile" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                        <label class="custom-file-label selected">
+                            @(string.IsNullOrWhiteSpace(Model.EntryFileUrl) ? "Seleccione una Imagen" : "Reemplace la imagen")
+                        </label>
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.EntryFileUrl))
+                {
+                    <div class="m-form__group-sub col-lg-1">
+                        <label>&emsp;</label>
+                        <div class="text-center m--margin-top-10">
+                            <a href="@Model.EntryFileUrl" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                                <i class="la la-download custom--document-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="form-group m-form__group row">
+                @*<div class="m-form__group-sub col-lg-4">
+                <label asp-for="RetirementSystem" class="form-control-label"></label>
+                <div class="m-input-icon m-input-icon--right">
+                    <select id="RetirementSystem" asp-for="RetirementSystem" asp-items="@(new SelectList(ConstantHelpers.RETIREMENT_SYSTEM.VALUES, "Key", "Value"))" class="form-control m-input m-select2" disabled>
+                        <option value=""></option>
+                    </select>
+                </div>
+            </div>*@
+                <div class="m-form__group-sub col-lg-12">
+                    <label class="form-control-label">C&oacute;digo de Archivador F&iacute;sico</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="PhysicalFilerCode" class="form-control m-input" />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-6">
+                    <span style="position:absolute; bottom:3px">Historial de Sistema de Pensiones</span>
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-12">
+                    <table id="retirement_system_history_datatable" class="table table-striped"></table>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="LaborType" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <select asp-for="LaborType" asp-items="@(new SelectList(ConstantHelpers.USER_LABOR_INFORMATION.LABOR_TYPES.VALUES, "Key", "Value"))" class="form-control m-input m-select2" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="LaborRegime" class="form-control-label"></label>
+                    <select asp-for="LaborRegime" class="form-control m-input m-select2" disabled>
+                        <option value="0" disabled selected>Seleccione un Regimen Laboral</option>
+                    </select>
+                    <input type="hidden" id="LaborRegimeDefault" value="@Model.LaborRegime" />
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="LaborCondition" class="form-control-label"></label>
+                    <select asp-for="LaborCondition" class="form-control m-input m-select2" disabled>
+                        <option value="0" disabled selected>Seleccione una Condicion Laboral</option>
+                    </select>
+                    <input type="hidden" id="LaborConditionDefault" value="@Model.LaborCondition" />
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="LaborCategory" class="form-control-label"></label>
+                    <select asp-for="LaborCategory" class="form-control m-input m-select2" disabled>
+                        <option value="0" disabled selected>Seleccione una Categoria Laboral</option>
+                    </select>
+                    <input type="hidden" id="LaborCategoryDefault" value="@Model.LaborCategory" />
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-3" id="div-teacher-dedication" style="@(Model.IsTeacher ? "display:block" : "display:none")">
+                    <label asp-for="Dedication" class="form-control-label"></label>
+                    <select asp-for="Dedication" class="form-control m-input m-select2" disabled>
+                        <option value=""></option>
+                    </select>
+                    <input type="hidden" id="DedicationDefault" value="@Model.Dedication" />
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="AcademicDepartment" class="form-control-label"></label>
+                    <select asp-for="AcademicDepartment" class="form-control m-input m-select2" disabled>
+                        <option value=""></option>
+                    </select>
+                    <input type="hidden" id="AcademicDepartmentDefault" value="@Model.AcademicDepartment" />
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="PositionClassification" class="form-control-label"></label>
+                    <select asp-for="PositionClassification" class="form-control m-input m-select2" disabled>
+                        <option value=""></option>
+                    </select>
+                    <input type="hidden" id="PositionClassificationDefault" value="@Model.PositionClassification" />
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="CapPosition" class="form-control-label"></label>
+                    <select asp-for="CapPosition" class="form-control m-input m-select2" disabled>
+                        <option value=""></option>
+                    </select>
+                    <input type="hidden" id="CapPositionDefault" value="@Model.CapPosition" />
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="Str_ManagementPosition" class="form-control-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="Str_ManagementPosition" class="form-control m-input" disabled />
+                    </div>
+                </div>
+                @*<div class="m-form__group-sub col-lg-3">
+                <label asp-for="ManagementPosition" class="form-control-label"></label>
+                <select asp-for="ManagementPosition" class="form-control m-input m-select2" disabled>
+                    <option value=""></option>
+                </select>
+                <input type="hidden" id="ManagementPositionDefault" value="@Model.ManagementPosition" />
+            </div>*@
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="Campus" class="form-control-label"></label>
+                    <select asp-for="Campus" class="form-control m-input m-select2" disabled>
+                        <option value="0" disabled selected>Selecciona un Campus</option>
+                    </select>
+                    <input type="hidden" id="CampusDefault" value="@Model.Campus" />
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label asp-for="Building" class="form-control-label"></label>
+                    <select asp-for="Building" class="form-control m-input m-select2" disabled>
+                        <option value="0" disabled selected>Selecciona un Pabellon</option>
+                    </select>
+                    <input type="hidden" id="BuildingDefault" value="@Model.Building" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-pane" id="m_tabs_1_3" role="tabpanel">
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label class="form-control-label required-form-label">Nombres del Padre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="FatherName" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label class="form-control-label required-form-label">Apellido Paterno del Padre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="FatherPaternalName" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label class="form-control-label required-form-label">Apellido Materno del Padre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="FatherMaternalName" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-2">
+                    <div class="m-input-icon m-input-icon--right">
+                        <label style="display:block">Vive</label>
+                        <label class="m-checkbox m-checkbox--bold m-checkbox--state-brand" style="margin-bottom:8px ; margin-top:8px">
+                            <input asp-for="FatherIsAlive" type="checkbox">
+                            Si
+                            <span style="margin-bottom:8px ; margin-top:2px"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label class="form-control-label required-form-label">Nombres de la Madre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="MotherName" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label class="form-control-label required-form-label">Apellido Paterno de la Madre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="MotherPaternalName" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-3">
+                    <label class="form-control-label required-form-label">Apellido Materno de la Madre</label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <input asp-for="MotherPaternalName" class="form-control m-input" required />
+                        <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                    </div>
+                </div>
+                <div class="m-form__group-sub col-lg-2">
+                    <div class="m-input-icon m-input-icon--right">
+                        <label style="display:block">Vive</label>
+                        <label class="m-checkbox m-checkbox--bold m-checkbox--state-brand" style="margin-bottom:8px ; margin-top:8px">
+                            <input asp-for="MotherIsAlive" type="checkbox">
+                            Si
+                            <span style="margin-bottom:8px ; margin-top:2px"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="m-form__group-sub col-lg-4">
+                    <label asp-for="CivilStatus" class="required-form-label"></label>
+                    <div class="m-input-icon m-input-icon--right">
+                        <select id="CivilStatus" asp-for="CivilStatus" asp-items="@(new SelectList(ConstantHelpers.CIVIL_STATUS.VALUES, "Key", "Value"))" class="form-control m-input m-select2 required">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div id="MarriageContainer" style="display:none">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label class="form-control-label">Nombres del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseName" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Apellido Paterno del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpousePaternalName" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Apellido Materno del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseMaternalName" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-2">
+                        <label class="form-control-label">L.E/DNI del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseLeDni" class="form-control m-input" type="number" pattern="^[\w\-\.\_]+$" onkeydown="return event.keyCode !== 69" minlength="8" maxlength="11" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Correo Electr&oacute;nico del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseEmail" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Ocupaci&oacute;n del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseOcupation" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Centro Laboral del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseWorkPlace" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Tel&eacute;fono del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpousePhoneNumber" class="form-control m-input" type="number" pattern="^[\w\-\.\_]+$" onkeydown="return event.keyCode !== 69" minlength="5" maxlength="11" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-info-circle"></i></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label class="form-control-label">Fecha de Nacimiento del Esposo(a)</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="SpouseBirthDate" class="form-control m-input alldate" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label class="form-control-label">Fecha de Matrimonio</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="MarriageDate" class="form-control m-input alldate" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label>Acta de Matrimonio N°</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="MarriageCertificateNumber" class="form-control m-input" type="number" pattern="^[\w\-\.\_]+$" onkeydown="return event.keyCode !== 69" minlength="5" maxlength="11" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row m-tabs-line">
+                <div class="m-form__group-sub col-6 ">
+                    <span style="position:absolute; bottom:3px">Informaci&oacute;n de los hijos</span>
+                </div>
+            </div>
+            <div id="childrenContainer"></div>
+        </div>
+
+    </div>
+</form>

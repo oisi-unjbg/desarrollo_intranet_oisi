@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Reporte de Autoridades por Facultades";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Action = "ComplianceReport",Area = "Admin",Controller = "PerformanceEvaluation",Name = "Reporte de evaluación de desempeño"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+<input type="hidden" value="@ViewBag.EvaluationId" id="EvaluationId" />
+<input type="hidden" value="@ViewBag.FacultyId" id="FacultyId" />
+
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show d-none" role="alert" id="div_info">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-1"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            TOTAL PROGRAMADO : <strong id="totalProgrammed">0</strong><br />
+            TOTAL EVALUADO : <strong id="totalEvaluated">0</strong><br />
+            TOTAL COMPLETADO : <strong id="completed">0.00%</strong><br />
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table id="authority-datatable" class="table table-striped"></table>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <style>
+        table.dataTable tr.dtrg-group td {
+            background-color: #e0e0e0
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-0 td {
+            font-weight: bold
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-1 td, table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f0f0f0;
+            padding-top: 0.25em;
+            padding-bottom: 0.25em;
+            padding-left: 2em;
+            font-size: 0.9em
+        }
+
+        table.dataTable tr.dtrg-group.dtrg-level-2 td {
+            background-color: #f3f3f3
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/js/dataTables.rowGroup.js"></script>
+    <script src="~/js/areas/admin/performance-evaluation/compliance_report/authoritiescompliance.js" asp-append-version="true"></script>
+}

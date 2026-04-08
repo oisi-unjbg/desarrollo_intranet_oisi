@@ -1,0 +1,171 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.ViewModels.UserProcedureViewModels
+@model UserProcedureViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Default/_CleanLayout.cshtml";
+    ViewData["Title"] = "Detalle del Trámite de Usuario";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Busqueda de Trámites de Usuario", Action = "Index", Controller = "UserProcedureSearch" },
+new BreadcrumbViewData { Name = "Detalle del Trámite de Usuario" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "UserProcedureSearch");
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @Model.ProcedureViewModel.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#user-procedure-detail-tab-1" role="tab">
+                            <i class="flaticon-multimedia-2"></i> Trámite
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-detail-tab-2" role="tab">
+                            <i class="flaticon-email"></i> Requisitos
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-detail-tab-3" role="tab">
+                            <i class="flaticon-share"></i> Hoja de Ruta
+                        </a>
+                    </li>
+                    @if (Model.UserProcedureRecordViewModel != null)
+                    {
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-detail-tab-4" role="tab">
+                                <i class="flaticon-doc"></i> Expediente
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="user-procedure-detail-tab-1" role="tabpanel">
+                    <form id="procedure-update-form" class="m-form m-form--fit m-form--label-align-right m-form--state">
+                        <input name="Id" type="hidden" value="@Model.Id">
+                        <div class="m-portlet__body">
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="ProcedureViewModel.Name" class="required-form-label">Nombre</label>
+                                    <input name="ProcedureViewModel.Name" type="text" class="form-control m-input" placeholder="Nombre del Trámite" value="@Model.ProcedureViewModel.Name" disabled readonly>
+                                </div>
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="UserViewModel.FullName">Nombre del Solicitante</label>
+                                    <input name="UserViewModel.FullName" type="text" class="form-control m-input" placeholder="Nombre del Solicitante" value="@Model.UserViewModel.FullName" disabled readonly>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="TermId">Periodo Académico</label>
+                                    <input name="TermId" type="text" class="form-control m-input" placeholder="Periodo Académico" value="@(Model.TermId != null ? Model.TermViewModel.Name : "---")" disabled readonly>
+                                </div>
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="Status">Estado</label>
+                                    <input name="Status" type="text" class="form-control m-input" placeholder="Estado" value="@ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[Model.Status]" disabled readonly>
+                                </div>
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="DependencyId">Dependencia Actual</label>
+                                    <input name="DependencyId" type="text" class="form-control m-input" placeholder="Dependencia Actual" value="@(Model.DependencyId != null ? Model.DependencyViewModel.Name : "---")" disabled readonly>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <label asp-for="Comment">Sustento</label>
+                                <textarea name="Comment" class="form-control m-input disable-resize" placeholder="Sustento del Trámite" rows="5" disabled readonly>@(Model.Comment != null ? Model.Comment : "---")</textarea>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <label asp-for="Observation">Observación</label>
+                                <textarea name="Observation" class="form-control m-input disable-resize" placeholder="Observación del Trámite" rows="5" disabled readonly>@(Model.Observation != null ? Model.Observation : "---")</textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="tab-pane" id="user-procedure-detail-tab-2" role="tabpanel">
+                @*    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="form-group m-form__group row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-2">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+                    @*<div id="procedure-requirement-datatable-get" class="m-datatable"></div>*@
+                    <table id="procedure-requirement-datatable-get" class="table table-striped table-bordered"></table>
+                </div>
+                <div class="tab-pane" id="user-procedure-detail-tab-3" role="tabpanel">
+                  @*  <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="form-group m-form__group row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+
+                    <table id="user-procedure-derivation-datatable-get" class="table table-striped table-bordered"></table>
+                </div>
+                @if (Model.UserProcedureRecordViewModel != null)
+                {
+                    <div class="tab-pane" id="user-procedure-detail-tab-4" role="tabpanel">
+                        <form id="procedure-update-form" class="m-form m-form--fit m-form--label-align-right m-form--state">
+                            <div class="m-portlet__body">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-lg-4 m-form__group-sub">
+                                        <label asp-for="UserProcedureRecordViewModel.EntryDate" class="required-form-label">Fecha de Ingreso</label>
+                                        <input name="UserProcedureRecordViewModel.EntryDate" type="text" class="form-control m-input" placeholder="Fecha de Ingreso" value="@Model.UserProcedureRecordViewModel.EntryDateString" disabled readonly>
+                                    </div>
+                                    <div class="col-lg-4 m-form__group-sub">
+                                        <label asp-for="UserProcedureRecordViewModel.FullRecordNumber" class="required-form-label">Número del Expediente</label>
+                                        <input name="UserProcedureRecordViewModel.FullRecordNumber" type="text" class="form-control m-input" placeholder="Número del Expediente" value="@Model.UserProcedureRecordViewModel.FullRecordNumber" disabled readonly>
+                                    </div>
+                                    <div class="col-lg-4 m-form__group-sub">
+                                        <label asp-for="UserProcedureRecordViewModel.Pages" class="required-form-label">Folios</label>
+                                        <input name="UserProcedureRecordViewModel.Pages" type="text" class="form-control m-input" placeholder="Folios" value="@Model.UserProcedureRecordViewModel.Pages" disabled readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group">
+                                    <label asp-for="UserProcedureRecordViewModel.Subject" class="required-form-label">Asunto</label>
+                                    <textarea name="UserProcedureRecordViewModel.Subject" class="form-control m-input disable-resize" placeholder="Asunto del Expediente" rows="5" disabled readonly>@Model.UserProcedureRecordViewModel.Subject</textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var userProcedureId = '@Model.Id';
+        var userProcedureRecordId = '@Model.UserProcedureRecordViewModel?.Id';
+        var uit = JSON.parse('@Json.Serialize(Model.UITViewModel)');
+    </script>
+    <script src="~/js/views/userprocedure/detail.js" asp-append-version="true"></script>
+}

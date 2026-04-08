@@ -1,0 +1,152 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.CareerDirector.Models.DigitalDocumentViewModel
+@model IndexViewModel
+@{
+    ViewBag.Title = "Documentos digitales";
+    ViewBag.SubTitle = "Listado de documentos";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+            @*        @if (
+                        !User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ||
+                        !User.IsInRole(ConstantHelpers.ROLES.DEAN) ||
+                        !User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY) 
+                        )
+                    {
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button class="btn btn-primary m-btn m-btn--icon btn-add" data-toggle="modal" data-target="#document-modal">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nuevo documento</span>
+                                </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        </div>
+                    }*@
+                </div>
+            </div>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+    </div>
+</div>
+
+
+@if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+{
+
+    <div class="modal fade" id="document-modal" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="DocumentTitle"></h5>
+                </div>
+                <form id="document-modal-form" method="post" asp-action="AddEdit" asp-controller="DigitalDocument" asp-area="CareerDirector" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <input asp-for="Id" hidden />
+
+                        <div class="form-group m-form__group">
+                            <label for="Name">Carrera*</label>
+                            <select asp-for="CareerId" class="form-control m-input m-select2 carrerid-select2" required></select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Name">Título*</label>
+                            <input asp-for="Title" class="form-control m-input" placeholder="Título" autocomplete="off" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Name">Año*</label>
+                            <input asp-for="Year" class="form-control m-input" type="number" min="1900" max="@DateTime.Now.Year" placeholder="Año" autocomplete="off" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Name">Tipo*</label>
+                            <select asp-for="Type" asp-items="@(new SelectList(Model.ListTypeCreate, "Key", "Value"))" class="form-control m-input m-select2 type-select2" required> </select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Name">Clase*</label>
+                            <select asp-for="Class" asp-items="@(new SelectList(Model.ListClassesCreate, "Key", "Value"))" class="form-control m-input m-select2 classd-select2" required> </select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label class="form-control-label">Archivo</label>
+                            <div class="custom-file">
+                                <input asp-for="File" class="custom-file-input" lang="es" required />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Name">Número de Resolución*</label>
+                            <input asp-for="NResolution" class="form-control m-input" placeholder="Número de Resolución" autocomplete="off" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label class="form-control-label">Resolución</label>
+                            <div class="custom-file">
+                                <input asp-for="Resolution" class="custom-file-input" lang="es" required />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                        <button type="submit" class="btn btn-primary"> Guardar </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+@section Scripts {
+    <script src="~/js/modules/form.js"></script>
+
+    <script src="~/js/areas/careerdirector/digital-document/index-dircar.js" asp-append-version="true"></script>
+@*
+    @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+    {
+    }
+    else
+    {
+        <script src="~/js/areas/careerdirector/digital-document/index.js" asp-append-version="true"></script>
+    }*@
+}
+

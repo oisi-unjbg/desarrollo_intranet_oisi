@@ -1,0 +1,141 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.ViewModels.PdfViewModels.EducationalRateSummaryViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/css/views/pdf/educationalratesummary.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+    <h4>DIRECCI&Oacute;N GENERAL DE ADMINISTRACI&Oacute;N</h4>
+    <h4>DIRECCI&Oacute;N GENERAL DE TESORER&Iacute;A</h4>
+    <h4>UNIDAD DE CAJA</h4>
+    <h3>RESUMEN DE TASAS EDUCACIONALES - CENTRO DE PRODUCCI&Oacute;N, FACULTADES Y ESCUELAS CORRESPONDIENTE AL MES DE @ConstantHelpers.MONTHS.VALUES[Model.Month].ToUpper() @Model.Year</h3>
+    
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="fit normal-padding">DIA</th>
+                @{
+                    var aux = 0;
+                }
+                @for (var i = 0; i < Model.PrefixAccountings.Count(); ++i)
+                {
+                    @if (i != (Model.PrefixAccountings.Count() - 1))
+                    {
+                        @if (Model.PrefixAccountings[i].Equals(Model.PrefixAccountings[i + 1]))
+                        {
+                            continue;
+                        }
+                    }
+                    <th rowspan="@(Model.PrefixAccountings[i].Equals(Model.Accountings[i]) ? 2 : 1)" colspan="@((i + 1) - aux)">@Model.PrefixAccountings[i]</th>
+                    aux = (i + 1);
+                }
+                <th rowspan="2" class="fit big-padding">TOTAL</th>
+                <th rowspan="2" class="fit big-padding">SIAF</th>
+                <th rowspan="2" class="fit big-padding">INGRESO</th>
+            </tr>
+            <tr>
+                @for (var i=0; i<Model.Accountings.Count(); ++i)
+                {
+                    @if (!Model.PrefixAccountings[i].Equals(Model.Accountings[i]))
+                    {
+                        <th>@Model.Accountings[i]</th>
+                    }
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td class="focus bold center fit normal-padding">
+                        @row.Day
+                    </td>
+                    @foreach (var summary in row.Summaries)
+                    {
+                        <td class="padding">
+                            @if(!summary.ToString("0.00").Equals("0.00"))
+                            {
+                                @summary.ToString("0.00")
+                            }
+                        </td>
+                    }
+                    <td class="focus fit left-padding">
+                        @row.Total.ToString("0.00")
+                    </td>
+                    <td class="focus bold left fit right-padding">
+                        @row.SIAF.ToString("0.00")
+                    </td>
+                    <td class="focus center fit normal-padding">
+                        @row.Entry.ToString("0.00")
+                    </td>
+                </tr>
+            }
+            <tr>
+                <td class="left bold">T.P</td>
+                @foreach (var totalAccounting in Model.TotalAccountings)
+                {
+                    <td>@totalAccounting.ToString("0.00")</td>
+                }
+                <td class="fit left-padding">@Model.TotalAccountings.Sum()</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="left bold" colspan="2">DEVOLUCIONES</td>
+                @for(var i=0; i<Model.TotalAccountings.Count() - 1; ++i)
+                {
+                    <td></td>
+                }
+                <td class="fit left-padding">0.00</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="left bold">CUT</td>
+                @for (var i = 0; i < Model.TotalAccountings.Count(); ++i)
+                {
+                    <td></td>
+                }
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr class="no-border">
+                <td></td>
+                @for (var i = 0; i < Model.TotalAccountings.Count(); ++i)
+                {
+                    <td>&emsp;</td>
+                }
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr class="no-border">
+                <td></td>
+                @for (var i = 0; i < Model.TotalAccountings.Count(); ++i)
+                {
+                    <td>&emsp;</td>
+                }
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr class="no-border">
+                <td></td>
+                @for (var i = 0; i < Model.TotalAccountings.Count(); ++i)
+                {
+                    <td></td>
+                }
+                <td class="fit left-padding border bold">@Model.TotalAccountings.Sum()</td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

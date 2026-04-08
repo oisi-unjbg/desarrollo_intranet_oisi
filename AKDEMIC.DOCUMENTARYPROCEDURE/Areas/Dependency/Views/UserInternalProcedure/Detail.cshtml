@@ -1,0 +1,167 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserInternalProcedureViewModels
+@model UserInternalProcedureViewModel
+@{
+    ViewData["Title"] = "Detalle del Trámite Interno de Usuario";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Trámites Internos", Action = "Index", Area = "Dependency", Controller = "UserInternalProcedure" },
+new BreadcrumbViewData { Name = "Detalle del Trámite Interno" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "UserInternalProcedure", new { area = "Dependency" });
+}
+
+
+<style type="text/css">
+    .m-form .m-form__group {
+        padding-bottom: 5px;
+    }
+
+    .btn.m-btn--hover-brand:hover, .btn.m-btn--hover-brand.active, .btn.m-btn--hover-brand:active, .btn.m-btn--hover-brand:focus, .show > .btn.m-btn--hover-brand.dropdown-toggle {
+        border-color: #5169fb !important;
+        color: #fff !important;
+        background-color: #5169fb !important;
+    }
+
+    #pdf-viewer {
+        background: #323639;
+        height: 100%;
+    }
+</style>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <div class="row align-items-center">
+                        <div class="col-10">
+                            <h3 class="m-portlet__head-text">
+                                Detalle del Trámite Interno
+                            </h3>
+                        </div>
+                        @if (Model.Status != AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.ARCHIVED && Model.Status != AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.FINALIZED)
+                        {
+                            <div class="col-2">
+
+                                <span class="dropdown">
+                                    <a href="#" title="Opciones" class="btn m-btn m-btn--hover-brand m-btn--icon m-btn--icon-only m-btn--pill" data-toggle="dropdown" aria-expanded="true" style="background-color: #2c3b95">
+                                        <i class="la la-ellipsis-h"></i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        @if (Model.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.DISPATCHED)
+                                        {
+                                            @if (Model.CanAccept)
+                                            {
+                                                <a class="dropdown-item" href="#" title="Aceptar" onclick="acceptModal(this, event)">
+                                                    <span><i class="la la-check"></i><span>Aceptar</span></span>
+                                                </a>
+
+                                                <a class="dropdown-item" href="#" title="Rechazar" onclick="denyModal(this, event)">
+                                                    <span><i class="la la-remove"></i><span>Denegar</span></span>
+                                                </a>
+                                            }
+
+                                        }
+                                        else if (Model.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.USER_INTERNAL_PROCEDURES.STATUS.ACCEPTED)
+                                        {
+                                            <a class="dropdown-item" href="#" title="Responder" onclick="replyModal(this, event)">
+                                                <span><i class="la la-mail-reply"></i><span>Responder</span></span>
+                                            </a>
+
+                                            <a class="dropdown-item" href="#" title="Reenviar" onclick="resendModal(this, event)">
+                                                <span><i class="la la-paper-plane-o"></i><span>Reenviar</span></span>
+                                            </a>
+
+                                            <a class="dropdown-item" href="#" title="Archivar" onclick="archiveModal(this, event)">
+                                                <span><i class="la la-archive"></i><span>Archivar</span></span>
+                                            </a>
+
+                                            <a class="dropdown-item" href="#" title="Finalizar" onclick="finishModal(this, event)">
+                                                <span><i class="la la-tasks"></i><span>Finalizar</span></span>
+                                            </a>
+                                        }
+
+                                    </div>
+
+                                </span>
+
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div id="internal-procedure-preview-content"></div>
+            <div id="internal-procedure-preview-2-content"></div>
+            <div id="internal-procedure-remaining-content"></div>
+            @if (Model.IsExternal)
+            {
+                <div id="external-procedure-preview-content"></div>
+            }
+
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalArchive", new UserInternalProcedureViewModel())
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalRestore", new UserInternalProcedureViewModel())
+
+@await Html.PartialAsync("Detail/_InternalProcedureModalReply", new InternalProcedureViewModel())
+@await Html.PartialAsync("Detail/_InternalProcedureModalResend", new InternalProcedureViewModel())
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalAccept")
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalArchive2")
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalFinish")
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalDeny")
+@await Html.PartialAsync("Detail/_UserInternalProcedureModalRestore2")
+
+<div class="modal fade" id="pdf-viewer-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pdf-viewer-modal-title">Documento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="min-height: 700px">
+                    <div class="col-12">
+                        <div class="col-12 text-center">
+                            <a style="font-size:19px !important;" id="pdf-viewer-link-download" target="_blank" href="#" class="text-center m--font-primary m-link m--font-boldest">Descargar Archivo</a>
+                        </div>
+                        <br />
+                        <div id="pdf-viewer"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @if (AKDEMIC.DOCUMENTARYPROCEDURE.Helpers.ConstantHelpers.DIGITAL_SIGNATURE.ENABLED)
+                {
+                    <form id="signed-document-form" asp-action="ImportFile" asp-controller="SignedDocument" asp-area="Dependency">
+                        <input id="pdf-viewer-path" name="FilePath" hidden />
+                        <input id="pdf-viewer-name" name="FileName" hidden />
+                        @*<button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>*@
+                        <button type="submit" class="btn btn-primary">Agregar a bandeja</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    var id = '@Model.Id';
+    var internalProcedureId = '@Model.InternalProcedureId';
+    var status = '@Model.Status';
+    var documentReceptionVirtual = '@Model.DocumentReceptionVirtual';
+    var internalProceduresCount = '@Model.InternalProcedureViewModel.Count' * 1;
+    var internalProcedurePriorityIndices = JSON.parse('@Json.Serialize(Model.InternalProcedurePriorityIndices)');
+    var internalProcedurePriorityValues = JSON.parse('@Json.Serialize(Model.InternalProcedurePriorityValues)');
+    var userInternalProcedureStatusIndices = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusIndices)');
+    var userInternalProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusValues)');
+</script>
+<script src="~/js/lib/pdfobject/pdfobject.min.js"></script>
+<script src="~/js/modules/form.js"></script>
+<script src="~/js/areas/dependency/userinternalprocedure/detail.js" asp-append-version="true"></script>
+}

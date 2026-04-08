@@ -1,0 +1,83 @@
+﻿<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-area="" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ExternalUser" asp-area="Admin">
+            <a asp-action="Index" asp-controller="ExternalUser" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-cogwheel"></i>
+                <span class="m-menu__link-text">
+                    Gestión de Usuarios Externos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ComplaintType" asp-area="Admin">
+            <a asp-action="Index" asp-controller="ComplaintType" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-cogwheel"></i>
+                <span class="m-menu__link-text">
+                    Gestión de tipos de reclamos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Complaint" asp-area="Admin">
+            <a asp-action="Index" asp-controller="Complaint" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-cogwheel"></i>
+                <span class="m-menu__link-text">
+                    Reclamos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list-3"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item  m-menu__item--parent" aria-haspopup="true">
+                        <span class="m-menu__link">
+                            <span class="m-menu__link-text">
+                                Reportes
+                            </span>
+                        </span>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ReportByDependency" asp-action="Index">
+                        <a asp-controller="ReportByDependency" asp-action="Index" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-icon flaticon-share"></i>
+                            <span class="m-menu__link-text">
+                                Reporte por Dependencia
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Complaint" asp-area="Admin">
+            <a asp-action="Index" asp-controller="Complaint" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-cogwheel"></i>
+                <span class="m-menu__link-text">
+                    Reclamos
+                </span>
+            </a>
+        </li>
+    }
+</ul>

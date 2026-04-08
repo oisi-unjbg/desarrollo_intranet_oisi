@@ -1,0 +1,108 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Resolution.ViewModels.Section.DetailViewModel
+
+ 
+
+@{
+    ViewBag.Title = "Investigaciones y Publicaciones";
+    ViewBag.SubTitle = $"Resoluciones de {Model.ResolutionTypeName}";
+
+    string resolutionTypeName = Model.ResolutionTypeName;
+    if (Model.ResolutionTypeName.Length > 20)
+    {
+        resolutionTypeName = Model.ResolutionTypeName.Substring(0, 19);
+        resolutionTypeName = $"{resolutionTypeName}...";
+    }
+
+    ViewBag.BackUrl = Url.Action("Index", "Investigation", new { Area = "Resolution" });
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = "Gestión", Area = "Admin", Controller = "User", Action = "Index"},
+    new BreadcrumbViewData { Name = "Detalle", Url =$"/admin/usuarios/{Model.Id}/detalle"},
+    new BreadcrumbViewData { Name = "Investigaciones y Publicaciones",Url = $"/resolucion/usuarios/{Model.Id}/investigaciones" },
+    new BreadcrumbViewData { Name = resolutionTypeName, Controller = null, Action = null }
+    };
+}
+
+<input type="hidden" asp-for="Id" id="UserId" />
+<input type="hidden" asp-for="ResolutionTypeId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageData")
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                <div class="form-group m-form__group col-xl-12">
+                    <div class="m-form__custom-heading-subtitle">
+                        Usuario: <span class="grey-color">@Model.UserName</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-sm-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" id="search" class="form-control m-input m-input--pill m-input--solid" placeholder='Buscar...'>
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <a asp-area="Resolution" asp-controller="Investigation" asp-action="AddResolution" asp-route-id="@Model.Id" asp-route-resolutionTypeId="@Model.ResolutionTypeId" class="btn btn-primary m-btn m-btn--icon">
+                            <i class="la la-plus"></i>&nbsp;Nuevo
+                        </a>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="tbl-resolutions">
+                <thead>
+                    <tr>
+                        <th>Número de Resolución</th>
+                        <th>Expedición</th>
+                        <th>Documento PDF</th>
+                        <th>Tipo de Participación</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script type="text/javascript">
+
+        _app.localizer = {
+            deleteMessage: {
+                deleteConfirmMessage: 'La resolución será eliminada'
+            }
+        };
+
+    </script>
+
+    <script src="~/js/areas/resolution/investigation/detail.js"></script>
+
+}

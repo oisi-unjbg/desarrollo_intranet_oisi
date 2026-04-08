@@ -1,0 +1,355 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.ConfigurationViewModels.ConfigurationViewModel
+@{
+    ViewData["Title"] = "Configuración del sistema";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+}
+<div class="m-content">
+    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+        <div class="m-alert__icon">
+            <i class="flaticon-exclamation-2"></i>
+            <span></span>
+        </div>
+        <div class="m-alert__text">
+            <strong>Advertencia</strong> Las variables de configuración mostradas son utilizadas en las distintas funcionalidades.
+            <br />Los cambios realizados se aplicar&aacute;n de manera instantanea en el sistema.
+        </div>
+        <div class="m-alert__close">
+        </div>
+    </div>
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Información del sistema
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <form id="configForm" class="m-form m-form--state">
+            <div class="m-portlet__body">
+                <div class="m-form__section m-form__section--first">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">1. Configuraci&oacute;n de derivación entre dependencias:</h3>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <div class="m-form__heading">
+                            <div class="row">
+
+                                <div class="col-lg-6">
+                                    <label class="m-option">
+                                        <span class="m-option__control">
+                                            <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                @if (!Model.DerivationType)
+                                                {
+                                                    <input type="radio" asp-for="DerivationType" value="false" checked="" />
+                                                }
+                                                else
+                                                {
+                                                    <input type="radio" asp-for="DerivationType" value="false" />
+                                                }
+                                                <span></span>
+                                            </span>
+                                        </span>
+                                        <span class="m-option__label">
+                                            <span class="m-option__head">
+                                                <span class="m-option__title">
+                                                    <label>Derivación por defecto</label>
+                                                </span>
+                                                <span class="m-option__focus">
+
+                                                </span>
+                                            </span>
+                                            <span class="m-option__body">
+                                                Las distintas dependencias podrán derivar a cualquier dependencia del sistema.
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label class="m-option">
+                                        <span class="m-option__control">
+                                            <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                @if (Model.DerivationType)
+                                                {
+                                                    <input type="radio" asp-for="DerivationType" value="true" checked="" />
+                                                }
+                                                else
+                                                {
+                                                    <input type="radio" asp-for="DerivationType" value="true" />
+                                                }
+                                                <span></span>
+                                            </span>
+                                        </span>
+                                        <span class="m-option__label">
+                                            <span class="m-option__head">
+                                                <span class="m-option__title">
+                                                    <label>Derivación escalonada</label>
+                                                </span>
+                                                <span class="m-option__focus">
+
+                                                </span>
+                                            </span>
+                                            <span class="m-option__body">
+                                                Las distintas dependencias sólo podrán derivar a su dependencia superior.
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            @*
+                                @if (ConstantHelpers.GENERAL.Institution.Value == ConstantHelpers.Institution.Akdemic)
+                                {
+                                <div class="row">
+                                <div class="col-lg-12">
+                                <label>Pago Obligatorio</label>
+                                <div class="col-lg-6">
+                                <span class="m-switch">
+                                <label class="form-label">
+                                <input type="checkbox" asp-for="HasPayment">
+                                <span></span>
+                                </label>
+                                </span>
+                                </div>
+                                </div>
+                                </div>
+                                }
+                                else
+                                {
+                                <input value="@Model.HasPayment" asp-for="HasPayment" hidden>
+                                }
+                            *@
+                        </div>
+
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <div class="row">
+                                <label asp-for="DurationInternalProcedure" class="col-md-6 col-form-label">Duraci&oacute;n de Tr&aacute;mites Internos</label>
+                                <div class="col-xs-5 col-md-3">
+                                    <input asp-for="DurationInternalProcedure" class="form-control m--align-right" type="number" min="1" max="7" />
+                                </div>
+                            </div>
+                        </div>
+
+                           <div class="col-md-6 m-form__group-sub">
+                            <div class="row">
+                                <label asp-for="ProcedureMaxFileSizeMB" class="col-md-6 col-form-label">Peso Máximo de archivos adjuntos (MB)</label>
+                                <div class="col-xs-5 col-md-3">
+                                    <input asp-for="ProcedureMaxFileSizeMB" class="form-control m--align-right" type="number" min="1" max="@int.MaxValue" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">2. Configuraci&oacute;n horario mesa de partes:</h3>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label asp-for="DocumentReceptionStartTime">Hora de inicio:</label>
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="la la-clock-o"></i></span>
+                                </div>
+                                <input asp-for="DocumentReceptionStartTime" type="text" class="form-control time-picker" placeholder="Inicia" required readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="DocumentReceptionEndTime">Hora fin:</label>
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="la la-clock-o"></i></span>
+                                </div>
+                                <input asp-for="DocumentReceptionEndTime" type="text" class="form-control time-picker" placeholder="Finaliza" required readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="m-form__section m-form__section--last">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">3. Configuraci&oacute;n cuenta de correo:</h3>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label asp-for="EmailUserName">Correo electrónico:</label>
+                            <input asp-for="EmailUserName" type="text" class="form-control" placeholder="Correo" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EmailPassword">Contraseña:</label>
+                            <input asp-for="EmailPassword" type="password" class="form-control" placeholder="Contraseña" value="@Model.EmailPassword" required>
+
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label asp-for="EmailSmtpDomain">Dominio SMTP:</label>
+                            <input asp-for="EmailSmtpDomain" type="text" class="form-control" placeholder="SMTP" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label asp-for="EmailSmtpPort">Puerto SMTP:</label>
+                            <input asp-for="EmailSmtpPort" type="number" class="form-control" placeholder="Puerto" required>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">4. Configuraci&oacute;n de Registro  de Usuarios Externos:</h3>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label asp-for="DocumentReceptionStartTime">Mensaje de Registro:</label>
+                            <textarea asp-for="ExternalUserRegisterMessage" class="form-control" rows="5"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DocumentReceptionEndTime">Términos y Condiciones:</label>
+                            <textarea asp-for="ExternalUserTermsAndConditions" class="form-control" rows="5"></textarea>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">5. Configuración del Sistema:</h3>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <label asp-for="DocumentaryProcedureLoginBackgroundImage"></label>
+                        <div class="custom-file">
+                            <input asp-for="DocumentaryProcedureLoginBackgroundImage" class="custom-file-input" accept="image/*" lang="es" type="file" autocomplete="off">
+                            <label class="custom-file-label" for="DocumentLogoPath">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.DocumentaryProcedureLoginBackgroundImagePath))
+                        {
+                            <span class="m-form__help">Descargue la imagen actual <a href="/pdf/@Model.DocumentaryProcedureLoginBackgroundImagePath" target="_blank">aqu&iacute;</a></span>
+                        }
+                    </div>
+                </div>
+
+                @if (Model.EnabledTupa && !Model.Tupa_Readonly)
+                {
+                    <div class="m-form__section">
+                        <div class="m-form__heading">
+                            <h3 class="m-form__heading-title">6. Configuración de pagos en trámites:</h3>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="m-form__heading">
+                                <div class="row">
+
+                                    <div class="col-lg-6">
+                                        <label class="m-option">
+                                            <span class="m-option__control">
+                                                <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                    @if (Model.ProcedurePaymentType == 1)
+                                                    {
+                                                        <input type="radio" asp-for="ProcedurePaymentType" value="@ConstantHelpers.PROCEDURES.CONFIGURATION.PAYMENT_TYPE.PREVIOUS_PAYMENT" checked />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" asp-for="ProcedurePaymentType" value="@ConstantHelpers.PROCEDURES.CONFIGURATION.PAYMENT_TYPE.PREVIOUS_PAYMENT" />
+                                                    }
+                                                    <span></span>
+                                                </span>
+                                            </span>
+                                            <span class="m-option__label">
+                                                <span class="m-option__head">
+                                                    <span class="m-option__title">
+                                                        <label>Pago Previo</label>
+                                                    </span>
+                                                    <span class="m-option__focus">
+
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label class="m-option">
+                                            <span class="m-option__control">
+                                                <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                    @if (Model.ProcedurePaymentType == 2)
+                                                    {
+                                                        <input type="radio" asp-for="ProcedurePaymentType" value="@ConstantHelpers.PROCEDURES.CONFIGURATION.PAYMENT_TYPE.LATER_PAYMENT" checked />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" asp-for="ProcedurePaymentType" value="@ConstantHelpers.PROCEDURES.CONFIGURATION.PAYMENT_TYPE.LATER_PAYMENT" />
+                                                    }
+                                                    <span></span>
+                                                </span>
+                                            </span>
+                                            <span class="m-option__label">
+                                                <span class="m-option__head">
+                                                    <span class="m-option__title">
+                                                        <label>Pago Posterior</label>
+                                                    </span>
+                                                    <span class="m-option__focus">
+
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row @(Model.ProcedurePaymentType != 1 ? "d-none" : "")" id="div_previous_payment_type">
+                            <div class="col-12 m-form__group-sub">
+                                <label asp-for="ProcedurePreviousPaymentType">Tipo de pago previo:</label>
+                                <input type="hidden" id="ProcedurePreviousPaymentType_Value" value="@Model.ProcedurePreviousPaymentType" />
+                                <select asp-for="ProcedurePreviousPaymentType" class="form-control m-select2 input-select2">
+                                    @foreach (var item in ConstantHelpers.PROCEDURES.CONFIGURATION.PREVIOUS_PAYMENT_TYPE.VALUES)
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-md-6 offset-md-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar cambios</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/configuration/index.js" asp-append-version="true"></script>
+}

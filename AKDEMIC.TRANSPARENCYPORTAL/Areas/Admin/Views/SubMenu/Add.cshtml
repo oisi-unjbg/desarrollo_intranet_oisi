@@ -1,0 +1,65 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.SubMenuViewModels.SubMenuViewModel
+@{
+    ViewBag.Title = "Agregar";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Action = "Index" , Area = "Admin", Controller = "SubMenu" , Name = "Opciones" },
+    new BreadcrumbViewData { Name = (string)ViewBag.Title }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form class="m-form" id="main-form" asp-area="Admin" asp-controller="SubMenu" asp-action="Add" method="post" enctype="multipart/form-data">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group">
+                    <label class="form-control-label">Menu Padre</label>
+                    <select class="m-select2" asp-for="Menu" required>
+                        @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.TRANSPARENCYPORTAL_MENU.VALUES)
+                        {
+                            <option value="@item.Key">@item.Value</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group m-form__group">
+                    <label class="form-control-label">Nombre</label>
+                    <input type="text" class="form-control m-input" asp-for="Name" required />
+                </div>
+
+                <div class="form-group m-form__group m-form__group--first">
+                    <label asp-for="@Model.Content" class="form-control-label">Contenido</label>
+                    <textarea asp-for="@Model.Content" class="summernote mv_summernote"></textarea>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar cambios</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/submenu/add.js" asp-append-version="true"></script>
+}

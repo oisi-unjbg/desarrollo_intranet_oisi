@@ -1,0 +1,140 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.DependencyViewModels
+@model DependencyViewModel
+@{
+    ViewBag.Title = "Gestión de Dependencias";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head align-middle">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Dependencias
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <div class="dropdown mr-1">
+                    <button class="btn-sm btn btn-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Formatos
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                        <a class="dropdown-item" href="~/files/dependency/FormatoCarga-Dependencias.xlsx" download>Formato dependencias</a>
+                        <a class="dropdown-item" href="~/files/dependency/FormatoCarga-Usuarios.xlsx" download>Formato usuarios dependencia</a>
+                    </div>
+                </div>
+
+                  <div class="dropdown mr-1">
+                    <button class="btn-sm btn btn-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Importar Excel
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                        <a class="dropdown-item" id="btn_import_excel" href="#">Importar Dependencias</a>
+                        <a class="dropdown-item" id="btn_import_user_excel" href="#">Importar Usuarios Dependencia</a>
+                    </div>
+                </div>
+
+                <button id="btn_export_excel" class="btn btn-primary btn-sm m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-download"></i>
+                        <span>Exportar Excel</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="dependency-header-form">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-4">
+                                <label name="UserId">Director</label>
+                                <select id="UserId" name="UserId" class="form-control m-input m-select2 user-select2" required></select>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--icon" onclick="dependency.modal.load.create(this, event)">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva Dependencia</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table id="dependency-datatable-get" class="table table-striped"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Index/_DependencyModalCreate")
+@await Html.PartialAsync("Index/_DependencyModalDetail")
+@await Html.PartialAsync("Index/_DependencyModalUpdate")
+@await Html.PartialAsync("Index/_ImportExcelModal")
+@await Html.PartialAsync("Index/_DependencyExcelFormat")
+@await Html.PartialAsync("Index/_UserDependencyList")
+
+<div id="modal_import_user_excel" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form id="form_import_user_Excel">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Importar Usuarios
+                    </h5>
+                    <h5 class="modal-title" id="modalLabel"></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group m-form__group col-lg-12 m-form">
+                        <label>Subir Archivo</label>
+                        <div class="custom-file">
+                            <input class="form-control m-input custom-file-input" id="file" name="file" type="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" placeholder="Seleccionar archivo">
+                            <label class="custom-file-label selected"></label>
+                        </div>
+                        <span class="m-form__help">Tamaño maximo permitido 5MB</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="col-6">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    </div>
+                    <div class="col-6 m--align-right">
+                        <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-upload"></i>
+                                <span>Importar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/areas/admin/dependency/index.js" asp-append-version="true"></script>
+}

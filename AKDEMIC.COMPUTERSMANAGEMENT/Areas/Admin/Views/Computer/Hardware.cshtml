@@ -1,0 +1,191 @@
+﻿@using AKDEMIC.COMPUTERSMANAGEMENT.Areas.Admin.Models.Computer
+@model HardwareViewModel
+@{
+    ViewData["Title"] = "Gestión de Equipos Informáticos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "Computer", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Registrar Hardware" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Computer", new { area = "Admin" });
+
+    var Id = ViewBag.Id;
+}
+
+<input asp-for="Id" value="@Id" type="hidden" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Registro de Inventario de Hardware
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button id="addHardware" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar Hardware</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<!--Create Modal Equip-->
+<div id="addModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nuevo Hardware
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" class="m-form m-form--label-align-right m-form--state" asp-action="SetComputerHardware" asp-area="Admin" asp-controller="Computer" method="post">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="computers-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <input type="hidden" asp-for="Id" value="@Id"/>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="HardwareTypeId" class="required-form-label">Tipo</label>
+                            <select id="addHardwareType" asp-for="HardwareTypeId" class="form-control m-input m-select2 hardwareType-select2" required>
+                                <option value="0" selected disabled>Seleccione un Tipo</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="StateId" class="required-form-label">Estado</label>
+                            <select id="addState" asp-for="StateId" class="form-control m-input m-select2 state-select2" required>
+                                @*<option value="0" selected disabled>Seleccione un Estado</option>*@
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Model" class="required-form-label">Modelo</label>
+                            <input asp-for="Model" type="text" class="form-control m-input" placeholder="Modelo" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Brand" class="required-form-label">Marca</label>
+                            <input asp-for="Brand" type="text" class="form-control m-input" placeholder="Marca" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-12 m-form__group-sub">
+                            <label asp-for="Description" class="required-form-label">Descripción</label>
+                            <textarea asp-for="Description" type="text" class="form-control m-input" placeholder="Descripción" rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--Edit Modal Equip-->
+<div id="editModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar Hardware
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" class="m-form m-form--label-align-right m-form--state" asp-action="EditComputerHardware" asp-area="Admin" asp-controller="Computer" method="post">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="computers-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input type="hidden" asp-for="Id" value="@Id" />
+                    <input asp-for="HardwareId" type="hidden" class="form-control m-input">
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="HardwareTypeId" class="required-form-label">Tipo</label>
+                            <select id="editHardwareType" asp-for="HardwareTypeId" class="form-control m-input m-select2 hardwareType-select2" required>
+                                <option value="0" selected disabled>Seleccione un Tipo</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="StateId" class="required-form-label">Estado</label>
+                            <select id="editState" asp-for="StateId" class="form-control m-input m-select2 state-select2" required>
+                                <option value="0" selected disabled>Seleccione un Estado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Model" class="required-form-label">Modelo</label>
+                            <input asp-for="Model" type="text" class="form-control m-input" placeholder="Modelo" required>
+                        </div>
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="Brand" class="required-form-label">Marca</label>
+                            <input asp-for="Brand" type="text" class="form-control m-input" placeholder="Marca" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-12 m-form__group-sub">
+                            <label asp-for="Description" class="required-form-label">Descripción</label>
+                            <textarea asp-for="Description" type="text" class="form-control m-input" placeholder="Descripción" rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/computer/hardware.js"></script>
+}
+

@@ -1,0 +1,44 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["EvaluationsAddQuestionsLabelQuestion"]*</label>
+    </div>
+    <div class="col-md-8">
+        <textarea ng-model="question.description" name="Description" rows="3" class="form-control" ng-class="{'input-validation-error' : QuestionForm.Description.$error.required && QuestionForm.Description.$touched}" required></textarea>
+        <div class="msg-block" ng-if="QuestionForm.Description.$touched && QuestionForm.Description.$invalid" ng-messages="QuestionForm.Description.$error" style="color:red; display: inline-block;">
+            <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+        </div>
+    </div>
+
+    <div class="col-md-12" style="margin: 13px 0px;" ng-if="(TypeQuestion=='LW' || TypeQuestion=='DDT')">
+        <button class="btn btn-def" style="float: right;" ng-click="Analyze()">
+            Analizar
+        </button>
+    </div>
+</div>
+
+
+
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]*</label>
+    </div>
+    <div class="col-md-8">
+        <input ng-model="question.value" name="value" class="form-control" ng-class="{'input-validation-error' : (QuestionForm.Puntaje.$error.required || QuestionForm.Puntaje.$error.min ) && QuestionForm.Puntaje.$touched}" ng-init="question.Puntaje = 0" type="number" min="0.0" max="999.0" step="0.5" required />
+        <div class="msg-block" ng-if="QuestionForm.Puntaje.$invalid && QuestionForm.Puntaje.$touched" ng-messages="QuestionForm.Puntaje.$error" style="color:red; display: inline-block;">
+            <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+            <div ng-message="min">@SharedLocalizer["FieldMinNumberMessage"]</div>
+            <div ng-message="max">@SharedLocalizer["FieldMaxNumberMessage"]</div>
+        </div>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">Retroalimentación</label>
+    </div>
+    <div class="col-md-8">
+        <textarea ng-model="question.Feedback" name="Feedback" rows="3" class="form-control" ng-class="{'input-validation-error' : QuestionForm.Feedback.$error.required && QuestionForm.Feedback.$touched}" required></textarea>
+    </div>
+</div>

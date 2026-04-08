@@ -1,0 +1,183 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Admin.ViewModels.SurveyVIewModels.SurveyItemViewModel
+
+@{
+    ViewData["Title"] = "Preguntas de la encuesta";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Encuestas" , Action = null , Controller = null } ,
+new BreadcrumbViewData { Name = "Reporte Jefe Directo" , Action = "Reports", Controller = "Survey",Area = "Admin"} ,
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+    var surveyId = ViewBag.id;
+    var sent = ViewBag.sent;
+}
+
+<input value="@surveyId" hidden id="SurveyId" />
+<input value="@sent" hidden id="Sent" />
+<div class="m-content">
+    <div id="manage_section" class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Gestión de Secciones
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @if (sent == 0)
+                        {
+                            <button id="m-btn-add" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nueva Secci&oacute;n</span>
+                                </span>
+                            </button>
+                        }
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body" id="section_container">
+        </div>
+    </div>
+</div>
+
+@if (sent == 0)
+{
+    <!--Begin Modal-->
+    <div class="modal fade" id="add_section_modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Nueva Secci&oacute;n
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="add-section-form" asp-controller="Survey" asp-action="AddSection" method="post">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_sectionform_msg">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="add_sectionform_msg_txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <input asp-for="Id" type="hidden" />
+                            <div class="form-group m-form__group col-lg-12">
+                                <label asp-for="Title"></label>
+                                <input asp-for="Title" class="form-control m-input" placeholder="Titulo de encuesta" required>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="btnCreate" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                            <span class="ladda-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--End Modal-->
+    <!--Begin Modal Pregunta-->
+    <div class="modal fade" id="add_question_modal" tabindex="-10" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Nueva Pregunta
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="add-question-form" asp-controller="Survey" asp-action="AddQuestion" method="post">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_questionform_msg">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="add_questionform_msg_txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        @await Html.PartialAsync("_QuestionForm")
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="btnAdd" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                            <span class="ladda-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--End Modal-->
+    <!--Begin Modal Pregunta-->
+    <div class="modal fade" id="edit_question_modal" tabindex="-10" role="dialog" aria-labelledby="editLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Edita la Pregunta
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="edit-question-form" asp-controller="SurveyManagement" asp-action="AddQuestion" method="post">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_questionform_msg">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="edit_questionform_msg_txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        @await Html.PartialForAsync("_QuestionForm", "Edit")
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                            <span class="ladda-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--End Modal-->
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/survey/questions.js"></script>
+}

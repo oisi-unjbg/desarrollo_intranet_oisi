@@ -1,0 +1,63 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.WorkCertificate.WorkCertificateViewModel
+@{
+    Layout = null;
+    var dateTimeNow = DateTime.UtcNow.ToDefaultTimeZone();
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+        *{
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        .img-container{
+            width: 100%;
+            height: 80px;
+        }
+
+        .img-container img{
+            height : 100%;
+        }
+
+        .title{
+            text-align:center;
+            text-decoration:underline;
+            font-size:30px;
+        }
+
+        .container{
+            font-size:20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="img-container">
+        <img src="@Model.ImagePathLogo" />
+    </div>
+    <h1 class="title">CERTIFICADO DE TRABAJO</h1>
+    <div class="container">
+        <p>
+            Por medio de la presente la @ConstantHelpers.Institution.Names[ConstantHelpers.GENERAL.Institution.Value]. 
+        </p>
+        <br />
+        <h1 class="title">CERTIFICA:</h1>
+        <br />
+        <p>            
+            Que @(Model.Sex == ConstantHelpers.SEX.MALE ? "el Sr." : "la Srta.") @Model.FullName, idenfticado con DNI N° @Model.Dni @(Model.EndDate != "hasta la actualidad" ? "laboró" : "se encuentra laborando" ) en el área de @Model.Area, desde el periodo
+            comprendido del @Model.BeginDate @Model.EndDate ocupando el puesto de @Model.LaborPosition. Demostrando en todo momento
+            responsabilidad, honestidad y dedicaci&oacute;n en las labores encomendadas.
+        </p>
+        <br />
+        <p>
+            Se expide este certificado, a solicitud del recurrente, para los fines pertinentes.
+        </p>
+        <br />
+        <p>
+            @ConstantHelpers.Institution.Locations[ConstantHelpers.GENERAL.Institution.Value], @dateTimeNow.Day de @ConstantHelpers.MONTHS.VALUES[dateTimeNow.Month] del @dateTimeNow.Year
+        </p>
+    </div>
+</body>
+</html>

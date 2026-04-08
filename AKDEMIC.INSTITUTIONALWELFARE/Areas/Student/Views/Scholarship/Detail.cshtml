@@ -1,0 +1,196 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Student.Models.ScholarshipViewModels.ScholarshipViewModel
+@{
+    ViewData["Title"] = $"Detalles de la Beca";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Listado de becas", Area ="Student" ,Controller = "Scholarship",Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+    };
+}
+
+@section Styles{
+    <style>
+        .font-30 {
+            font-size: 30px !important;
+            color: green;
+        }
+    </style>
+}
+
+<div class="m-content">
+
+    @if (Model.Student != null)
+    {
+        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+            <div class="m-alert__icon">
+                <i class="flaticon-exclamation-1"></i>
+                <span></span>
+            </div>
+            <div class="m-alert__text">
+                <strong class="font-weight-bold">ESTADO DE SOLICITUD : <span class="m--font-boldest2">@Model.Student.Status.ToUpper()</span></strong>
+                <br />
+                Fecha de postulación : @Model.Student.ApplicationDateTime
+            </div>
+        </div>
+    }
+    else
+    {
+        if (DateTime.UtcNow.ToDefaultTimeZone().Date > Model.ApplicationEndDate.Date)
+        {
+            <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+                <div class="m-alert__icon">
+                    <i class="flaticon-exclamation-1"></i>
+                    <span></span>
+                </div>
+                <div class="m-alert__text">
+                    <strong>TIEMPO DE POSTULACIÓN FINALIZADO.</strong>
+                </div>
+            </div>
+        }
+    }
+
+    <form id="scholarship_form">
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Name">Nombre</label>
+                        <input asp-for="Name" class="form-control" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ScholarshipType">Tipo de Beca</label>
+                        <input asp-for="ScholarshipType" class="form-control" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ApplicationStartDateFormat">Fec. Inicio de solicitud</label>
+                        <input asp-for="ApplicationStartDateFormat" class="form-control input-datepicker" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ApplicationEndDateFormat">Fec. Fin de solicitud</label>
+                        <input asp-for="ApplicationEndDateFormat" class="form-control input-datepicker" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Description">Descripción</label>
+                        <textarea rows="5" asp-for="Description" class="form-control" readonly></textarea>
+                    </div>
+                </div>
+
+                @if (Model.Formats.Any())
+                {
+                    <h5 class="m--font-boldest2">Formatos Adjuntos</h5>
+
+                    <div class="m-widget2 mt-4">
+
+                        @foreach (var format in Model.Formats)
+                        {
+                            <div class="m-widget2__item m-widget2__item--primary">
+                                <div class="m-widget2__checkbox">
+                                </div>
+                                <div class="m-widget2__desc">
+                                    <span class="m-widget2__text">
+                                        @format.Name
+                                    </span><br>
+                                    <span class="m-widget2__user-name">
+                                        <a href="/file/@format.FilePath" target="_blank" class="m-widget2__link">
+                                            @format.Description
+                                            <br />
+                                            <span class="m--font-boldest2">Descargar Aquí.</span>
+                                        </a>
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (Model.Requirements.Any())
+                {
+                    <br />
+                    <h5 class="m--font-boldest2">Requerimientos</h5>
+
+                    <div class="m-widget2 mt-4" id="main-requirements-container">
+
+                        @foreach (var requirement in Model.Requirements)
+                        {
+                            <div class="m-widget4 requirement-container">
+                                <div class="m-widget4__item">
+                                    <div class="m-widget4__img m-widget4__img--pic">
+                                        <i class="flaticon-file-1"></i>
+                                    </div>
+                                    <div class="m-widget4__info">
+                                        <span class="m-widget4__title">
+                                            @requirement.Name
+                                        </span><br>
+                                        <span class="m-widget4__sub">
+                                            @requirement.Description
+                                        </span>
+                                    </div>
+                                    <div class="m-widget4__ext text-center">
+                                        @if (Model.Student != null && Model.Student.Requirements.Any(y => y.RequirementId == requirement.RequirementId))
+                                        {
+                                            var studentRequirement = Model.Student.Requirements.Where(y => y.RequirementId == requirement.RequirementId).FirstOrDefault();
+
+                                            <a target="_blank" href="/file/@studentRequirement.StudentRequirementFilePath" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                                                <span>
+                                                    <i class="la la-download"></i>
+                                                    <span>Descargar</span>
+                                                </span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button data-id="@requirement.RequirementId" type="button" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon btn-add-requirement">
+                                                <span>
+                                                    <i class="la la-file"></i>
+                                                    <span>Adjuntar</span>
+                                                </span>
+                                            </button>
+
+                                            <div class="d-none confirm_requirement_container">
+                                                <i title="Archivo Adjunto" class="fa fa-check-circle font-30"></i>
+                                                <a data-id="@requirement.RequirementId" class="m-link m--font-boldest m--font-primary remove-attach-requirement" href="javascript:;">Remover</a>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+            </div>
+
+            @if (Model.Student == null && DateTime.UtcNow.ToDefaultTimeZone().Date <= Model.ApplicationEndDate.Date)
+            {
+                <div class="m-portlet__foot">
+                    <div class="row col-12 d-flex justify-content-center">
+                        <button type="submit" class="btn btn-primary m-btn m-btn--custom m-btn--icon btn-lg">
+                            <span>
+                                <i class="la la-check"></i>
+                                <span>Enviar Solicitud</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </form>
+</div>
+
+@await Html.PartialAsync("Partials/_ModalRequirement")
+
+@section Scripts {
+    <script src="~/js/areas/student/scholarship/detail.js" asp-append-version="true"></script>
+}

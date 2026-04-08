@@ -1,0 +1,276 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using AKDEMIC.LAURASSIA.ViewModels.User
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model ListUserViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Users";
+}
+
+@section angular {
+    <script src="~/app/Controllers/UserController.js" asp-append-version="true"></script>
+}
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+    .form-control {
+        padding: 5px 15px;
+        margin: 5px;
+    }
+    #AnnouncementTable tbody .dataTables_empty {
+        cursor: default
+    }
+    #AnnouncementTable_processing {
+        background-color: #000000BB;
+        color: white;
+    }
+</style>
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Users"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner" id="UserView" ng-controller="UserController">
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["Users"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <table cellpadding="3" cellspacing="0" border="0" style="width: 67%; margin: 0 auto 2em auto;">
+                        <tbody>
+                            <tr id="filter_col1" data-column="1">
+                                <td>@SharedLocalizer["ProfileUserName"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col1_filter"></td>
+                            </tr>
+                            <tr id="filter_col2" data-column="2">
+                                <td>@SharedLocalizer["PlaceHolderUser"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col2_filter"></td>
+                            </tr>
+                            <tr id="filter_col3" data-column="3">
+                                <td>@SharedLocalizer["Role"]</td>
+                                <td align="center">
+                                    <select class="form-control column_filter" id="col3_filter">
+                                        <option value="">@SharedLocalizer["TeacherCourseManageCourseDropdownPlaceholder"] @SharedLocalizer["Type"]</option>
+                                        @foreach (var role in Model.Roles)
+                                        {
+                                            <option value="@role.Name">@role.Name</option>
+                                        }
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr id="filter_col4" data-column="4">
+                                <td>@SharedLocalizer["ProfileEmail"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col4_filter"></td>
+                            </tr>
+                            @*<tr id="filter_col5" data-column="5">
+                                <td>@SharedLocalizer["LastLogin"]</td>
+                                <td align="center">
+                                    <select class="form-control column_filter" asp-items="@(new SelectList(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.FILTERS_LAST_LOGIN.GET_LABEL(SharedLocalizer),"Key", "Value"))" id="col5_filter">
+                                        <option value=""> -- @SharedLocalizer["Select"] --</option>
+                                    </select>
+                                </td>
+                            </tr>*@
+                            <tr>
+                                <td><br /></td>
+                                <td><br /></td>
+                            </tr>
+                            <tr>
+                                <td align="right" colspan="2">
+                                    <button id="downloadByFilter" class="btn btn-custom btn-sm" disabled>@SharedLocalizer["DownloadByFilter"] <i class="fa fa-download"></i></button>
+                                    <button id="downloadAll" class="btn btn-custom btn-sm">@SharedLocalizer["DownloadAll"] <i class="fa fa-download"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="AnnouncementTable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["ProfileUserName"]</th>
+                                <th>@SharedLocalizer["TeacherLabel"]</th>
+                                <th>@SharedLocalizer["Role"]</th>
+                                <th>@SharedLocalizer["ProfileEmail"]</th>
+                                @*<th>@SharedLocalizer["LastLogin"]</th>*@
+                                <th>@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade modal-size-large" id="sections-list" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="CalendarForm" name="CalendarForm" class="form-horizontal">
+                <div class="modal-content">
+                    <div class="modal-header background-def" style="">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="myModalLabel" style="color: #FFF">
+                            <i class="icmn-display"></i>&nbsp;&nbsp;@SharedLocalizer["Sections"]
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-hover" style="background: white;">
+                            <thead>
+                                <tr class="title-def" style="font-size: 15px;">
+                                    <th class="text-center">@SharedLocalizer["Course"]</th>
+                                    <th class="text-center">@SharedLocalizer["Section"]</th>
+                                    <th class="text-center">@SharedLocalizer["Options"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in listsections">
+                                    <td class="text-center">{{item.course}}</td>
+                                    <td class="text-center">{{item.section}}</td>
+                                    <td class="text-center"><a href="@Url.Action("Index", "Course")?s={{item.id}}" class="btn btn-sm btn-success"><i class="fa fa-eye"></i></a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function openmodaldata(id) {
+        angular.element(document.getElementById('UserView')).scope().list(id);
+    }
+    var typingTimer;
+    var doneTypingInterval = 5000;
+    $('#AnnouncementTable').DataTable({
+        sPaginationType: "full_numbers",
+        ordering: false,
+        responsive: true,
+        paging: true,
+        processing: true,
+        serverSide: true,
+        language: {
+            "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+            "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]" ,
+            "sSearch": "@SharedLocalizer["Search"]:",
+            "infoEmpty": "@SharedLocalizer["Nodata"]",
+            "emptyTable": "@SharedLocalizer["TableNoData"]",
+            "infoFiltered": "",// "@SharedLocalizer["Filter1"]" + " _MAX_ " + "@SharedLocalizer["Filer2"]",
+            "paginate": {
+                "first": "@SharedLocalizer["First"]",
+                "last": "@SharedLocalizer["Last"]",
+                "previous": "@SharedLocalizer["Previous"]",
+                "next": "@SharedLocalizer["Next"]"
+            }
+        },
+        "bProcessing": true,
+        ajax: {
+            url: "../user/listUsers"
+        },
+        columns: [
+            { data: "username" },
+            { data: "name" },
+            { data: "rol" },
+            { data: "email" },
+            //{ data: "lastlogin" },
+            {
+                "mRender": function (data, type, row) {
+                    $('.delete-element').click(function () {
+                        event.preventDefault();
+                        var url = $(this).data('url')
+                        var title = $(this).data('title')
+                        var subtitle = $(this).data('subtitle')
+                        var answer = $(this).data('answer')
+                        swal({
+                            title: title,
+                            text: subtitle,
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#DD6B55",
+                            confirmButtonText: answer,
+                            closeOnConfirm: false,
+                            showLoaderOnConfirm: true
+                        },
+                            function (isconfirm) {
+                                if (isconfirm) document.location.href = url
+                            });
+                    })
+                    @*if (row.state == "INA")
+                        return "<a data=" + row.id + " href=\"@Url.Action("EditUser", "User")?u=" + row.id + "\"><i title=\"@SharedLocalizer["Edit"]\" class=\"fa fa-edit\" style=\"font-size:18px\" title=\"@SharedLocalizer["Edit"]\"></i></a>";
+                    else if (row.Rol == "MNG")
+                        return "<a data=" + row.id + " href=\"@Url.Action("EditUser", "User")?u=" + row.id + "\"><i title=\"@SharedLocalizer["Edit"]\" class=\"fa fa-edit\" style=\"font-size:18px;margin-right: 5px;\" title=\"@SharedLocalizer["Edit"]\"></i></a>";
+                    else*@
+                        return "<a href=\"#\"><i onclick=\"javascript:openmodaldata('" + row.id + "');event.preventDefault();\" class=\"fa fa-bars\" style=\"cursor: pointer;font-size:18px;margin-right: 5px;\"></i></a>"; @*+ "<a data=" + row.id + " href=\"@Url.Action("EditUser", "User")?u=" + row.id + "\"><i title=\"@SharedLocalizer["Edit"]\" class=\"fa fa-edit\" style=\"font-size:18px;margin-right: 5px;\" title=\"@SharedLocalizer["Edit"]\"></i></a>";*@
+                }
+            }
+        ],
+        "lengthMenu": [[10, 25, 50, 100], [10, 25, 50, 100]]
+    });
+
+    const validCodes = [8, 46, 81, 87, 69, 82, 84, 89, 85, 73, 79, 80, 65, 83, 68, 70, 71, 72, 74, 75, 76, 192, 90, 88, 67, 86, 66, 78, 77, 32, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 220, 219, 221, 186, 187, 222, 191, 97, 98, 99, 100, 101, 102, 103, 104, 105, 96, 110, 111, 106, 109, 107];
+
+    $('input.column_filter').on('keyup', function (e) {
+        if (validCodes.includes(e.keyCode)) {
+            clearTimeout(typingTimer);
+            var i = $(this).parents('tr').attr('data-column');
+            typingTimer = setTimeout(function () {
+                $('#AnnouncementTable').DataTable().column(i).search(
+                    $('#col' + i + '_filter').val()
+                ).draw()
+                var username = $("#col1_filter").val();
+                var name = $("#col2_filter").val();
+                var type = $("#col3_filter").val();
+                var mail = $("#col4_filter").val();
+                //var last = $("#col5_filter").val();
+                if (username === "" && name === "" && type === "" && mail === "" /*&& last === ""*/) 
+                    $('#downloadByFilter').attr("disabled", "disabled");
+                else 
+                    $('#downloadByFilter').removeAttr("disabled");
+            }, 500);
+        }
+    });
+
+    $('select.column_filter').change(function () {
+        var i = $(this).parents('tr').attr('data-column');
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function () {
+            $('#AnnouncementTable').DataTable().column(i).search(
+                $('#col' + i + '_filter').val()
+            ).draw()
+            var username = $("#col1_filter").val();
+            var name = $("#col2_filter").val();
+            var type = $("#col3_filter").val();
+            var mail = $("#col4_filter").val();
+            //var last = $("#col5_filter").val();
+
+            if (username === "" && name === "" && type === "" && mail === "" /*&& last === ""*/) 
+                $('#downloadByFilter').attr("disabled", "disabled");
+            else 
+                $('#downloadByFilter').removeAttr("disabled");
+        }, 500);
+    });
+
+    $('#downloadByFilter').on('click', function () {
+        var username = $("#col1_filter").val();
+        var name = $("#col2_filter").val();
+        var type = $("#col3_filter").val();
+        var mail = $("#col4_filter").val();
+        //var last = $("#col5_filter").val();
+        if (username === "" && name === "" && type === "" && mail === "" && last === "")
+            return;
+        document.location.href = `@Url.Action("ReportUsers", "User")?username=${username}&name=${name}&type=${type}&mail=${mail}`;
+    });
+
+    $("#downloadAll").click(() => {
+        window.location.href = '@Url.Action("ReportUsers", "User")';
+    });
+</script>

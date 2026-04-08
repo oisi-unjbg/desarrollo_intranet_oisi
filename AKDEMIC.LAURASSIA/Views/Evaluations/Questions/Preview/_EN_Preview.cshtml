@@ -1,0 +1,41 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div id="div-modal-EN-Preview" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div>
+            <div class="col-xs-12 background-def" Style="border-top: 5px;">
+                <h4 style="margin:15px;color: white !important;">@SharedLocalizer["PreviewQuestion"]</h4>
+            </div>
+            <div class="modal-body" style="padding:20px !important;background-color: #FFF;">
+                <div ng-if="preview.state<3" class="form-group">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["EvaluationsAddQuestionQuestionLabel"]</h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]: {{preview.value}}</label>
+                    </div>
+                    <div ng-if="(preview.state==1)" class="col-md-9" style="background-color: #F1F2F2;padding: 20px;">
+                        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_Image_Preview.cshtml")
+                        <div ng-if="question.type=='EN' && (question.type!='DI'&&question.type!='DT' &&question.type!='IE')" class="row" style="text-align: right; padding-right: 30px;">
+                            <span class="btn btn-success fileinput-button">
+                                <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                                <span>@SharedLocalizer["AddFile"]</span>
+                                <input type="hidden" class="list-position" value="{{$index}}" />
+                                <input ng-model="question.fileVal" class="imgInp imgInp-{{$index}}" type="file" name="File" data-title="@SharedLocalizer["AlertUploadLargeFile"]" data-title2="@SharedLocalizer["ErrorMessageAlert"]" data-subtitle="@String.Format(SharedLocalizer["FileSizeMaximun"].Value,20)" data-subtitle2="@SharedLocalizer["EmptyFile"]" data-answer="@SharedLocalizer["ButtonOkMessageAlert"]" multiple>
+                            </span>
+                            <small class="blah small-{{$index}}" style="margin-right: 5px;"></small>
+                            @*<i style"cursor: pointer;" ng-show="question.fileVal != '' &&question.fileVal != null" class="fa fa-trash" ng-click="clearFile($index);"></i>*@
+                            <br />
+                            <small>@string.Format(SharedLocalizer["FileSizeMaximun"].Value, AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small>
+                        </div>
+                        <br />
+                        <textarea style="margin-top: 0px; margin-bottom: 0px; height: 102px; width: 100%;"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="(preview.state=0)">@SharedLocalizer["Cancel"]</button>
+            </div>
+        </div>
+    </div>
+</div>

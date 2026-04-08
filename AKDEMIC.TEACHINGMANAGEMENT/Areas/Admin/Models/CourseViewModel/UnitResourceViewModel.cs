@@ -1,0 +1,23 @@
+﻿using AKDEMIC.TEACHINGMANAGEMENT.Helpers;
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CourseViewModel
+{
+    public class UnitResourceViewModel
+    {
+        public Guid? Id { get; set; }
+
+        [Required(AllowEmptyStrings = false, ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION.REQUIRED)]
+        [Display(Name = "Nombre", Prompt = "Nombre")]
+        public string Name { get; set; }
+
+        [Required(AllowEmptyStrings = false, ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION.REQUIRED)]
+        [Display(Name = "Semana", Prompt = "Semana")]
+        public int Week { get; set; }
+
+        [Required(AllowEmptyStrings = false, ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION.REQUIRED)]
+        [Display(Name = "Unidad", Prompt = "Unidad")]
+        public Guid CourseUnitId { get; set; }
+    }
+}

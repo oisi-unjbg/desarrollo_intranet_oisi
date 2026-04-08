@@ -1,0 +1,138 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Admin.ViewModels.StudentViewModels.StudentGraduatedViewModel
+
+@{
+    ViewData["Title"] = "Registrar Datos del Egresado";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData {Name="Listado de alumnos",  Url = "/admin/listado-alumnos"},
+    new BreadcrumbViewData {Name=ViewData["Title"].ToString(), Controller=null, Action=null},
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="create-form" class="m-form m-form--state" asp-area="Admin" asp-controller="Student" asp-action="GraduatedSave" method="post" enctype="multipart/form-data">
+            <input asp-for="StudentId" hidden />
+            <input asp-for="GradeReportId" hidden />
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Comisión de grados y títulos</label>
+                        <input asp-for="DegreeTitleCommision" class="form-control m-input" placeholder="Comisión de grados y títulos" required />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Informe de la comisión</label>
+                        <input asp-for="CommisionInform" class="form-control m-input" placeholder="Informe de la comisión" required />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Fecha de informe</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="CommisionInformDate" class="form-control m-input" placeholder="Fecha de informe" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right">
+                                <span>
+                                    <i class="la la-calendar"></i>
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Resolución de egreso</label>
+                        <input asp-for="GraduatedResolution" class="form-control m-input" placeholder="Resolución de egreso" />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Fecha de resolución de egreso</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="GraduatedResolutionDate" class="form-control m-input" placeholder="Fecha de resolución de egreso" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right">
+                                <span>
+                                    <i class="la la-calendar"></i>
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        @if (!string.IsNullOrEmpty(Model.GraduatedResolutionPath))
+                        {
+                            <label class="form-control-label">Resolución en digital</label>
+                            <a href="/documentos/@Model.GraduatedResolutionPath" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                                <i class="la la-download custom--document-download"></i>
+                            </a>
+                            <div class="custom-file">
+                                <input asp-for="GraduatedResolutionFile" type="file" class="custom-file-input" accept="application/pdf , application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <label class="form-control-label">Resolución en digital</label>
+                            <div class="custom-file">
+                                <input asp-for="GraduatedResolutionFile" type="file" class="custom-file-input" accept="application/pdf , application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        @if (!string.IsNullOrEmpty(Model.GraduatedCertificatePath))
+                        {
+                            <label class="form-control-label">Constancia de egreso en digital</label>
+                            <a href="/documentos/@Model.GraduatedCertificatePath" title="Descargar" class="m-widget4__icon custom--document-link" download>
+                                <i class="la la-download custom--document-download"></i>
+                            </a>
+                            <div class="custom-file">
+                                <input asp-for="GraduatedCertificateFile" type="file" class="custom-file-input" accept="application/pdf , application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document"  />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <label class="form-control-label">Constancia de egreso en digital</label>
+                            <div class="custom-file">
+                                <input asp-for="GraduatedCertificateFile" type="file" class="custom-file-input" accept="application/pdf , application/msword , application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 m--valign-middle">
+                        &emsp;
+                    </div>
+                    <div class="col-lg-6 m--align-right">
+                        <button id="btnSave" type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/student/registergraduated.js" asp-append-version="true"></script>
+}
+

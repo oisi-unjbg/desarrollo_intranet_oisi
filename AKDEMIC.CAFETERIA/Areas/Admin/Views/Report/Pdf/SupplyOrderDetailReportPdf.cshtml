@@ -1,0 +1,160 @@
+﻿@model List<AKDEMIC.CAFETERIA.Areas.Admin.Models.Report.SupplyOrderDetailReportViewModel>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+    <div class="cited-text" style="font-size:22px;font-family:Georgia;padding:5px;text-align: center;
+         font-weight: bold;padding-top:50px;padding-bottom:30px;">
+        <img class="header-image right"
+             style=" float: left;
+                    max-height: 80px;" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-sm.png" />
+        <img class="header-image right"
+             style=" float: right;
+                    max-height: 80px;" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-sm.png" />
+        @(GeneralHelpers.GetInstitutionName().ToUpper())
+        <div class="cited-text" style="font-size:18px;padding:5px">
+            VICERECTORADO ACADEMICO
+        </div>
+        <div style="text-align:center;font-size:16px;padding:5px">
+            <strong>REPORTE DE CONSOLIDADO X ENTIDADES X FECHA COMPROBANTES MENSUAL X COSTO</strong>
+        </div>
+    </div>
+    @*<div class='invoiceDataWrapper'>
+            <div class='first-col'>
+                <p><strong>C&oacute;digo / R.U.C. </strong>@Model.RUC</p>
+                <p><strong>Entidad </strong>@Model.ProviderName</p>
+                <p><strong>Fecha </strong>@DateTime.UtcNow.ToDefaultTimeZone().ToString("dd-MM-yyyy")</p>
+            </div>
+            <div class='second-col'>
+            </div>
+        </div>*@
+    <br />
+
+    <div class="table">
+        <table class="" style="  font-size: 13px;
+    width: 100%;
+    padding: 13px;
+    padding-right: 10px;
+    padding-left: 10px;
+    border-collapse: collapse;">
+            <tr style="border:1px solid black">
+                <th style="border:1px solid black"> N° </th>
+                <th style="border:1px solid black"> Producto</th>
+                <th style="border:1px solid black"> UND</th>
+                <th style="border:1px solid black"> Total de &Oacute;rden</th>
+                @*<th style="border:1px solid black"> ACTA</th>
+        <th style="border:1px solid black"> ENTIDAD</th>*@
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.JANUARY]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.FEBRAURY]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.MARCH]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.APRIL]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.MAY]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.JUNE]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.JULY]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.AUGUST]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.SEPTEMBER]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.OCTOBER]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.NOVEMBER]</th>
+                <th style="border:1px solid black">@ConstantHelpers.MONTHS.VALUES[ConstantHelpers.MONTHS.DECEMBER]</th>
+                <th style="border:1px solid black"> Total </th>
+                <th style="border:1px solid black"> Saldo</th>
+                <th style="border:1px solid black"> %</th>
+            </tr>
+            @{var group = "";}
+            @{var row = 0;}
+
+            @foreach (var item in Model)
+            {
+                if (group != item.groupname)
+                {
+                    group = item.groupname;
+                    row = Model.Where(x => x.groupname.Equals(group)).Count();
+
+                    <tr style="border:unset">
+                        <th style="border:unset">&emsp;</th>
+                    </tr>
+                    <tr style="border:unset;font-size:15px">
+                        <th colspan="1" style="text-align:left;border:unset">@item.purchaseId</th>
+                        <th colspan="2" style="text-align:left;border:unset">@item.provider</th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                        <th style="text-align:right;border:unset"></th>
+                    </tr>
+                }
+
+                <tr style="border:unset">
+                    <td style="text-align:center;border:unset">@item.providerSupplyGeneratedId</td>
+                    <td style="text-align:center;border:unset">@item.supplyName</td>
+                    <td style="text-align:center;border:unset">@item.ummc</td>
+                    <td style="text-align:right;border:unset"><strong>@item.totalprice</strong></td>
+                    <td style="text-align:right;border:unset">@item.m1</td>
+                    <td style="text-align:right;border:unset">@item.m2</td>
+                    <td style="text-align:right;border:unset">@item.m3</td>
+                    <td style="text-align:right;border:unset">@item.m4</td>
+                    <td style="text-align:right;border:unset">@item.m5</td>
+                    <td style="text-align:right;border:unset">@item.m6</td>
+                    <td style="text-align:right;border:unset">@item.m7</td>
+                    <td style="text-align:right;border:unset">@item.m8</td>
+                    <td style="text-align:right;border:unset">@item.m9</td>
+                    <td style="text-align:right;border:unset">@item.m10</td>
+                    <td style="text-align:right;border:unset">@item.m11</td>
+                    <td style="text-align:right;border:unset">@item.m12</td>
+                    <td style="text-align:right;border:unset">@item.total</td>
+                    <td style="text-align:right;border:unset">@item.balance</td>
+                    <td style="text-align:right;border:unset"><strong>@item.progress</strong></td>
+                </tr>
+
+                @if (row == 1)
+                {
+                <tr style="border:unset">
+                    <td colspan="2" style="text-align:right;border:unset"></td>
+                    <td style="text-align:right;border-top:1px dashed black"><strong>S /. </strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.totalprice)).ToString("0.00")</strong></td>
+                    @*  *@
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m1)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m2)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m3)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m4)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m5)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m6)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m7)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m8)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m9)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m10)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m11)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.m12)).ToString("0.00")</strong></td>
+                    @*  *@
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.total)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Sum(x => Convert.ToDecimal(x.balance)).ToString("0.00")</strong></td>
+                    <td colspan="1" style="text-align:right;border-top:1px dashed black"><strong>@Model.Where(x => x.groupname == group).Select(x => Convert.ToDecimal(x.progress)).Average().ToString("0.00")</strong></td>
+                </tr>
+                    <tr style="border:unset">
+                        <th style="border:unset">&emsp;</th>
+                    </tr>
+                }
+                row--;
+            }
+        </table>
+    </div>
+</body>
+
+</html>

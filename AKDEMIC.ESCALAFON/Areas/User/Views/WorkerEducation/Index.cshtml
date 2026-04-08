@@ -1,0 +1,361 @@
+﻿
+@inject IViewLocalizer Localizer
+ 
+@model AKDEMIC.ESCALAFON.Areas.User.ViewModels.WorkerEducation.IndexViewModel
+
+@{
+    ViewBag.Title = Localizer["PageTitle"].Value;
+    ViewBag.SubTitle = Localizer["PageSubtitle"].Value;
+
+    ViewBag.BackUrl = Url.Action("Detail", "User");
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = Localizer["Breadcrumb02"].Value, Area = "User", Controller = "User", Action = "Detail"},
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+<input type="hidden" asp-for="Id" id="UserId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageDataNotAdmin")
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                <div class="form-group m-form__group col-xl-12">
+                    <div class="m-form__custom-heading-subtitle">
+                        Usuario: <span class="grey-color">@Model.UserName</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="school-container" class="m--margin-top-10">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Primaria y Secundaria
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-school">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="technical-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios Técnicos
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-technical">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="bachelor-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Bachillerato
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-bachelor">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="professional-title-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Títulos Profesionales
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-professional-title">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="professional-school-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Colegiaturas
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-professional-school">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="master-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Maestría
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-master">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="doctoral-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Doctorado
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-doctoral">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="specialty-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Especialidades
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-specialty">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="diplomate-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Diplomado
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-diplomate">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="other-study-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Otros Estudios
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-other-study">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script type="text/javascript">
+
+        _app.localizer = {
+            deleteMessage: {
+                deleteConfirmMessage: '@Localizer["DeleteConfirmMessage"]'
+            }
+        };
+
+    </script>
+
+    <script src="~/js/areas/user/worker-education/school.js"></script>
+    <script src="~/js/areas/user/worker-education/bachelor.js"></script>
+    <script src="~/js/areas/user/worker-education/diplomate.js"></script>
+    <script src="~/js/areas/user/worker-education/doctoral.js"></script>
+    <script src="~/js/areas/user/worker-education/master.js"></script>
+    <script src="~/js/areas/user/worker-education/other-study.js"></script>
+    <script src="~/js/areas/user/worker-education/professional-school.js"></script>
+    <script src="~/js/areas/user/worker-education/professional-title.js"></script>
+    <script src="~/js/areas/user/worker-education/second-specialty.js"></script>
+    <script src="~/js/areas/user/worker-education/technical-study.js"></script>
+
+}

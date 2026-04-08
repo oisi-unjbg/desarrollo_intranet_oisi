@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Clasificación de usuarios evaluados";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Evaluación de desempeño", Area = "Admin", Controller = "PerformanceEvaluation", Action = "Index" },
+new BreadcrumbViewData { Url=$"/admin/evaluacion-desempenio/plantilla/{ViewBag.TemplateId}" , Name="Departamentos Académicos"},
+new BreadcrumbViewData { Url=$"/admin/evaluacion-desempenio/usuarios-evaluados/{ViewBag.TemplateId}/departamento-academico/{ViewBag.AcademicDepartmentId}" , Name="Usuarios evaluados"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+<input type="hidden" value="@ViewBag.TemplateId" id="templateId" />
+<input type="hidden" value="@(ViewBag.AcademicDepartmentId != null ? ViewBag.AcademicDepartmentId : Guid.Empty)" id="academicDepartmentId" />
+<input type="hidden" value="@ViewBag.ToRoleId" id="toRoleId" />
+<input type="hidden" value="@ViewBag.Top" id="topNumber" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"] (@(string.IsNullOrEmpty(ViewBag.AcademicDepartmentName) ? "Sin asignar" : ViewBag.AcademicDepartmentName) - TOP @ViewBag.Top)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table id="users-datatable" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Posici&oacute;n</th>
+                        <th>C&oacute;digo</th>
+                        <th>Apellidos y Nombres</th>
+                        <th>P.Estudiantes</th>
+
+                        @if (ViewBag.TargetEvaluation == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL)
+                        {
+                            <th>P.Autoridades</th>
+                        }
+
+                        <th>P.Final</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        var TargetIsAll = @(ViewBag.TargetEvaluation == ConstantHelpers.PERFORMANCE_EVALUATION.TARGET.ALL?"true" :"false");
+    </script>
+
+    <script src="~/js/areas/admin/performance-evaluation/rankingevaluatedusers.js" asp-append-version="true"></script>
+}

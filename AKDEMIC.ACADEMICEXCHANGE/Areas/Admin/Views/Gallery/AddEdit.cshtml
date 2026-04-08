@@ -1,0 +1,116 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Gallery
+@model GalleryViewModel
+@{
+    ViewBag.Title = (string)ViewData["Action"] + " imágen/video";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Becas", Controller="Scholarship", Action="Index", Area="Admin" },
+new BreadcrumbViewData { Name = "Galería", Url=Url.Action("Index","Gallery",new { Area="Admin", id=(Guid)Model.ScholarshipId}) },
+new BreadcrumbViewData { Name = (string)ViewBag.Title, },
+};
+
+    var disabled = (string)ViewData["Action"] == AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Details;
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @((string)ViewData["Action"]) im&aacute;gen/video
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+
+        <form id="galleryForm" class="m-form m-form--state" asp-action="@ViewData["FormAction"]" asp-controller="Gallery" asp-area="Admin" enctype="multipart/form-data">
+            <div class="m-portlet__body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="m-form__content">
+                        <div class="m-alert alert-dismissible alert alert-danger" role="alert" id="termAlert">
+                            <div class="m-alert__text" id="termAlertText">
+                                <div asp-validation-summary="All"></div>
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                    <div class="form-group m-form__group">
+                        <div class="form-group m-form__group row" hidden>
+                            <input asp-for="Id" class="form-control" autocomplete="off" disabled="disabled" />
+                            <input asp-for="ScholarshipId" class="form-control" autocomplete="off" disabled="disabled" />
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label asp-for="Name" class="form-control-label"></label>
+                                <input asp-for="Name" class="form-control" type="text" required disabled="@disabled" autocomplete="off" />
+                                <span asp-validation-for="Name" class="form-control-feedback text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label asp-for="VideoUrl" class="form-control-label"></label>
+                                <input asp-for="VideoUrl" class="form-control" type="text" disabled="@disabled" autocomplete="off" />
+                                <span asp-validation-for="VideoUrl" class="form-control-feedback text-danger"></span>
+                            </div>
+                        </div>
+                        @if ((string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Details && (string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Edit)
+                        {
+                            <div class="form-group m-form__group row">
+                                <div class="col-md-12 m-form__group-sub">
+                                    <label asp-for="File" class="form-control-label"></label>
+                                    <div class="document-file custom-file">
+                                        <input asp-for="File" type="file" class="document-file-input custom-file-input" accept="image/*" disabled="@disabled" lang="es" />
+                                        <label class="document-file-label custom-file-label" for="File">
+                                            Seleccione un archivo
+                                        </label>
+                                    </div>
+                                    <span asp-validation-for="File" class="form-control-feedback text-danger"></span>
+                                    <div class="row">
+                                        <img style="margin:15px auto;max-height:300px;max-width:500px" id="imagePreview" src="@Model.UrlFile" alt="" />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="Gallery" asp-route-id="@Model.ScholarshipId" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            @if (!disabled)
+                            {
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-form-save">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Guardar</span>
+                                    </span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script src="~/js/areas/admin/gallery/addEdit.js"></script>
+}

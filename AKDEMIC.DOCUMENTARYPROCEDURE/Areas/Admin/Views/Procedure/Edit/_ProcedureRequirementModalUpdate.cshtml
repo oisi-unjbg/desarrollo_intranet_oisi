@@ -1,0 +1,78 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.ProcedureViewModels
+@model ProcedureRequirementViewModel
+
+<div id="procedure-requirement-modal-update" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Actualizar Requisito
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="procedure-requirement-modal-update-form" class="m-form m-form--label-align-right m-form--state" asp-action="UpdateProcedureRequirement" asp-area="Admin" asp-controller="ProcedureRequirement" method="post">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="procedure-requisite-modal-update-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="Id" type="hidden">
+                    <div class="form-group m-form__group">
+                        <label asp-for="Name" class="required-form-label">Nombre</label>
+                        <textarea name="Name" class="form-control m-input disable-resize" placeholder="Nombre del Requisito" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="Type" class="required-form-label">Tipo</label>
+                        <select name="Type" class="form-control select-procedure-requirement-type" required>
+                            @foreach (var item in ConstantHelpers.PROCEDURE_REQUIREMENTS.TYPE.VALUES)
+                            {
+                                @if (item.Key == ConstantHelpers.PROCEDURE_REQUIREMENTS.TYPE.SYSTEM_VALIDATION)
+                                {
+                                    <option value="@item.Key" class="d-none">@item.Value</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group div_system_validation_type d-none">
+                        <label asp-for="SystemValidationType" class="required-form-label">Validación del sistema</label>
+                        <select name="SystemValidationType" class="form-control m-select2 select-procedure-system-validation-type" disabled required>
+                            @foreach (var item in ConstantHelpers.PROCEDURE_REQUIREMENTS.SYSTEM_VALIDATION_TYPE.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group div_input_cost">
+                        <label asp-for="Cost" class="required-form-label">Costo</label>
+                        <input disabled name="Cost" type="number" class="form-control m-input" placeholder="Costo del Requisito" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

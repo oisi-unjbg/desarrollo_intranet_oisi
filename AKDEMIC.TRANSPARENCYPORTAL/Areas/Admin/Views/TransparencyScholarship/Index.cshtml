@@ -1,0 +1,138 @@
+﻿@{
+    ViewBag.Title = "Becas Otorgadas";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = ViewBag.Title }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="btn btn-primary btn-sm m-btn m-btn m-btn--icon" id="edit_title_btn">
+                    <span>
+                        <i class="la la-edit"></i>
+                        <span>Editar</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--icon" id="add_scholarship">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-bordered table-striped" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="scholarship_modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+            </div>
+            <form id="scholarship_form" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input name="Id" hidden />
+                    <div class="form-group m-form__group">
+                        <label>Título</label>
+                        <input name="Title" class="form-control m-input" placeholder="Título" autocomplete="off" required>
+                    </div>
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="type_filter" checked value="1"> Archivo Adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" name="type_filter" value="2"> Enlace Externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group d-none" id="div_url">
+                        <label>Url</label>
+                        <input name="Url" class="form-control m-input" placeholder="Enlace" autocomplete="off">
+                    </div>
+                    <div class="form-group m-form__group" id="div_file">
+                        <label class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input name="File" type="file" class="custom-file-input" lang="es"/>
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit_title" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Editar
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-title-form" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label>Pie de página</label>
+                            <textarea class="form-control m-input" name="Footer" required maxlength="200" rows="5"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/transparencyscholarship/index.js" asp-append-version="true"></script>
+}
+

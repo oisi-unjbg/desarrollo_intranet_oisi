@@ -1,0 +1,100 @@
+﻿@model AKDEMIC.TUTORING.Areas.Tutor.ViewModels.TutoringStudentViewModels.ReportViewModel
+<div class="m-portlet__head">
+    <div class="m-portlet__head-caption">
+        <div class="m-portlet__head-title">
+            <h3 class="m-portlet__head-text">
+                Reportes
+            </h3>
+        </div>
+    </div>
+    <div class="m-portlet__head-tools">
+        <ul class="m-portlet__nav">
+            <li class="m-portlet__nav-item">
+                <a href="javascript:void(0)" class="m-portlet__nav-link m-portlet__nav-link--icon index-return"><i class="la la-close"></i></a>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="m-portlet__body">
+
+    <div class="row m-row--no-padding m-row--col-separator-xl">
+        <div class="col-md-12 col-lg-6 col-xl-3">
+            <div class="m-widget1">
+                <div class="m-widget1__item">
+                    <div class="row m-row--no-padding align-items-center">
+                        <div class="col">
+                            <h3 class="m-widget1__title">Mayor nota</h3>
+                            <span class="m-widget1__desc">Mayor nota parcial del periodo</span>
+                        </div>
+                        <div class="col m--align-right">
+                            @if (Model.HigherGrade >= 0)
+                            {
+                                <span class="m-widget1__number @(Model.HigherGrade < Model.TermMinGrade ? "m--font-danger" : Model.TermMinGrade <= Model.HigherGrade && Model.HigherGrade <= Model.TermMinGrade + 3 ? "m--font-warning" : "m--font-success")">@Model.HigherGrade</span>
+                            }
+                            else
+                            {
+                                <span class="m-widget1__number ">--</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-6 col-xl-3">
+            <div class="m-widget1">
+                <div class="m-widget1__item">
+                    <div class="row m-row--no-padding align-items-center">
+                        <div class="col">
+                            <h3 class="m-widget1__title">Menor nota</h3>
+                            <span class="m-widget1__desc">Menor nota parcial del periodo</span>
+                        </div>
+                        <div class="col m--align-right">
+                            @if (Model.LowerGrade >= 0)
+                            {
+                                <span class="m-widget1__number @(Model.LowerGrade < Model.TermMinGrade ? "m--font-danger" : Model.TermMinGrade <= Model.LowerGrade && Model.LowerGrade <= Model.TermMinGrade + 3 ? "m--font-warning" : "m--font-success")">@Model.LowerGrade</span>
+                            }
+                            else
+                            {
+                                <span class="m-widget1__number ">--</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-6 col-xl-3">
+            <div class="m-widget1">
+                <div class="m-widget1__item">
+                    <div class="row m-row--no-padding align-items-center">
+                        <div class="col">
+                            <h3 class="m-widget1__title">Mayor % inasist.</h3>
+                            <span class="m-widget1__desc">Mayor porcentaje de inasistencias</span>
+                        </div>
+                        <div class="col m--align-right">
+                            <span class="m-widget1__number">@Model.AbsencePercentage %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-6 col-xl-3">
+            <div class="m-widget1">
+                <div class="m-widget1__item">
+                    <div class="row m-row--no-padding align-items-center">
+                        <div class="col">
+                            <h3 class="m-widget1__title">N° desaprobados</h3>
+                            <span class="m-widget1__desc">Total de notas parciales desaprobadas</span>
+                        </div>
+                        <div class="col m--align-right">
+                            <span class="m-widget1__number">@Model.DisapprovedGrades</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <figure class="highcharts-figure">
+        <div id="container"></div>
+    </figure>
+</div>

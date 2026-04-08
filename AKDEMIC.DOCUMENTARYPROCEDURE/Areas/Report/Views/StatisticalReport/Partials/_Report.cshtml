@@ -1,0 +1,84 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Report.ViewModels.StatisticalReportViewModels.ReportViewModel
+
+<div class="row">
+    <div class="col-12 m--font-boldest h5">
+        <table>
+            <tbody>
+                <tr>
+                    <th>Total de Expedientes : </th>
+                    <th>&emsp;</th>
+                    <th>@Model.Total</th>
+                </tr>
+                <tr>
+                    <th>Expedientes Finalizados : </th>
+                    <th>&emsp;</th>
+                    <th>@Model.Finished</th>
+                </tr>
+                <tr>
+                    <th>Expedientes en tramite : </th>
+                    <th>&emsp;</th>
+                    <th>@Model.InProgress</th>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<br />
+
+<button class="btn_report_excel btn btn-secondary m-btn m-btn--icon">
+    <span>
+        <i class="la la-download"></i>
+        <span>Excel</span>
+    </span>
+</button>
+
+<table class="table m-table m-table--head-separator-primary">
+    <thead>
+        <tr>
+            <th>&emsp;</th>
+            @for (var i = 1; i <= 12; i++)
+            {
+                <th>@AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[i]</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>EXPEDIENTES TUPA FINALIZADOS</th>
+            @for (var i = 1; i <= 12; i++)
+            {
+                <th class="text-center">@Model.Months.Where(x=>x.Month == i).Select(x=>x.TupaFinished).FirstOrDefault()</th>
+            }
+        </tr>
+        <tr>
+            <th>EXPERIENTES TUPA EN TRAMITE</th>
+            @for (var i = 1; i <= 12; i++)
+            {
+                <th class="text-center">@Model.Months.Where(x=>x.Month == i).Select(x=>x.TupaInProgress).FirstOrDefault()</th>
+            }
+        </tr>
+        <tr>
+            <th>EXPEDIENTES INT FINALIZADOS</th>
+            @for (var i = 1; i <= 12; i++)
+            {
+                <th class="text-center">@Model.Months.Where(x=>x.Month == i).Select(x=>x.ProcedureFinished).FirstOrDefault()</th>
+            }
+        </tr>
+        <tr>
+            <th>EXPEDIENTES INT. EN TRAMITE</th>
+            @for (var i = 1; i <= 12; i++)
+            {
+                <th class="text-center">@Model.Months.Where(x=>x.Month == i).Select(x=>x.ProcedureInProgress).FirstOrDefault()</th>
+            }
+        </tr>
+        <tr>
+            <th>TOTAL DE TRAMITES</th>
+            @for (var i = 1; i <= 12; i++)
+            {
+                <th class="text-center">@Model.Months.Where(x=>x.Month == i).Sum(x=>x.TupaFinished + x.TupaInProgress + x.ProcedureFinished + x.ProcedureInProgress)</th>
+            }
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,57 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Teacher.Models.CourseViewModels
+@model ClassScheduleFieldsViewModel
+
+<input asp-for="SectionId" hidden />
+<div class="row">
+	<div class="form-group m-form__group col-lg-3">
+		<label asp-for="WeekDay">D&iacute;a:</label>
+		<select asp-for="WeekDay" class="form-control m-input m-select2" placeholder="Día de la Semana" required>
+			@foreach (var d in ConstantHelpers.WEEKDAY.VALUES)
+			{
+				<option value="@(d.Key)">@(d.Value)</option>
+			}
+		</select>
+	</div>
+	<div class="form-group m-form__group col-lg-3">
+		<label asp-for="StartTime">Inicia:</label>
+		<div class="input-group">
+			<div class="input-group-append">
+				<span class="input-group-text"><i class="la la-clock-o"></i></span>
+			</div>
+			<input asp-for="StartTime" type="text" class="form-control" placeholder="Inicia" required readonly>
+		</div>
+	</div>
+	<div class="form-group m-form__group col-lg-3">
+		<label asp-for="EndTime">Finaliza:</label>
+		<div class="input-group">
+			<div class="input-group-append">
+				<span class="input-group-text"><i class="la la-clock-o"></i></span>
+			</div>
+			<input asp-for="EndTime" type="text" class="form-control" placeholder="Finaliza" required readonly>
+		</div>
+	</div>
+	<div class="form-group m-form__group col-lg-3">
+		<label asp-for="ClassroomId">Aula:</label>
+		<select asp-for="ClassroomId" class="form-control m-input m-select2 select2-classrooms" required></select>
+	</div>
+</div>
+<div class="row">
+    <div class="form-group m-form__group col-lg-3">
+        <label asp-for="SessionType">Tipo de Sesi&oacute;n:</label>
+        <select asp-for="SessionType" class="form-control m-input m-select2" required>
+            @foreach (var d in ConstantHelpers.SESSION_TYPE.VALUES)
+            {
+                <option value="@(d.Key)">@(d.Value)</option>
+            }
+        </select>
+    </div>
+    <div class="form-group m-form__group col-lg-9">
+        <label asp-for="SelectedTeachers">Docentes del Horario:</label>
+        <div class="input-group">
+            <select asp-for="SelectedTeachers" class="form-control custom-select m-input m-select2 select2-teachers" placeholder="Docentes" multiple></select>
+            <div id="clearTeachers" style="width: 10%;" class="input-group-append">
+                <button id="btnCleanTeachers" class="btn btn-secondary m-btn--icon-only" type="button" style="width: 100%;"><i class="la la-close"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

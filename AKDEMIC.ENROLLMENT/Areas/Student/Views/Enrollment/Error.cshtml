@@ -1,0 +1,143 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Student.Models
+@model EnrollmentErrowViewModel
+@{
+    ViewData["Title"] = "Matrícula";
+}
+
+@section Styles {
+    <link href="~/css/areas/student/enrollment/index.css" rel="stylesheet" type="text/css" />
+}
+
+    @{
+    TempData.Keep("Validated");
+}
+<!-- BEGIN: Left Aside -->
+<button class="m-aside-left-close  m-aside-left-close--skin-dark " id="m_aside_left_close_btn">
+    <i class="la la-close"></i>
+</button>
+<div id="m_aside_left" class="m-grid__item	m-aside-left  m-aside-left--skin-dark ">
+    <!-- BEGIN: Aside Menu -->
+    <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-dark m-aside-menu--submenu-skin-dark " data-menu-vertical="true" data-menu-scrollable="false" data-menu-dropdown-timeout="500">
+        @*<div class="m-menu__title">
+        Cursos Disponibles <i class="la la-briefcase m-menu__credits"></i>
+        </div>*@
+        <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow"></ul>
+    </div>
+    <!-- END: Aside Menu -->
+</div>
+<!-- END: Left Aside -->
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-grid__item m-topbar-desktop">
+        <div class="m-container m-container--fluid m-container--full-height">
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <!-- BEGIN: Brand -->
+                <!-- END: Brand -->
+                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">
+                    <!-- BEGIN: Horizontal Menu -->
+                    <div class="m-header-menu ">
+                    </div>
+                    <!-- END: Horizontal Menu -->
+                    <!-- BEGIN: Topbar -->
+                    <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general">
+                        <div class="m-stack__item m-topbar__nav-wrapper">
+                            @await Html.PartialAsync("Templates/Default/Partials/_TopBarPartial")
+                        </div>
+                    </div>
+                    <!-- END: Topbar -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="m-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="m-alert m-alert--icon alert alert-danger" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div id="error-text" class="m-alert__text">
+                        &nbsp;@Model.Message
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.HasPendingPayments)
+        {
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Mis pagos pendientes
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="m-form--label-align-right m--margin-bottom-20">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                            </div>
+                            <div class="col-lg-4 order-1 order-lg-2 m--align-right">
+                                <a asp-action="EnrollmentPaymentsPdf" asp-controller="Enrollment" asp-area="Student" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-file-pdf-o"></i>
+                                        <span>Pagos matr&iacute;cula</span>
+                                    </span>
+                                </a>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="data-table">
+                        <tfoot>
+                            <tr>
+                                <th colspan="4" style="text-align:right">Total:</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+<partial name="Partials/_ModalFirstTime" model="Model.Profile.UserViewModel" />
+<partial name="Partials/_ModalBeginningAnnouncement" model="Model.BeginningAnnouncements" />
+<partial name="Partials/_ModalUserAnnouncement" model="Model.UserAnnouncement" />
+
+@section Scripts {
+    <script src="~/js/lib/moment.js/locale/es-us.js"></script>
+    <script src="~/js/areas/student/enrollment/updatemodal.js"></script>
+    <script src="~/js/views/home/beginningannouncements.js"></script>
+    <script src="~/js/views/home/userannouncements.js"></script>
+
+    <script>
+        moment.locale("es-us");
+
+        var time = "@Model.Time";
+
+        jQuery(document).ready(function() {
+            if (time != null && time !== "") {
+                var m = moment(time);
+                var localTime = m.format('LLLL');
+
+                var div = document.getElementById('error-text');
+
+                console.log(div.innerHTML);
+
+                div.innerHTML += localTime;
+            }
+        });
+    </script>
+
+    @if (Model.HasPendingPayments)
+    {
+        <script src="~/js/areas/student/enrollment/error.js" asp-append-version="true"></script>
+    }
+
+}
+

@@ -1,0 +1,129 @@
+﻿@using Microsoft.AspNetCore.Html
+@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Portal.Models.AdmissionViewModels.EntrantInformationViewModel
+@{
+    Layout = "~/Views/Shared/Portal/_Layout.cshtml";
+    ViewData["Title"] = "Index";
+}
+
+@section Styles
+{
+    <link href="~/css/areas/portal/sidebar.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+
+<div class="m-subheader mb-3">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title ">Admisión / Informaci&oacute;n de Ingresantes</h3>
+        </div>
+    </div>
+</div>
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-2 col-lg-2">
+            <ul class="m-nav">
+                <li class="m-nav__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="Regulation">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="Admission" asp-area="Portal" asp-action="Regulation">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">REGLAMENTO</span>
+                    </a>
+                </li>
+
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+                <li class="m-nav__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="Calendar">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="Admission" asp-area="Portal" asp-action="Calendar">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">CALENDARIO</span>
+                    </a>
+                </li>
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+
+                <li class="m-nav__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="Temary">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="Admission" asp-area="Portal" asp-action="Temary">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">TEMARIO DE EXAMEN DE ADMISION</span>
+                    </a>
+                </li>
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+                <li class="m-nav__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="EntrantInformation">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="Admission" asp-area="Portal" asp-action="EntrantInformation">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">INFORMACIÓN INGRESANTES</span>
+                    </a>
+                </li>
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-xl-10 col-lg-10 col-md-12">
+            <div class="m-portlet " id="m_portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption mx-auto">
+                        <div class="m-portlet__head-title">
+                            <h1>
+                                @Model.Title
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body" style="padding: 0.2rem 11rem;">
+                    <div class="row m--margin-top-50 m-section__content">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <span class="m-section__sub">
+                                        <h5>@(new HtmlString(Model.Content))</h5>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 mb-5">
+                        @foreach (var item in Model.Files)
+                        {
+                            <div class="m-portlet m-portlet--skin-dark m-portlet--bordered-semi m--bg-primary m-portlet--head-sm">
+                                <div class="m-portlet__head">
+                                    <div class="m-portlet__head-caption">
+                                        <div class="m-portlet__head-title">
+                                            <span class="m-portlet__head-icon">
+                                                <i class="flaticon-statistics"></i>
+                                            </span>
+                                            <h3 class="m-portlet__head-text">
+                                                @item.Title
+                                            </h3>
+                                        </div>
+                                    </div>
+                                    <div class="m-portlet__head-tools align-items-center">
+                                        @if (item.IsLink)
+                                        {
+                                            <a href="@item.Path" target="_blank" class="btn btn-secondary btn-sm m-btn m-btn m-btn--icon">
+                                                <span>
+                                                    <i class="la la-external-link"></i>
+                                                    <span>Enlace</span>
+                                                </span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/documentos/@item.Path" target="_blank" class="btn btn-secondary btn-sm m-btn  m-btn m-btn--icon">
+                                                <span>
+                                                    <i class="la la-file-pdf-o"></i>
+                                                    <span>Descargar</span>
+                                                </span>
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

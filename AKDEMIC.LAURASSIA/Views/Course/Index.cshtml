@@ -1,0 +1,411 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Globalization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "Index";
+}
+@section angular {
+    <script src="~/app/Controllers/CourseController.js" asp-append-version="true"></script>
+}
+@section scripts{
+    @*<script src="~/assets/common/js/dropify/js/dropify.js"></script>
+        <script src="~/assets/vendors/datatables/media/js/datatables.all.min.js"></script>*@
+    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+    {
+        @await Html.PartialAsync("/Views/Account/TestLiveChat.cshtml")
+    }
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/course/index.css" />
+    @*<link rel="stylesheet" type="text/css" href="~/assets/common/js/dropify/css/dropify.min.css" />*@
+    <style>
+        .row-header {
+            padding: 10px 16px;
+        }
+
+        .on {
+            color: green;
+        }
+
+        .off {
+            color: red;
+        }
+
+        #students-datatable tbody {
+            font-size: 12px;
+        }
+
+        .notify-bubble {
+            position: absolute;
+            top: -5px;
+            right: 0px;
+            padding: 2px 9px 2px 9px;
+            background-color: #ea2218;
+            color: #fff;
+            font-size: 14px;
+            border-radius: 50%;
+            box-shadow: 1px 1px 1px #808080;
+        }
+    </style>
+    @*<link rel="stylesheet" type="text/css" href="@Url.Content("~/assets/vendors/datatables/media/css/dataTables.bootstrap4.min.css")">*@
+    @*<link href="~/assets/vendors/datatables/media/css/datatables.min.css" rel="stylesheet" />*@
+}
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    if (currentCultureName == "es")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-es.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "en")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-en.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-pt.png');
+            }
+        </style>
+    }
+}
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+    </ul>
+</div>
+<div ng-controller="CourseController">
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" style="height:28px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-course.svg" />
+                <span class="title-header title-def">{{Section.name}}</span>
+                @if (!User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+                {
+                    <span class="text-right">
+                        <a href="@Url.Action("DownloadAllFiles", "Section")?s={{SectionId}}" style="float: right;margin-bottom:15px;" class="btn btn-sm" download>
+                            <i id="icon" class="fa fa-download" style="margin-right:  7px"></i>
+                            <img id="gif" src="~/images/loadingText.svg" style="max-height: 19px;display:none;margin-left: -4.3px;margin-right: 4px;" />
+                            @SharedLocalizer["Download"] Contenidos
+                        </a>
+                    </span>
+                }
+                <span class="title-header title-def" ng-if="!Section"><img src="~/images/loadingText.svg" style="width:30px;margin-left:10px" /></span>
+            </div>
+            <div class="col-lg-4">
+                <div ng-if="Section && listTeachers" class="col-md-12 desc-box">
+                    <h1 class="title-def">- @SharedLocalizer["IndexCourseGeneralInfoTitle"]</h1>
+                    <h2 class="title-def">@SharedLocalizer["IndexCourseProfessor"]</h2>
+                    <div ng-repeat="profesor in listTeachers">
+                        <p ng-if="profesor.image != null" style="margin-bottom: 0;cursor:pointer"
+                           data-html="true"
+                           data-toggle="popover"
+                           data-content="<div class='text-center'><img class='img-profile' src='{{'/archivos/' + profesor.image}}'/></div>">
+                            {{profesor.name}} &nbsp;
+                            @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                            {
+                                <a style="outline: none;" data-toggle="modal" href="#editImageProfile"></a>
+                            }
+                        </p>
+                        <p ng-if="profesor.image == null" style="margin-bottom: 0;cursor:pointer">
+                            {{profesor.name}} &nbsp;
+                            @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                            {
+                                <a style="outline: none;" data-toggle="modal" href="#editImageProfile"></a>
+                            }
+                        </p>
+                        <script ng-if="profesor.image != null">
+                            try {
+                                $('[data-toggle="popover"]').popover({
+                                    html: true,
+                                    trigger: 'hover',
+                                    placement: 'bottom'
+                                });
+                            }
+                            catch (ex) {
+                            }
+                        </script>
+                    </div>
+                    <br />
+                    <h2 class="title-def">@SharedLocalizer["Career"]:</h2>
+                    <p>{{Section.career}}</p>
+                    <h2 class="title-def">@Localizer["IndexCourseSection"]</h2>
+                    <p>{{Section.codigo}}</p>
+                </div>
+                <div ng-if="(!Section || !listTeachers) && (Section != '' && listTeachers.length != 0)" class="col-md-12 desc-box">
+                    <div class="timeline-wrapper">
+                        <div class="timeline-item">
+                            <div class="animated-background">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right"></div>
+                                <div class="background-masker subheader-bottom"></div>
+                                <div class="background-masker content-top"></div>
+                                <div class="background-masker content-first-end"></div>
+                                <div class="background-masker content-second-line"></div>
+                                <div class="background-masker content-second-end"></div>
+                                <div class="background-masker content-third-line"></div>
+                                <div class="background-masker content-third-end"></div>
+                                <div class="background-masker second-content-top"></div>
+                                <div class="background-masker second-content-top-end"></div>
+                                <div class="background-masker content-fourth-line"></div>
+                                <div class="background-masker content-fourth-end"></div>
+                                <div class="background-masker content-fifth-line"></div>
+                                <div class="background-masker content-fifth-end"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 list-student-css item-hover" ng-click="syllabus();" style="padding:10px;">
+
+                    @{
+                        <a class="title-def">@SharedLocalizer["ViewSilabo"]</a>
+                    }
+                </div>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+                {
+                    <div class="col-md-12 list-student-css item-hover" ng-click="ChangeisListUser(true)" ng-if="!isListUser" style="padding:10px;">
+                        <a class="title-def">@SharedLocalizer["CourseListStudents"]</a>
+                    </div>
+                }
+                <div class="col-md-12 list-student-css item-hover" ng-click="ChangeisListUser(false)" ng-if="isListUser" style="padding:10px;">
+                    <a class="title-def">@SharedLocalizer["CourseBackToCourse"]</a>
+                </div>
+                <div class="col-md-12 list-student-css item-hover" ng-click="ChangeisListGuide(false)" ng-if="isListGuide&&courseGuides" style="padding:10px;">
+                    <a class="title-def">@SharedLocalizer["CourseBackToCourse"]</a>
+                </div>
+            </div>
+            <div class="col-lg-8" ng-if="!isListUser&&!isListGuide">
+                @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+                {
+                    @(await Html.PartialAsync("~/Views/Shared/_menuCourseStudent.cshtml"))
+                }
+                else
+                {
+                    @(await Html.PartialAsync("~/Views/Shared/_menuCourseTeacher.cshtml"))
+                }
+            </div>
+            <div class="col-lg-8" ng-if="!ListStudent && isListUser">
+                <div class="col-lg-12 test-block" style="text-align:center;background-color: #F1F2F2;padding: 47px;">
+                    <img src="@Url.Content("~/images/loading.gif")" />
+                </div>
+            </div>
+            <div class="col-lg-8" ng-show="ListStudent && isListUser">
+                <table id="students-datatable" class="table table-hover">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th>#</th>
+                            <th>@Localizer["CourseCode"]</th>
+                            <th>@Localizer["CourseNames"]</th>
+                            <th>@Localizer["Condición"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="student in ListStudent">
+                            @*<td>
+                            <i class="fa fa-circle" ng-class="student.isActive ? 'on' : 'off'"></i>
+                            </td>*@
+                            <td>{{$index+1}}</td>
+                            <td>{{student.code}}</td>
+                            <td>{{student.text}}</td>
+                            <td>{{student.condition}}</td>
+                            <td><i class="fa fa-eye" ng-click="detail(student);"></i></td>
+                        </tr>
+                        <tr ng-if="ListStudent.length == 0">
+                            <td class="text-center" colspan="5">@SharedLocalizer["NoStudent"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button ng-click="download();" id="report" data-url="@Url.Action("DownloadList", "Section")?sectionId={{SectionId}}" style="float: right;margin-bottom:15px;" class="btn btn-sm">
+                                <i id="icon" class="fa fa-download" style="margin-right:  7px"></i>
+                                <img id="gif" src="~/images/loadingText.svg" style="max-height: 19px;display:none;margin-left: -4.3px;margin-right: 4px;" />
+                                @SharedLocalizer["Download"]
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-8" ng-if="courseGuides && isListGuide">
+                <table class="table table-hover">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th>#</th>
+                            <th>@SharedLocalizer["Title"]</th>
+                            <th>@SharedLocalizer["File"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="guide in courseGuides">
+                            <td>{{$index+1}}</td>
+                            <td>{{guide.name}}</td>
+                            <td><a ng-click="file(guide.url);" title="@SharedLocalizer["File"]"><i class="fa fa-2x fa-cloud-download" style="font-size:18px">&nbsp;</i></a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="courseGuides.length == 0" colspan="4">@SharedLocalizer["NoGuide"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-3" style="padding:0px;">
+            <div class="">
+                <div class="row-header dots-1-lines">
+                    <a href="@Url.Action("ListAllAnnouncement","Announcement")?s={{SectionId}}">
+                        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-anuncios.svg" />
+                        <span class="title-header title-def">@SharedLocalizer["IndexCourseAnoucementTitle"]</span>
+                    </a>
+                </div>
+                <div class="col-md-12">
+                    <div ng-if="listAnnouncement" class="col-md-12" ng-repeat="item in listAnnouncement">
+                        <div class="col-md-12 item-Announcement">
+                            <h3 class="dots-1-lines title-def">{{item.title}}</h3>
+                            <p class="dots-3-lines" style="max-height:43px" ng-bind-html="item.content"></p>
+                            <h4 class="title-def">@SharedLocalizer["Teacher"]. {{item.teacher}}</h4>
+                            <h5>{{item.dateBegin}} - {{item.dateEnd}}</h5>
+                        </div>
+                    </div>
+                    <div ng-if="!listAnnouncement" class="col-md-12">
+                        <div class="timeline-wrapper item-Announcement col-md-12">
+                            <div class="timeline-item">
+                                <div class="animated-background" style="height:60px">
+                                    <div class="background-masker header-top"></div>
+                                    <div class="background-masker header-right" style="left:20%"></div>
+                                    <div class="background-masker header-bottom"></div>
+                                    <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                    <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                    <div class="background-masker content-first-end" style="width: auto;left: 35%;right: 0;top: 38px;height: 8px;"></div>
+                                    <div class="background-masker content-second-line" style="top:46px"></div>
+                                    <div class="background-masker content-second-end" style="top:52px;left:45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="padding-left:15px;text-align:center" class="no-data-message" ng-if="listAnnouncement.length == 0">@SharedLocalizer["NoAnnouncement"]</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="row-header dots-1-lines">
+                    <a href="@Url.Action("Index","Calendar")?s={{SectionId}}">
+                        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-calendario.svg" />
+                        <span class="title-header tittle-date title-def">@Localizer["IndexCourseCalendarTitle"]</span>
+                    </a>
+                </div>
+                <div class="col-md-12">
+                    @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.STUDENTS))
+                    {
+                        <a ng-href="#" ng-click="redirect(Calendars.url,'@SharedLocalizer["ListAllTestTitleMessage"]','@SharedLocalizer["ListAllTestStartButton"]','@SharedLocalizer["ListAllTestStartButton"]','@SharedLocalizer["ButtonCancelMessageAlert"]');" class="col-md-6" ng-repeat="Calendars in SectionCalendar" title="{{calendars.title}}">
+                            <div class="col-md-12 item-dates">
+                                <h1 class="title-def">{{Calendars.dateDay}}</h1>
+                                <h2 class="title-def">{{Calendars.dateMonth}}</h2>
+                                <p class="dots-1-lines">{{Calendars.title}}</p>
+                                <h5 class="dots-2-lines" style="max-height:27px">@SharedLocalizer["CalendarCreated"]: {{Calendars.user}}</h5>
+                            </div>
+                        </a>
+                    }
+                    else
+                    {
+                        <a ng-href="{{Calendars.url}}" class="col-md-6" ng-repeat="Calendars in SectionCalendar" title="{{calendars.title}}">
+                            <div class="col-md-12 item-dates">
+                                <h1 class="title-def">{{Calendars.dateDay}}</h1>
+                                <h2 class="title-def">{{Calendars.dateMonth}}</h2>
+                                <p class="dots-1-lines">{{Calendars.title}}</p>
+                                <h5 class="dots-2-lines" style="max-height:27px">@SharedLocalizer["CalendarCreated"]: {{Calendars.user}}</h5>
+                            </div>
+                        </a>
+                    }
+                    <div class="col-md-6" ng-if="!SectionCalendar">
+                        <div class="col-md-12 item-dates">
+                            <div class="text-center" style="margin:38px"><img src="@Url.Content("~/images/loading.gif")" /></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" ng-if="!SectionCalendar">
+                        <div class="col-md-12 item-dates">
+                            <div class="text-center" style="margin:38px"><img src="@Url.Content("~/images/loading.gif")" /></div>
+                        </div>
+                    </div>
+                    <p style="padding-left:15px;text-align:center" class="no-data-message" ng-if="SectionCalendar.length == 0">@Localizer["No_hay_fechas_importantes_registradas"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade modal-size-large" id="editImageProfile" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form class="form-horizontal" method="post">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <input name="SectionId" id="SectionId" value="{{SectionId}}" type="text" hidden>
+                        <input name="Image" type="file" id="input-file-now" class="dropify" />
+                        <p style="color:#9a9696;margin-top:0px;margin-bottom: 0px;">- @SharedLocalizer["TypeFile"]: .jpg, .png, .jpeg </p>
+                        <p style="color:#9a9696;margin-top:0px;margin-bottom: 5px;"><small>@String.Format(SharedLocalizer["SizeFileMaximun"].Value.ToString(), AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small></p>
+                        <script>
+                            $('.dropify').dropify();
+                        </script>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button ng-disabled="isSubmitting" ng-click="SubmitFile()" class="btn btn-def">@SharedLocalizer["ScheduleIndexSave"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="student-detail" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">{{info.text}}</h4>
+                </div>
+                <div id="modal-body" class="modal-body" style="margin-left: 15px;">
+                    <br /><br /><br />
+                    <b>@Localizer["CourseCode"]:</b>
+                    <p>{{info.code}}</p>
+                    <b ng-show="info.email != null">@Localizer["CourseEmail"]:</b>
+                    <p>{{info.email}}</p>
+                    <b ng-show="info.telephone != null">Teléfono:</b>
+                    <p>{{info.telephone}}</p>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-back btn-sm" data-dismiss="modal">@SharedLocalizer["ButtonCancelMessageAlert"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="syllabus" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="col-xl-12">
+                            <div style="width:100%;position: relative;height:500px;">
+                                @*<iframe id="officeViewer" src="" style="overflow:auto;height: 100%;width: 100%;position: absolute;right: 0;top: 0;display:none;"></iframe>*@
+                                <iframe id="pdfViewer" src="" frameborder="0" width="100%" height="100%" marginheight="0" marginwidth="0" style="display:none;"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;border-radius: 5px;" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

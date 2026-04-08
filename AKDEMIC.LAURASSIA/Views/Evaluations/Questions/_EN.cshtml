@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='EN'&& !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_EN_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["Essay"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-EN-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="form-control-label">@SharedLocalizer["Rubric"]*</label>
+        </div>
+        <div class="col-md-8">
+            <button type="button" class="btn btn-sm btn-back" data-toggle="modal" style="margin-top:0px !important" data-target="#rubric" ng-click="loadItems();">@SharedLocalizer["Rubric"]</button>
+            <i ng-if="validRubric" style="margin:0 11px;color:green" class="fa fa-check-square"></i>
+            <i ng-if="!validRubric" style="margin:0 11px;color:red" class="fa fa-exclamation-circle"></i>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-if="Examen.canEdit" ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def" ng-disabled="!validRubric">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+</div>

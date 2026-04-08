@@ -1,0 +1,212 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Student.Models
+@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+
+@model EnrollmentViewModel
+@{
+    ViewData["Title"] = "Matrícula";
+    var method = (byte)ViewData["paymentMethod"];
+
+    var configStartDate = await _configurationService.GetValueByKey(ConstantHelpers.Configuration.Enrollment.EXONERATED_COURSE_ENROLLMENT_START_DATE);
+    var configEndDate = await _configurationService.GetValueByKey(ConstantHelpers.Configuration.Enrollment.EXONERATED_COURSE_ENROLLMENT_END_DATE);
+
+}
+
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/js/lib/tracelytics-pageguide/dist/css/pageguide.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/areas/student/enrollment/index.css" rel="stylesheet" type="text/css" />
+}
+@{
+    TempData.Keep("Validated");
+    TempData.Keep("Address");
+}
+<!-- BEGIN: Left Aside -->
+<button class="m-aside-left-close  m-aside-left-close--skin-dark " id="m_aside_left_close_btn">
+    <i class="la la-close"></i>
+</button>
+<div id="m_aside_left" class="m-grid__item	m-aside-left  m-aside-left--skin-dark ">
+    <!-- BEGIN: Aside Menu -->
+    <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-dark m-aside-menu--submenu-skin-dark " data-menu-vertical="true" data-menu-scrollable="false" data-menu-dropdown-timeout="500">
+        <div class="m-menu__title">
+            Matr&Icirc;cula Finalizada <i class="la la-briefcase m-menu__credits"></i>
+        </div>
+        <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow">
+            <!-- EMPTY -->            
+        </ul>
+    </div>
+    <!-- END: Aside Menu -->
+</div>
+<!-- END: Left Aside -->
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-grid__item m-topbar-desktop">
+        <div class="m-container m-container--fluid m-container--full-height">
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <!-- BEGIN: Brand -->
+                <!-- END: Brand -->
+                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">
+                    <!-- BEGIN: Horizontal Menu -->
+                    <div class="m-header-menu ">
+                    </div>
+                    <!-- END: Horizontal Menu -->
+                    <!-- BEGIN: Topbar -->
+                    <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general">
+                        <div class="m-stack__item m-topbar__nav-wrapper">
+                            @await Html.PartialAsync("Templates/Default/Partials/_TopBarPartial")
+                        </div>
+                    </div>
+                    <!-- END: Topbar -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-content">
+        <input id="user" hidden value="@User.Identity.Name" />
+
+        <div class="row">
+            <div class="col-12">
+                <div class="m-portlet m-portlet--mobile m-portlet__information">
+                    <div class="m-portlet__body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                Estudiante&emsp;: @Model.FullName.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Escuela Profesional&emsp;: @Model.Career.ToUpper()
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                Código&emsp;: @Model.StudentCode.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Ciclo&emsp;&emsp;: @Model.AcademicYear
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                Periodo&emsp;: @Model.Term.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Cr&eacute;ditos&emsp;: @Model.MaxCredits oblig.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="m-enrollment-title">Informaci&oacute;n de matr&iacute;cula</h4>
+        <div class="mb-3" style="font-size: 15px;">
+            Estado de matr&iacute;cula:
+            @if (Model.WereProceduresPaid)
+            {
+                <b>CONFIRMADA @(method == 2 ? "(PAGADA)" : "")</b>
+            }
+            else if (Model.IsConfirmed)
+            {
+                <b>CONFIRMADA @(method == 2 ? "(POR PAGAR)" : "")</b>
+            }
+            else
+            {
+                <b>POR CONFIRMAR</b>
+            }
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-10 offset-md-1 col-lg-12 offset-lg-0">
+                <div class="m-calendar__container">
+                    <div id="m_calendar"></div>
+                </div>
+            </div>
+        </div>
+
+        @if (method == 1 || method == 3)
+        {
+            <div class="m-datatable__container">
+                <table class="table table-bordered" id="courses_table">
+                    <tfoot>
+                        <tr>
+                            <th colspan="4" style="text-align:right">Créditos totales:</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-sm-12 col-md-8 offset-md-2 col-lg-7 offset-lg-0">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered" id="courses_table">
+                            <tfoot>
+                                <tr>
+                                    <th colspan="4" style="text-align:right">Créditos totales:</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                </div>
+                <div class="col-sm-12 col-md-8 offset-md-2 col-lg-5 offset-lg-0">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered" id="procedure-table">
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <input id="UserId" type="hidden" value="@Model.UserId" />
+
+        <div class="row">
+            <div class="col-sm-12 col-md-8 offset-md-2">
+                @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.STUDENTS) && Model.IsConfirmed)
+                {
+                    if (method == 1 || method == 3)
+                    {
+                        <a asp-action="EnrollmentReport" asp-controller="Enrollment" asp-area="Student" target="_blank" class="btn btn-primary btn-block" id="btn-report">Imprimir ficha de matr&iacute;cula</a>
+
+                    }
+                    else
+                    {
+                        if (Model.WereProceduresPaid)
+                        {
+                            <a asp-action="EnrollmentReport" asp-controller="Enrollment" asp-area="Student" target="_blank" class="btn btn-primary btn-block" id="btn-report">Imprimir ficha de matr&iacute;cula</a>
+                        }
+                        else
+                        {
+                            <a asp-action="ProformaReport" asp-controller="Enrollment" asp-area="Student" target="_blank" class="btn btn-primary btn-block m--margin-bottom-5" id="btn-report">
+                                <span>
+                                    Imprimir proforma de matr&iacute;cula
+                                </span>
+                            </a>
+                        }
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+    <script src="~/js/lib/tracelytics-pageguide/dist/js/pageguide.min.js"></script>
+    <script src="~/js/jquery-ajax-unobtrusive.min.js"></script>
+
+    @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN))
+    {
+        <script src="~/js/areas/student/enrollment/indexadmin.js" asp-append-version="true"></script>
+    }
+    else
+    {
+        <script src="~/js/areas/student/enrollment/index.js" asp-append-version="true"></script>
+    }
+}
+

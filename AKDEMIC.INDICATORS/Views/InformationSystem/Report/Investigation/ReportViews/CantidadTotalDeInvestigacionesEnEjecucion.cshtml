@@ -1,0 +1,61 @@
+﻿@model CommonReportServiceModel<OnGoingInvestigations>
+
+@{
+    ViewBag.Title = Model.SystemName;
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+        new BreadcrumbViewData { Name = Model.SystemName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}"},
+        new BreadcrumbViewData { Name = Model.ReportName, Url= $"/sistemas-de-informacion/{Model.SystemUrl}/{Model.ReportUrl}"},
+    };
+
+    var reportModel = Model.ReportModel;
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reportes @ViewBag.Title | @Model.ReportName
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Tipo de Investigación</label>
+                                <select class="m-select2 select2-investigationType">
+                                    <option value="0" selected>Todas</option>
+                                    <option value="1">Sabatico</option>
+                                    <option value="2">Formativa</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Programa Acad&eacute;mico</label>
+                                <select class="m-select2 select2-academicPrograms">
+                                    <option value="0" disabled selected>Seleccione un Programa Académico</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="table-container">
+                <div id="highchard-container" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>
+    <script src="~/js/views/informationsystems/report/investigation/cantidad-total-de-investigaciones-en-ejecucion.js"></script>
+}

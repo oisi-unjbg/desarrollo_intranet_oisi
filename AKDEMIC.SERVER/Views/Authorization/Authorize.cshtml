@@ -1,0 +1,45 @@
+﻿@model AuthorizeViewModel
+
+@{
+    Layout = "~/Views/Shared/_OidcLayout.cshtml";
+}
+
+<style>
+        .wrapper:after {
+            background-image: url("../images/themes/@GeneralHelpers.GetTheme()/login.jpg") !important;
+        }
+</style>
+
+<div class="m-login__wrapper">
+    <div class="form">
+        <div>
+            <a href="#">
+                <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png">
+            </a>
+        </div>
+        <div style="margin:19px 2px;">
+            <br class="space" /><br class="space" /><br class="space" /><br />
+            <h1>AUTORIZAR</h1><br />
+            <form method="post" class="login-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="request_id" value="@Model.RequestId" />
+                <div class="row mt-21">
+                    <div class="col-xs-12 p-0">
+                        <p class="text-left">¿Quiéres otorgar a <strong>@Model.ApplicationName</strong> acceso a tu información?</p>
+                    </div>
+                </div>
+                <div class="row mt-21">
+                    <div class="col-lg-6 col-xs-12 text-center">
+                        <input class="button-akdemic-primary" name="submit.Accept" type="submit" value="Si" />
+                    </div>
+                    <div class="col-lg-6 col-xs-12 text-center">
+                        <input class="button-akdemic-cancel" name="submit.Deny" type="submit" value="No" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/views/account/login.js"></script>
+}

@@ -1,0 +1,118 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Concursos Disponibles";
+}
+
+<script src="~/app/Controllers/ContestController.js"></script>
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["ContestTitle"]</a></li>
+    </ul>
+</div>
+
+<div ng-controller="availableContests">
+    <div class="row row-header">
+        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-guides.svg" />
+        <span class="title-header title-def">@SharedLocalizer["ContestTitle"]</span>
+    </div>
+    <div><h4>Concursos disponibles</h4></div>
+    <div class="text-center" ng-if="!contests"><img src="@Url.Content("~/images/loading.gif")" /></div>
+    <div>
+        <div class="row row-Announcement row-eq-height" ng-repeat="item in contests">
+            <div class="col-sm-1 center-block">
+                <div class="row img-Announcement center-block">
+                    <img ng-src="{{'/web/contest/foto/' + item.id}}" />
+                </div>
+            </div>
+            <div class="col-sm-11 item-Announcement">
+                <h3 class="title-def">{{item.name}}</h3>
+                <p ng-bind-html="item.description"></p>
+                <p>Cierre de inscripciones: {{item.end}}</p>
+                <p>Publicación de resultados: {{item.publish}}</p>
+                <p>Cantidad de postulantes: {{item.students}}</p>
+                <br />
+                <h3>Requerimientos</h3>
+                <p ng-repeat="req in item.requirements">
+                    <b>{{req.name}}</b><br />
+                    <text ng-bind-html="req.description"></text>
+                    <br ng-if="req.file != null" />
+                    <a ng-if="req.file != null" class="btn btn-sm btn-download btn-def" href="/web/contest/requisito/descargar/{{req.id}}" target="_blank"><i class="fa fa-download"></i></a>
+                </p>
+                <div style="float:right;">
+                    <button ng-if="!item.registered" class="btn btn-sm btn-download btn-def" ng-click="loadForm(item);">Postular</button>
+                    <button ng-if="item.registered" class="btn btn-sm btn-download btn-def" disabled>Postulado</button>
+                </div>
+            </div>
+        </div>
+        <p class="no-data-message" ng-if="contests.length == 0">@SharedLocalizer["No hay concursos disponibles"]</p>
+    </div>
+    <div><h4>Concursos finalizados</h4></div>
+    <div class="text-center" ng-if="!contests2"><img src="@Url.Content("~/images/loading.gif")" /></div>
+    <div>
+        <div class="row row-Announcement row-eq-height" ng-repeat="item in contests2">
+            <div class="col-sm-1 center-block">
+                <div class="row img-Announcement center-block">
+                    <img ng-src="{{'/web/contest/foto/' + item.id}}" />
+                </div>
+            </div>
+            <div class="col-sm-11 item-Announcement">
+                <h3 class="title-def">{{item.name}}</h3>
+                <p ng-bind-html="item.description"></p>
+                <p ng-if="item.contestStudent == null">Usted no ha postulado a este concurso</p>
+                <p ng-if="item.contestStudent != null">Usted ha postulado a este concurso</p>
+                <h3 ng-if="item.contestStudent.approbed == true">APROBADO</h3>
+                <h3 ng-if="item.contestStudent.approbed == false">DESAPROBADO</h3>
+                <h3 ng-if="item.contestStudent.approbed == null">PENDIENTE</h3>
+                <p ng-bind-html="item.contestStudent.commentary"></p>
+            </div>
+        </div>
+        <p class="no-data-message" ng-if="contests2.length == 0">@SharedLocalizer["No hay concursos finalizados"]</p>
+    </div>
+    <div id="contest-detail" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content br-3">
+                <div class="col-xs-12 background-def" Style="border-top: 5px;border-bottom: 26px solid white;">
+                    <h4 style="margin:15px;color: white !important;">{{contest.name}}</h4>
+                </div>
+                <div class="modal-body" style="padding: 15px 20px !important;">
+                    <div>
+                        <p ng-bind-html="contest.description"></p>
+                    </div>
+                    <div ng-repeat="req in contest.requirements">
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <b>{{$index+1}} {{req.name}}</b>
+                                <p ng-bind-html="req.description"></p>
+                            </div>
+                            <div class="col-md-12">
+                                <span class="btn btn-success fileinput-button">
+                                    <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                                    <span>@SharedLocalizer["AddFile"]</span>
+                                    <input class="requirement-file" id="file-{{$index}}" type="file">
+                                </span>
+                                <small>{{req.studentFileName}}</small><br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-def btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="upload();">
+                        @SharedLocalizer["Enviar"]
+                    </button>
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">
+                        @SharedLocalizer["ButtonCancelMessageAlert"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexAnnouncement.css")">
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+}

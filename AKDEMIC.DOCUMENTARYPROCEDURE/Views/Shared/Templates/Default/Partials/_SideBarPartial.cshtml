@@ -1,0 +1,427 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+@{
+    var enableTupa = Boolean.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.DocumentaryProcedureManagement.ENABLE_TUPA));
+    var procedureHasConcept = bool.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.EconomicManagement.ASSOCIATE_PROCEDURE_CONCEPT));
+    var tupaReadOnly = bool.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.DocumentaryProcedureManagement.TUPA_READONLY));
+}
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.OFFICE) || User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN))
+    {
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-interface-1"></i>
+                <span class="m-menu__link-text">
+                    Trámites Externos
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ExternalProcedure">
+                            <a asp-area="Admin" asp-controller="ExternalProcedure" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gestión de Trámites Externos
+                                </span>
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.OFFICE))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserExternalProcedure">
+                            <a asp-area="Dependency" asp-controller="UserExternalProcedure" asp-action="Index" asp-route-area="Dependency" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gestión de Trámites Externos de Usuario
+                                </span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.OFFICE))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ProcedureFolder">
+            <a asp-area="Dependency" asp-controller="ProcedureFolder" asp-action="Index" asp-route-area="Dependency" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-1"><span></span></i>
+                <span class="m-menu__link-text">
+                    Archivadores
+                </span>
+            </a>
+        </li>
+
+
+         <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserInternalProcedure" asp-action="Index">
+            <a asp-area="Dependency" asp-controller="UserInternalProcedure" asp-action="Index" asp-route-area="Dependency" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-1"><span></span></i>
+                <span class="m-menu__link-text">
+                    Trámites
+                </span>
+            </a>
+        </li>
+    }
+    @if (enableTupa)
+    {
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Procedure">
+                <a asp-area="Admin" asp-controller="Procedure" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-folder-2"></i>
+                    <span class="m-menu__link-text">
+                        @if (ConstantHelpers.GENERAL.Institution.Value == ConstantHelpers.Institution.UNJBG)
+                        {
+                            @Html.Raw("Trámites TUPA");
+                        }
+                        else
+                        {
+                            @Html.Raw("Gestión de Trámites Académicos");
+                        }
+                        
+                    </span>
+                </a>
+            </li>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.OFFICE))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserProcedure">
+                <a asp-area="Dependency" asp-controller="UserProcedure" asp-action="Index" asp-route-area="Dependency" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-folder-2"></i>
+                    <span class="m-menu__link-text">
+                        Trámites Académicos
+                    </span>
+                </a>
+            </li>
+        }
+
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Dependency">
+            <a asp-area="Admin" asp-controller="Dependency" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-users"><span></span></i>
+                <span class="m-menu__link-text">
+                    Gestión de Dependencias
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UIT">
+            <a asp-area="Admin" asp-controller="UIT" asp-action="Index" asp-route-area="Admin" class="m-menu__link">
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Gestionar UIT
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserInternalProcedure" asp-action="ChangeUser">
+            <a asp-controller="UserInternalProcedure" asp-action="ChangeUser" asp-route-area="Admin" class="m-menu__link">
+                <i class="m-menu__link-icon flaticon-coins"></i>
+                <span class="m-menu__link-text">
+                    Trámites Internos - Cambiar Usuario
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-interface-2"></i>
+                <span class="m-menu__link-text">
+                    Mesa de Partes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="RecordSubjectType">
+                            <a asp-area="DocumentReception" asp-controller="RecordSubjectType" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gestión de Tipos de Asuntos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="RecordDocumentType">
+                            <a asp-area="DocumentReception" asp-controller="RecordDocumentType" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gestión de Tipos de Documentos
+                                </span>
+                            </a>
+                        </li>
+                        @*     <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="DocumentaryRecordType">
+                <a asp-area="DocumentReception" asp-controller="DocumentaryRecordType" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Gestión de Tipos de Expedientes
+                </span>
+                </a>
+                </li>*@
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="ExternalUser">
+                            <a asp-area="DocumentReception" asp-controller="ExternalUser" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gestión de Usuarios Externos
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="UserExternalProcedureRecord">
+                            <a asp-area="DocumentReception" asp-controller="UserExternalProcedureRecord" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Expedientes de Trámites Externos
+                                </span>
+                            </a>
+                        </li>
+                        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="UserProcedureRecord">
+                <a asp-area="DocumentReception" asp-controller="UserProcedureRecord" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Expedientes de Trámites TUPA
+                </span>
+                </a>
+                </li>*@
+                        <!--<li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="DocumentReception" asp-controller="UserDocumentaryRecord">
+                                <a asp-area="DocumentReception" asp-controller="UserInternalProcedureRecord" asp-action="Index" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Expedientes de Trámites Internos
+                                    </span>
+                                </a>
+                            </li>-->
+                    }
+
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-line-graph"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="DocumentaryProcedureReport">
+                        <a asp-area="Report" asp-controller="DocumentaryProcedureReport" asp-action="General" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Generales
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="DocumentaryProcedureReport">
+                        <a asp-area="Report" asp-controller="DocumentaryProcedureReport" asp-action="Internal" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Internos
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="DocumentaryProcedureReport">
+                        <a asp-area="Report" asp-controller="DocumentaryProcedureReport" asp-action="External" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Externos
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="DocumentaryProcedureReport">
+                        <a asp-area="Report" asp-controller="DocumentaryProcedureReport" asp-action="Academic" asp-route-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Académicos
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.OFFICE) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-line-graph"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="ReportPastProcedure">
+                            <a asp-area="Admin" asp-controller="ReportPastProcedure" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de Tr&aacute;mites pasados
+                                </span>
+                            </a>
+                        </li>
+
+
+                        <li class="m-menu__item" aria-haspopup="true" is-active-route asp-controller="StatisticalReport" asp-action="Index">
+                            <a asp-area="Report" asp-controller="StatisticalReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte Estadístico Anual
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserExternalProcedureRecordDateRangeReport">
+                            <a asp-area="Admin" asp-controller="UserExternalProcedureRecordDateRangeReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de expedientes de trámites externos por fechas
+                                </span>
+                            </a>
+                        </li>
+                        @if (enableTupa && !tupaReadOnly)
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserProcedureRecordDateRangeReport">
+                                <a asp-area="Admin" asp-controller="UserProcedureRecordDateRangeReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Reporte de expedientes de trámites Académicos por fechas
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserExternalProcedureDependencyReport">
+                            <a asp-area="Admin" asp-controller="UserExternalProcedureDependencyReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de trámites externos
+                                </span>
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.OFFICE) || User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserInternalProcedureDependencyReport">
+                            <a asp-area="Admin" asp-controller="UserInternalProcedureDependencyReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de trámites internos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserInternalProcedureDateRangeReport">
+                            <a asp-area="Admin" asp-controller="UserInternalProcedureDateRangeReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de trámites internos por fechas
+                                </span>
+                            </a>
+                        </li>
+
+                        @if (enableTupa && !tupaReadOnly)
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserProcedureReport">
+                                <a asp-area="Admin" asp-controller="UserProcedureReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Reporte de Trámites Académicos
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserProcedureDateRangeReport">
+                                <a asp-area="Admin" asp-controller="UserProcedureDateRangeReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Reporte de Trámites Académicos por fechas
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
+                    }
+
+                    @if (enableTupa && !tupaReadOnly)
+                    {
+                        @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENT_RECEPTION) || User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.DOCUMENTARY_PROCEDURE_ADMIN))
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserProcedureDependencyReport">
+                                <a asp-area="Admin" asp-controller="UserProcedureDependencyReport" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Reporte de Trámites Académicos por dependencias
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                    }
+
+
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.EXTERNAL_USER))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Procedure" asp-area="External">
+            <a asp-controller="Procedure" asp-action="Index" asp-area="External" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-file-1"></i>
+                <span class="m-menu__link-text">
+                    Trámites
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="UserProcedureHistory" asp-area="External">
+            <a asp-controller="UserProcedureHistory" asp-action="Index" asp-area="External" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tool"></i>
+                <span class="m-menu__link-text">
+                    Mis Trámites
+                </span>
+            </a>
+        </li>
+    }
+
+</ul>

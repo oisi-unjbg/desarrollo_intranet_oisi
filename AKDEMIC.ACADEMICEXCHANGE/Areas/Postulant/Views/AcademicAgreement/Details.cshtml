@@ -1,0 +1,117 @@
+﻿@model AKDEMIC.ACADEMICEXCHANGE.Areas.Postulant.Models.AcademicAgreement.AcademicAgreementViewModel
+
+@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Convenios / Becas ", Area ="Student" ,Controller = "AcademicAgreement",Action ="Index"},
+new BreadcrumbViewData { Name = "Detalle de "+Model.TypeName}
+};
+}
+<div class="m-content">
+    <form id="detail_agreement">
+        <input type="hidden" asp-for="Id" />
+        <div class="m-portlet" id="new__portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">Detalles de @Model.TypeName</h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <a asp-action="Index" asp-controller="Gallery" asp-area="student" asp-route-id="@Model.Id" asp-route-type="@Model.TypeName" class="btn  btn-sm  btn-secondary m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-feed"></i>
+                            <span>Galer&iacute;a</span>
+                        </span>
+                    </a>
+                    <a class="btn btn-secondary btn-sm m-btn m-btn--icon" href="@Model.UrlRequirement" target="_blank">
+                        <span>
+                            <i class="la la-download"></i>
+                            <span>Requerimientos</span>
+                        </span>
+                    </a>
+                    @*@if (Model.Type == ConstantHelpers.AgreementType.SCHOLARSHIP)
+                    {
+                        @if (Model.SignedUp.Value)
+                        {
+                            <button type="button" class="btn btn-primary btn-sm m-btn m-btn--icon ml-2 disabled" style="color:white">
+                                <span>
+                                    <i class="la la-book"></i>
+                                    <span>Postular</span>
+                                </span>
+                            </button>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary btn-sm m-btn m-btn--icon ml-2" style="color:white" href="/formulario/@Model.Id">
+                                <span>
+                                    <i class="la la-book"></i>
+                                    <span>Postular</span>
+                                </span>
+                            </a>
+                        }
+
+                    }*@
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                @if (Model.SignedUp.Value)
+                {
+                    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="flaticon-exclamation-1"></i>
+                            <span></span>
+                        </div>
+                        <div class="m-alert__text">
+                            <strong>Información!</strong> Se encuentra registrado como postulante en esta beca.
+                        </div>
+                    </div>
+                }
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="CareerName"></label>
+                        <input asp-for="CareerName" class="form-control" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="FacultyName"></label>
+                        <input asp-for="FacultyName" class="form-control" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Description"></label>
+                        <textarea asp-for="Description" class="form-control" readonly rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="StartDate"></label>
+                        <input asp-for="StartDate" class="form-control" readonly />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="TypeName"></label>
+                        <input asp-for="TypeName" class="form-control" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="UrlBanner"></label>
+                        <div class="col-12 text-center">
+                            <img src="@Model.UrlBanner" style="max-width:100%; max-height:100%;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+
+}

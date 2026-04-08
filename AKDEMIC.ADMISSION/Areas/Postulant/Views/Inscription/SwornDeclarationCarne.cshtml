@@ -1,0 +1,377 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Postulant.ViewModels.InscriptionViewModels.SwornDeclarationPdfViewModel
+@{
+    Layout = null;
+    var facultyCode = Model.Postulant.Career?.Faculty?.Code.ToArray();
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 10px;
+        }
+
+        table tr {
+            page-break-inside: avoid
+        }
+
+        .postulant-information span {
+            display: block;
+            margin-bottom: 1px;
+            text-transform: uppercase;
+            font-size: 12px !important;
+        }
+
+        .rotate-90 {
+            -webkit-transform: rotate(-90deg);
+            -moz-transform: rotate(-90deg);
+            -o-transform: rotate(-90deg);
+            transform: rotate(-90deg);
+        }
+
+        table.table-border, .table-border th, .table-border td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    <table style="table-layout:fixed; width: 100%">
+        <tbody>
+            <tr>
+                <td style="position: relative; padding-left: 20px;">
+                    <div style="height: 41px">
+                        <img style="max-width: 100%; height: 40px; float:left;" src="@Model.image" />
+                        <img style="max-width: 100%; height: 40px; float:right; padding-right:20px !important;" src="@Model.SecondImage" />
+                        <h2 style="display: block; width: 100%;">@Model.Title</h2>
+                    </div>
+
+                    <h3 style="padding-right: 40px; text-align: center">CARNÉ DE POSTULANTE - DECLARACIÓN JURADA DE VERACIDAD DE INFORMACIÓN</h3>
+                    <br />
+                    <br />
+                    <div class="rotate-90" style="position: absolute; right: -90px; top: 190px;">
+                        <div style="border: 1px solid black; width: 130px; display: inline-block; padding: 5px 10px;margin-right: 5px; text-align: center;">
+                            PARA LA UNIVERSIDAD
+                        </div>
+
+
+                        <div style="border: 1px solid black; width: 50px; display: inline-block; padding: 5px 10px;">
+                            &nbsp;
+                        </div>
+                    </div>
+
+                    <div class="postulant-information" style="padding-right: 50px">
+
+                        <div style="border:1px solid lightgray;height:140px;width:120px;float:right;color:lightgray;text-align:center;vertical-align:central">
+                            @if (string.IsNullOrEmpty(Model.PostulantPicture))
+                            {
+                                <div style="line-height:140px">FOTO</div>
+                            }
+                            else
+                            {
+                                <img style="height:140px;width:120px;object-fit: cover;" src="@Model.PostulantPicture" />
+                            }
+                        </div>
+
+                        <table style="font-size:12px !important;">
+                            <tr>
+                                <td width="180px">CÓDIGO DEL POSTULANTE:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.Code</td>
+                            </tr>
+                            <tr>
+                                <td>APELLIDO PATERNO:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.PaternalSurname</td>
+                            </tr>
+                            <tr>
+                                <td>APELLIDO MATERNO:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.MaternalSurname</td>
+                            </tr>
+                            <tr>
+                                <td>NOMBRES:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.Name</>
+                            </tr>
+                            <tr>
+                                <td>MODALIDAD:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.AdmissionType.Name</td>
+                            </tr>
+                            <tr>
+                                <td>ESCUELA PROFESIONAL:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.Career.Name</td>
+                            </tr>
+                       @*     <tr>
+                                <td>FECHA DE EXAMEN:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;"></td>
+                            </tr>*@
+                        </table>
+                    </div>
+
+                    <div style="padding-right: 40px; padding-top:15px;">
+                        <h4>DECLARACIÓN JURADA</h4>
+                        <p>
+                            <ul style="padding-left: 10px;font-size: 10px;">
+                                <li>La información consignada al momento de inscribirme es verdadera y de mi entera responsabilidad.</li>
+                                <li>Conozco y acepto todas las disposiciones del Reglamento de Admisión, al cual me someto. </li>
+                                <li>En caso de alcanzar una vacante, me comprometo a cumplir con lo dispuesto en el Reglamento de Admisión.</li>
+                            </ul>
+                        </p>
+                    </div>
+                    <br />
+                    <div style="padding-right: 40px">
+                        <h4>DÍA DEL EXAMEN</h4>
+                        <p style="font-size: 10px">
+                            <ul style="padding-left: 10px;font-size: 10px;">
+                                <li>Presentarse con este carné en el local que le corresponda rendir su Examen de Admisión.</li>
+                                <li>Portar el DNI original. Los extranjeros presentarán su pasaporte o carné de extranjería. </li>
+                                <li>La firma e impresión dactilar se realizará en el aula asignada.</li>
+                                <li>Deberá traer lápiz, borrador y tajador.</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <div class="rotate-90" style="position: absolute; right: -40px; top: 550px;">
+                        <div>
+                            <div style="border:1px solid black;height:120px;width:75px;display:inline-block;margin:0 5px">
+                            </div>
+                            <div style="border:1px solid black;height:120px;width:75px;display:inline-block;margin:0 5px">
+                            </div>
+                            <div style="border:1px solid black;height:120px;width:75px;display:inline-block;margin:0 5px">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="width:75px;display:inline-block; vertical-align: top;margin:0 6px; text-align: center;">
+                                &nbsp;
+                            </div>
+                            <div style="width:75px;display:inline-block; vertical-align: top;margin:0 6px; text-align: center; font-size: 9px; line-height:1;">
+                                @Model.Fingerprint1
+                            </div>
+                            <div style="width:75px;display:inline-block; vertical-align: top;margin:0 6px; text-align: center; font-size: 9px; line-height:1;">
+                                @Model.Fingerprint2
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="text-align:center; width: 200px; border-top: 1px solid black; margin: auto; margin-top: 100px; margin-right: 220px;">
+                            FIRMA DEL POSTULANTE
+                        </div>
+
+
+                        <div style="text-align:center; width: 200px; border-top: 1px solid black; margin: auto; margin-top: 110px; margin-right: 220px;">
+                            FIRMA DEL DOCENTE
+                        </div>
+
+                        <div style="width: 100%;  margin: auto; margin-top: 100px; margin-left: 100px;">
+                            <table>
+                                <tr>
+@*                                    <td>
+                                        <table class="table-border" style="table-layout:fixed; width: 100%;">
+                                            <tr>
+                                                @for (var i = 0; i < 4; i++)
+                                                {
+                                                    <td style="height: 30px; width:30px; text-align:center;">
+
+                                                    </td>
+                                                }
+                                            </tr>
+                                        </table>
+                                        <div style="text-align: center;">FACULTAD</div>
+                                    </td>*@
+                                    <td style="width:100px">
+                                    </td>
+                                    <td>
+                                        <table class="table-border" style="table-layout:fixed; width: 100%;">
+                                            <tr>
+                                                <td style="height: 30px; width:30px;"></td>
+                                                <td style="height: 30px; width:30px;"></td>
+                                                <td style="height: 30px; width:30px;"></td>
+                                                <td style="height: 30px; width:30px;"></td>
+                                            </tr>
+                                        </table>
+                                        <div style="text-align: center;">AULA</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="width: 200px; height: 25px;position: absolute; top: 550px; text-align:center;">
+                        <img src="@Model.QrImageDni" style="height:100px; margin-bottom:40px;" />
+                        <img src="@Model.BarCodeImage" style="width: 100%;height:100%" />
+                        <span>No tocar esta área</span>
+                    </div>
+
+                </td>
+
+                <td style="position: relative; border-left: 2px solid black; padding-left: 20px;">
+                    <div style="height: 41px">
+                        <img style="max-width: 100%; height: 40px; float:left;" src="@Model.image" />
+                        <img style="max-width: 100%; height: 40px; float:right; padding-right:20px !important;" src="@Model.SecondImage" />
+                        <h2 style="display: block; width: 100%;">@Model.Title</h2>
+                    </div>
+
+                    <h3 style="padding-right: 40px; text-align: center">CARNÉ DE POSTULANTE - DECLARACIÓN JURADA DE VERACIDAD DE INFORMACIÓN</h3>
+                    <br />
+                    <br />
+                    <div class="rotate-90" style="position: absolute; right: -100px; top: 190px;">
+                        <div style="border: 1px solid black; width: 130px; display: inline-block; padding: 5px 10px;margin-right: 5px; text-align: center;">
+                            PARA EL POSTULANTE
+                        </div>
+
+
+                        <div style="border: 1px solid black; width: 50px; display: inline-block; padding: 5px 10px;">
+                            &nbsp;
+                        </div>
+                    </div>
+
+                    <div class="postulant-information" style="padding-right: 40px">
+
+                        <div style="border:1px solid lightgray;height:140px;width:120px;float:right;color:lightgray;text-align:center;vertical-align:central">
+                            @if (string.IsNullOrEmpty(Model.PostulantPicture))
+                            {
+                                <div style="line-height:140px">FOTO</div>
+                            }
+                            else
+                            {
+                                <img style="height:140px;width:120px;object-fit: cover;" src="@Model.PostulantPicture" />
+                            }
+                        </div>
+
+                        <table style="font-size:12px !important;">
+                            <tr>
+                                <td width="180px">CÓDIGO DEL POSTULANTE:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.Code</td>
+                            </tr>
+                            <tr>
+                                <td>APELLIDO PATERNO:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.PaternalSurname</td>
+                            </tr>
+                            <tr>
+                                <td>APELLIDO MATERNO:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.MaternalSurname</td>
+                            </tr>
+                            <tr>
+                                <td>NOMBRES:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.Name</>
+                            </tr>
+                            <tr>
+                                <td>MODALIDAD:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.AdmissionType.Name</td>
+                            </tr>
+                            <tr>
+                                <td>ESCUELA PROFESIONAL:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;">@Model.Postulant.Career.Name</td>
+                            </tr>
+                       @*     <tr>
+                                <td>FECHA DE EXAMEN:</td>
+                                <td style="font-weight:bold; padding-bottom:6px !important;"></td>
+                            </tr>*@
+                        </table>
+                    </div>
+
+                    <div style="padding-right: 40px; padding-top:15px;">
+                        <h4>DECLARACIÓN JURADA</h4>
+                        <p>
+                            <ul style="padding-left: 10px;font-size: 10px;">
+                                <li>La información consignada al momento de inscribirme es verdadera y de mi entera responsabilidad.</li>
+                                <li>Conozco y acepto todas las disposiciones del Reglamento de Admisión, al cual me someto. </li>
+                                <li>En caso de alcanzar una vacante, me comprometo a cumplir con lo dispuesto en el Reglamento de Admisión.</li>
+                            </ul>
+                        </p>
+                    </div>
+                    <br />
+                    <div style="padding-right: 40px">
+                        <h4>DÍA DEL EXAMEN</h4>
+                        <p style="font-size: 10px">
+                            <ul style="padding-left: 10px;font-size: 10px;">
+                                <li>Presentarse con este carné en el local que le corresponda rendir su Examen de Admisión.</li>
+                                <li>Portar el DNI original. Los extranjeros presentarán su pasaporte o carné de extranjería. </li>
+                                <li>La firma e impresión dactilar se realizará en el aula asignada.</li>
+                                <li>Deberá traer lápiz, borrador y tajador.</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <div class="rotate-90" style="position: absolute; right: -40px; top: 550px;">
+                        <div>
+                            <div style="border:1px solid black;height:120px;width:75px;display:inline-block;margin:0 5px">
+                            </div>
+                            <div style="border:1px solid black;height:120px;width:75px;display:inline-block;margin:0 5px">
+                            </div>
+                            <div style="border:1px solid black;height:120px;width:75px;display:inline-block;margin:0 5px">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="width:75px;display:inline-block; vertical-align: top;margin:0 6px; text-align: center;">
+                                &nbsp;
+                            </div>
+                            <div style="width:75px;display:inline-block; vertical-align: top;margin:0 6px; text-align: center; font-size: 9px; line-height:1;">
+                                @Model.Fingerprint1
+                            </div>
+                            <div style="width:75px;display:inline-block; vertical-align: top;margin:0 6px; text-align: center; font-size: 9px; line-height:1;">
+                                @Model.Fingerprint2
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="text-align:center; width: 200px; border-top: 1px solid black; margin: auto; margin-top: 100px; margin-right: 220px;">
+                            FIRMA DEL POSTULANTE
+                        </div>
+
+
+                        <div style="text-align:center; width: 200px; border-top: 1px solid black; margin: auto; margin-top: 110px; margin-right: 220px;">
+                            FIRMA DEL DOCENTE
+                        </div>
+
+                        <div style="width: 100%;  margin: auto; margin-top: 110px; margin-left: 100px;">
+                            <table>
+                                <tr>
+@*                                    <td>
+                                        <table class="table-border" style="table-layout:fixed; width: 100%;">
+                                            <tr>
+                                                @for (var i = 0; i < 4; i++)
+                                                {
+                                                    <td style="height: 30px; width:30px; text-align:center;">
+
+                                                    </td>
+                                                }
+                                            </tr>
+                                        </table>
+                                        <div style="text-align: center;">FACULTAD</div>
+                                    </td>*@
+                                    <td style="width:100px">
+                                    </td>
+                                    <td>
+                                        <table class="table-border" style="table-layout:fixed; width: 100%;">
+                                            <tr>
+                                                <td style="height: 30px; width:30px;"></td>
+                                                <td style="height: 30px; width:30px;"></td>
+                                                <td style="height: 30px; width:30px;"></td>
+                                                <td style="height: 30px; width:30px;"></td>
+                                            </tr>
+                                        </table>
+                                        <div style="text-align: center;">AULA</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="width: 200px; height: 25px;position: absolute; top: 550px; text-align:center;">
+                        <img src="@Model.QrImageDni" style="height:100px; margin-bottom:40px;" />
+                        <img src="@Model.BarCodeImage" style="width: 100%;height:100%" />
+                        <span>No tocar esta área</span>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+</body>
+</html>

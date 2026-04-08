@@ -1,0 +1,457 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+@{
+    var integratedSystem = Boolean.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.TransparencyPortalManagement.RESOLUTIVE_ACTS_INTEGRATED));
+}
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TANSPARENCY_PORTAL_ADMIN))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="MissionVision" asp-area="Admin">
+            <a is-active-route asp-controller="MissionVision" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon la la-university"></i>
+                <span class="m-menu__link-text">
+                    Misión y Visión
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-laptop"></i>
+                <span class="m-menu__link-text">
+                    Admisión
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Admission" asp-area="Admin" asp-action="GetRegulation">
+                        <a asp-controller="Admission" asp-action="GetRegulation" asp-route-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-icon la la-gavel"></i>
+                            <span class="m-menu__link-text">
+                                Reglamento
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Admission" asp-area="Admin" asp-action="GetCalendar">
+                        <a asp-controller="Admission" asp-action="GetCalendar" asp-route-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-icon flaticon-calendar-3"></i>
+                            <span class="m-menu__link-text">
+                                Calendario de Admisión
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Admission" asp-area="Admin" asp-action="GetTemary">
+                        <a asp-controller="Admission" asp-action="GetTemary" asp-route-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-clipboard"></i>
+                            <span class="m-menu__link-text">
+                                Temario de Admisión
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Admission" asp-area="Admin" asp-action="EntrantInformation">
+                        <a asp-controller="Admission" asp-action="EntrantInformation" asp-route-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-clipboard"></i>
+                            <span class="m-menu__link-text">
+                                Informaci&oacute;n Ingresantes
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicRegulation" asp-action="Index">
+            <a asp-route-area="Admin" asp-controller="AcademicRegulation" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-book"></i>
+                <span class="m-menu__link-text">
+                    Reglamento Acádemico
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyManagementDocument" asp-action="Index">
+            <a asp-route-area="Admin" asp-controller="TransparencyManagementDocument" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-book"></i>
+                <span class="m-menu__link-text">
+                    Documentos de Gestión
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-folder"></i>
+                <span class="m-menu__link-text">
+                    Gestión Institucional
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="FinancialExecution">
+                        <a asp-area="Admin" asp-controller="FinancialExecution" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Reporte Financiero
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ProjectFinancialExecution">
+                        <a asp-area="Admin" asp-controller="ProjectFinancialExecution" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Ejecución Proyectos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="BalanceScoreCard">
+                        <a asp-area="Admin" asp-controller="BalanceScoreCard" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Balance Score Cards
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="InstitutionalActivity">
+                        <a asp-area="Admin" asp-controller="InstitutionalActivity" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Actividades Institucionales
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-bell"></i>
+                <span class="m-menu__link-text">
+                    Transparencia
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="FinancialStatement">
+                        <a asp-area="Admin" asp-controller="FinancialStatement" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Estados Financieros
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="PublicInformation">
+                        <a asp-area="Admin" asp-controller="PublicInformation" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-newspaper"></i>
+                            <span class="m-menu__link-text">
+                                Informaci&oacute;n P&uacute;blica
+                            </span>
+                        </a>
+                    </li>
+
+                    @if (!integratedSystem)
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SessionRecord">
+                            <a asp-area="Admin" asp-controller="SessionRecord" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-icon fa fa-medal"></i>
+                                <span class="m-menu__link-text">
+                                    Actas de Sesi&oacute;n
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ResearchProject">
+                        <a asp-area="Admin" asp-controller="ResearchProject" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-question-circle"></i>
+                            <span class="m-menu__link-text">
+                                Proyectos de Investigaci&oacute;n
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="PaymentRelation">
+                        <a asp-area="Admin" asp-controller="PaymentRelation" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-question-circle"></i>
+                            <span class="m-menu__link-text">
+                                Relaci&oacute;n de Pagos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Remuneration">
+                        <a asp-area="Admin" asp-controller="Remuneration" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-question-circle"></i>
+                            <span class="m-menu__link-text">
+                                Remuneraciones y Bonificaciones
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Tupa">
+            <a asp-area="Admin" asp-controller="Tupa" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-medal"></i>
+                <span class="m-menu__link-text">
+                    Información TUPA
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyScholarship">
+            <a asp-area="Admin" asp-controller="TransparencyScholarship" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-medal"></i>
+                <span class="m-menu__link-text">
+                    Becas Otorgadas
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Competition" asp-action="Index">
+            <a asp-route-area="Admin" asp-controller="Competition" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-medal"></i>
+                <span class="m-menu__link-text">
+                    Concursos de Selección
+                </span>
+            </a>
+        </li>
+        @if (ConstantHelpers.GENERAL.Institution.Value == ConstantHelpers.Institution.UNJBG)
+        {
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-statistics"></i>
+                    <span class="m-menu__link-text">
+                        Plantillas
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyConciliationAct">
+                            <a asp-area="Admin" asp-controller="TransparencyConciliationAct" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Actas de Conciliación
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencySelectionCommittee">
+                            <a asp-area="Admin" asp-controller="TransparencySelectionCommittee" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Comité de Selección
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyServiceOrder">
+                            <a asp-area="Admin" asp-controller="TransparencyServiceOrder" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Ordenes de Servicio
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyAppliedPenalty">
+                            <a asp-area="Admin" asp-controller="TransparencyAppliedPenalty" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Penalidades Aplicadas
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyEmployee">
+                            <a asp-area="Admin" asp-controller="TransparencyEmployee" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Personal
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyAdvertising">
+                            <a asp-area="Admin" asp-controller="TransparencyAdvertising" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Publicidad
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyVisitsRecord">
+                            <a asp-area="Admin" asp-controller="TransparencyVisitsRecord" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Registro de Visitas
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyTelephone">
+                            <a asp-area="Admin" asp-controller="TransparencyTelephone" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Telefonia
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyTravelPassage">
+                            <a asp-area="Admin" asp-controller="TransparencyTravelPassage" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Viáticos y Pasajes
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransparencyVehicle">
+                            <a asp-area="Admin" asp-controller="TransparencyVehicle" asp-action="Index" class="m-menu__link">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Vehiculos
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Postgraduate" asp-action="Index">
+            <a asp-route-area="Admin" asp-controller="Postgraduate" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-medal"></i>
+                <span class="m-menu__link-text">
+                    Posgrado y 2da Especialidad
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="HeaderLink" asp-action="Index">
+            <a asp-route-area="Admin" asp-controller="HeaderLink" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-settings"></i>
+                <span class="m-menu__link-text">
+                    Gestión del Encabezado
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-settings"></i>
+                <span class="m-menu__link-text">
+                    Gestión del Footer
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="InterestLink">
+                        <a asp-area="Admin" asp-controller="InterestLink" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Enlaces de Interés
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Footer">
+                        <a asp-area="Admin" asp-controller="Footer" asp-action="ContactInformation" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Información de Contacto
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TRANSPARENCY_RECORD_MANAGER))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SessionRecord" asp-action="Index">
+            <a asp-area="Admin" asp-controller="SessionRecord" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-book"></i>
+                <span class="m-menu__link-text">
+                    Actas de Sesión
+                </span>
+            </a>
+        </li>
+    }
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TRANSPARENCY_FINANCIAL_MANAGER))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="FinancialStatement" asp-action="Index">
+            <a asp-area="Admin" asp-controller="FinancialStatement" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-book"></i>
+                <span class="m-menu__link-text">
+                    Estados Financieros
+                </span>
+            </a>
+        </li>
+    }
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TRANSPARENCY_INVESTMENT_MANAGER))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-folder"></i>
+                <span class="m-menu__link-text">
+                    Gestión Institucional
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="FinancialExecution">
+                        <a asp-area="Admin" asp-controller="FinancialExecution" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Reporte Financiero
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ProjectFinancialExecution">
+                        <a asp-area="Admin" asp-controller="ProjectFinancialExecution" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Ejecución Proyectos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="BalanceScoreCard">
+                        <a asp-area="Admin" asp-controller="BalanceScoreCard" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon fa fa-medal"></i>
+                            <span class="m-menu__link-text">
+                                Balance Score Cards
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TRANSPARENCY_INVESTIGATION_MANAGER))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ResearchProject" asp-action="Index">
+            <a asp-area="Admin" asp-controller="ResearchProject" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon fa fa-book"></i>
+                <span class="m-menu__link-text">
+                    Proyectos de Investigación
+                </span>
+            </a>
+        </li>
+    }
+</ul>

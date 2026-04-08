@@ -1,0 +1,116 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.ReportPaymentViewModels
+@model ReportViewModel
+@{
+    var rowforpage = 20;
+
+    var temp = 0;
+    var rowsRestantes = 0;
+    var account = 0;
+    var register = 0;
+    bool exceso = false;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ReportPayment</title>
+</head>
+<body>
+
+
+
+
+    @for (var i = 1; i <= Model.Pages; i++)
+    {
+        var rows = 0;
+        exceso = false;
+        <div style="width: 21cm;height: 29.7cm; ">
+            <div style="text-align:center;">
+                <label class="title" style="font-style:italic;text-transform:uppercase;font-size:17px; font-weight:bold;">RECAUDADO POR CUENTA</label>
+            </div>
+
+            <div>
+                <div style="float:left;">
+                    <label style="display:block;">INICIO :</label>
+                    <label style="display:block;">FIN :</label>
+                </div>
+                <div style="float:right;">
+                    <label style="display:block;">PAG : @i</label>
+                    <label style="display:block;">FECHA :  @Model.Date</label>
+                </div>
+            </div>
+
+            <div style="margin-top:2cm;margin-left:auto;margin-right:auto;">
+                <table width="100%" border="1" style="text-align:center">
+                    <thead class="">
+                        <tr class="">
+                            <th colspan="6" style="width:100%;">
+                                <label class="td-label" style="display:inline-block;">RECIBO</label>
+                                <label class="td-label" style="display:inline-block; margin-left:1.5cm;">FECHA</label>
+                                <label class="td-label" style="display:inline-block; margin-left:2cm;">FACULTAD</label>
+                                <label class="td-label" style="display:inline-block; margin-left:1.5cm;">ALUMNO</label>
+                                <label class="td-label" style="display:inline-block; margin-left:2.5cm;">CUENTA</label>
+                                <label class="td-label" style="display:inline-block; margin-left:1.5cm;">MONTO</label>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @for (var j = account; j < Model.reportByAccounts.Count(); j++)
+                        {
+
+                            <tr>
+                                <td colspan="6" height="5" style="border:none;text-align:left;">
+                                    <label  style="margin-left:1cm; display:inline-block;font-weight:bold;">CUENTA: @Model.reportByAccounts[j].Account</label>
+                                </td> 
+                            </tr>
+                            @for (var k = register; k < Model.reportByAccounts[j].Payments.Count(); k++)
+                            {
+                                if (rows > rowforpage)
+                                {
+                                    account = j;
+                                    register = k;
+                                    break;
+                                }
+                                if (rows == rowforpage)
+                                {
+                                    <tr>
+                                        <td height="5" style="border-top:none;border-right:none;"><label>@Model.reportByAccounts[j].Payments[k].Receipt</label></td>
+                                        <td height="5" style="border-top:none;border-right:none;"><label class="td-label" style="padding-right:2.5cm;">@Model.reportByAccounts[j].Payments[k].Date</label></td>
+                                        <td height="5" style="border-top:none;border-right:none; padding-left:2cm;"><label class="td-label" style="padding-left:2.5cm;">@Model.reportByAccounts[j].Payments[k].Faculty</label></td>
+                                        <td height="5" style="border-top:none;border-right:none;padding-left:2cm;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Student</label></td>
+                                        <td height="5" style="border-top:none;border-right:none;padding-left:2cm;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Account</label></td>
+                                        <td height="5" style="border-top:none;border-right:none;padding-left:2cm;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Amount</label></td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Receipt</label></td>
+                                        <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Date</label></td>
+                                        <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Faculty</label></td>
+                                        <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Student</label></td>
+                                        <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Account</label></td>
+                                        <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Payments[k].Amount</label></td>
+                                    </tr>
+                                }
+                                rows++;
+                            }
+                            <tr style="border-bottom:1px solid black;">
+                                <td colspan="5" height="5" style="border:none;text-align:right;font-weight:bold;"><label class="td-label">TOTAL X CUENTA:</label></td>
+                                <td height="5" style="border:none;"><label class="td-label">@Model.reportByAccounts[j].Total</label></td>
+                            </tr>
+                        }
+                        <tr style="border-top:1px solid black;">
+                            <td colspan="5" height="5" style="border:none;text-align:right;font-weight:bold;"><label class="td-label">TOTAL GENERAL:</label></td>
+                            <td height="5" style="border:none;"><label class="td-label">@Model.TotalGeneral</label></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</body>
+</html>

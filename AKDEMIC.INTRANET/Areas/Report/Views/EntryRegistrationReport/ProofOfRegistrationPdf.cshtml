@@ -1,0 +1,287 @@
+﻿@model AKDEMIC.INTRANET.Areas.Report.ViewModels.EntryRegistrationReportViewModels.ReportPdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+/*        body.A4 .sheet {
+            width: 210mm;
+            height: 296mm;
+            padding: 10mm;
+        }
+
+        body.A4.landscape .sheet {
+            width: 297mm;
+            height: 209mm
+        }
+
+        @@media screen {
+            body {
+                background: #e0e0e0
+            }
+
+            .sheet {
+                background: white;
+                box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);
+                margin: 5mm;
+            }
+        }*/
+
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .table-border {
+            border: 1px solid black;
+        }
+
+        table > thead > tr > th,
+        table > tbody > tr > th,
+        table > tbody > tr > td {
+            line-height: 1.4;
+            vertical-align: middle;
+            /*border: 1px solid black;*/
+            padding: 6px 5px;
+        }
+
+        div.checkbox {
+            display: inline-block;
+            height: 25px;
+            width: 25px;
+            border: 1px solid black;
+            border-radius: 5px;
+            font-size: 18px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="A4">
+    <table style="width: 100%; border-collapse:collapse; table-layout: fixed;">
+        <thead>
+            <tr>
+                <th colspan="2" rowspan="2" style="">
+                    <img style="height:80px;width:80px;  " class="img-logo" src="@Model.Logo" />
+                    @*<img style="height:80px;width:80px;  " class="img-logo" src="~/images/themes/unica/logo-report.png" />*@
+                </th>
+
+                <th colspan="16" style="border-top: 1px solid white; border-bottom: 1px solid black;">
+                    <div>
+                        <span style="font-size: 17px;">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</span>
+                        <br />
+                        <span style="font-weight: 400">@Model.Header</span>
+                        <br />
+                        <span>@Model.SubHeader</span>
+                    </div>
+                </th>
+            </tr>
+
+            <tr>
+                <th colspan="16" style="height: 50px; font-size: 17px;">COMPROBANTE DE INSCRIPCION EN EL LIBRO DE INGRESANTES</th>
+            </tr>
+
+            @*                <tr>
+            <th colspan="18" style="border-top: 1px solid white; border-bottom: 1px solid black;">
+            <div style="position: absolute; right: 0; top: 0;">
+            <img style="height:70px;width:70px;  " class="img-logo" src="@Model.Logo" />
+
+            </div>
+            <div>
+            <span style="font-size: 14px;">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</span>
+            <br />
+            <span style="font-weight: 400">@Model.Header</span>
+            <br />
+            <span>@Model.SubHeader</span>
+            </div>
+            </th>
+            </tr>
+
+            <tr>
+            <th colspan="18" style="height: 50px; font-size: 14px;">COMPROBANTE DE INSCRIPCION EN EL LIBRO DE INGRESANTES</th>
+            </tr>*@
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="5">Se hace constar que Don(ña) :</td>
+                <td colspan="13" class="table-border" style="font-weight: 600;">@Model.FullName</td>
+            </tr>
+            <tr>
+                <td colspan="2">Código N°</td>
+                <td colspan="2" class="table-border" style="font-weight: 600;text-align: center;">@Model.Code</td>
+
+                <td colspan="9">Ha sido inscrito(a) en el Libro de Registro de Ingresantes</td>
+                <td colspan="3" class="table-border" style="font-weight: 600;text-align: center;">@Model.Book</td>
+
+                <td colspan="1" style="text-align: center;">Folio</td>
+                <td colspan="1" class="table-border" style="font-weight: 600;text-align: center;">@Model.Sheet</td>
+            </tr>
+            <tr>
+                <td colspan="4">De la Facultad de :</td>
+                <td colspan="14" class="table-border" style="font-weight: 600;">@Model.Faculty</td>
+            </tr>
+            <tr>
+                <td colspan="4">Curso / Especialidad :</td>
+                <td colspan="14" class="table-border" style="font-weight: 600;">@Model.Career</td>
+            </tr>
+            <tr>
+                <td colspan="9">A la cual ha ingresado vía Examen de Admisión de fecha</td>
+                <td colspan="3" class="table-border" style="font-weight: 600;text-align: center;">&nbsp;</td>
+
+                <td colspan="4">Ocupando el puesto</td>
+                <td colspan="2" class="table-border" style="font-weight: 600;text-align: center;">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="4">En la modalidad de :</td>
+                <td colspan="14" class="table-border" style="font-weight: 600;">@Model.Faculty</td>
+            </tr>
+
+            <tr>
+                <td colspan="9">Lo cual se acreditó mediante Constancia de Ingreso N°</td>
+                <td colspan="3" class="table-border" style="font-weight: 600;text-align: center;">@Model.Code</td>
+
+                <td colspan="2">De Fecha</td>
+                <td colspan="4" class="table-border" style="font-weight: 600;text-align: center;">@Model.InscriptionDate</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="2">Recibo N°</td>
+                <td colspan="3" class="table-border">&nbsp;</td>
+                <td colspan="8"></td>
+                <td colspan="4">Ica,______________________</td>
+            </tr>
+
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="4" style="border-top: 1px dashed black; text-align:center;">Ingresante</td>
+            </tr>
+
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+        </tbody>
+
+
+        <thead>
+            <tr>
+                <th colspan="2" rowspan="2" style="">
+                    <img style="height:80px;width:80px;  " class="img-logo" src="@Model.Logo" />
+                    @*<img style="height:80px;width:80px;  " class="img-logo" src="~/images/themes/unica/logo-report.png" />*@
+                </th>
+
+                <th colspan="16" style="border-top: 1px solid white; border-bottom: 1px solid black;">
+                    <div>
+                        <span style="font-size: 17px;">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</span>
+                        <br />
+                        <span style="font-weight: 400">@Model.Header</span>
+                        <br />
+                        <span>@Model.SubHeader</span>
+                    </div>
+                </th>
+            </tr>
+
+            <tr>
+                <th colspan="16" style="height: 50px; font-size: 17px;">COMPROBANTE DE INSCRIPCION EN EL LIBRO DE INGRESANTES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="5">Se hace constar que Don(ña) :</td>
+                <td colspan="13" class="table-border" style="font-weight: 600;">@Model.FullName</td>
+            </tr>
+            <tr>
+                <td colspan="2">Código N°</td>
+                <td colspan="2" class="table-border" style="font-weight: 600;text-align: center;">@Model.Code</td>
+
+                <td colspan="9">Ha sido inscrito(a) en el Libro de Registro de Ingresantes</td>
+                <td colspan="3" class="table-border" style="font-weight: 600;text-align: center;">@Model.Book</td>
+
+                <td colspan="1" style="text-align: center;">Folio</td>
+                <td colspan="1" class="table-border" style="font-weight: 600;text-align: center;">@Model.Sheet</td>
+            </tr>
+            <tr>
+                <td colspan="4">De la Facultad de :</td>
+                <td colspan="14" class="table-border" style="font-weight: 600;">@Model.Faculty</td>
+            </tr>
+            <tr>
+                <td colspan="4">Curso / Especialidad :</td>
+                <td colspan="14" class="table-border" style="font-weight: 600;">@Model.Career</td>
+            </tr>
+            <tr>
+                <td colspan="9">A la cual ha ingresado vía Examen de Admisión de fecha</td>
+                <td colspan="3" class="table-border" style="font-weight: 600;text-align: center;">&nbsp;</td>
+
+                <td colspan="4">Ocupando el puesto</td>
+                <td colspan="2" class="table-border" style="font-weight: 600;text-align: center;">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="4">En la modalidad de :</td>
+                <td colspan="14" class="table-border" style="font-weight: 600;">@Model.Faculty</td>
+            </tr>
+
+            <tr>
+                <td colspan="9">Lo cual se acreditó mediante Constancia de Ingreso N°</td>
+                <td colspan="3" class="table-border" style="font-weight: 600;text-align: center;">@Model.Code</td>
+
+                <td colspan="2">De Fecha</td>
+                <td colspan="4" class="table-border" style="font-weight: 600;text-align: center;">@Model.InscriptionDate</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="2">Recibo N°</td>
+                <td colspan="3" class="table-border">&nbsp;</td>
+                <td colspan="8"></td>
+                <td colspan="4">Ica,______________________</td>
+            </tr>
+
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="4" style="border-top: 1px dashed black; text-align:center;">Ingresante</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

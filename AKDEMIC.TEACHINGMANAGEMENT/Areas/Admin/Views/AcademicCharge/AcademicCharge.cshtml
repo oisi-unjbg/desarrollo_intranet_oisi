@@ -1,0 +1,186 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.AcademicChangeViewMdel.Report3ViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        th.border {
+            border: 1px solid black;
+            background-color: lightgray
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        table tr {
+            page-break-inside: avoid
+        }
+
+        #page-number:after {
+            counter-increment: page;
+            content: counter(page);
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr style="height:100px">
+                <th colspan="5" style="text-align: center;padding: 0px 20px;">
+                    <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.image" />
+                    <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@Model.HeaderText</P>
+                </th>
+                <th colspan="13"></th>
+            </tr>
+            <tr>
+                <th colspan="18">
+                    <div class="unk-header" style="font-size:14px;">
+                        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+                        <p style="margin:0px;" class="negrita">HORARIO DE SESIONES DE APRENDIZAJE</p>
+                        <br />
+                        <p style="margin:0px;text-align:left" class="negrita">FACULTAD:&emsp;@(string.IsNullOrEmpty(Model.Faculty) ? "Todas" : Model.Faculty)</p>
+                        <p style="margin:0px;text-align:left" class="negrita">ESCUELA PROFESIONAL:&emsp;@(string.IsNullOrEmpty(Model.Career) ? "Todas" : Model.Career)</p>
+                        <p style="margin:0px;text-align:left" class="negrita">SEMESTRE ACAD&Eacute;MICO:&emsp;@Model.Cycle</p>
+                        <p style="margin:0px;text-align:left" class="negrita">PLAN DE ESTUDIO:&emsp;@Model.Curriculum</p>
+                    </div>
+                </th>
+            </tr>
+            <tr>
+                <th rowspan="2" class="border">CÓDIGO</th>
+                <th rowspan="2" class="border">CICLO</th>
+                <th rowspan="2" class="border">GRUPO</th>
+                <th rowspan="2" class="border">TURNO</th>
+                <th rowspan="2" class="border">N° <br />AULA</th>
+                <th rowspan="2" class="border">N° <br />ESTUD.</th>
+                <th rowspan="2" class="border">COMPONENTE <br />CURRICULAR</th>
+
+                <th colspan="4" class="border">HORAS</th>
+                <th rowspan="2" class="border">CR</th>
+
+                <th colspan="6" class="border">HORARIO</th>
+
+                <th rowspan="2" class="border">DOCENTE</th>
+            </tr>
+            <tr>
+                <th class="border">T</th>
+                <th class="border">P</th>
+                <th class="border">S</th>
+                <th class="border">V</th>
+
+                <th class="border">LUNES</th>
+                <th class="border">MARTES</th>
+                <th class="border">MIÉRCOLES</th>
+                <th class="border">JUEVES</th>
+                <th class="border">VIERNES</th>
+                <th class="border">SÁBADO</th>
+
+            </tr>
+        </thead>
+        <tbody style="text-align:center;">
+            @for (int i = 0; i < Model.List.Count; i++)
+            {
+            <tr>
+                <td class="border">@Model.List[i].CourseCode</td>
+                <td class="border">@Model.List[i].Cycle</td>
+                <td class="border">@Model.List[i].Group</td>
+                <td class="border">@Model.List[i].Turn</td>
+                <td class="border">@Model.List[i].ClassRoom</td>
+                <td class="border">@Model.List[i].NumberStudents</td>
+                <td class="border">@Model.List[i].CourseName</td>
+                <td class="border">@Model.List[i].HT</td>
+                <td class="border">@Model.List[i].HP</td>
+                <td class="border">@Model.List[i].HS</td>
+                <td class="border">@Model.List[i].HV</td>
+
+                <td class="border">@Model.List[i].Credits</td>
+                @* ------------------------------------------ *@
+                <td class="border">@Model.List[i].Monday</td>
+                <td class="border">@Model.List[i].Tuesday</td>
+                <td class="border">@Model.List[i].Wednesday</td>
+                <td class="border">@Model.List[i].Thursday</td>
+                <td class="border">@Model.List[i].Friday</td>
+                <td class="border">@Model.List[i].Saturday</td>
+                @* ------------------------------------------ *@
+                <td class="border">@Model.List[i].Teacher</td>
+            </tr>
+            }
+            @if (Model.List.Count == 0)
+            {
+                <tr>
+                    <td colspan="16" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

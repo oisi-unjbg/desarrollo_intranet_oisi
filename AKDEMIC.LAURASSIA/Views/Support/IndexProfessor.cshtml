@@ -1,0 +1,198 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Support.SupportViewModel
+
+@{
+    ViewBag.Section = "Support";
+}
+
+@section angular{
+    <script src="~/app/Controllers/HomeController.js"></script>
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/common/js/dropify/css/dropify.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/views/support/support.css" />
+}
+
+@section scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script src="~/assets/common/js/dropify/js/dropify.js"></script>
+}
+
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    if (currentCultureName == "es")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-es.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "en")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-en.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-pt.png');
+            }
+        </style>
+    }
+}
+
+<div class="row">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["SupportIndexTitle"]</a></li>
+    </ul>
+</div>
+
+<div class="row" ng-controller="SupportController">
+    <div class="col-lg-12">
+        <div class="col-lg-5 col-sm-12">
+            <div class="row row-header">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-support.svg" />
+                <span class="title-header title-def">@SharedLocalizer["SupportIndexTitle"]</span>
+            </div>
+            <div id="1_element_to_target" class="row support-box">
+                <h1 class="title-def">@SharedLocalizer["SupportIndexQuestionsTitle"]</h1>
+                <div ng-repeat="item in listQuestions">
+                    <h2 class="title-def">{{item.title}}</h2>
+                    <p class="title-def" ng-bind-html="item.description"></p>
+                </div>
+                <div ng-if="!listQuestions">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:126px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:40%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:88%"></div>
+                                <div class="background-masker content-third-line" style="top:73px"></div>
+                                <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                <div class="background-masker content-third-end" style="top:105px;left:40%"></div>
+                                <div class="background-masker content-third-line" style="top: 112px"></div>
+                                <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 col-sm-12">
+            <div class="row row-header"></div>
+            <div id="2_element_to_target" class="row consult-box">
+                <h1 class="title-def">@SharedLocalizer["SupportViewConsult"]</h1>
+                <form class="form-horizontal" method="post" id="ConsultForm" name="ConsultForm">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["IndexSupportConsultTypeLabel"]*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <select ng-model="consult.ConsultTypeId" class="form-control" name="ConsultTypeId" ng-class="{'input-validation-error' : ConsultForm.ConsultTypeId.$error.required && (ConsultForm.ConsultTypeId.$touched || submitted)}" ng-options="option.consultTypeId as option.description for option in listConsultType track by option.consultTypeId" required>
+                                <option value="">-- @SharedLocalizer["IndexSupportConsultTypePlaceholder"] --</option>
+                            </select>
+                            <div class="msg-block" ng-if="ConsultForm.ConsultTypeId.$invalid && (ConsultForm.ConsultTypeId.$touched || submitted)" ng-messages="ConsultForm.ConsultTypeId.$error" style="color:red; display: inline-block;">
+                                <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"].Value</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["IndexSupportSectionLabel"]*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <select ng-model="consult.SectionId" class="form-control" name="SectionId" ng-class="{'input-validation-error' : ConsultForm.SectionId.$error.required && (ConsultForm.SectionId.$touched || submitted)}" ng-options="option.sectionId as (option.codeSection + ' ' + option.name)  for option in listCourses track by option.sectionId" required>
+                                <option value="">-- @SharedLocalizer["IndexSupportSectionPlaceholder"] --</option>
+                                @*<option ng-repeat="" value="">-- @SharedLocalizer["IndexSupportSectionPlaceholder"] --</option>*@
+                            </select>
+                            <div class="msg-block" ng-if="ConsultForm.SectionId.$invalid && (ConsultForm.SectionId.$touched || submitted)" ng-messages="ConsultForm.SectionId.$error" style="color:red; display: inline-block;">
+                                <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"].Value</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["IndexSupportSubjectLabel"]*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input ng-model="consult.Subject" class="form-control" name="Subject" ng-class="{'input-validation-error' : (ConsultForm.Subject.$invalid || ConsultForm.Subject.$error.minlength) && (ConsultForm.Subject.$touched || submitted)}" placeholder="@SharedLocalizer["IndexSupportSubjectPlaceholder"].Value" ng-minlength="5" required maxlength="30" />
+                            <div class="msg-block" ng-if="(ConsultForm.Subject.$invalid || ConsultForm.Subject.$error.minlength) && (ConsultForm.Subject.$touched || submitted)" ng-messages="ConsultForm.Subject.$error" style="color:red; display: inline-block;">
+                                <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"].Value</div>
+                                <div ng-message="maxlength">@string.Format(SharedLocalizer["FieldMaxLength"].Value, 30)</div>
+                                <div ng-message="minlength">@string.Format(SharedLocalizer["FieldMinLength"].Value, 5)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["IndexSupportMessageLabel"]*</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea ng-model="consult.Message" class="form-control" name="Message" ng-class="{'input-validation-error' : (ConsultForm.Message.$invalid || ConsultForm.Message.$error.minlength) && (ConsultForm.Message.$touched || submitted)}" placeholder="@SharedLocalizer["IndexSupportMessagePlaceholder"].Value" required ng-minlength="5" maxlength="600"></textarea>
+                            <div class="msg-block" ng-if="(ConsultForm.Message.$invalid || ConsultForm.Message.$error.minlength) && (ConsultForm.Message.$touched || submitted )" ng-messages="ConsultForm.Message.$error" style="color:red; display: inline-block;">
+                                <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"].Value</div>
+                                <div ng-message="maxlength">@string.Format(SharedLocalizer["FieldMaxLength"].Value, 600)</div>
+                                <div ng-message="minlength">@string.Format(SharedLocalizer["FieldMinLength"].Value, 5)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["IndexSupportPhoneLabel"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input ng-model="consult.Phone" id="Phone" class="form-control" name="Phone" ng-class="{'input-validation-error' : ConsultForm.Phone.$invalid && (ConsultForm.Phone.$touched || submitted) }" placeholder="@SharedLocalizer["IndexSupportPhonePlaceholder"].Value" type="tel" ng-minlength="7" maxlength="9" />
+                            <div class="msg-block" ng-if="ConsultForm.Phone.$invalid && (ConsultForm.Phone.$touched || submitted)" ng-messages="ConsultForm.Phone.$error" style="color:red; display: inline-block;">
+                                <div ng-message="maxlength">@string.Format(SharedLocalizer["FieldMaxLength"].Value, 9)</div>
+                                <div ng-message="minlength">@string.Format(SharedLocalizer["FieldMinLength"].Value, 7)</div>
+                                <div ng-message="number">@SharedLocalizer["FieldRequiredNumberErroMessage"].Value</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["IndexSupportFileAttachLabel"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="file" id="input-file-now" name="File" ng-model="consult.File" lr-bind-file class="dropify" accept=".doc,.docx,.jpg,.png,.pdf" />
+                            <p style="color:#9a9696;margin-top:0px;margin-bottom: 0px;">- @SharedLocalizer["TypeFile"]: .doc, .docx, .jpg, .png, .pdf </p>
+                            <p style="color:#9a9696;margin-top:0px;margin-bottom: 5px;"><small>@String.Format(SharedLocalizer["SizeFileMaximun"].Value.ToString(), AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small></p>
+                            <script>
+                                $('.dropify').dropify();
+                            </script>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-offset-3 col-md-9">
+                        <button lr-submitting="SubmitForm()" lr-submitting-exp="consult && ConsultForm.$valid" type="button" class="btn btn-sm btn-def">@SharedLocalizer["IndexSupportSendMessageButton"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ul id="tlyPageGuide" data-tourtitle="@SharedLocalizer["GuideSubtitle"]">
+    <li class="tlypageguide_left" data-tourtarget="#1_element_to_target">
+        @SharedLocalizer["TourSupportQuestion"]
+    </li>
+    <li class="tlypageguide_top" data-tourtarget="#2_element_to_target">
+        @SharedLocalizer["TourSupportConsult"]
+    </li>
+</ul>

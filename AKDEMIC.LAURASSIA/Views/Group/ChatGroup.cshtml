@@ -1,0 +1,193 @@
+﻿@model AKDEMIC.ENTITIES.Models.Generals.ApplicationUser
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Group";
+}
+
+@section angular {
+    <script src="~/app/Controllers/GroupController.js" asp-append-version="true"></script>
+}
+
+@section scripts {
+    <script src="~/js/shared.js" asp-append-version="true"></script>
+    <script src="~/assets/vendors/nprogress/nprogress.js"></script>
+    <script src="~/assets/common/js/dropify/js/dropify.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/apps/messaging.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/views/group/group.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/nprogress/nprogress.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/js/dropify/css/dropify.min.css" />
+    <style>
+        .you {
+            background-color: transparent !important;
+        }
+    </style>
+}
+
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    if (currentCultureName == "es")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-es.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "en")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-en.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-pt.png');
+            }
+        </style>
+    }
+}
+
+<div ng-controller="ChatGroupController" ng-cloak>
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index","Group")?s={{SectionId}}">@SharedLocalizer["Groups"]</a></li>
+            <li class="breadcrumb-active"><a href="#" ng-if="Group">{{Group.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Group" style="width:17px;" /> </li>
+        </ul>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <!-- Messaging -->
+                <section class="panel panel-with-sidebar sidebar-large panel-with-borders messaging" style="background-color:#fff!important; border: 1px solid #dfe4ed!important;">
+                    <input value="@Model.Id" type="hidden" id="CurrentId" />
+                    <input value="{{SectionId}}" type="hidden" id="SectionId" />
+                    <input value="{{GroupId}}" type="hidden" id="GroupId" />
+                    <div class="panel-sidebar">
+                        <div class="messaging-search color-def">
+                            <div class="search-block">
+                                <div class="form-input-icon form-input-icon-right">
+                                    <i class="icmn-search"></i>
+                                    <input type="text" class="form-control form-control-sm color-def-sec" ng-model="searchUser" placeholder="@SharedLocalizer["Search"]..." style="color:black;">
+                                    <button type="submit" class="search-block-submit"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="messaging-list list-users" style="height:150px;position:relative">
+                                    <div ng-repeat="item in ListUsers | filter : searchUser">
+                                        <div class="messaging-list-item" style="padding:15px 15px">
+                                            <div class="s2">
+                                                @*<small class="messaging-time">
+                                                    <span ng-class="{ connected : !item.state, disconnected: item.state }" style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;"></span>
+                                                </small>*@
+                                                <div class="messaging-list-title-name title-def"><strong>{{item.name}}</strong></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="border-def" style="margin:0px;margin-bottom:10px;" />
+                        <div class="row">
+                            <div class="col-lg-12" style="padding-left:32px;padding-right:32px;height: 444px;z-index:2">
+                                <div lr-scrollt="HasMsgRemng" class="conversation-block box-courses" style="height:325px;position:relative;overflow-x:hidden">
+                                    <div ng-if="isLoadding" style="height:50px"></div>
+                                    <div class="conversation-item col-xs-12 col-md-12" ng-repeat="item in ListMessages" ng-class="{ 'you' : item.emisorId == '@Model.Id'}">
+                                        <img ng-if="ListMessages[$index + 1].emisorId != item.emisorId" class="img-profile-rounded" ng-style="{'background-image': item.foto != null ? 'url(' + item.foto + ')' : null}" />
+                                        <div class="s2 col-xs-9 col-md-8">
+                                            @*<small class="time-right">{{item.time}}</small>*@
+                                            <div class="title-name-user title-def"><strong class="title-def">{{item.name}}</strong></div>
+                                            <p>{{item.message}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group padding-top-20 margin-bottom-0">
+                                    <textarea class="form-control adjustable-textarea" placeholder="@SharedLocalizer["WriteMessagePlaceholder"]" ng-model="txtMessage"
+                                              lr-enter-submit="(txtMessage.length || GroupId.length) && sendMessage('@Model.Id', SectionId, GroupId, txtMessage)"
+                                              style="overflow-x: hidden; word-wrap: break-word; resize: none; overflow-y: visible;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-heading">
+                        <div class="pull-right">
+                            <div class="dropdown">
+                                <a href="javascript: void(0);" class="dropdown-inline-button" aria-expanded="false">
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-right" role="menu"></ul>
+                            </div>
+                        </div>
+                        <h6 class="messaging-title" style="padding:10px">{{Group.name}} @SharedLocalizer["ForLabel"] <span class="title - group color - def">{{Section.name}}</span></h6>
+                    </div>
+                    <div class="panel-body" style="padding-top:10px">
+                        <div class="col-md-12" style="padding:0px;margin-top:15px">
+                            <form name="form">
+                                <div class="fallback">
+                                    <p style="color:#9a9696;margin-top:0px;margin-bottom: 0px;">- @SharedLocalizer["TypeFile"]: .doc, .docx, .xls, .xlsx, .xlsm, .pdf, .rar, .zip, .ppt, .pptx</p>
+                                    <p style="color:#9a9696;margin-top:0px;margin-bottom: 5px;"><small>@String.Format(SharedLocalizer["SizeFileMaximun"].Value.ToString(), AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small></p>
+                                    <input name="file" type="file" id="input-file-now" ng-model="file" lr-bind-file class="dropify" />
+                                    <br />
+                                    <textarea class="form-control adjustable-textarea" placeholder="Descripción" ng-model="description" maxlength="120" style="overflow-x: hidden; word-wrap: break-word; resize: none; overflow-y: visible;"></textarea>
+                                    <div style="padding-left:0px;padding-right:0px;margin-top:11px" class="col-md-12">
+                                        <p class="pull-left" style="color:red;margin-bottom:0px">- @SharedLocalizer["GroupSendFileTextInfo"]</p>
+                                        <button lr-submitting="SubmitFile()" lr-submitting-exp="file" class="btn btn-def btn-sm pull-right">@SharedLocalizer["UploadLabel"]</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div style="padding-left:0px;padding-right:0px;" class="col-md-12"><hr class="border-def" /></div>
+                        <div class="col-md-12" style="padding:0px">
+                            <div class="list-files" style="height:290px;position:relative">
+                                <div ng-click="downloadFile(file.id,file.reference,file.fileName, file.url);" class="version-item" ng-repeat="file in ListFiles" style="cursor:pointer">
+                                    <div class="col-md-12 course-hover" style="background-color:#fff;border-bottom:3px solid rgba(0,0,0,0.10);border-top:1px solid rgba(0,0,0,0.10);border-right:1px solid rgba(0,0,0,0.10);border-left:1px solid rgba(0,0,0,0.10);margin-bottom:10px;border-radius: 5px;">
+                                        <p style="margin-top: 6px;margin-bottom: 5px;"><b class="title-def">{{file.userName}}</b> @SharedLocalizer["UploadFileNotify"]</p>
+                                        <p style="margin-bottom: 9px;">{{file.dateTime}}</p>
+                                        <i class="icmn-file-text3" style="font-size:20px"></i>&nbsp;{{file.fileName}}
+                                        <p style="margin-bottom: 9px;">{{file.description}}</p>
+                                        <button ng-if="file.owner" class="btn btn-sm" ng-click="deleteFile(file.id,'@SharedLocalizer["DeleteTitle"]','@SharedLocalizer["DeleteQuestionMsgMessageAlert"]','@SharedLocalizer["ButtonOkMessageAlert"]','@SharedLocalizer["ListAllTestCancelButton"]');$event.stopPropagation();"><i class="fa fa-trash"></i>Eliminar</button>
+                                        <p></p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <img ng-if="HasFileRemng && ListFiles.length != 0" src="~/images/layout/views/group/arrow-scroll.png" ng-click="GetOtherFiles()" style="cursor:pointer;z-index:1" class="img-remaining" />
+                </section>
+                <!-- End Messaging -->
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>
+
+<!-- Page Scripts -->
+<script>
+    $(document).ready(function () {
+        $('.list-users').perfectScrollbar();
+        $('.box-courses').perfectScrollbar();
+        $('.list-files').perfectScrollbar();
+        $('.dropify').dropify();
+    });
+</script>
+<!-- End Page Scripts -->

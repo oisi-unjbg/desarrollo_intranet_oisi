@@ -1,0 +1,111 @@
+﻿@model AKDEMIC.CAFETERIA.Areas.Admin.Models.Report.PurchaseOrderDetailReportAsPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+</head>
+
+<body>
+    <div class="cited-text" style="font-size:22px;font-family:Georgia;padding:5px;text-align: center;
+         font-weight: bold;padding-top:50px;padding-bottom:30px;">
+        <img class="header-image right"
+             style=" float: left;
+                    max-height: 80px;" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-sm.png" />
+        <img class="header-image right"
+             style=" float: right;
+                    max-height: 80px;" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-sm.png" />
+
+        @(GeneralHelpers.GetInstitutionName().ToUpper())
+        <div class="cited-text" style="font-size:18px;padding:5px">
+            VICERECTORADO ACADEMICO
+        </div>
+        <div style="text-align:center;font-size:16px;padding:5px">
+            <strong>REPORTE DE ACTAS X COMPRAS X FECHAS</strong>
+        </div>
+    </div>
+    <div class='invoiceDataWrapper'>
+        <div class='first-col'>
+            @*<p><span>COMPAÑIA :</span>@Model.Company</p>*@
+            <p><strong>C&oacute;digo / R.U.C. </strong>@Model.RUC</p>
+            <p><strong>Entidad </strong>@Model.ProviderName</p>
+            <p><strong>Fecha </strong>@DateTime.UtcNow.ToDefaultTimeZone().ToString("dd-MM-yyyy")</p>
+        </div>
+        <div class='second-col'>
+        </div>
+    </div>
+    <br />
+
+    <div class="table">
+        <table class="" style="  font-size: 13px;
+    width: 100%;
+    padding: 13px;
+    padding-right: 10px;
+    padding-left: 10px;
+    border-collapse: collapse;">
+            <tr style="border:1px solid black">
+                <th style="border:1px solid black"> N° </th>
+                <th style="border:1px solid black"> C&oacute;digo</th>
+                <th style="border:1px solid black"> Producto</th>
+                <th style="border:1px solid black"> UND</th>
+                <th style="border:1px solid black"> Cant. </th>
+                <th style="border:1px solid black"> Precio Unit. </th>
+                <th style="border:1px solid black"> Total </th>
+            </tr>
+            @{var group = "";}
+            @{var row = 0;}
+
+            @foreach (var item in Model.PurchaseOrderDetailReport)
+            {
+                if (group != item.supplyName)
+                {
+                    group = item.supplyName;
+                    row = Model.PurchaseOrderDetailReport.Where(x => x.supplyName.Equals(group)).Count();
+
+                    <tr style="border:unset">
+                        <th style="border:unset">&emsp;</th>
+                    </tr>
+                    <tr style="border:unset;font-size:15px">
+                        <th style="text-align:left;border:unset">@item.providerSupplyGeneratedId</th>
+                        @*<th style="border:unset">@item.supplyOrderGeneratedId</th>*@
+                        <th colspan="2" style="text-align:left;border:unset">@item.supplyName</th>
+                        <th style="border:unset">@item.ummc</th>
+                        <th style="text-align:right;border:unset">@*@item.quantity.ToString("0.00")*@</th>
+                        <th style="text-align:right;border:unset">@*@item.unitprice*@</th>
+                        <th style="text-align:right;border:unset">@Model.PurchaseOrderDetailReport.Where(x => x.supplyName == group).Sum(x => Convert.ToDecimal(x.totalprice)).ToString("0.00")</th>
+                    </tr>
+                }
+
+                <tr style="border:unset">
+                    <td style="text-align:center;border:unset">@item.providerSupplyGeneratedId</td>
+                    <td style="text-align:center;border:unset">@item.supplyOrderGeneratedId</td>
+                    <td style="text-align:center;border:unset">@item.supplyName</td>
+                    <td style="text-align:center;border:unset">@item.ummc</td>
+                    <td style="text-align:right;border:unset">@item.quantity_solicited</td>
+                    <td style="text-align:right;border:unset">@item.unitprice</td>
+                    <td style="text-align:right;border:unset">@item.total</td>
+                </tr>
+
+                @if (row == 1)
+                {
+                    <tr style="border:unset">
+                        <td colspan="3" style="text-align:right;border:unset">Total Acum.:</td>
+                        <td style="border:unset"></td>
+                        <td colspan="1" style="text-align:right;border-top:1px dashed black">@Model.PurchaseOrderDetailReport.Where(x => x.supplyName == group).Sum(x => x.quantity_solicited).ToString("0.00")</td>
+                        <td style="text-align:right;border-top:1px dashed black">S/. </td>
+                        <td style="text-align:right;border-top:1px dashed black">@Model.PurchaseOrderDetailReport.Where(x => x.supplyName == group).Sum(x => Convert.ToDecimal(x.total)).ToString("0.00")</td>
+                    </tr>
+                    <tr style="border:unset">
+                        <th style="border:unset">&emsp;</th>
+                    </tr>
+                }
+                row--;
+            }
+        </table>
+    </div>
+</body>
+
+</html>

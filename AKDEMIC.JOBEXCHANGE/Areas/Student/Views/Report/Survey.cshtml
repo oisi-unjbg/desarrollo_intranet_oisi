@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Encuesta";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Informes" },
+new BreadcrumbViewData { Name = "Encuestas", Area = "Student", Controller = "Report", Action = "Surveys" },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+    var isAnswered = Convert.ToBoolean(ViewBag.isAnswered);
+    var isExpired = Convert.ToBoolean(ViewBag.isExpired);
+    var SurveyUserId = ViewBag.SurveyUserId;
+}
+<div class="m-content">
+    @if (!isAnswered && !isExpired)
+    {
+        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-success alert-dismissible fade show" role="alert">
+            <div class="m-alert__icon">
+                <i class="flaticon-exclamation-1"></i>
+                <span></span>
+            </div>
+            <div class="m-alert__text">
+                <strong>Informaci&oacute;n!</strong> Responde la encuesta con información verídica.
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-danger alert-dismissible fade show" role="alert">
+            <div class="m-alert__icon">
+                <i class="flaticon-exclamation-1"></i>
+                <span></span>
+            </div>
+            <div class="m-alert__text">
+                <strong>Informaci&oacute;n!</strong> No puedes responder esta encuesta, porque ya fue respondida o ya vencio.
+            </div>
+        </div>
+    }
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Encuesta
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row p-3 bg-light">
+                <strong>Competencias específicas del perfil a evaluar</strong>
+            </div>
+            <form id="survey-form" asp-controller="Report" asp-action="SendAnswers" method="post">
+                <input type="hidden" name="SurveyUserId" id="SurveyUserId" value="@SurveyUserId">
+                <div id="questions"></div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (!isAnswered && !isExpired)
+                        {
+                            <button id="btnSend" class="btn btn-sm btn-primary m-btn m-btn--air btn-send" type="submit">Enviar</button>
+                            <span>&emsp;</span>
+                            <button id="btnCancel" class="btn btn-sm btn-secondary m-btn m-btn--air btn-cancel" type="reset">Cancelar</button>
+                        }
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/areas/student/report/survey.js" asp-append-version="true"></script>
+}

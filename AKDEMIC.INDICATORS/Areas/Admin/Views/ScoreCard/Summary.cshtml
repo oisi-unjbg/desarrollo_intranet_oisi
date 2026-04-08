@@ -1,0 +1,142 @@
+﻿@{
+    ViewData["Title"] = "Gestión de Calidad";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+@section Styles{
+    <style>
+        .balance {
+            text-align: center;
+            height: 9vw;
+            padding: 1.5vw;
+            border-radius: 1.5vw;
+            margin: auto;
+            margin-top: 1vw;
+            margin-bottom: 1vw;
+            width: 20vw;
+        }
+
+            .balance.main {
+                background-color: #f4f3f8;
+            }
+
+            .balance.d1 {
+                background-color: #006a70;
+            }
+
+            .balance.d2 {
+                background-color: #005081;
+            }
+
+            .balance.d3 {
+                background-color: #004c92;
+            }
+
+            .balance.d4 {
+                background-color: #1c2e46;
+            }
+
+            .balance label {
+                color: white;
+                font-size: 1vw;
+            }
+
+            .balance select {
+                text-align: center;
+                margin: 0px;
+                height: 2vw;
+                padding: 0.2vw;
+            }
+
+            .balance button {
+                padding: 0.5vw;
+            }
+
+            .balance p {
+                margin: 0px;
+            }
+
+            .balance span {
+                color: black;
+                font-size: 2vw;
+                font-weight: 400;
+            }
+
+                .balance span b {
+                    color: white;
+                }
+    </style>
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-4">
+                </div>
+                <div class="col-4">
+                    <div class="balance d1">
+                        <label>GESTIÓN ESTRATÉGICA</label>
+                        <br />
+                        <span><b>-</b>/100</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                    <div class="balance d2">
+                        <label>FORMACIÓN INTEGRAL</label>
+                        <br />
+                        <span><b>-</b>/100</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="balance main">
+                        <p>Seleccionar</p>
+                        <select class="form-control system-select2">
+                            <option value="0">--General--</option>
+                            @foreach (var item in AKDEMIC.INDICATORS.Helpers.ConstantHelpers.InformationSystems.MAIN_DICTIONARY_CODE[ConstantHelpers.GENERAL.Institution.Value])
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                        <button class="btn btn-primary btn-block">Actualizar</button>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="balance d3">
+                        <label>SOPORTE INSTITUCIONAL</label>
+                        <br />
+                        <span><b>-</b>/100</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                </div>
+                <div class="col-4">
+                    <div class="balance d4">
+                        <label>RESULTADOS</label>
+                        <br />
+                        <span><b>-</b>/100</span>
+                    </div>
+                </div>
+                <div class="col-4">
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/areas/admin/scorecard/summary.js" asp-append-version="true"></script>
+}

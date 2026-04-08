@@ -1,0 +1,291 @@
+﻿@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment env
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var currentCultureName = CultureInfo.CurrentCulture.Name;
+    var isDevelopment = env.EnvironmentName == Microsoft.Extensions.Hosting.Environments.Development;
+}
+<!DOCTYPE html>
+<html ng-app="App" translate="no">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="google" content="notranslate">
+    <title>Aula Virtual | @GeneralHelpers.GetInstitutionAbbreviation()</title>
+    <link href="~/images/themes/@GeneralHelpers.GetTheme()/favicon.ico" rel="icon">
+    <link href="~/css/bundle.min.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="stylesheet" type="text/css" href="~/css/themes/@(GeneralHelpers.GetTheme())/theme.css" asp-append-version="true" />
+    @RenderSection("styles", required: false)
+    <script src="~/js/bundle.min.js" asp-append-version="true"></script>
+    @RenderSection("scripts", required: false)
+    <script src="~/app/app.js" asp-append-version="true"></script>
+    <script src="~/app/Controllers/SideBarController.js" asp-append-version="true"></script>
+    @RenderSection("angular", required: false)
+</head>
+<body class="theme-dark menu-top menu-static colorful-enabled" ng-controller="MainCtrl" id="bodyView" ng-cloak>
+    <style ng-bind-html="bannerStyle"></style>
+    <input id="culture" value="@currentCultureName" hidden />
+    <input id="theme" value="@(GeneralHelpers.GetTheme())" hidden />
+    <nav class="left-menu">
+        <div class="logo-container">
+            <div onclick="location.href = '/'">
+                <img class="logo-inverse" src="~/images/themes/@(GeneralHelpers.GetTheme())/logo.png" alt="Logo" />
+            </div>
+        </div>
+        <div class="left-menu-inner scroll-pane" style="margin-top: 20px;">
+            <ul class="left-menu-list left-menu-list-root list-unstyled">
+                @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+                {
+                    <li>
+                        <a class="left-menu-link" asp-controller="Home" asp-action="Mail">
+                            <i class="left-menu-link-icon icmn-mail"><!-- --></i>
+                            @SharedLocalizer["Mail"]
+                        </a>
+                    </li>
+                }
+                <li>
+                    <a class="left-menu-link" asp-controller="Support" asp-action="Index">
+                        <i class="left-menu-link-icon icmn-laptop"><!-- --></i>
+                        @SharedLocalizer["IndexCourseAVSupportTitle"]
+                    </a>
+                </li>
+                <li>
+                    <a class="left-menu-link" asp-controller="Manual" asp-action="ListAllManuals">
+                        <i class="left-menu-link-icon icmn-notebook"><!-- --></i>
+                        @SharedLocalizer["Mis_Manuales"]
+                    </a>
+                </li>
+                <li class="left-menu-list-separator"></li>
+                <li class="left-menu-list-submenu">
+                    <a class="left-menu-link" href="javascript: void(0);">
+                        <i class="left-menu-link-icon fa fa-codepen"><!-- --></i>
+                        @SharedLocalizer["LayoutAcademicPeriod"]
+                    </a>
+                    <ul class="left-menu-list list-unstyled">
+                        <li ng-repeat="term in terms">
+                            <a class="left-menu-link @(currentCultureName == "es" ? "active" : "")" ng-class="{'active':term.selected == true}" ng-click="changeTerm(term.id);" style="cursor:pointer;">
+                                {{term.text}}
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @if (ConstantHelpers.GENERAL.Authentication.SSO_ENABLED)
+                {
+                    @await Html.PartialAsync("Partials/_CampusPartialAdmin", isDevelopment)
+                }
+
+                @if (User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+                {
+                    <li>
+                        <a class="left-menu-link" href="@Url.Action("AvailableContests", "Contest")">
+                            <i class="left-menu-link-icon fa fa-trophy"><!-- --></i>
+                            @SharedLocalizer["ContestTitle"]
+                        </a>
+                    </li>
+                }
+                <li class="left-menu-list-submenu">
+                    <a class="left-menu-link" href="javascript: void(0);">
+                        <i class="left-menu-link-icon fa fa-globe"><!-- --></i>
+                        @SharedLocalizer["LoginLanguage"]
+                    </a>
+                    <ul class="left-menu-list list-unstyled">
+                        <li>
+                            <a class="left-menu-link @(currentCultureName == "es" ? "active" : "")" href="@Url.Action("SetCulture", "Home", new { culture = "es", returnUrl = Context.Request.Path })">
+                                <img style="width:20px;" src="~/images/layout/icons/leng/es.svg" />
+                                &nbsp; Español
+                            </a>
+                        </li>
+                        <li>
+                            <a class="left-menu-link @(currentCultureName == "en" ? "active" : "")" href="@Url.Action("SetCulture", "Home", new { culture = "en", returnUrl = Context.Request.Path })">
+                                <img style="width:20px;" src="~/images/layout/icons/leng/en.svg" />
+                                &nbsp; English
+                            </a>
+                        </li>
+                        <li>
+                            <a class="left-menu-link @(currentCultureName == "pt" ? "active" : "")" href="@Url.Action("SetCulture", "Home", new { culture = "pt", returnUrl = Context.Request.Path })">
+                                <img style="width:20px;" src="~/images/layout/icons/leng/pt.svg" />
+                                &nbsp; Portugués
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="left-menu-list-separator"></li>
+                <li>
+                    <a ng-if="User" class="left-menu-link" asp-controller="Home" asp-action="ProfileUser" style="padding-right: 0px;padding-top: 8px;padding-bottom: 8px;">
+                        <img ng-if="User" class="img-profile-rounded" ng-style="{'background-image': User.picture != null ?'url(' + '/archivos/' + User.picture + ')' : null}" style="height: 20px;width: 20px;margin-left: -5px;" />
+                        {{User.name}}
+                    </a>
+                <li>
+                    <a class="left-menu-link" href="@Url.Action("Logout", "Account")">
+                        <i class="left-menu-link-icon icmn-books"><!-- --></i>
+                            @SharedLocalizer["Logout"]
+                    </a>
+                </li>
+            </ul>
+            <input id="tour-close" value="@SharedLocalizer["ScheduleIndexClose"]" type="hidden" />
+            <input id="tour-title" value="@SharedLocalizer["TourHoverTitle"]" type="hidden" />
+        </div>
+    </nav>
+    <nav class="top-menu" style="z-index: 100 !important;">
+        <div class="menu-icon-container hidden-md-up">
+            <div class="animate-menu-button left-menu-toggle">
+                <div><!-- --></div>
+            </div>
+        </div>
+        <div class="menu">
+            <div class="menu-info-block">
+                <div class="menu-user-block m-separator" style="float: left">
+                    <a href="@Url.Action("Index", "Home")" aria-expanded="false">
+                        <span style="text-align:center" href="javascript:void(0);">
+                            <img style="height: 30px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-home.svg" title=@SharedLocalizer["Home"]>
+                        </span>
+                    </a>
+                </div>
+                @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT) || User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                {
+                    @if (ViewBag.FlagDS != "true" && User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+                    {
+                        <div class="menu-user-block m-separator" style="float: left">
+                            <a href="@Url.Action("Mail", "Home")" aria-expanded="false">
+                                <span style="text-align:center" href="javascript:void(0);">
+                                    <img style="height: 30px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-email.svg" title=@SharedLocalizer["Mail"]>
+                                </span>
+                            </a>
+                        </div>
+                    }
+                    @if (ViewBag.FlagDS != "true")
+                    {
+                        <div class="menu-user-block m-separator" style="float: left">
+                            <a href="@Url.Action("Index", "Support")" aria-expanded="false">
+                                <span style="text-align:center" href="javascript:void(0);">
+                                    <img style="height: 30px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-support.svg" title=@SharedLocalizer["IndexCourseAVSupportTitle"]>
+                                </span>
+                            </a>
+                        </div>
+                    }
+                    <div class="menu-user-block m-separator" style="float: left;">
+                        <a href="@Url.Action("ListAllManuals", "Manual")" aria-expanded="false">
+                            <span style="text-align:center" href="javascript:void(0);">
+                                <img style="height: 30px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-guides.svg" title=@SharedLocalizer["Mis_Manuales"]>
+                            </span>
+                        </a>
+                    </div>
+                }
+
+                @if (ViewBag.FlagDS != "true")
+                {
+                    <div class="right hidden-xs-down m-separatorL" style="height: 30px">
+                        <a asp-controller="Home" asp-action="ProfileUser">
+                            <img ng-if="User" class="img-profile-rounded" ng-style="{'background-image' : User.picture != null ?'url(' + '/archivos/' + User.picture + ')' : null}" />
+                            <span class="title-def profile-name username">{{User.name}}</span>
+                            <div class="text-center" ng-if="!User"><img src="~/images/loadingText.svg" style="width:30px" /></div>
+                        </a>
+                    </div>
+                }
+                <div class="menu-user-block m-separator" style="border:none !important">
+                    <a href="@Url.Action("Logout", "Account")" class="" aria-expanded="false">
+                        <span style="text-align:center" href="javascript:void(0);">
+                            <img style="height: 30px; width: auto;" class="img-bar-menu" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-signout.svg" title=@SharedLocalizer["Logout"]>
+                        </span>
+                    </a>
+                </div>
+                @if (ConstantHelpers.GENERAL.Authentication.SSO_ENABLED)
+                {
+                    @await Html.PartialAsync("Partials/_CampusPartial", isDevelopment)
+                }
+                <div class="menu-user-block m-separator dropdown">
+                    <img class="dropdown-toggle" data-toggle="dropdown" style="height: 30px; cursor: pointer;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-leng.svg" title=@SharedLocalizer["Traslate"]>
+                    <ul class="dropdown-menu dropdown-animate" aria-labelledby="" role="menu">
+                        <a class="dropdown-item @(currentCultureName == " es" ? "active" : "" )" href="@Url.Action("SetCulture", "Home" , new { culture="es" , returnUrl=currentUrl })">
+                            <img style="width:30px;" src="~/images/layout/icons/leng/es.svg" />
+                            &nbsp;  Español
+                        </a>
+                        <a class="dropdown-item @(currentCultureName == " en" ? "active" : "" )" href="@Url.Action("SetCulture", "Home" , new { culture="en" , returnUrl=currentUrl })">
+                            <img style="width:30px;" src="~/images/layout/icons/leng/en.svg" />
+                            &nbsp; English
+                        </a>
+                        <a class="dropdown-item @(currentCultureName == " pt" ? "active" : "" )" href="@Url.Action("SetCulture", "Home" , new { culture="pt" , returnUrl=currentUrl })">
+                            <img style="width:30px;" src="~/images/layout/icons/leng/pt.svg" />
+                            &nbsp; Portugués
+                        </a>
+                    </ul>
+                </div>
+                @if (User.IsInRole(ConstantHelpers.ROLES.STUDENTS))
+                {
+                    <div class="menu-user-block m-separator">
+                        <a href="@Url.Action("AvailableContests", "Contest")" aria-expanded="false">
+                            <span style="text-align:center" href="javascript:void(0);">
+                                <img style="height: 30px;width:auto;" class="img-bar-menu" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-contest.svg">
+                            </span>
+                        </a>
+                    </div>
+                }
+                <div class="menu-user-block m-separator dropdown">
+                    <div class="dropdown-toggle" data-toggle="dropdown" style="cursor:pointer;line-height:30px;">@SharedLocalizer["LayoutAcademicPeriod"]</div>
+                    <ul class="dropdown-menu dropdown-animate" aria-labelledby="" role="menu">
+                        <a ng-repeat="term in terms" class="dropdown-item" ng-class="{'active':term.selected == true}" ng-click="changeTerm(term.id);" style="cursor:pointer;">
+                            {{term.text}}
+                        </a>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section class="page-content" style="margin-bottom: 30px;padding-bottom:90px;">
+        @RenderBody()
+    </section>
+    <div class="c_footer">
+        <div class="footer">
+            <div class="col-md-12" style="padding-top: 20px;padding-bottom: 20px;text-align:center">
+                <span class="rights-laurassia">&copy;@DateTime.Now.Year @GeneralHelpers.GetInstitutionAbbreviation()</span>
+                @*<img class="img-laurassia" src="~/images/layout/icons/footer/laurassia-logo.svg" />*@
+                <img class="img-laurassia" src="~/images/themes/@(GeneralHelpers.GetTheme())/logo-sm.png" />
+            </div>
+        </div>
+    </div>
+    @Html.Raw(TempData["SweetAlert"])
+    <div class="main-backdrop"><!-- --></div>
+    <!-- BEGIN QUICK NAV -->
+    @if (ViewBag.FlagQN != "true" && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPPORT) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER_LAURASSIA) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+    {
+        <nav class="quick-nav" ng-controller="QuickNavController" style="display:@(ViewBag.FlagQN == " true" ? "none" : "" )">
+            <a class="quick-nav-trigger" href="#0">
+                <span aria-hidden="true"></span>
+            </a>
+            <ul>
+                <li ng-repeat="course in listCourses">
+                    <a href="@Url.Action("Index","Course")?s={{course.sectionId}}" class="active">
+                        <span>{{course.codeSection}} - {{course.name}}</span>
+                        <i class="icmn-display"></i>
+                    </a>
+                </li>
+            </ul>
+            <span aria-hidden="true" class="quick-nav-bg"></span>
+        </nav>
+    }
+    <div class="quick-nav-overlay"></div>
+    <!-- END QUICK NAV -->
+    <script async defer src="https://apis.google.com/js/api.js" onload="this.onload=function(){};handleClientLoad()" onreadystatechange="if (this.readyState === 'complete') this.onload()"></script>
+    @*<script src="https://accounts.google.com/gsi/client" async defer></script>*@
+    @*<script src="https://plus.google.com/js/client:platform.js" async defer></script>*@
+
+    @*<script async defer src="https://apis.google.com/js/api.js" onload="gapi.load('client', await gapi.client.init({ apiKey: API_KEY, discoveryDocs: DISCOVERY_DOCS }));"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="tokenClient = google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPES, callback: '', });"></script>*@
+
+    @*@RenderSection("google", required: false)*@
+
+    <script>
+        $(document).ready(function () {
+            $('[data-toggle="popover"]').popover();
+        });
+    </script>
+    <script src="~/lib/quick-nav/quick-nav.min.js"></script>
+    <input type="hidden" id="SavingLabel" value="@SharedLocalizer["Saving"]" />
+    <input type="hidden" ng-init="savinglabel = '@SharedLocalizer["Saving"]'" ng-model="savinglabel" />
+    <input type="hidden" ng-init="completedlabel = '@SharedLocalizer["SuccesMessageAlert"]'" ng-model="completedlabel" />
+    @RenderSection("extendedscripts", required: false)
+</body>
+</html>

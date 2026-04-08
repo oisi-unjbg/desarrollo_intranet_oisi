@@ -1,0 +1,195 @@
+﻿@{
+    ViewBag.Title = "Gestión de Programas de Estudio";
+    ViewBag.SubTitle = "Listado de Programas de Estudio";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+};
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            @*<div class="form-group m-form__group col-xl-4">
+                    <label>Facultad:</label>
+                    <select id="faculty_select" class="m-select2"></select>
+                </div>*@
+
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Escuela:</label>
+                                <select id="career_select" class="m-select2" disabled="disabled">
+                                    <option></option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+                    {
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button type="button" class="btn btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create_modal">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nuevo Programa Académico</span>
+                                </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="create_modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nuevo Programa Académico
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-area="Admin" asp-controller="AcademicProgram" asp-action="New" method="post">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label for="cCareerId">Escuela Profesional :</label>
+                        <select id="cCareerId" name="CareerId" class="form-control m-input m-select2 select2-careers" required></select>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="cCode">Código :</label>
+                            <input id="cCode" name="Code" class="form-control m-input" type="text" required />
+                        </div>
+
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="cSuneduCode">Código Sunedu :</label>
+                            <input id="cSuneduCode" name="SuneduCode" class="form-control m-input" type="text" />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label for="cName">Nombre :</label>
+                        <input id="cName" name="Name" class="form-control m-input" type="text" required />
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label for="cType">Tipo de Autorizaci&oacute;n :</label>
+                        <select id="cType" name="Type" class="form-control m-select2" required>
+                            @foreach (var item in ConstantHelpers.AcademicProgram.Type.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label for="cIsProgram">Es Programa :</label>
+                        <input type="checkbox" id="cIsProgram" name="IsProgram" value="true" data-on-text="Si" data-off-text="No">
+                        <input type="hidden" name="IsProgram" value="false">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="edit_modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar Programa Académico
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-area="Admin" asp-controller="AcademicProgram" asp-action="Update" method="post">
+                <input type="hidden" name="Id" id="uId" />
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label for="uCareerId">Escuela Profesional :</label>
+                        <select id="uCareerId" name="CareerId" class="form-control m-input m-select2 select2-careers" required></select>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="uCode">Código :</label>
+                            <input id="uCode" name="Code" class="form-control m-input" type="text" required />
+                        </div>
+
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="uSuneduCode">Código Sunedu :</label>
+                            <input id="uSuneduCode" name="SuneduCode" class="form-control m-input" type="text" />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label for="uName">Nombre :</label>
+                        <input id="uName" name="Name" class="form-control m-input" type="text" required />
+                    </div>
+
+
+                    <div class="form-group m-form__group">
+                        <label for="uType">Tipo de Autorizaci&oacute;n :</label>
+                        <select id="uType" name="Type" class="form-control m-select2" required>
+                            @foreach (var item in ConstantHelpers.AcademicProgram.Type.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label for="uIsProgram">Es Programa :</label>
+                        <input type="checkbox" id="uIsProgram" name="IsProgram" value="true" data-on-text="Si" data-off-text="No">
+                        <input type="hidden" name="IsProgram" value="false">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var IsCareerDirector = @(User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR)?"true":"false");
+    </script>
+    <script src="~/js/areas/admin/academic-program/index.js" asp-append-version="true"></script>
+}

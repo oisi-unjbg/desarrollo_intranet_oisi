@@ -1,0 +1,49 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.Home.NewViewModel
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewBag.FlagDS = "false";
+}
+
+<div class="unauth-container">
+    @{
+        String currentCultureName = CultureInfo.CurrentCulture.Name;
+        var image = $"access-denied-{currentCultureName}.svg";
+    }
+
+    <img src="~/images/layout/errors/401/@image" />
+
+</div>
+
+<div class="text-center">
+    <h1 class="text-uppercase font-bold-condensed text-danger">@SharedLocalizer["AccessDeniedTitle"]</h1>
+
+
+    @if (User.Identity.AuthenticationType == "AuthenticationTypes.Federation")
+    {
+        <p class="text-unauth">@SharedLocalizer["AccessDeniedOpenIdMessage"]</p>
+    }
+    else
+    {
+        <p class="text-unauth">@SharedLocalizer["AccessDeniedDefaultMessage"]</p>
+    }
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm" class="navbar-right">
+            <br>
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-back">@SharedLocalizer["BreadCrumpMainPage"]</a>
+                    <button type="submit" class="btn btn-danger navbar-btn navbar-link" style="border-color: #d75949 !important;background-color: #d75949 !important;">@SharedLocalizer["Logout"]</button>
+                </li>
+            </ul>
+        </form>
+    }
+
+</div>

@@ -1,0 +1,108 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Scale.Templates.ScaleExtraPerformanceEvaluationField.TeachingPerformanceResultTemplate
+@{
+    //var list = new Dictionary<int, string>()
+    //    {1 ,"<i class=\"la la-angle-double-up m--font-success m--font-boldest\"></i>" },
+    //    {2 ,"<i class=\"la la-angle-double-down m--font-danger m--font-boldest\"></i>" }
+    //};
+}
+
+<button class="btn-export-excel btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+    <span>
+        <i class="la la-download"></i>
+        <span>EXCEL</span>
+    </span>
+</button>
+
+<table class="table table-bordered m-table m-table--border-metal m-table--head-bg-primary table_registers">
+
+    <thead>
+        <tr>
+            <th rowspan="2">Departamento Académico</th>
+            <th rowspan="2">Usuario</th>
+            <th rowspan="2">Nombre Completo</th>
+
+            @foreach (var term in Model.Terms)
+            {
+                <th class="text-center" style="font-weight:bold;" colspan="@term.Evaluations.Count()">@term.Term</th>
+            }
+
+        </tr>
+
+        <tr>
+            @foreach (var term in Model.Terms)
+            {
+                @foreach (var eva in term.Evaluations)
+                {
+                    <th class="text-center">@eva.EvaluationCode</th>
+                }
+            }
+        </tr>
+
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Teachers)
+        {
+            <tr>
+                <td>@item.AcademicDepartment</td>
+                <td>@item.UserName</td>
+                <td>@item.Teacher</td>
+                @{
+                    var evaIndex = 1;
+                    decimal? lastEva = null;
+
+                }
+
+                @foreach (var term in Model.Terms)
+                {
+
+                    @foreach (var eva in term.Evaluations)
+                    {
+                        {
+                            var teacherTerm = item.Terms.Where(x => x.Id == term.Id).SelectMany(x => x.Evaluations).ToList();
+                            var evaluationTeacher = teacherTerm.Where(x => x.EvaluationCode == eva.EvaluationCode).FirstOrDefault();
+
+                            if (evaluationTeacher != null)
+                            {
+                                <td class="text-center">
+                                    @evaluationTeacher.Qualification
+                                    @if (lastEva != null && evaIndex != 1)
+                                    {
+                                        if (lastEva < evaluationTeacher.Qualification)
+                                        {
+                                            @Html.Raw("<i class=\"la la-angle-double-up m--font-success m--font-boldest\"></i>")
+                                        }
+                                        else if (lastEva > evaluationTeacher.Qualification)
+                                        {
+                                            @Html.Raw("<i class=\"la la-angle-double-down m--font-danger m--font-boldest\"></i>")
+                                        }
+                                        else
+                                        {
+                                            @Html.Raw("<i class=\"la la-bars m--font-danger m--font-boldest\"></i>")
+                                        }
+                                    }
+
+                                </td>
+                                {
+                                    lastEva = evaluationTeacher.Qualification;
+                                    evaIndex++;
+                                }
+                            }
+                            else
+                            {
+                                <td class="text-center"> - </td>
+                            }
+                        }
+
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+
+</table>
+
+<script>
+    $(".table_registers").DataTable({
+         serverSide : false
+     });
+</script>

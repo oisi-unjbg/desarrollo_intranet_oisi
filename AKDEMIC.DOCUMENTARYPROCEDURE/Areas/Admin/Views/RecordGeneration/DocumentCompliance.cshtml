@@ -1,0 +1,66 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels;
+@model DocumentComplianceViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .cuadrado-con-borde {
+            padding: 5px;
+            margin: 5px;
+            background-color: darkgrey;
+            color: black;
+            border-radius: 14px 14px 14px 14px;
+            -moz-border-radius: 14px 14px 14px 14px;
+            -webkit-border-radius: 14px 14px 14px 14px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header1.cshtml", Model.Logo)
+    <div style="margin:0px 50px; height:1120px;">
+        <br>
+        <div class="cuadrado-con-borde">
+            <div style="text-align:center;">
+                <div class="first-title">
+                    <b>CONSTANCIA DE CONFORMIDAD DE DOCUMENTOS</b>
+                </div>
+                <label class="cts-number">
+                    @Model.CTNumber.ToUpper()
+                </label>
+            </div>
+        </div>
+        <br />
+        <br />
+        <br />
+        <div style="text-align:justify;">
+            <span class="content-text">
+                LA DIRECCIÓN DE ACTIVIDADES Y SERVICIOS ACADÉMICOS DE LA @GeneralHelpers.GetInstitutionName().ToUpper()
+                HACE CONSTAR QUE:
+                <br />
+                <br />
+                Los documentos originales correspondientes a los requisitos de admisión a la @GeneralHelpers.GetInstitutionName() de Don(ña) @Model.FullName.ToUpper(), de la Escuela Profesional de @Model.Career.ToUpper(), identificado con DNI N° @Model.DNI y código N° @Model.UserName.ToUpper(), se encuentran en el archivo de la Unidad de Registro Central-DASA.
+            </span>
+        </div>
+        <br />
+        <ul style="margin-bottom:10px;line-height: 35px; font-family: f-calibri; font-size: 20px">
+            <li>Certificado Oficial de Estudios - Original</li>
+            <li>Acta de Nacimiento - Original </li>
+            <li>DNI - Copia Legalizada</li>
+        </ul>
+        <br />
+        <label class="content-text">
+            Se expide la presente constancia para los fines que se estime conveniente.
+        </label>
+        <br />
+        <br />
+        <label class="content-text" style="float:right;">
+            @GeneralHelpers.GetInstitutionLocation(), @ConstantHelpers.WEEKDAY.VALUES[Model.DayWeekend] @DateTime.UtcNow.Day.ToString() de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[DateTime.UtcNow.Month] del @DateTime.UtcNow.Year.
+        </label>
+    </div>
+    @await Html.PartialAsync("_footer.cshtml", Model.AddressCampus)
+</body>
+</html>

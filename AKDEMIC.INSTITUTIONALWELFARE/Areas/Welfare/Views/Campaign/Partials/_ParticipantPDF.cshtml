@@ -1,0 +1,147 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Welfare.Models.CampaignViewModels
+@model CampaignPDFReportViewModel
+@{
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Reporte de Campaña</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            border-radius: 30px;
+        }
+
+        label {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+        }
+
+
+
+        .td-label {
+            margin-left: 10px;
+        }
+
+
+
+        .header {
+            margin-bottom: 20px;
+        }
+
+
+        table {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        thead {
+            display: table-header-group
+        }
+
+        tfoot {
+            display: table-footer-group
+        }
+
+        thead th {
+            height: 2.1cm;
+        }
+
+        tfoot tr td {
+            height: 2.5cm;
+        }
+
+        td.footer {
+            position: relative;
+            border: 0 !important;
+        }
+
+        table, td {
+            vertical-align: top;
+        }
+
+        td {
+            padding-top: 2px !important;
+        }
+    </style>
+</head>
+<body>
+    <table style="margin-bottom:20px">
+        <tr>
+            <td width="104px">
+                <img src="@Model.ImagePathLogo" alt="logo" style="height:55px" />
+            </td>
+            <td style="text-align:center">
+                <div class="title" style="text-transform:uppercase; font-size:25px; font-weight:bold;">
+                    <label class="title" style=" text-transform:uppercase;font-size:25px;font-weight:bold;">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName() </label>
+                    <br />
+                    <label class="title" style=" text-transform:uppercase;font-size:17px; font-weight:bold; ">LISTA DE PARTICIPANTES </label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2"> &nbsp;</td>
+        </tr>
+        <tr>
+            <td colspan="2" height="100px">
+                <table>
+                    <tr>
+                        <td style="font-weight: bold;"><label>TEMA</label></td>
+                        <td class="subtitle-text" colspan="5" ><label style="margin-left:10px;">@Model.Topic</label></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;"><label>RESPONSABLE</label></td>
+                        <td class="subtitle-text" colspan="5" ><label style="margin-left:10px;">@Model.PersonInCharge</label></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;"><label>LUGAR</label></td>
+                        <td class="subtitle-text" colspan="5" ><label style="margin-left:10px;">@Model.Place</label></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;"><label>FECHA Y HORA DE INICIO</label></td>
+                        <td class="subtitle-text" colspan="5" ><label style="margin-left:10px;">@Model.DateInitTime</label></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;"><label>FECHA Y HORA DE FIN</label></td>
+                        <td class="subtitle-text" colspan="5"><label style="margin-left:10px;">@Model.DateFinishTime</label></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <div style="width: 21cm;height: 29.7cm; margin:0 auto;">
+        <table width="100%" border="0">
+            <thead class="header" style="border-top:1px solid;border-bottom:1px solid;">
+                <tr class="th-report">
+                    <th>N°</th>
+                    <th>APELLIDOS Y NOMBRES</th>
+                    <th>DNI</th>
+                    <th>CELULAR</th>
+                    <th>COMENTARIO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Participants.Count(); i++)
+                {
+                    <tr>
+                        <td height="50"><label class="td-label">@(i+1)</label></td>
+                        <td height="50"><label class="td-label">@Model.Participants[i].FullName</label></td>
+                        <td height="50"><label class="td-label">@Model.Participants[i].Dni</label></td>
+                        <td height="50"><label class="td-label">@Model.Participants[i].PhoneNumber</label></td>
+                        <td height="50"><label class="td-label">@Model.Participants[i].Commentary</label></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.EventViewModels
+@model EventViewModel
+@{
+    ViewData["Title"] = "Nuevo";
+    ViewData["SubTitle"] = "Nuevo Evento";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData {Name="Eventos",Action="Index", Controller="Event",Area="Admin"},
+new BreadcrumbViewData { Name = ViewData["SubTitle"].ToString() }
+
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Event", new { area = "Admin" });
+}
+<div class="m-content">
+    <input id="Id" type="hidden" value="@Model" />
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="create-form" enctype="multipart/form-data" asp-controller="Event" asp-action="AddEvent">
+                @await Html.PartialAsync("_EventForm", Model);
+             </form>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+<link href="~/css/views/event/add.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/areas/admin/event/add.js" type="text/javascript"></script>
+}

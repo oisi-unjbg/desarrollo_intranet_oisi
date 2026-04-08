@@ -1,0 +1,72 @@
+﻿@{
+    ViewBag.Title = "Galería";
+
+    if ((bool)ViewBag.Editing)
+    {
+        ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Becas", Controller="Scholarship", Action="Index", Area="Admin" },
+new BreadcrumbViewData { Name = "Editar Beca",Url=Url.Action("Edit","Scholarship",new { Area="Admin", id=(Guid)ViewBag.PublicationId }) },
+new BreadcrumbViewData { Name = (string)ViewBag.Title, },
+};
+    }
+    else
+    {
+        ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Becas", Controller="Scholarship", Action="Index", Area="Admin" },
+new BreadcrumbViewData { Name = (string)ViewBag.Title, },
+};
+    }
+}
+
+<input type="hidden" name="PublicationId" id="PublicationId" value="@((Guid)ViewBag.PublicationId)" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de Imagenes / Videos
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a asp-action="Add" asp-controller="Gallery" asp-area="Admin" asp-route-id="@((Guid)ViewBag.PublicationId)" class="btn btn-primary btn-sm m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-plus"></i>
+                        <span>Nueva Imagen/Video</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-10 order-2 order-xl-1">
+                        <div class="form-group m-form__group row align-items-center">
+                            <div class="col-md-3">
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="" style="width:100%" id="ajax_data"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/areas/admin/gallery/index.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/gallery/index.js"></script>
+}

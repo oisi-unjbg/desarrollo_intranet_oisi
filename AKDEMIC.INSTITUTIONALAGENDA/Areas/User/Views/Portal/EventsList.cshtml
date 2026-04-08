@@ -1,0 +1,43 @@
+﻿@using AKDEMIC.ENTITIES.Models.InstitutionalAgenda
+@using AKDEMIC.INSTITUTIONALAGENDA.Models
+
+@model PaginatedList<AgendaEvent>
+
+@{
+    Layout = null;
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+    var counter = 0;
+}
+
+@foreach (var item in Model)
+{
+    {counter++;}
+    <div class="content-item">
+
+        <div class="row px-3">
+            <div class="col-lg-6 picture-container @(counter % 2 == 0 ? " order-lg-1 " : " order-lg-0 ") mb-4 mb-lg-0">
+                <img class="item-picture" src="@($"/imagenes/{item.Pic}")" alt="Alternate Text" />
+            </div>
+            <div class="col-lg-6 description-container @(counter % 2 == 0 ? " order-lg-0 " : " order-lg-1 ") ">
+                <p class="descriptioncard-title text-center text-lg-left">@item.Name</p>
+                <p class="descriptioncard-content">@item.Description.Substring(0, item.Description.Length > 200 ? 200 : item.Description.Length) ...</p>
+                <p class="descriptioncard-place"><span>Ubicación:&emsp;</span> @item.Place </p>
+                <p class="descriptioncard-date"><span>Fecha:&emsp;</span> @item.StartDate.ToLocalDateTimeFormat()</p>
+                <a href="@($"/portal/{ViewData["MenuUrl"]}/detalle/{item.Id}")" class="btn btn-sm btn-primary btn-block">
+                    VER MÁS
+                </a>
+            </div>
+        </div>
+
+    </div>
+}
+
+<div class="text-center pagination-section">
+    <a id="prev" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>

@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Ofertas Laborales";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Ofertas Laborales" }
+};
+}
+
+@section Styles {
+    <link href="~/css/views/joboffer/index.css" rel="stylesheet" type="text/css" />
+}
+
+    <div class="m-content">
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Listado de ofertas laborales
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                    @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.STUDENTS) && ViewBag.Link != null)
+                    {
+                        <li class="m-portlet__nav-item">
+                            <a href="@ViewBag.Link" target="_blank" class="btn btn-outline-success m-btn m-btn--icon m-btn--outline-2x">
+                                <span>
+                                    <i class="la la-suitcase"></i>
+                                    <span>Medio de Interacción</span>
+                                </span>
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN))
+                    {
+                        <li class="m-portlet__nav-item">
+                            <a class="btn btn-primary m-btn m-btn--icon" asp-action="JobOfferHistory" asp-controller="JobOffer" asp-area="">
+                                <span>Historial de ofertas</span>
+                            </a>
+                        </li>
+                    }
+
+
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="col-xl-12 order-2 order-xl-1" style="padding:0px;">
+                    <div class="row">
+                        <div class="col-xl-8">
+                            <label class="d-block">Escuela Profesional:</label>
+                            <select id="select-careers-1" name="careers" class="m-select2 term-list" multiple></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="joboffer-list">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/views/joboffer/index.js" asp-append-version="true"></script>
+}
+

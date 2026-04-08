@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Reporte Detallado por Departamento Académico";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Evaluación de desempeño", Controller = "PerformanceEvaluation" , Area="admin", Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+@section Styles{
+    <style>
+        .highcharts-data-table table {
+            border-collapse: collapse;
+            border-spacing: 0;
+            background: white;
+            min-width: 100%;
+            margin-top: 10px;
+            font-family: sans-serif;
+            font-size: 0.9em;
+        }
+
+        .highcharts-data-table caption {
+            font-size: 1.1em;
+            font-weight: bold;
+            caption-side: inherit;
+            text-align: center;
+        }
+
+        .highcharts-data-table td, .highcharts-data-table th, .highcharts-data-table caption {
+            border: 1px solid silver;
+            padding: 0.5em;
+        }
+
+        .highcharts-data-table {
+            margin-bottom: 20px;
+        }
+
+        .container_question {
+            margin-top: 20px;
+            padding: 10px;
+            box-shadow: 0px 1px 15px 1px rgba(69,65,78,0.08);
+        }
+    </style>
+
+}
+
+<input type="hidden" value="@ViewBag.EvaluationId" id="EvaluationId" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a target="_blank" asp-controller="PerformanceEvaluation" asp-action="GetStatisticalReportCourseTeacherPerformance" asp-area="Admin" asp-route-evaluationId="@ViewBag.EvaluationId" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon mr-1">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Reporte Estad&iacute;stico</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-5">
+                                <label>Departamento Acad&eacute;mico</label>
+                                <select class="m-select2" id="select_academic_department"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row col-12 d-flex justify-content-end invisible" id="container_export">
+                <button class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon mr-1" id="export_excel_btn">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Exportar EXCEL</span>
+                    </span>
+                </button>
+            </div>
+            <div id="container_result">
+            
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/lib/jquery.fileDownload/jquery.fileDownload.min.js" asp-append-version="true"></script>
+    <script src="~/js/areas/admin/performance-evaluation/detailedreportbycareer.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,76 @@
+﻿@{
+    ViewBag.Title = "Gestión de Tipos de Carga";
+    ViewBag.SubTitle = "Listado de Tipos de Carga";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Tipos de Carga" }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+   @*         <div class="m-portlet__head-tools">
+                <a asp-action="ReportTeacher" asp-area="Admin" asp-controller="TeachingLoadType" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-bar-chart"></i>
+                        <span>Reporte Docente</span>
+                    </span>
+                </a>
+            </div>*@
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-3">
+                                <label>Categor&iacute;a</label>
+                                <select id="category-filter" class="m-select2 select2-categories">
+                                    <option>Todos</option>
+                                    @foreach (var item in AKDEMIC.TEACHINGMANAGEMENT.Helpers.ConstantHelpers.TEACHING_LOAD.CATEGORY.VALUES)
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#add-modal" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo Tipo de Carga</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-hover table-striped table-bordered types-datatable"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_TeachingLoadTypeCreateModal")
+@await Html.PartialAsync("_TeachingLoadTypeEditModal")
+
+@section Scripts {
+    <script src="~/js/areas/admin/teaching-load-type/index.js" asp-append-version="true"></script>
+}
+

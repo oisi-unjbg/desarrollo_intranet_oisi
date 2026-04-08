@@ -1,0 +1,119 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.ViewModels.HomeViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+@section Styles {
+    <style>
+        .carousel-control-next,
+        .carousel-control-prev /*, .carousel-indicators */ {
+            filter: invert(100%);
+        }
+    </style>
+}
+
+
+<div class="m-content">
+    <div class="m-portlet ">
+        <div class="m-portlet__body  m-portlet__body--no-padding">
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+            </div>
+        </div>
+    </div>
+
+    @*@if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+        {
+            <div class="m-portlet col-xl-12">
+                <div class="m-portlet__body  m-portlet__body--no-padding">
+                    <ul class="m-widget28__nav-items nav nav-pills nav-fill" role="tablist">
+                        <li class="m-widget28__nav-item nav-item">
+                            <a style="padding:20px;" asp-action="Index" asp-controller="AcademicCharge" asp-area="Admin" class="nav-link" ><span><i class="fa flaticon-users"></i></span><span>Carga Acad&eacute;mica</span></a>
+                        </li>
+                        <li class="m-widget28__nav-item nav-item">
+                            <a style="padding:20px;" asp-action="ReportCompliance" asp-area="Admin" asp-controller="CourseSyllabus"  class="nav-link" ><span><i class="fa flaticon-file-1"></i></span><span>Cumplimiento de S&iacute;labo</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        }
+
+
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+        {
+            <div class="m-portlet col-xl-12">
+                <div class="m-portlet__body  m-portlet__body--no-padding">
+                    <div class="row m-row--no-padding m-row--col-separator-xl">
+                        <div class="col-xl-12">
+                            <div class="m-widget1">
+                                <div class="m-widget1__item">
+                                    <div class="row m-row--no-padding align-items-center">
+                                        <div class="col">
+                                            <h3 class="m-widget1__title">Cantidad de cursos asignados</h3>
+                                            <span class="m-widget1__desc"><a asp-action="Index" asp-area="Teacher" asp-controller="Course">Ir a Cursos</a></span>
+                                        </div>
+                                        <div class="col m--align-right">
+                                            <span class="m-widget1__number m--font-brand" id="number_surveys">@Model.TeacherCourseQuantity</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (Model.TeacherSyllabus != null)
+            {
+                <div class="m-portlet col-xl-12">
+                    <div class="m-portlet__head">
+                        <div class="m-portlet__head-caption">
+                            <div class="m-portlet__head-title">
+                                <h3 class="m-portlet__head-text">
+                                    Solicitud de S&iacute;labos Pendientes
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="m-portlet__head-tools">
+                            <a asp-route-area="Admin" asp-controller="Syllabus" asp-action="IndexTeacher" class="btn btn-primary m-btn--icon ml-1">
+                                <span>
+                                    <i class="la la-search"></i>
+                                    <span>Ver Solicitudes</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body  m-portlet__body--no-padding">
+                        <div class="row m-row--no-padding m-row--col-separator-xl">
+                            <div class="col-xl-6">
+
+                                <div class="m-widget1">
+                                    @foreach (var syllabus in Model.TeacherSyllabus)
+                                    {
+                                        <div class="m-widget1__item">
+                                            <div class="row m-row--no-padding align-items-center">
+                                                <div class="col">
+                                                    <h3 class="m-widget1__title">@syllabus.Code - @syllabus.Course</h3>
+                                                    <span class="m-widget1__desc">Plan de Estudio : @syllabus.Curriculum</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }*@
+
+</div>
+
+
+
+<partial name="Partials/_ModalUserAnnouncement" model="Model.UserAnnouncement" />
+<partial name="Partials/_ModalBeginningAnnouncement" model="Model.BeginningAnnouncements" />
+@section Scripts {
+    <script src="~/js/views/home/userannouncements.js"></script>
+    <script src="~/js/views/home/beginningannouncements.js" asp-append-version="true"></script>
+    <script src="~/js/views/home/teacher.js"></script>
+}

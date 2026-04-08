@@ -1,0 +1,117 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CurriculumViewModels
+@model List<AcademicYearViewModel>
+
+<div class="m--margin-bottom-15 m--align-center">
+    <span>Leyenda: </span>
+    <span class="m-badge m-badge--info m-badge--wide">Obligatorio</span>
+    <span class="m-badge m-badge--success m-badge--wide">Electivo</span>
+</div>
+
+@foreach (var item in Model)
+{
+    <div id="academicyear_@item.Number" class="m-portlet m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered m-portlet--head-sm m-year-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon">
+                        <i class="flaticon-folder"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        Ciclo @item.Number
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+
+                    @if ((string)ViewData["type"] == "edit")
+                    {
+                        <li class="m-portlet__nav-item">
+                            <button data-id="@item.Id" data-toggle="modal" data-target="#addCourse" class="m-portlet__nav-link btn btn-sm btn-success m-btn open-add-course">
+                                Nuevo curso
+                            </button>
+                        </li>
+                        <li class="m-portlet__nav-item">
+                            <a href="javascript:;" onclick="YearsPortlet.deleteAcademicYear(this)" data-id="@item.Id" class="m-portlet__nav-link btn btn-danger m-btn m-btn--icon m-btn--icon-only remove-course">
+                                <i class="la la-trash"></i>
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                @foreach (var course in item.Courses)
+                {
+                    <div class="col-md-6">
+                        <div class="m-portlet m-portlet--collapsed @( course.IsElective ? "m-portlet--success" : "m-portlet--info" ) m-portlet--head-solid-bg m-portlet--head-sm m-portlet--head-xs m-course-portlet mb-0 mb-sm-2" m-portlet="true" id="@course.Id">
+                            <div class="m-portlet__head">
+                                <div class="m-portlet__head-caption">
+                                    <div class="m-portlet__head-title">
+                                        <span class="m-portlet__head-icon">
+                                            <i class="flaticon-interface-6"></i>
+                                        </span>
+                                        <h3 class="m-portlet__head-text">@course.Course</h3>
+                                    </div>
+                                </div>
+                                <div class="m-portlet__head-tools">
+                                    <ul class="m-portlet__nav">
+                                        <li class="m-portlet__nav-item">
+                                            <a href="javascript:;" m-portlet-tool="toggle" class="m-portlet__nav-link m-portlet__nav-link--icon">
+                                                <i class="la la-angle-down"></i>
+                                            </a>
+                                        </li>
+                                        @if ((string)ViewData["type"] == "edit")
+                                        {
+                                            <li class="m-portlet__nav-item">
+                                                <a href="javascript:;" onclick="YearsPortlet.deleteCourse(this)" data-id="@course.Id" class="m-portlet__nav-link m-portlet__nav-link--icon remove-course">
+                                                    <i class="la la-close"></i>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="m-portlet__body">
+                                <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true" data-max-height="150" style="overflow:hidden; min-height: 50px">
+                                    <div class="m--margin-bottom-10">
+                                        Pre-Requisitos&nbsp;
+                                        @if ((string)ViewData["type"] == "edit")
+                                        {
+                                            <button data-id="@course.Id" data-toggle="modal" data-target="#addPreRequisite" data-course="@course.CourseId" class="btn btn-success m-btn m-btn--icon btn-micro m-btn--icon-only m-btn--pill open-add-requisite">
+                                                <i class="la la-plus"></i>
+                                            </button>
+                                        }
+                                    </div>
+                                    <div>
+                                        @if (course.PreRequisites == null || course.PreRequisites.Count == 0)
+                                        {
+                                            <span>---Ninguno---</span>
+                                        }
+                                        else
+                                        {
+                                            foreach (var requisite in course.PreRequisites)
+                                            {
+                                                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                                    @if ((string)ViewData["type"] == "edit")
+                                                    {
+                                                        <button type="button" class="close remove-requisite" aria-label="Close" onclick="YearsPortlet.deleteRequisite(this)" data-id="@requisite.Id"></button>
+                                                    }
+                                                    <strong>@requisite.Course</strong>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+}
+

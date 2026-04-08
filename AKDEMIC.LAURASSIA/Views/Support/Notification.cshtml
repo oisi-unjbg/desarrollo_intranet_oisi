@@ -1,0 +1,115 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Notifications";
+}
+<link rel="stylesheet" type="text/css" href="~/assets/vendors/select2/dist/css/select2.min.css" />
+<link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/select2.css" />
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .custom_activity_filter {
+        width: 76%;
+        margin: 0 auto 2em auto;
+    }
+
+    #datatable_processing {
+        background-color: #000000BB;
+        color: white;
+    }
+</style>
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Notifications"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["Notifications"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="custom_activity_filter">
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["IndexSupportSubjectLabel"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <input class="form-control" id="subject" type="text" placeholder="@SharedLocalizer["IndexSupportSubjectLabel"]" />
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["User"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <input class="form-control" id="user" type="text" placeholder="@SharedLocalizer["User"]" />
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["Role"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <select id="role">
+                                <option value="0" selected>@SharedLocalizer["All"]</option>
+                                <option value="1">@SharedLocalizer["TeacherLabel"].Value.ToUpper()</option>
+                                <option value="2">@SharedLocalizer["Student"].Value.ToUpper()</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["RangeDate"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <select id="date">
+                                <option value="0" selected>@SharedLocalizer["All"]</option>
+                                <option value="1">@SharedLocalizer["LastDay"].Value.ToUpper()</option>
+                                <option value="2">@SharedLocalizer["LastWeek"].Value.ToUpper()</option>
+                                <option value="2">@SharedLocalizer["LastMonth"].Value.ToUpper()</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["ConsultTypeTitle"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <select id="consultTypeId"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="datatable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["Subject"]</th>
+                                <th>@SharedLocalizer["Users"]</th>
+                                <th>@SharedLocalizer["Role"]</th>
+                                <th>@SharedLocalizer["Date"]</th>
+                                <th>@SharedLocalizer["ConsultTypeTitle"]</th>
+                                <th>@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!--end::Modal-->
+<script>
+    var language = {
+        "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+        "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]",
+        "sSearch": "@SharedLocalizer["Search"]:",
+        "infoEmpty": "@SharedLocalizer["Nodata"]",
+        "emptyTable": "@SharedLocalizer["TableNoData"]",
+        "infoFiltered": "",
+        "paginate": {
+            "first": "<<",
+            "last": ">>",
+            "previous": "<",
+            "next": ">"
+        }
+    };
+    var _all = "@SharedLocalizer["All"]";
+</script>
+<script src="~/js/beginningannouncements.js"></script>
+<script src="~/js/general/support/notification.js"></script>

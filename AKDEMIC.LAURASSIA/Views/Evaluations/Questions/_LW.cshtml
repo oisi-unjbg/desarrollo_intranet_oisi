@@ -1,0 +1,64 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='LW' && !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_LW_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["LostWord"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-LW-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div class="form-group">
+        <div ng-repeat="gc in question.GroupChoices" class="form-group row">
+            <div class="col-md-4">
+                <div class="col-md-12 row">
+                    <label class="form-control-label">@SharedLocalizer["Group"] {{$index+1}}</label>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div ng-repeat="c in gc.choices" class="row" style="padding:5px 0px;">
+                    <div class="col-md-1">
+                        <input name="isValid-{{$parent.$index}}" type="radio" style="margin-top:13px" ng-checked="initChoices($parent.$index,$index,c.selected);" ng-click="selectChoice($parent.$index,$index);">
+                    </div>
+                    <div class="col-md-10">
+                        <input type="text" maxlength="30" ng-model="c.description" class="form-control" ng-class="{'input-validation-error':c.description==''}" />
+                    </div>
+                    <div class="col-md-1">
+                        @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                        {
+                            <a ng-show="gc.choices.length > 2" style="float: right;margin-top: 6px;cursor: pointer;">
+                                <i style="font-size:22px;" ng-click="DeleteChoice($parent.$index,$index);" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div ng-if="!allGroupValid($index);" class="input-validation-error" style="color:red; display: inline-block;">@SharedLocalizer["BusinnesLogicLW"]</div>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                {
+                    <div>
+                        <input type="button" class="btn btn-sm btn-def" ng-click="AddChoice($index);" value="@SharedLocalizer["AddAlternative"]">
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div ng-if="question.GroupChoices.length==0" class="form-group row input-validation-error">
+        <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4">
+            @SharedLocalizer["BusinnesLogicLW2"]
+        </div>
+    </div>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+</div>

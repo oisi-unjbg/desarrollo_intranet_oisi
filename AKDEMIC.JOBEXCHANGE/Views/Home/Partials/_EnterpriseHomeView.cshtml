@@ -1,0 +1,84 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Models.HomeEnterpriseViewModel
+
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="row">
+                <div class="col-md-6">
+                    <a asp-controller="JobOffer" asp-area="Company" asp-action="Create" style="text-decoration: none !important;">
+                        <div class="m-portlet m-portlet--skin-dark m-portlet--border-bottom-info m--bg-primary">
+                            <div class="m-portlet__body" style="padding: 2.2rem 1.2rem;">
+                                <div class="row align-items-center justify-content-between no-gutters">
+                                    <div class="col">
+                                        <span style="font-size: 20px;">Crear Oferta Laboral</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div style="width: 50px; text-align:right;">
+                                            <i class="la la-angle-double-right" style="font-size: 50px;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="SurveyManagement" asp-area="Company" asp-action="Index" style="text-decoration: none !important;">
+                        <div class="m-portlet m-portlet--skin-dark m-portlet--border-bottom-info m--bg-primary">
+                            <div class="m-portlet__body" style="padding: 2.2rem 1.2rem;">
+                                <div class="row align-items-center justify-content-between no-gutters">
+                                    <div class="col">
+                                        <span style="font-size: 20px;">Encuentas Pendientes</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div style="width: 50px; text-align:right;">
+                                            <i class="la la-angle-double-right" style="font-size: 50px;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="m-portlet">
+                <div class="m-portlet__body">
+                    <h5>Últimas Ofertas Laborales</h5>
+                    @if (Model.JobOffersEnterprise.Count == 0)
+                    {
+                        <h8 class="m--font">No se encontraron registros</h8>
+                    }
+                    else
+                    {
+                        <ul class="m-nav m-nav--hover-bg m-portlet-fit--sides m-widget1 m-widget1--paddingless">
+                            @foreach (var item in Model?.JobOffersEnterprise)
+                            {
+                                <li class="m-nav__item">
+                                    <a href="javascript: void(0)" data-offer="@item.Position" style="cursor:auto" class="m-nav__link">
+                                        <div class="m-widget1__item">
+                                            <div class="row m-row--no-padding align-items-center">
+                                                <div class="col">
+                                                    <h3 class="m-widget1__title">@item.Position</h3>
+                                                    <span style="display: block;" class="m-widget1__desc">@item.Area</span>
+                                                    <span class="m-widget1__desc">@item.Type</span>
+                                                </div>
+                                                <div class="col m--align-right">
+                                                    <span class="m-widget1__number @(item.Applications > 0 ? "m--font-success" : "m--font-danger" )">
+                                                        <i class="fa fa-users"></i> @(item.Applications.ToString() + " postulantes")
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

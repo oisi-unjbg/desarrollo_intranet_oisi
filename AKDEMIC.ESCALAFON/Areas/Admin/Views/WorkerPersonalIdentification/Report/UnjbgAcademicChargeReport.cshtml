@@ -1,0 +1,326 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Admin.ViewModels.WorkerPersonalIdentificationViewModels.AcademicChargeReportViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr style="height:100px">
+                <th colspan="1" style="text-align: left;padding: 0px 20px;">
+                    <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName() - @GeneralHelpers.GetInstitutionLocation()</p>
+                    <P style="margin:0px;font-weight: 600;letter-spacing: -0.5px;">DIRECCIÓN ACADÉMICA DE ACTIVIDADES Y DE SERVICIOS ACADÉMICOS</P>
+                </th>
+                <th colspan="14"></th>
+            </tr>
+            <tr>
+                <th colspan="14">
+                    <div class="unk-header" style="font-size:14px;">
+                        <p style="margin:0px;" class="negrita">PLAN INDIVIDUAL DE TRABAJO DOCENTE</p>
+                        <p style="margin:0px;" class="negrita">PERIODO ACADÉMICO: @Model.term </p>
+                        @*<p style="margin:0px;text-align:left" class="negrita">Código:&emsp;</p>
+                            <p style="margin:0px;text-align:left" class="negrita">Apellidos y Nombres:&emsp;@Model.teacherName</p>
+                            <p style="margin:0px;text-align:left" class="negrita">Escuela :&emsp;@(string.IsNullOrEmpty(Model.careerTeacher) ? "-" : Model.careerTeacher)</p>
+                            <p style="margin:0px;text-align:left" class="negrita">Condición:&emsp;@Model.condition</p>*@
+                    </div>
+                    <table>
+                        <tr>
+                            <th class="negrita left">Código: </th>
+                            <td class="left">@Model.teachercode</td>
+                            <td class="negrita left" colspan="4"></td>
+                        </tr>
+                        <tr>
+                            <th class="negrita left">Apellidos y Nombres:</th>
+                            <td class="left">@Model.teacherName</td>
+                            <th class="negrita left"> Nivel: </th>
+                            <td class="left">@Model.dedication</td>
+                            <th class="negrita left"> Facultad: </th>
+                            <td class="left">@Model.facultyTeacher</td>
+                        </tr>
+                        <tr>
+                            <th class="negrita left">Título:</th>
+                            <td class="left"></td>
+                            <th class="negrita left"> Horas: </th>
+                            <td class="left">@Model.totalHoras.ToString("0.00")</td>
+                            <th class="negrita left"> Escuela: </th>
+                            <td class="left">@Model.careerTeacher</td>
+                        </tr>
+                        <tr>
+                            <th class="negrita left">GRADO DE DOCTOR:</th>
+                            <td class="left"></td>
+                            <th class="negrita left"> Condición: </th>
+                            <td class="left">@Model.condition</td>
+                            <th class="negrita left"> Dpto./Área: </th>
+                            <td class="left">@Model.academicDepartment</td>
+                        </tr>
+                    </table>
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <br />
+    <br />
+    <table>
+        <thead>
+            <tr>
+                <th colspan="17" class="negrita" style="text-align:left">CARGA LECTIVA</th>
+            </tr>
+            <tr>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita">CÓDIGO</th>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita">ASIGNATURA</th>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita">REG.</th>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita">E.P./ <br />FAC.</th>
+                <th style="background-color:lightgray" colspan="5" class="border negrita">HORAS</th>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita"> AULA<br />N°</th>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita"> GRUPO<br />N°</th>
+                <th style="background-color:lightgray" rowspan="2" class="border negrita"> N°<br />ALUM</th>
+                <th style="background-color:lightgray" colspan="6" class="border negrita">HORARIO</th>
+            </tr>
+            <tr>
+                <th style="background-color:lightgray" class="border negrita">T</th>
+                <th style="background-color:lightgray" class="border negrita">P</th>
+                <th style="background-color:lightgray" class="border negrita">S</th>
+                <th style="background-color:lightgray" class="border negrita">V</th>
+                <th style="background-color:lightgray" class="border negrita">Total</th>
+                <th style="background-color:lightgray" class="border negrita">LUNES</th>
+                <th style="background-color:lightgray" class="border negrita">MARTES</th>
+                <th style="background-color:lightgray" class="border negrita">MIÉRCOLES</th>
+                <th style="background-color:lightgray" class="border negrita">JUEVES</th>
+                <th style="background-color:lightgray" class="border negrita">VIERNES</th>
+                <th style="background-color:lightgray" class="border negrita">SÁBADO</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.List.Count; i++)
+            {
+            <tr>
+                <td class="border center">@Model.List[i].CourseCode</td>
+                <td class="border center">@Model.List[i].CourseName</td>
+                <td class="border center"></td>
+                <td class="border center">@Model.List[i].CareerCode</td>
+                <td class="border center">@Model.List[i].HT</td>
+                <td class="border center">@Model.List[i].HP</td>
+                <td class="border center">@Model.List[i].HS</td>
+                <td class="border center">@Model.List[i].HV</td>
+                <td class="border center">@Model.List[i].TotalHours</td>
+                <td class="border center">@Model.List[i].ClassRoomName</td>
+                <td class="border center">@Model.List[i].Group</td>
+                <td class="border center">@Model.List[i].NumberStudents</td>
+                <td class="border center" colspan="6"></td>
+            </tr>
+                @foreach (var item in Model.List[i].SessionTypeTemplates)
+                {
+                    <tr>
+                        <td colspan="2"></td>
+                        <td colspan="5" class="border">@ConstantHelpers.SESSION_TYPE.VALUES[item.SessionType]</td>
+                        <td colspan="1" class="border center">@item.Duration</td>
+                        <td colspan="1"></td>
+                        <td colspan="1" class="border center">@Model.List[i].Section</td>
+                        <td colspan="1" class="border center">@Model.List[i].NumberStudents</td>
+                        <td class="border center">@(item.WeekDay == ConstantHelpers.WEEKDAY.MONDAY ? item.Range : "")</td>
+                        <td class="border center">@(item.WeekDay == ConstantHelpers.WEEKDAY.TUESDAY ? item.Range : "")</td>
+                        <td class="border center">@(item.WeekDay == ConstantHelpers.WEEKDAY.WEDNESDAY ? item.Range : "")</td>
+                        <td class="border center">@(item.WeekDay == ConstantHelpers.WEEKDAY.THURSDAY ? item.Range : "")</td>
+                        <td class="border center">@(item.WeekDay == ConstantHelpers.WEEKDAY.FRIDAY ? item.Range : "")</td>
+                        <td class="border center">@(item.WeekDay == ConstantHelpers.WEEKDAY.SATURDAY ? item.Range : "")</td>
+                    </tr>
+                }
+            }
+
+            <tr class="border">
+                <th colspan="4" class="center negrita border" style="text-align:left">TOTAL CARGA LECTIVA (I)</th>
+                <th colspan="4" class="center border">@Model.List.Sum(x => x.TotalHours).ToString("0.0")</th>
+                <th colspan="9" class="center border"></th>
+            </tr>
+            @if (Model.List.Count == 0)
+            {
+                <tr>
+                    <td colspan="17" class="center border">
+                        No hay resultados para mostrar
+                    </td>
+                </tr>
+            }
+            <tr>
+                <td colspan="17" class="negrita">COMPLEMENTO CARGA LECTIVA</td>
+            </tr>
+            @{
+                var comp = Model.NonActivities.Where(x => x.Category == ConstantHelpers.TEACHING_LOAD.CATEGORY.COMPLEMENTARY).ToList();
+            }
+            @for (var i = 0; i < comp.Count(); i++)
+            {
+                <tr class="border">
+                    <th colspan="4" class="border center">@comp[i].Name</th>
+                    <th colspan="4" class="border center">@Convert.ToDouble(comp[i].Hours).ToString("0.0")</th>
+                    <th colspan="3" class="border center"></th>
+                    <th class="border center">@Html.Raw(comp[i].MondayRange)</th>
+                    <th class="border center">@Html.Raw(comp[i].TuesdayRange)</th>
+                    <th class="border center">@Html.Raw(comp[i].WednesdayRange)</th>
+                    <th class="border center">@Html.Raw(comp[i].ThursdayRange)</th>
+                    <th class="border center">@Html.Raw(comp[i].FridayRange)</th>
+                    <th class="border center">@Html.Raw(comp[i].SaturdayRange)</th>
+                </tr>
+            }
+
+            <tr>
+                <td colspan="4" class="negrita">Total Complemento Carga Lectiva (II)</td>
+                <td colspan="4" class="center">@comp.Sum(x => Convert.ToDouble(x.Hours)).ToString("0.0")</td>
+            </tr>
+            <tr>
+                <th class="border negrita" colspan="4">CARGA LECTIVA MÁS COMPLEMENTO CARGA LECTIVA (I+II)</th>
+                @{ var ttoo = (Model.List.Sum(x => x.TotalHours) + comp.Sum(x => Convert.ToDouble(x.Hours))); }
+                <th class="border negrita" colspan="4">@ttoo.ToString("0.0") </th>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <br />
+    <table>
+        <tbody>
+            <tr>
+                <td style="vertical-align: top;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="8" class="negrita" style="text-align:left">CARGA NO LECTIVA</th>
+                            </tr>
+                            <tr style="background-color:lightgray">
+                                <th rowspan="2" class="negrita border">ACTIVIDAD</th>
+                                <th rowspan="2" class="negrita border">RESOLUCIÓN</th>
+                                <th rowspan="2" class="negrita border">UBICACIÓN</th>
+                                <th rowspan="2" class="negrita border">HORAS</th>
+                                <th rowspan="2" class="negrita border">INICIO</th>
+                                <th rowspan="2" class="negrita border">TÉRMINO</th>
+                                <th colspan="6" class="negrita border">HORARIO</th>
+                            </tr>
+                            <tr style="background-color:lightgray">
+                                <th class="negrita border">LUNES</th>
+                                <th class="negrita border">MARTES</th>
+                                <th class="negrita border">MIÉRCOLES</th>
+                                <th class="negrita border">JUEVES</th>
+                                <th class="negrita border">VIERNES</th>
+                                <th class="negrita border">SÁBADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var nonlec = Model.NonActivities.Where(x => x.Category == ConstantHelpers.TEACHING_LOAD.CATEGORY.ACTIVITIES).ToList();
+                            }
+                            @for (var i = 0; i < nonlec.Count(); i++)
+                            {
+                                <tr>
+                                    <th class="border center">@nonlec[i].Name</th>
+                                    <th class="border center">@nonlec[i].Resolution</th>
+                                    <th class="border center">@nonlec[i].Location</th>
+                                    <th class="border center">@Convert.ToDouble(nonlec[i].Hours).ToString("0.0")</th>
+                                    <th class="border center">@nonlec[i].StartDate</th>
+                                    <th class="border center">@nonlec[i].EndDate</th>
+                                    <th class="border center">@Html.Raw(nonlec[i].MondayRange)</th>
+                                    <th class="border center">@Html.Raw(nonlec[i].TuesdayRange)</th>
+                                    <th class="border center">@Html.Raw(nonlec[i].WednesdayRange)</th>
+                                    <th class="border center">@Html.Raw(nonlec[i].ThursdayRange)</th>
+                                    <th class="border center">@Html.Raw(nonlec[i].FridayRange)</th>
+                                    <th class="border center">@Html.Raw(nonlec[i].SaturdayRange)</th>
+                                </tr>
+                            }
+                            <tr>
+                                <th class="border negrita" colspan="3">TOTAL CARGA NO LECTIVA (III)</th>
+                                <th class="border negrita">@nonlec.Sum(x => Convert.ToDouble(x.Hours)).ToString("0.0")</th>
+                                <th class=" negrita" colspan="7"></th>
+                            </tr>
+                            <tr>
+                                <th class="border negrita" colspan="3">TOTAL HORAS DOCENTE I+II+III (SEMANAL/MENSUAL)</th>
+                                <th class="border negrita">@((Model.List.Sum(x => x.TotalHours) + comp.Sum(x => Convert.ToDouble(x.Hours)) + nonlec.Sum(x => Convert.ToDouble(x.Hours))).ToString("0.0"))</th>
+                                <th class=" negrita" colspan="7"></th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

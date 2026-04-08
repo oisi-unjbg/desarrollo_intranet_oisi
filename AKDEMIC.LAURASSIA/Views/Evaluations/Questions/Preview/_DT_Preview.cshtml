@@ -1,0 +1,111 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    .drop-DDT {
+        height: 25px;
+        background-color: #ffecdc;
+        border-color: #ffecdc;
+        border-style: solid;
+        display: -webkit-inline-box;
+        padding: 0px 10px 0px 9px;
+        margin-left: 2px;
+        margin-right: 2px;
+        margin-bottom: -1px;
+    }
+    .drop {
+        width: 100px;
+        height: 25px;
+        border-style: solid;
+        display: -webkit-inline-box;
+        margin: 0px 4px -6px 0px;
+    }
+</style>
+
+<script src="~/js/views/evaluations/DT-prev.js"></script>
+
+<div id="div-modal-DDT-Preview" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div>
+            <div class="col-xs-12 background-def" Style="border-top: 5px;">
+                <h4 style="margin:15px;color: white !important;">@SharedLocalizer["PreviewQuestion"]</h4>
+            </div>
+            <div class="modal-body" style="padding:20px !important;background-color: #FFF;">
+                <div ng-if="preview.state<3" class="form-group">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["EvaluationsAddQuestionQuestionLabel"]</h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]: {{preview.value}}</label>
+                    </div>
+                    @*Preview*@
+                    <div ng-if="(preview.state==1)">
+                        <div class="col-md-9" style="background-color: #F1F2F2;padding: 20px;margin-bottom: 20px;">
+                            <div ng-repeat="frag in frags" style="display:inline-block">
+                                <div ng-if="(frag.type=='text')" style="margin: 5px 1px;">
+                                    {{frag.data}}
+                                </div>
+                                <div ng-if="(frag.type=='group')">
+                                    <div class="dropzone drop" ondrop="dropDDT(event)" name="dropDDT-{{$index}}" ondragover="allowDropDDT(event)"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3"></div>
+                        <div class="col-md-9" ondrop="dropBackDDT(event)" ondragover="allowDropDDT(event)" id="text-preview-drag" style="background-color: white;padding: 5px;text-align: center;min-height: 38px;">
+                            <div ng-repeat="frag in frags" style="display: inline;">
+                                <div ng-if="(frag.type=='group')" style="margin: 0px;display: inline;">
+                                    <div class="drop-DDT" ondragstart="dragStartDDT(this)" draggable="true" id="DDT-{{$index}}" @*style="margin-bottom: 4px;" *@>
+                                        {{frag.data.choices[0].description}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*Answers*@
+                    <div ng-if="(preview.state==2)" class="col-md-9" style="background-color: #F1F2F2;padding: 20px;margin: 0px;pointer-events:none;">
+                        <div ng-repeat="frag in frags" style="display:inline-block">
+                            <div ng-if="(frag.type=='text')" style="margin: 5px 1px;">
+                                {{frag.data}}
+                            </div>
+                            <div ng-if="(frag.type=='group')">
+                                <div class="drop-DDT" ondragstart="dragStartDDT(this)" draggable="true" id="DDT-{{$index}}">
+                                    {{frag.data.choices[0].description}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*Reply*@
+                <div ng-if="preview.state==3" class="form-group">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["Results"] </h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["ScoreLabel"]:  {{preview.score}}</label>
+                    </div>
+                    <div class="col-md-9" style="background-color: #F1F2F2;padding: 20px;pointer-events:none;">
+
+                        <div ng-repeat="frag in frags" style="display:inline-block">
+                            <div ng-if="(frag.type=='text')" style="margin: 5px 1px;">
+                                {{frag.data}}
+                            </div>
+                            <div ng-if="(frag.type=='group')">
+                                <div ng-if="frag.data.choice == ''" class="dropzone drop" ondrop="dropDDT(event)" name="dropDDT-{{$index}}" ondragover="allowDropDDT(event)"></div>
+                                <div ng-if="frag.data.choice != ''" class="drop-DDT" ondragstart="dragStartDDT(this)" draggable="true" id="DDT-{{$index}}">
+                                    {{frag.data.choice}}
+                                </div>
+                            </div>
+                        </div>
+                        <br /><br /><div style="display:inline-block;font-weight: bold;">@SharedLocalizer["AddFeedBack"]: <text ng-bind-html="html(preview.feedback)"></text></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                <span>
+                    <button ng-hide="(preview.state!=1)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="VerifyDT();">@SharedLocalizer["Reply"]</button>
+                    <button ng-hide="(preview.state!=2)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=1)">@SharedLocalizer["StopSeeingAnswers"]</button>
+                    <button ng-hide="(preview.state!=1)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=2)">@SharedLocalizer["ForumIndexAnswersLabel"]</button>
+                </span>
+                <span>
+                    <button ng-hide="(preview.state!=3)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=1)">@SharedLocalizer["Back"]</button>
+                </span>
+                <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="(preview.state=0)">@SharedLocalizer["Cancel"]</button>
+            </div>
+        </div>
+    </div>
+</div>

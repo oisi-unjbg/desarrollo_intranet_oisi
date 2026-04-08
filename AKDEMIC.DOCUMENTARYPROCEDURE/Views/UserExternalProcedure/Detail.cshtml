@@ -1,0 +1,132 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.ViewModels.UserExternalProcedureViewModels
+@model UserExternalProcedureViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Default/_CleanLayout.cshtml";
+    ViewData["Title"] = "Detalle del Trámite Externo de Usuario";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Busqueda de Trámites de Usuario", Action = "Index", Controller = "UserProcedureSearch" },
+        new BreadcrumbViewData { Name = "Detalle del Trámite Externo de Usuario" }
+    };
+    ViewData["BackUrl"] = Url.Action("Index", "UserProcedureSearch");
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @Model.ExternalProcedureViewModel.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#user-external-procedure-detail-tab-1" role="tab">
+                            <i class="flaticon-multimedia-2"></i> Trámite
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-external-procedure-detail-tab-2" role="tab">
+                            <i class="flaticon-doc"></i> Hoja de Ruta
+                        </a>
+                    </li>
+                    @if (Model.UserExternalProcedureRecordViewModel != null)
+                    {
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-external-procedure-detail-tab-3" role="tab">
+                                <i class="flaticon-share"></i> Expediente
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="user-external-procedure-detail-tab-1" role="tabpanel">
+                    <form id="procedure-update-form" class="m-form m-form--fit m-form--label-align-right m-form--state">
+                        <input name="Id" type="hidden" value="@Model.Id">
+                        <div class="m-portlet__body">
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="ExternalProcedureViewModel.Name" class="required-form-label">Nombre</label>
+                                    <input name="ExternalProcedureViewModel.Name" type="text" class="form-control m-input" placeholder="Nombre del Trámite" value="@Model.ExternalProcedureViewModel.Name" disabled readonly>
+                                </div>
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="ExternalUserViewModel.FullName">Nombre del Solicitante</label>
+                                    <input name="ExternalUserViewModel.FullName" type="text" class="form-control m-input" placeholder="Nombre del Solicitante" value="@Model.ExternalUserViewModel.FullName" disabled readonly>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="TermId">Periodo Académico</label>
+                                    <input name="TermId" type="text" class="form-control m-input" placeholder="Periodo Académico" value="@(Model.TermId != null ? Model.TermViewModel.Name : "---")" disabled readonly>
+                                </div>
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="Status">Estado</label>
+                                    <input asp-for="StatusStr" type="text" class="form-control m-input" placeholder="Estado" disabled readonly>
+                                </div>
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="DependencyId">Dependencia Actual</label>
+                                    <input name="DependencyId" type="text" class="form-control m-input" placeholder="Dependencia Actual" value="@(Model.DependencyId != null ? Model.DependencyViewModel.Name : "---")" disabled readonly>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <label asp-for="Observation">Observación</label>
+                                <textarea name="Observation" class="form-control m-input disable-resize" placeholder="Observación del Trámite" rows="5" disabled readonly>@(Model.Observation != null ? Model.Observation : "---")</textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="tab-pane" id="user-external-procedure-detail-tab-2" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="form-group m-form__group row align-items-center">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="user-internal-procedure-derivation-datatable-get" class="m-datatable"></div>
+                </div>
+                @if (Model.UserExternalProcedureRecordViewModel != null)
+                {
+                    <div class="tab-pane" id="user-external-procedure-detail-tab-3" role="tabpanel">
+                        <form id="procedure-update-form" class="m-form m-form--fit m-form--label-align-right m-form--state">
+                            <div class="m-portlet__body">
+                                <div class="form-group m-form__group row">
+                                    <div class="col-lg-4 m-form__group-sub">
+                                        <label asp-for="UserExternalProcedureRecordViewModel.EntryDate" class="required-form-label">Fecha de Ingreso</label>
+                                        <input name="UserProcedureRecordViewModel.EntryDate" type="text" class="form-control m-input" placeholder="Fecha de Ingreso" value="@Model.UserExternalProcedureRecordViewModel.EntryDateString" disabled readonly>
+                                    </div>
+                                    <div class="col-lg-4 m-form__group-sub">
+                                        <label asp-for="UserExternalProcedureRecordViewModel.FullRecordNumber" class="required-form-label">Número del Expediente</label>
+                                        <input name="UserExternalProcedureRecordViewModel.FullRecordNumber" type="text" class="form-control m-input" placeholder="Número del Expediente" value="@Model.UserExternalProcedureRecordViewModel.FullRecordNumber" disabled readonly>
+                                    </div>
+                                    <div class="col-lg-4 m-form__group-sub">
+                                        <label asp-for="UserExternalProcedureRecordViewModel.Pages" class="required-form-label">Folios</label>
+                                        <input name="UserProcedureRecordViewModel.Pages" type="text" class="form-control m-input" placeholder="Folios" value="@Model.UserExternalProcedureRecordViewModel.Pages" disabled readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group m-form__group">
+                                    <label asp-for="UserExternalProcedureRecordViewModel.Subject" class="required-form-label">Asunto</label>
+                                    <textarea name="UserProcedureRecordViewModel.Subject" class="form-control m-input disable-resize" placeholder="Asunto del Expediente" rows="5" disabled readonly>@Model.UserExternalProcedureRecordViewModel.Subject</textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    var userExternalProcedureId = '@Model.Id';
+    var userInternalProcedureId = '@Model.UserInternalProcedureId';
+</script>
+<script src="~/js/views/userexternalprocedure/detail.js" asp-append-version="true"></script>
+}

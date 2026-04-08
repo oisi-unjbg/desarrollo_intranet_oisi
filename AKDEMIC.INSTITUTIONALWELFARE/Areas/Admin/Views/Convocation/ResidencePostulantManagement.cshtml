@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Gestión Postulantes";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Convocatorias de Residencia Estudiantil", Controller = "Convocation", Action = "Residence", Area = "Admin"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()},
+    };
+}
+
+<div class="m-content main_group_portlet">
+    <input type="hidden" id="Id" value="@ViewBag.Id" />
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a target="_blank" href="/admin/convocatorias/@ViewBag.Id/relacion-admitidos-excel" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon mr-1">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Admitidos EXCEL</span>
+                    </span>
+                </a>
+
+                <a target="_blank" href="/admin/convocatorias/@ViewBag.Id/relacion-admitidos-pdf" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Admitidos PDF</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body main_acts_portlet">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Facultad</label>
+                                <select class="m-select2" id="select_faculty">
+                                    <option disabled>Seleccionar facultad</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Escuela profesional</label>
+                                <select class="m-select2" id="select_career">
+                                    <option disabled>Seleccionar escuela profesional</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Fecha Postulación</label>
+                                <input class="form-control datepicker-input" id="postulation_date" />
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Estado</label>
+                                <select class="m-select2" id="select_status">
+                                    <option selected>Todos</option>
+                                    @foreach (var item in AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.CONVOCATION_POSTULATION_STATUS.VALUES)
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="datatable"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_ModalPostulantDetail")
+
+@section Scripts {
+    <script src="~/js/areas/admin/convocation/residence_postulant_management.js" asp-append-version="true"></script>
+}

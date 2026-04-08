@@ -1,0 +1,129 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model List<AKDEMIC.LAURASSIA.ViewModels.Report.CareerViewModel>
+@{
+    ViewBag.Title = "Consolidated";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Reports";
+    ViewBag.SubSection = "Consolidated";
+}
+@section angular {
+    <script src="~/app/Controllers/UserController.js"></script>
+}
+@section scripts {
+    <script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/select2/dist/css/select2.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/select2.css" />
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .custom_activity_filter {
+        width: 76%;
+        margin: 0 auto 2em auto;
+    }
+    
+    #datatable_processing {
+        background-color: #000000BB;
+        color: white;
+    }
+</style>
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Reports"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["Consolidated"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="custom_activity_filter">
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["Career"]</label>
+                        <div class="col-lg-8 col-xs-8 form-group">
+                            <select id="careerId"></select>
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["TeacherLabel"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <select id="teacherId"></select>
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["Course"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <input class="form-control" id="course" type="text" placeholder="@SharedLocalizer["Course"]" />
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["Section"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <input class="form-control" id="section" type="text" placeholder="@SharedLocalizer["Section"]" />
+                        </div>
+                    </div>
+                    <div class="row" style="display:flex; align-items:center">
+                        <label class="col-lg-4 col-xs-4 form-group">@SharedLocalizer["LayoutAcademicPeriod"]</label>
+                        <div class="col-md-8 col-xs-8 form-group">
+                            <select id="termId"></select>
+                        </div>
+                    </div>
+                    <div class="row" style="float:right;padding-right:16px;padding-bottom:10px">
+                        <button id="downloadByFilter" class="btn btn-custom btn-sm">@SharedLocalizer["DownloadByFilter"] <i class="fa fa-download"></i></button>
+                        <button id="downloadAll" class="btn btn-custom btn-sm">@SharedLocalizer["DownloadAll"] <i class="fa fa-download"></i></button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="datatable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["Career"]</th>
+                                <th>@SharedLocalizer["Code"]</th>
+                                <th>@SharedLocalizer["Course"]</th>
+                                <th>@SharedLocalizer["Section"]</th>
+                                <th>@SharedLocalizer["TeacherLabel"]</th>
+                                <th>@SharedLocalizer["ForumsTitle"]</th>
+                                <th>@SharedLocalizer["IndexCourseOnlineTestTitle"]</th>
+                                <th>@SharedLocalizer["IndexUnitTitle"]</th>
+                                <th>@SharedLocalizer["HomeworksHomeworks"]</th>
+                                <th>@SharedLocalizer["ReadingsTitle"]</th>
+                                <th>@SharedLocalizer["Videoconferencias"]</th>
+                                <th>@SharedLocalizer["Videoconferencias"] Enlace</th>
+                                <th>@SharedLocalizer["Detail"]</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+    var language = {
+        "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+        "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]",
+        "sSearch": "@SharedLocalizer["Search"]:",
+        "infoEmpty": "@SharedLocalizer["Nodata"]",
+        "emptyTable": "@SharedLocalizer["TableNoData"]",
+        "infoFiltered": "",
+        "paginate": {
+            "first": "<<",
+            "last": ">>",
+            "previous": "<",
+            "next": ">"
+        }
+    };
+    var _all = "@SharedLocalizer["All"]";
+</script>
+<script src="~/js/general/report/consolidated.js"></script>

@@ -1,0 +1,14 @@
+﻿using Microsoft.AspNetCore.Http;
+using System;
+
+namespace AKDEMIC.ACADEMICEXCHANGE.Areas.Postulant.Models.Scholarship
+{
+    public class ScholarshipFileViewModel
+    {
+        public Guid? Id { get; set; }
+        public string UrlFile { get; set; }
+        public string Name { get; set; }
+        public IFormFile File { get; set; }
+        public byte? ToDo { get; set; }
+    }
+}

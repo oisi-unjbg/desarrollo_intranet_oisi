@@ -1,0 +1,163 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    .drop-DDI {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        background-color: darkgray;
+        opacity: 0.5;
+    }
+
+        .drop-DDI[drop-active=true] {
+            background-color: black;
+            border: white dashed 2px;
+            opacity: 0.5;
+        }
+
+    .images-drag[drop-active=true] {
+        background-color: black;
+        opacity: 0.5;
+    }
+
+    .drag-DDI {
+        position: absolute;
+        cursor: pointer;
+    }
+
+        .drag-DDI:hover {
+            opacity: 0.5;
+        }
+</style>
+<div ng-class="{result:!question.vistaprevia}">
+    <div style="background-color: #F1F2F2;padding-bottom: 0px;">
+        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+        <div class="form-group" id="preview" on-size-changed="AutoSize()">
+            <div id="images-drop" ng-style="{width : question.w*constant + 'px',height : question.h*constant + 'px'}" style="position: relative;">
+                <img id="photo" ng-src="{{question.imageRoute}}" style="position:absolute;width:100%" />
+                <div class="drop-DDI"
+                     ng-repeat="subimg in question.subImagens"
+                     id="photo-{{$index +1}}-preview-{{question.questionId}}"
+                     ondrop="dropDDI2(event)"
+                     ondragover="allowDropDDI2(event)"
+                     ondragleave="leaveDropZone(event)"
+                     data="{{questionindex}}"
+                     ng-style="{width : subimg.w*constant + 'px',height : subimg.h*constant + 'px','position':'absolute','transform':'translate(' + subimg.x*constant + 'px,' + subimg.y*constant + 'px)'}"></div>
+                <div ng-repeat="subimg in question.subImagens">
+                    <div ng-if="HasImageSelected(question.questionId,subimg.subImageId)"
+                         class="drag-DDI"
+                         id="photo-{{$index +1}}-preview-drag-{{question.questionId}}"
+                         style="background-color:white;user-select: none;"
+                         draggable="true"
+                         ondragstart="dragDDI2(event)"
+                         ng-style="{width : subimg.w*constant + 'px',height : subimg.h*constant + 'px','position':'absolute','transform':'translate(' + subimg.x*constant + 'px,' + subimg.y*constant + 'px)'}">
+                        <img ng-src="{{GetSubImageSource(question.questionId,subimg.subImageId)}}"
+                             style="max-height: 90%;max-width: 90%;width: auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;pointer-events:none;" />
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div id="images-drag" class="images-drag" ondrop="dropBackDDI2(event)" ondragover="allowDropDDI2(event)" data="{{questionindex}}" style="position: relative;width:100%;" ng-style="{height : question.subImagens[0].h*constant + 'px'}" ondragleave="leaveDropZone(event)">
+                <div ng-repeat="subimg in question.subImagens"
+                     class="drag-DDI"
+                     ng-if="!HasImageSelected(question.questionId,subimg.subImageId)"
+                     id="photo-{{$index +1}}-preview-drag-{{question.questionId}}"
+                     draggable="true"
+                     ondragstart="dragDDI2(event)"
+                     ng-style="{width : subimg.w*constant + 'px',height : subimg.h*constant + 'px',left: 140*$index*constant + 'px','transform':'translate(0px, 0px)'}"
+                     style="background-color:white;position:absolute;">
+                    <img ng-src="{{subimg.imageRoute}}"
+                         style="max-height: 90%;max-width: 90%;width: auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;pointer-events:none;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.feedback)"></div>
+</div>
+<input type="hidden" id="questionId" value="{{question.questionId}}" />
+<input type="hidden" id="examId" value="{{Evaluation.examId}}" />
+<script>
+    $(window).resize(function () {
+        try {
+            var scope = angular.element(document.getElementById('preview')).scope();
+            var width = document.getElementById("preview").getBoundingClientRect().width;
+            if (width > 0)
+                scope.AutoSize(width);
+        }
+        catch (err) { }
+    });
+    function allowDropDDI2(ev) {
+        ev.preventDefault();
+        //
+        $(ev.target).attr("drop-active", true);
+        ev.preventDefault();
+        //
+    }
+    //
+    function leaveDropZone(ev) {
+        $(ev.target).removeAttr("drop-active");
+    }
+    //
+    function dragDDI2(ev) {
+        var target = ev.target;
+        if (ev.target.tagName == "IMG")
+            target = ev.target.parentNode;
+        ev.dataTransfer.setData("text", target.id);
+        var index = target.id.split("-")[1];
+    }
+    function dropDDI2(ev) {
+        ev.preventDefault();
+        $(ev.target).removeAttr("drop-active");
+        //
+        if (ev.currentTarget.id.search("drag") != -1 || ev.currentTarget.innerHTML != "")
+            return;
+        var data = ev.dataTransfer.getData("text");
+        if (ev.currentTarget.id.split("-")[3] != data.split("-")[4])
+            return;
+        var element = document.getElementById(data);
+        if (element == null)
+            return;
+        if (element.parentNode.id.search("photo-") != -1)
+            element.parentNode.style.opacity = 0.5;
+        element.style.left = "0px";
+        element.style.transform = "translate(0px, 0px)";
+        element.style.position = "unset;";
+        questioni = ev.target.getAttribute("data");
+        ev.target.appendChild(element);
+        ev.target.style.opacity = 1;
+        var count = ev.target.parentNode.parentNode.children[2].children.length;
+        var scope = angular.element(document.getElementById('preview')).scope();
+        for (var i = 0; i < count; i++) {
+            var element = ev.target.parentNode.parentNode.children[2].children[i];
+            if (element.id != null)
+                element.style.left = (140 * i * scope.constant) + "px";
+        }
+        scope.changeDDI(ev.target.id.split("-")[1], document.getElementById(data).id.split("-")[1]);
+        scope.SaveProgress($("#questionId").val(), $("#examId").val());
+    }
+
+    function dropBackDDI2(ev) {
+        ev.preventDefault();
+        //
+        $(ev.target).removeAttr("drop-active");
+        //
+        var data = ev.dataTransfer.getData("text");
+        var element = document.getElementById(data);
+        if (element.parentNode.id != null)
+            if (element.parentNode.id == "images-drag")
+                return;
+        var scope = angular.element(document.getElementById('photo')).scope();
+        if (element.parentNode.id.search("photo-") != -1) {
+            element.parentNode.style.opacity = 0.5;
+            questioni = ev.target.getAttribute("data");
+            scope.changeDDI(document.getElementById(data).parentNode.id.split("-")[1], 0);
+        }
+        var size = document.getElementById("images-drop").children[1].getBoundingClientRect().width;
+        var count = ev.target.children.length;
+        ev.target.appendChild(element);
+        element.style.left = (140 * count * scope.constant) + "px";
+        scope.SaveProgress($("#questionId").val(), $("#examId").val());
+    }
+</script>

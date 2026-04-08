@@ -1,0 +1,141 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.TeachingManagement.Templates.PerformanceEvaluation.ReportSectionConsolidatedTemplate
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+            padding: 3px;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Img" />
+    </div>
+    <br />
+    <div class="unk-header" style="font-size:16px;">
+        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px;" class="negrita">
+            @Model.EvaluationName
+        </p>
+        <p style="margin:0px;" class="negrita">
+            @Model.AcademicDepartment
+        </p>
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">Nª</th>
+                <th style="background-color:lightgray" class="border">DOCENTE</th>
+
+                <th style="background-color:lightgray" class="border">COD. ASIGNATURA</th>
+                <th style="background-color:lightgray" class="border">NOMBRE ASIGNATURA</th>
+                <th style="background-color:lightgray" class="border">SECCIÓN</th>
+                <th style="background-color:lightgray" class="border">PROMEDIO</th>
+            </tr>
+            @for (int i = 0; i < Model.Teachers.Count; i++)
+            {
+                var init = true;
+
+                foreach (var sect in Model.Teachers[i].Sections)
+                {
+                    <tr>
+                        @if (init)
+                        {
+                            <td rowspan="@(Model.Teachers[i].Sections.Count()+ 1)" class="border">@(i+1)</td>
+                        }
+                        <td class="border">@Model.Teachers[i].FullName</td>
+                        <td class="border">@sect.CourseCode</td>
+                        <td class="border">@sect.Course</td>
+                        <td class="border">@sect.Code</td>
+                        <td class="border">@sect.Average.ToString("0.00")</td>
+                    </tr>
+
+                    init = false;
+                }
+
+                <tr>
+                    <td colspan="5" class="border negrita">&emsp;</td>
+                    @*<td colspan="4" class="border negrita" style="text-align:right;">PROMEDIO &emsp; &emsp; &emsp;</td>
+                    <td colspan="1" class="border negrita">@Model.Teachers[i].Average</td>*@
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

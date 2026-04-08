@@ -1,0 +1,248 @@
+﻿@model AKDEMIC.ENTITIES.Models.Generals.ApplicationUser
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Chat";
+    ViewBag.Section = "Chat";
+}
+
+@section angular {
+    <script src="~/app/Controllers/ChatController.js"></script>
+}
+
+@section scripts {
+    <script src="~/js/shared.js"></script>
+    <script src="~/assets/vendors/nprogress/nprogress.js"></script>
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/apps/messaging.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/views/chat/chat.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/components/widgets.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/nprogress/nprogress.css" />
+    <style>
+        .you {
+            background-color: transparent !important;
+        }
+    </style>
+}
+
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpsChat"]</a></li>
+    </ul>
+</div>
+<div class="row" ng-controller="ChatController">
+    <div class="col-lg-9" style="padding:0px;">
+        <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+            <!-- Messaging -->
+            <section class="panel panel-with-sidebar sidebar-large panel-with-borders messaging" style="background-color:#fff !important;border:1px solid #dfe4ed !important">
+                <input value="@Model.Id" type="hidden" id="CurrentId" />
+                <input value="{{Chat.chatId}}" type="hidden" id="ChatId" />
+                <input value="{{Chat.receptorId}}" type="hidden" id="ContactId" />
+                <input value="{{SectionId}}" type="hidden" id="SectionId" />
+                <div class="panel-sidebar">
+                    <div class="messaging-search color-def">
+                        <div class="search-block">
+                            <div class="form-input-icon form-input-icon-right">
+                                <i class="icmn-search"></i>
+                                <input type="text" class="form-control form-control-sm color-def-sec" ng-model="searchUser" placeholder="@SharedLocalizer["Search"]..." style="color: #131212;">
+                                <button type="submit" class="search-block-submit"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="messaging-list list-users" style="height:550px;position:relative">
+                                <div ng-if="ListStudents && ListTeachers" ng-animate="'animate'" ng-repeat="item in ListTeachers | filter : searchUser | orderBy : '-lMessage.dateLastMsg'">
+                                    <div class="messaging-list-item" ng-class="{current : activeItem === item}" ng-click="getMessages(item.userId,item)">
+                                        <div class="s2">
+                                            @*<small class="messaging-time"><span ng-class="{connected : item.state, disconnected: !item.state}" style="background: rgb(66, 183, 42);border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;"></span></small>*@
+                                            <div class="messaging-list-title-name"><strong>{{item.nombre}} &nbsp;<i class="icmn-graduation" style="font-size:17px"></i></strong></div>
+                                            <small class="messaging-time" style="margin-left:15px">{{item.lMessage.timeLastMsg}}</small>
+                                            <div class="messaging-list-title-last">{{item.lMessage.lastMessage}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="ListStudents && ListTeachers" ng-repeat="item in ListStudents | filter : searchUser | orderBy : '-lMessage.dateLastMsg'">
+                                    <div class="messaging-list-item" ng-class="{current : activeItem === item}" ng-click="getMessages(item.userId,item)">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span ng-class="{connected : item.state , disconnected: !item.state }" style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;"></span></small>
+                                            <div class="messaging-list-title-name"><strong>{{item.nombre}}</strong></div>
+                                            <small class="messaging-time" style="margin-left:15px">{{item.lMessage.timeLastMsg}}</small>
+                                            <div class="messaging-list-title-last">{{item.lMessage.lastMessage}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-if="(!ListStudents || !ListTeachers) && (ListStudents != '' && ListTeachers != '')">
+                                    <div class="messaging-list-item loading-bar">
+                                        <div class="s2">
+                                            <small class="messaging-time"><span style="border-radius: 50%;display: inline-block;height: 8px;margin-left: 4px;width: 8px;color:#cccccc"></span></small>
+                                            <div class="animated-background" style="height:25px">
+                                                <div class="background-masker header-right" style="top:0px;height:9px;left:70%"></div>
+                                                <div class="background-masker header-bottom" style="top:9px;height:8px"></div>
+                                                <div class="background-masker subheader-right" style="top:17px;height:9px;left:50%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-heading">
+                    <div class="pull-right">
+                        <div class="dropdown">
+                            @*<a href="javascript: void(0);" class="dropdown-inline-button" data-toggle="dropdown">
+                                    <i class="fa fa-pencil-square-o" style="padding:7px 5px;font-size:20px"></i>
+                                    <span class="caret"></span>
+                                </a>*@
+                            @*<ul class="dropdown-menu dropdown-menu-right" style="padding:10px;margin:0px">
+                                    <li style="margin:5px;"><a href="@Url.Action("ListHomeworkUpload", "Homework")">@SharedLocalizer["HomeworkUploadView"]</a></li>
+                                    <li style="margin:5px;"><a href="@Url.Action("AddHomework", "Homework")">@SharedLocalizer["HomeworkEditButton"]</a></li>
+                                </ul>*@
+                        </div>
+                    </div>
+                    <i class=""></i>
+
+                    <h6 class="messaging-title">
+                        <br /><br />
+                    </h6>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div lr-scrollt="HasMsgRemng" class="conversation-block height-450 box-courses" ng-show="ListMessages" style="position:relative;overflow-x:hidden;">
+                                <div ng-if="isLoadding" style="height:50px"></div>
+                                <div class="conversation-item col-xs-12 col-md-12" ng-repeat="item in ListMessages" ng-class="{ 'you' : item.userId == '@Model.Id' }">
+                                    <img ng-if="ListMessages[$index + 1].userId != item.userId" class="img-profile-rounded" ng-style="{'background-image': 'url(' + item.foto + ')'}" />
+                                    <div class="s2 col-xs-9 col-md-8">
+                                        <small class="time-right">{{item.time}}</small>
+                                        <div class="title-name-user title-def"><strong class="title-def">{{item.nombre}}</strong></div>
+                                        <p>{{item.contenido}}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="conversation-block height-500 box-courses" ng-if="!ListMessages" style="position:relative;overflow-x:hidden;text-align:center">
+                                <div class="welcome-div">
+                                    <img src="~/images/layout/views/chat/welcome-image.svg" class="img-responsive" />
+                                    <h3 class="welcome-title">@SharedLocalizer["ChatWelcomeTitle"]</h3>
+                                    <p class="welcome-text">@SharedLocalizer["ChatWelcomeText"]</p>
+                                    <h4 class="welcome-title-end">@SharedLocalizer["ChatWelcomeTextEnd"]</h4>
+                                </div>
+                            </div>
+
+                            <div class="form-group padding-top-20 margin-bottom-0" ng-show="ListMessages">
+                                <textarea lr-enter-submit="(txtMessage.length || Chat.chatId.length) && sendMessage(txtMessage,'@Model.Id',Chat.receptorId,SectionId)" placeholder="@SharedLocalizer["WriteMessagePlaceholder"]" class="form-control adjustable-textarea" ng-model="txtMessage" id="txtMessage" style="overflow-x: hidden; word-wrap: break-word; resize: none; overflow-y: visible;"></textarea>
+                                <button class="btn btn-link margin-top-10">
+                                    @*Attach File*@
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End Messaging -->
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12">
+        <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+            <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+        </div>
+        @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('.list-users').perfectScrollbar();
+        $('.box-courses').perfectScrollbar();
+    });
+</script>

@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Readings";
+}
+@section angular {
+    <script src="~/app/Controllers/ReadingController.js"></script>
+}
+@section scripts {
+}
+@section styles{
+    <link href="~/css/views/reading/reading.css" rel="stylesheet" />
+}
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpsReadings"]</a></li>
+    </ul>
+</div>
+<div class="row" ng-controller="ReadingController">
+    <div class="col-lg-9" style="padding:0px;">
+        <div class="col-lg-12" style="margin: 8px 0px;display:flow-root;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-lecturas.svg" style="height:28px" />
+            <span class="title-header title-def">&nbsp;@SharedLocalizer["ReadingsTitle"]</span>
+            <div class="pull-right">
+                <a href="@Url.Action("Index","Course")?s={{SectionId}}" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4" ng-repeat="item in listReading">
+            <div class="bs-flipper thumbnail" ontouchstart="this.classList.toggle('hover');">
+                <div class="">
+                    <a href="/web/reading/archivo/{{item.id}}" target="_blank">
+                        <div class="front">
+                            <img class="img-item-read" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-lecturas.svg" />
+                            <h1 class="read-title dots-1-lines title-def">{{item.title}}</h1>
+                            <p class="p-unit dots-1-lines title-def">{{item.unit}}</p>
+                            <p class="p-topic dots-1-lines">{{item.topic}}</p>
+                            <p class="p-type dots-1-lines">{{item.type}}</p>
+                        </div>
+                        <div class="back scroll-read">
+                            <h1 class="read-title-back">{{item.title}}</h1>
+                            <p class="p-topic-back">{{item.description}}</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 " ng-if="!listReading">
+            <div class="loading-item-reading">
+                <img src="~/images/loading.gif" />
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 " ng-if="!listReading">
+            <div class="loading-item-reading">
+                <img src="~/images/loading.gif" />
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 " ng-if="!listReading">
+            <div class="loading-item-reading">
+                <img src="~/images/loading.gif" />
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12">
+        <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+            <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+        </div>
+        @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+    </div>
+</div>

@@ -1,0 +1,306 @@
+﻿@using AKDEMIC.JOBEXCHANGE.ViewModels.JobOfferViewModels
+@model DetailViewModel
+
+@{
+    ViewData["Title"] = "Ofertas Laborales";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Ofertas Laborales", Action = "Index", Controller = "JobOffer", Area = "" },
+new BreadcrumbViewData { Name = "Detalle" },
+};
+}
+
+@section Styles {
+    <link href="~/css/views/joboffer/detail.css" rel="stylesheet" type="text/css" />
+}
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v12.0&appId=366981455132917&autoLogAppEvents=1" nonce="gkVdpFgd"></script>
+
+<div class="m-subheader ">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title m-subheader__title--separator"><i class="la la-industry"></i> @Model.Position</h3>
+            @if (Model.TimeLeft >= 0)
+            {
+                if (Model.DayLeft == 0)
+                {
+                    <span class="m-badge m-badge--warning m-badge--wide timeleft-badge">Vence Hoy quedán @Model.TimeLeftString horas </span>
+                }
+                else
+                {
+                    <span class="m-badge m-badge--success m-badge--wide timeleft-badge">@Model.DayLeft días restantes y @Model.TimeLeftString horas </span>
+                }
+
+            }
+            else
+            {
+                <span class="m-badge m-badge--danger m-badge--wide timeleft-badge">Oferta laboral expirada</span>
+
+            }
+        </div>
+        <div>
+            @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.STUDENTS))
+            {
+                if (Model.HasCareerType)
+                {
+                    if (Model.TimeLeft >= 0)
+                    {
+                        @if (Model.Applied)
+                        {
+                            <button type="button" class="btn btn-primary btn-icon" disabled><i class="la la-check-circle"></i> POSTULADO</button>
+                        }
+                        else
+                        {
+                            <button id="btnPostulation" type="button" class="btn btn-primary btn-icon apply-button" data-id="@Model.Id"><i class="la la-circle"></i> <span>POSTULAR</span></button>
+                        }
+                    }
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<div class="m-content">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Acerca de la postulaci&oacute;n
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+
+                    <h6>Funciones a realizar</h6>
+                    <p>@(string.IsNullOrEmpty(Model.Functions) ? "-- No especifíca --" : Model.Functions)</p>
+
+                    <h6>Requisitos</h6>
+                    <p>@(string.IsNullOrEmpty(Model.Requirements) ? "-- No especifíca --" : Model.Requirements)</p>
+
+                    <h6>Beneficios</h6>
+                    <p>@(string.IsNullOrEmpty(Model.Benefits) ? "-- No especifíca --" : Model.Benefits)</p>
+
+                    <h6>Dirección</h6>
+                    <p>@(string.IsNullOrEmpty(Model.Address) ? "-- No especifíca --" : Model.Address)</p>
+
+                    <h6>Lugar de puesto de trabajo</h6>
+                    <p>@(string.IsNullOrEmpty(Model.Location) ? "-- No especifíco --" : Model.Location)</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>@Model.WorkType</h6>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>S/. @( Model.Salary > 0 ? Model.Salary.ToString("0.##") : "Monto a tratar" )</h6>
+                        </div>
+                    </div>
+                    <br />
+                    @if (!Model.HasDocument)
+                    {
+                        <h6 style="display:inline-block;">Archivo adjunto</h6>
+                        <button style="display:inline-block; margin-left:5px;" type="button" data-id="@Model.Id" id="btn-download" class="btn btn-sm btn-success" style="margin-top: 25px;"><i class="fa fa-download"></i></button>
+                    }
+
+                </div>
+
+
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Perfil de postulante
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="profile-option">
+                                <div class="option-icon">
+                                    <i class="la la-hourglass-half"></i>
+                                </div>
+                                <div class="option-text">
+                                    <b>Nivel de postulante</b><br />
+                                    @(string.IsNullOrEmpty(Model.ApplicantLevel) ? "-- No especifíca --" : Model.ApplicantLevel)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="profile-option">
+                                <div class="option-icon">
+                                    <i class="la la-institution"></i>
+                                </div>
+                                <div class="option-text">
+                                    <b>Formación mínima requerida</b><br />
+                                    @(string.IsNullOrEmpty(Model.MinimumFormation) ? "-- No especifíca --" : Model.MinimumFormation)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-option">
+                        <div class="option-icon">
+                            <i class="la la-mortar-board"></i>
+                        </div>
+                        <div class="option-text">
+                            <b>Ramas de carreras</b><br />
+                            @Model.Careers
+                        </div>
+                    </div>
+
+                    <div class="profile-option">
+                        <div class="option-icon">
+                            <i class="la la-pencil-square"></i>
+                        </div>
+                        <div class="option-text">
+                            <b>Habilidades técnicas o de conocimiento</b><br />
+                            <div>
+                                @if (Model.AbilitiesCompletes.Count > 0)
+                                {
+                                    var f = 0;
+                                    var len = Model.AbilitiesCompletes.Count();
+                                    @if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.ENTERPRISE))
+                                    {
+                                        @foreach (var item in Model.AbilitiesCompletes)
+                                        {
+                                            if (item.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.ABILITY_REQUESTS.REQUESTED)
+                                            {
+                                                <spam style='color:red'>
+                                                    @item.Name @(f == len-1 ? "": ", ")
+                                                    <i class="la la-info-circle" data-toggle="m-popover" data-content="Falta revisión del administrador" data-original-title="" title=""></i>
+                                                </spam>
+                                            }
+                                            else
+                                            {
+                                                <spam> @item.Name @(f == len-1 ? "": ", ") </spam>
+
+                                            }
+                                            f++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        len = Model.AbilitiesCompletes.Where(x => x.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.ABILITY_REQUESTS.ACTIVE).Count();
+                                        @foreach (var item in Model.AbilitiesCompletes.Where(x => x.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.ABILITY_REQUESTS.ACTIVE).ToList())
+
+                                        {
+                                            <spam> @item.Name @(f == len-1 ? "": ", ") </spam>
+                                            f++;
+                                        }
+                                    }
+
+
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-option">
+                        <div class="option-icon">
+                            <i class="la la-bookmark"></i>
+                        </div>
+                        <div class="option-text">
+                            <b>Idiomas</b><br />
+                            @(string.IsNullOrEmpty(Model.Languages) ? "-- No especifíca --" : Model.Languages)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+            <div class="m-portlet">
+
+
+                <div class="m-portlet__head m-portlet__head-company">
+                    <div class="m-portlet__head-company--picture">
+                        <img src="@(Model.CompanyImage)" />
+                    </div>
+
+                    <div class="m-portlet__head-company--name">
+                        <h3 class="m-portlet__head-text">
+                            @Model.Company
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+
+                    <h6>Descripción</h6>
+                    <p>@Model.CompanyDescription</p>
+
+                    <h6>RUC</h6>
+                    <p>@Model.CompanyRUC</p>
+
+                    <h6>Rubro</h6>
+                    <p>@Model.CompanyRUC</p>
+                </div>
+            </div>
+
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Empleos similares
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    @if (Model.SimilarJobOffers.Count == 0)
+                    {
+                        <h4 class="not-found-offers">-- No se encontraron ofertas similares --</h4>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            @foreach (var item in Model.SimilarJobOffers)
+                            {
+                                <div class="col-md-4">
+                                    <div class="similar-joboffer">
+                                        <div class="container">
+                                            <img class="img-responsive" src="@(item.CompanyImage)" />
+                                        </div>
+                                        <div class="information">
+
+
+                                            <h6 style=" text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">@item.Position</h6>
+
+                                            <span style=" text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" class="description">@item.Company</span>
+
+                                            <span class="date mb-2"><i class="la la-calendar mr-1"></i> @item.PublishDate</span>
+                                            <br />
+                                            <span class="careers">@item.Careers</span>
+
+                                            <span><i class="la la-money mr-1"></i> @item.Salary</span>
+
+                                        </div>
+
+
+                                        <a asp-action="Detail" asp-controller="JobOffer" asp-route-id="@item.Id" class="btn btn-brand btn-block m-btn--square">
+                                            Detalle
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/student/joboffer/detail.js" asp-append-version="true"></script>
+}

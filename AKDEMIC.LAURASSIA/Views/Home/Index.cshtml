@@ -1,0 +1,321 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.Home.NewViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewData["Title"] = "Home Page";
+    ViewData["FlagQN"] = "true";
+}
+<style>
+    .content-Announcement:after {
+        content: '';
+        width: 100%;
+        border-right: solid 1px #fff;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        z-index: 1;
+    }
+
+    .left-menu-link.active {
+    }
+
+    .alt {
+        position: absolute;
+        text-align: center;
+        margin: auto;
+        bottom: 0;
+        right: 0;
+        color: white;
+        left: 0;
+        background-color: #00000088;
+        padding: 1vw 2vw;
+    }
+
+    .item {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 100%;
+    }
+
+    .box-courses {
+        overflow-y: scroll;
+    }
+</style>
+<div ng-controller="IndexController">
+    <div class="row" style="padding: 5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Inicio"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div id="course-no-mobile" class="col-md-6" style="max-height:400px;">
+            <div class="row row-header">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-courses.svg" />
+                <span class="title-header">&nbsp;@SharedLocalizer["Cursos"]</span>
+            </div>
+            <div class="row-body box-courses" style="padding: 2px 20px;">
+                <div class="row row-course center-block course-hover" ng-repeat="course in listCourses">
+                    <a href="@Url.Action("Index","Course")?s={{course.sectionId}}" title="{{course.name}} - {{course.codeCourse}}">
+                        <div class="col-lg-2 center-block" style="max-height:100px">
+                            <div class="row img-course center-block" style="text-align:center">
+                                <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-course.svg" />
+                            </div>
+                        </div>
+                        <div class="col-lg-10">
+                            <div class="row"><span class="title-course">{{course.name}} - {{course.codeCourse}}</span></div>
+                            <div class="row" style="margin-right: 12px;">
+                                @SharedLocalizer["Sección"]: <span class="subtitle-course">{{course.codeSection}}</span>
+                                <div class="btn btn-sm btn-viewdetail btn-def" style="position: absolute;right: 20px;margin-top: -15px !important;">@SharedLocalizer["Ver_detalle"]</div>
+                            </div>
+                            <div class="row row-labels">
+                                <label class="label-default" ng-if="course.deparment != ''">{{course.deparment}}</label>
+                                &nbsp;
+                                <label class="label-default" ng-if="course.faculty != ''">{{course.faculty}}</label>
+                                &nbsp;
+                                <label class="label-default" ng-if="course.type != ''">{{course.type}}</label>
+                                @*&nbsp;
+        <label class="label-default" ng-if="couowl-carousel owl-themerse.area != ''">{{course.area}}</label>*@
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="row row-course center-block course-hover text-center" ng-if="!listCourses"><img src="@Url.Content("~/images/loading.gif")" style="padding: 32px;" /></div>
+                <div class="row row-course center-block course-hover text-center" ng-if="!listCourses"><img src="@Url.Content("~/images/loading.gif")" style="padding: 32px;" /></div>
+                <div class="row row-course center-block course-hover text-center" ng-if="!listCourses"><img src="@Url.Content("~/images/loading.gif")" style="padding: 32px;" /></div>
+                <p style="padding-left:15px;" class="no-data-message" ng-if="listCourses.length == 0">@SharedLocalizer["No_hay_cursos_registrados"]</p>
+            </div>
+        </div>
+        <div id="course-mobile" class="col-md-6" style="max-height:400px;">
+            <div class="row row-header dots-1-lines">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-courses.svg" />
+                <span class="title-header">&nbsp;@SharedLocalizer["Cursos"]</span>
+            </div>
+            <div class="row row-body box-courses">
+                <div class="row row-course center-block" ng-repeat="course in listCourses">
+                    <a href="@Url.Action("Index","Course")?s={{course.sectionId}}">
+                        <div class="col-md-2 center-block" style="max-height:100px">
+                            <div class="row img-course center-block" style="text-align:center">
+                                <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-course.svg" />
+                            </div>
+                        </div>
+                        <div class="col-md-10 course-data">
+                            <div class="row"><span class="title-course">{{course.name}} - {{course.codeCourse}}</span></div>
+                            <div class="row" style="margin-right: 12px;">
+                                @SharedLocalizer["Sección"]:<span class="subtitle-course">{{course.codeSection}}</span>
+                            </div>
+                            <div class="row row-labels">
+                                <div class="row row-labels">
+                                    <label class="label-default" ng-if="course.deparment != ''">{{course.deparment}}</label>
+                                    &nbsp;
+                                    <label class="label-default" ng-if="course.faculty != ''">{{course.faculty}}</label>
+                                    &nbsp;
+                                    <label class="label-default" ng-if="course.type != ''">{{course.type}}</label>
+                                    @*&nbsp;<label class="label-default" ng-if="course.area != ''">{{course.area}}</label>*@
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="text-center" ng-if="!listCourses">
+                    <div class="row row-course center-block course-hover text-center" ng-if="!listCourses"><img src="@Url.Content("~/images/loading.gif")" style="padding: 25px;" /></div>
+                    <div class="row row-course center-block course-hover text-center" ng-if="!listCourses"><img src="@Url.Content("~/images/loading.gif")" style="padding: 25px;" /></div>
+                    <p style="padding-left:15px;" class="no-data-message" ng-if="listCourses.length == 0">@SharedLocalizer["No_hay_cursos_registrados"]</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 hidden-sm" style="height:400px">
+            <div id="header-slider" class="row row-header">
+            </div>
+            <div class="row row-body2">
+                <div id="owl-demo" class="owl-carousel owl-theme" style="touch-action: manipulation">
+                    @foreach (var item in Model.ListNew)
+                    {
+                    <div class="item" style="text-align:center;height: 360px;background-image:url('@Url.Action("DownloadImage","Home", new { path = item.URL })')" title="@item.Alt">
+                        <div class="alt">@item.Alt</div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <hr class="col-md-12" style="color:#333333!important;border:0px !important" />
+        <div class="row">
+            <div class="col-md-6 content-Announcement">
+                <div class="row row-header">
+                    <a href="@Url.Action("Index","Announcement")">
+                        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-g-anuncios.svg" />
+                        <span class="title-header">&nbsp;@SharedLocalizer["Anuncios"]</span>
+                    </a>
+                    <a href="@Url.Action("Index","Announcement")" style="float:right;">
+                        <span class="title-header">Ver más</span>
+                    </a>
+                </div>
+                <div class="row col-body row-eq-height">
+                    <div class="col-sm-6 col-xs-12 item-Announcement" ng-repeat="item in listGeneralAnnouncement track by $index">
+                        <h3 class="dots-1-lines title-def">{{item.title}}</h3>
+                        <p class="dots-3-lines">{{item.content}}</p>
+                        <h4 class="title-def">{{item.area}}</h4>
+                        <h5>{{item.dateBegin}}</h5>
+                    </div>
+                    <div class="col-sm-6 col-xs-12 item-Announcement text-center" ng-if="!listGeneralAnnouncement">
+                        <img src="@Url.Content("~/images/loading.gif")" style="padding: 14px 0px;" />
+                    </div>
+                    <div class="col-sm-6 col-xs-12 item-Announcement text-center" ng-if="!listGeneralAnnouncement">
+                        <img src="@Url.Content("~/images/loading.gif")" style="padding: 14px 0px;" />
+                    </div>
+                </div>
+                <p style="padding-left:15px; text-align: center;margin: 50px 0px;" class="no-data-message" ng-if="listGeneralAnnouncement.length == 0">@SharedLocalizer["No_hay_anuncios_registrados"]</p>
+            </div>
+            <div class="col-md-6 content-dates">
+                <div class="row row-header">
+                    <a href="@Url.Action("Index","Calendar")">
+                        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-important-dates.svg" />
+                        <span class="title-header">&nbsp;@SharedLocalizer["Fechas_Importantes"]</span>
+                    </a>
+                </div>
+                <div class="row col-body row-eq-height">
+                    <div class="col-xs-12">
+                        <a ng-href="{{Calendars.url}}" class="col-md-6 item-dates" ng-repeat="Calendars in listCalendar track by $index">
+                            <h1 class="title-def">{{Calendars.dateDay}}</h1>
+                            <h2 class="title-def">{{Calendars.dateMonth}}</h2>
+                            <p class="dots-1-lines">{{Calendars.title}}</p>
+                            <h5 class="dots-2-lines" style="max-height:27px">@SharedLocalizer["Creado_por"]: {{Calendars.user}}</h5>
+                        </a>
+                        <div class="col-md-6 item-dates text-center" ng-if="!listCalendar">
+                            <img src="@Url.Content("~/images/loading.gif")" style="padding: 31.5px;" />
+                        </div>
+                        <div class="col-md-6 item-dates text-center" ng-if="!listCalendar">
+                            <img src="@Url.Content("~/images/loading.gif")" style="padding: 31.5px;" />
+                        </div>
+                        <p style="padding-left:15px; text-align: center;margin: 50px 0px;" class="no-data-message" ng-if="listCalendar.length == 0">@SharedLocalizer["No_hay_fechas_importantes_registradas"]</p>
+                    </div>
+                </div>
+            </div>
+            @*<div style="border-right: 1px solid #333333; height: 180px;" class="col-md-6 col-xs-6 col-sm-6 col-lg-2">
+                    <div class="row row-header">
+                        <a href="@Url.Action("Index","ResearchRepository")">
+                            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-repository.svg" />
+                            <span class="title-header">&nbsp;@SharedLocalizer["Investigaciones"]</span>
+                        </a>
+                    </div>
+                    <div class="row col-body row-eq-height">
+                        <a href="@Url.Action("Index","ResearchRepository")" style="width: 150px;margin: auto;margin-top: 15px;">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-investigacion.svg" class="img-responsive" />
+                        </a>
+                    </div>
+                </div>*@
+            @*<div class="col-md-12 col-xs-12 col-sm-12 col-lg-4">
+                <div class="row row-header">
+                    <a href="@Url.Action("Index","EVA")">
+                        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-eva-title.svg" />
+                        <span class="title-header">&nbsp;EVA</span>
+                    </a>
+                </div>
+                <div class="row col-body row-eq-height">
+                    <a href="@Url.Action("Index","EVA")" style="width: 150px;margin: auto;margin-top: 15px;">
+                        <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-Eva.svg" class="img-responsive" />
+                    </a>
+                </div>
+            </div>*@
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<input type="hidden" id="BeginningAnnouncement" value="@((Model.BeginningAnnouncements != null)?"true" : "false")" />
+@if (Model.BeginningAnnouncements != null && Model.BeginningAnnouncements.Any())
+{
+    var hascActive = false;
+
+    <div class="modal fade" id="BeginningAnnouncement_modal" role="dialog" aria-hidden="true" style="z-index: 3000;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="carouselannouncement" class="carousel slide carousel_announcement" data-ride="carousel">
+                        <div class="carousel-inner">
+                            @foreach (var item in Model.BeginningAnnouncements)
+                            {
+                                var icon = "";
+                                switch (item.Type)
+                                {
+                                    case 1:
+                                        icon = "la-info-circle";
+                                        break;
+                                    case 2:
+                                        icon = "la-warning";
+                                        break;
+                                    default:
+                                        icon = "la-info-circle";
+                                        break;
+                                }
+
+                                <div class="carousel-item @(!hascActive?"active":"")">
+                                    <h4 class="text-center"><i class="la @icon la-3x"></i> @item.Title.ToUpper()</h4>
+                                    <p>@Html.Raw(item.Description)</p>
+                                    @if (!string.IsNullOrEmpty(item.FileUrl))
+                                    {
+                                        <div class="text-center mt-3 mb-3">
+                                            <a class="btn btn-primary btn-sm" target="_blank" href="/documentos/@item.FileUrl">
+                                                <span>
+                                                    <i class="la la-download"></i>
+                                                    Archivo Adjunto
+                                                </span>
+                                            </a>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="/archivos/@item.ImageUrl" style="width:100%" />
+                                    }
+                                    else if (!string.IsNullOrEmpty(item.YouTubeUrl))
+                                    {
+                                        <div class="row">
+                                            <iframe style="width:100%;min-height:350px;max-height:500px" src="@item.YouTubeUrl.Replace("watch?v=", "embed/")">
+                                            </iframe>
+                                        </div>
+                                    }
+                                </div>
+                                hascActive = true;
+                            }
+                        </div>
+                        <a class="carousel-control-prev" href="#carouselannouncement" role="button" data-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="carousel-control-next" href="#carouselannouncement" role="button" data-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/home/index.css" asp-append-version="true" />
+    <link rel="stylesheet" type="text/css" href="~/lib/owl-carousel/owl.carousel.css" />
+    <link rel="stylesheet" type="text/css" href="~/lib/owl-carousel/owl.theme.css" />
+}
+@section scripts{
+    <script src="~/js/indexHome.js"></script>
+    <script src="~/lib/owl-carousel/owl.carousel.js"></script>
+    <script src="~/js/beginningannouncements.js"></script>
+    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+    {
+        @await Html.PartialAsync("/Views/Account/TestLiveChat.cshtml")
+    }
+    <script>
+        $(document).ready(function () {
+            $("#start-modal").modal("show");
+        });
+    </script>
+}

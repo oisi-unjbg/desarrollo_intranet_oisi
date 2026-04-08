@@ -1,0 +1,251 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CurriculumViewModels
+@model AddCurriculumViewModel
+
+<div class="m-form__content">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="m-alert m-alert--icon alert alert-danger alert-dismissable" role="alert">
+            <div class="m-alert__icon">
+                <i class="la la-warning"></i>
+            </div>
+            <div id="alert-text" class="m-alert__text">
+                <div asp-validation-summary="All"></div>
+            </div>
+            <div class="m-alert__close">
+                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="col-md-6 m-form__group-sub">
+        <label asp-for="Code" class="form-control-label"></label>
+        <input asp-for="Code" class="form-control" type="text" required autocomplete="off" />
+        <span asp-validation-for="Code" class="form-control-feedback"></span>
+    </div>
+    <div class="col-md-6 m-form__group-sub">
+        <label asp-for="StudyRegime" class="form-control-label"></label>
+        <select asp-for="StudyRegime" id="regime" class="form-control m-select2" asp-items="@Model.StudyRegimes" required>
+            <option></option>
+        </select>
+        <span asp-validation-for="StudyRegime" class="form-control-feedback"></span>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="col-md-4 m-form__group-sub">
+        <label for="faculty" class="form-control-label">Facultad</label>
+        <select id="faculty" class="form-control m-select2" required>
+            <option></option>
+        </select>
+        <span class="form-control-feedback"></span>
+    </div>
+    <div class="col-md-4 m-form__group-sub">
+        <label asp-for="CareerId" class="form-control-label"></label>
+        <select asp-for="CareerId" id="career" class="form-control m-select2" required>
+            <option></option>
+        </select>
+        <span asp-validation-for="CareerId" class="form-control-feedback"></span>
+    </div>
+    <div class="col-md-4 m-form__group-sub">
+        <label asp-for="AcademicProgramId" class="form-control-label"></label>
+        <select asp-for="AcademicProgramId" id="academicProgram" class="form-control m-select2">
+            <option></option>
+        </select>
+        <span asp-validation-for="AcademicProgramId" class="form-control-feedback"></span>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="col-md-6 m-form__group-sub">
+        <label asp-for="ValidityStart" class="form-control-label"></label>
+        <input asp-for="ValidityStart" class="form-control" type="text" autocomplete="off" required />
+        <span asp-validation-for="ValidityStart" class="form-control-feedback"></span>
+    </div>
+    <div class="col-md-6 m-form__group-sub">
+        <label asp-for="ValidityEnd" class="form-control-label"></label>
+        <input asp-for="ValidityEnd" class="form-control" type="text" autocomplete="off" />
+        <span asp-validation-for="ValidityEnd" class="form-control-feedback"></span>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="col-md-3 m-form__group-sub">
+        <label asp-for="ElectiveCredits" class="form-control-label"></label>
+        <input asp-for="ElectiveCredits" class="form-control" required autocomplete="off" />
+        <span asp-validation-for="ElectiveCredits" class="form-control-feedback"></span>
+    </div>
+
+    <div class="col-md-3 m-form__group-sub">
+        <label asp-for="ExtracurricularCredits" class="form-control-label"></label>
+        <input asp-for="ExtracurricularCredits" class="form-control" required autocomplete="off" />
+        <span asp-validation-for="ExtracurricularCredits" class="form-control-feedback"></span>
+    </div>
+    <div class="col-md-3 m-form__group-sub">
+        <label asp-for="RequiredCredits" class="form-control-label"></label>
+        <input asp-for="RequiredCredits" class="form-control" required autocomplete="off" />
+        <span asp-validation-for="RequiredCredits" class="form-control-feedback"></span>
+    </div>
+    <div class="col-md-3 m-form__group-sub">
+        <label asp-for="ProfessionalPracticeHours" class="form-control-label"></label>
+        <input asp-for="ProfessionalPracticeHours" class="form-control" required autocomplete="off" />
+        <span asp-validation-for="ProfessionalPracticeHours" class="form-control-feedback"></span>
+    </div>
+</div>
+
+@if (Model.EnabledCurriculumCompetencie)
+{
+    if (Model.IsEdit)
+    {
+        <div class="form-group m-form__group row">
+            <div class="col-md-5 m-form__group-sub">
+                <label asp-for="GeneralCompetencies" class="form-control-label"></label>
+                <select class="m-select2" asp-for="GeneralCompetencies" multiple></select>
+                <span asp-validation-for="GeneralCompetencies" class="form-control-feedback"></span>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="button" class="btn btn-accent m-btn m-btn--icon btn-lg m-btn--icon-only btn_edit_competencies" data-type="1">
+                    <i class="la la-edit"></i>
+                </button>
+            </div>
+
+            <div class="col-md-5 m-form__group-sub">
+                <label asp-for="SpecificCompetencies" class="form-control-label"></label>
+                <select class="m-select2" asp-for="SpecificCompetencies" multiple></select>
+                <span asp-validation-for="SpecificCompetencies" class="form-control-feedback"></span>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="button" class="btn btn-accent m-btn m-btn--icon btn-lg m-btn--icon-only btn_edit_competencies" data-type="2">
+                    <i class="la la-edit"></i>
+                </button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="form-group m-form__group row">
+            <div class="col-md-6 m-form__group-sub">
+                <label asp-for="GeneralCompetencies" class="form-control-label"></label>
+                <select class="m-select2" asp-for="GeneralCompetencies" multiple></select>
+                <span asp-validation-for="GeneralCompetencies" class="form-control-feedback"></span>
+            </div>
+
+            <div class="col-md-6 m-form__group-sub">
+                <label asp-for="SpecificCompetencies" class="form-control-label"></label>
+                <select class="m-select2" asp-for="SpecificCompetencies" multiple></select>
+                <span asp-validation-for="SpecificCompetencies" class="form-control-feedback"></span>
+            </div>
+        </div>
+    }
+}
+
+<div class="m-form__section m-form__section--last">
+    <div class="m-form__heading">
+        <h3 class="m-form__heading-title">Resoluci&oacute;n de creaci&oacute;n</h3>
+    </div>
+    <div class="form-group m-form__group row">
+        <div class="col-md-6 m-form__group-sub">
+            <label asp-for="CreationResolution" class="form-control-label"></label>
+            <input asp-for="CreationResolution" class="form-control" required />
+            <span asp-validation-for="CreationResolution" class="form-control-feedback"></span>
+        </div>
+        <div class="col-md-6 m-form__group-sub">
+            <label asp-for="CreationResolutionDate" class="form-control-label"></label>
+            <input asp-for="CreationResolutionDate" class="form-control" type="text" autocomplete="off" required />
+            <span asp-validation-for="CreationResolutionDate" class="form-control-feedback"></span>
+        </div>
+    </div>
+    <div class="form-group m-form__group">
+        <label asp-for="CreationResolutionFile" class="form-control-label"></label>
+        <div></div>
+        <div class="custom-file">
+            <input asp-for="CreationResolutionFile" class="custom-file-input" accept="application/pdf" lang="es" />
+            <label class="custom-file-label" for="ResolutionFile">
+                Seleccione un archivo
+            </label>
+        </div>
+    </div>
+    @if (ViewBag.EditModelId != null)
+    {
+        <div class="form-group m-form__group">
+            <label>
+                Descargue la resoluci&oacute;n actual <a target="_blank" asp-action="DownloadCreationResolution" asp-controller="Curriculum" asp-area="Admin" asp-route-id="@ViewBag.EditModelId">aqu&iacute;</a>
+            </label>
+        </div>
+    }
+</div>
+
+
+<div class="m-form__section m-form__section--last">
+    <div class="m-form__heading">
+        <h3 class="m-form__heading-title">Resoluci&oacute;n de aprobaci&oacute;n</h3>
+    </div>
+    <div class="form-group m-form__group row">
+        <div class="col-md-6 m-form__group-sub">
+            <label asp-for="AprobeResolution" class="form-control-label"></label>
+            <input asp-for="AprobeResolution" class="form-control" />
+            <span asp-validation-for="AprobeResolution" class="form-control-feedback"></span>
+        </div>
+        <div class="col-md-6 m-form__group-sub">
+            <label asp-for="AprobeResolutionDate" class="form-control-label"></label>
+            <input asp-for="AprobeResolutionDate" class="form-control" type="text" autocomplete="off" />
+            <span asp-validation-for="AprobeResolutionDate" class="form-control-feedback"></span>
+        </div>
+    </div>
+    <div class="form-group m-form__group">
+        <label asp-for="AprobeResolutionFile" class="form-control-label"></label>
+        <div></div>
+        <div class="custom-file">
+            <input asp-for="AprobeResolutionFile" class="custom-file-input" accept="application/pdf" lang="es" />
+            <label class="custom-file-label" for="ResolutionFile">
+                Seleccione un archivo
+            </label>
+        </div>
+    </div>
+    @if (ViewBag.EditModelId != null)
+    {
+        <div class="form-group m-form__group">
+            <label>
+                Descargue la resoluci&oacute;n actual <a target="_blank" asp-action="AprobeCreationResolution" asp-controller="Curriculum" asp-area="Admin" asp-route-id="@ViewBag.EditModelId">aqu&iacute;</a>
+            </label>
+        </div>
+    }
+</div>
+
+<div class="m-form__section m-form__section--last">
+    <div class="m-form__heading">
+        <h3 class="m-form__heading-title">Resolución de Consejo Universitario</h3>
+    </div>
+    <div class="form-group m-form__group row">
+        <div class="col-md-6 m-form__group-sub">
+            <label asp-for="UniversityAssemblyResolution" class="form-control-label"></label>
+            <input asp-for="UniversityAssemblyResolution" class="form-control" />
+            <span asp-validation-for="CreationResolution" class="form-control-feedback"></span>
+        </div>
+        <div class="col-md-6 m-form__group-sub">
+            <label asp-for="UniversityAssemblyResolutionDate" class="form-control-label"></label>
+            <input asp-for="UniversityAssemblyResolutionDate" class="form-control" type="text" autocomplete="off" />
+            <span asp-validation-for="UniversityAssemblyResolutionDate" class="form-control-feedback"></span>
+        </div>
+    </div>
+    <div class="form-group m-form__group">
+        <label asp-for="UniversityAssemblyResolutionFile" class="form-control-label"></label>
+        <div></div>
+        <div class="custom-file">
+            <input asp-for="UniversityAssemblyResolutionFile" class="custom-file-input" accept="application/pdf" lang="es" />
+            <label class="custom-file-label" for="ResolutionFile">
+                Seleccione un archivo
+            </label>
+        </div>
+    </div>
+    @if (ViewBag.EditModelId != null && !string.IsNullOrEmpty(Model.UniversityAssemblyResolutionFileStr))
+    {
+        <div class="form-group m-form__group">
+            <label>
+                Descargue la resoluci&oacute;n actual <a target="_blank" href="/documentos/@Model.UniversityAssemblyResolutionFileStr"> aqu&iacute;</a>
+            </label>
+        </div>
+    }
+</div>

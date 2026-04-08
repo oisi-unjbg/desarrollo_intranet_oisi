@@ -1,0 +1,243 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.AcademicAgreement
+@model AgreementViewModel
+@{
+    ViewData["Title"] = "Convenios";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "AcademicAgreement", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name =  (string)ViewData["Action"] + " convenios" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "AcademicAgreement", new { area = "Admin" });
+
+    var disabled = (string)ViewData["Action"] == AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Details;
+    var disabledEditing = (string)ViewData["Action"] == AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Edit;
+    var visible = (string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Renovate ? "" : "hidden";
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @((string)ViewData["Action"]) convenio
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+
+        <form id="agreementForm" class="m-form m-form--state" asp-action="@ViewData["FormAction"]" asp-controller="AcademicAgreement" asp-area="Admin" enctype="multipart/form-data">
+            <div class="m-portlet__body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="m-form__content">
+                        <div class="m-alert alert-dismissible alert alert-danger" role="alert" id="termAlert">
+                            <div class="m-alert__text" id="termAlertText">
+                                <div asp-validation-summary="All"></div>
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="form-group m-form__group">
+                    <input id="input-Type" value="@((Model.Type is null)?"":(string.Join(",", Model.Type)))" hidden />
+                    <input id="input-EndDate" value="@Model.EndDate" hidden />
+                    <input asp-for="Id" class="form-control" autocomplete="off" hidden />
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="FacultyIds" class="form-control-label"></label>
+                            <select asp-for="FacultyIds" class="form-control" required disabled="@disabled" multiple></select>
+                            <span asp-validation-for="FacultyIds" class="form-control-feedback text-danger"></span>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="ResolutionNumber" class="form-control-label"></label>
+                            <input asp-for="ResolutionNumber" class="form-control" type="text" required disabled="@disabled" autocomplete="off" />
+                            <span asp-validation-for="ResolutionNumber" class="form-control-feedback text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Code" class="form-control-label"></label>
+                            <input asp-for="Code" class="form-control" type="text" required disabled="@disabled" autocomplete="off" />
+                            <span asp-validation-for="Name" class="form-control-feedback text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Name" class="form-control-label"></label>
+                            <input asp-for="Name" class="form-control" type="text" required disabled="@disabled" autocomplete="off" />
+                            <span asp-validation-for="Name" class="form-control-feedback text-danger"></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group m-form__group row" @visible>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label asp-for="PersonInCharge" class="form-control-label"></label>
+                            <input asp-for="PersonInCharge" class="form-control" type="text" required disabled="@disabled" autocomplete="off" />
+                            <span asp-validation-for="PersonInCharge" class="form-control-feedback text-danger"></span>
+                        </div>
+
+                        @if ((string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Renovate)
+                        {
+                            <div class="col-md-4 m-form__group-sub">
+                                <label asp-for="Type"></label>
+                                <select asp-for="Type" class="form-control m-select2" value="@Model.Type" multiple required disabled="@(disabledEditing?disabledEditing:disabled)">
+                                    <option></option>
+                                </select>
+                                <span asp-validation-for="Type" class="form-control-feedback text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 m-form__group-sub">
+                                <label class="form-control-label">Tipo de Admisión</label>
+                                <input class="form-control" type="text" value="@AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.AGREEMENT_ADMISSION_TYPE.NAME" disabled autocomplete="off" />
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-3 m-form__group-sub">
+                            <label asp-for="StartDate"></label>
+                            <input asp-for="StartDate" class="form-control bg-white" type="text" required disabled="@(disabledEditing?disabledEditing:disabled)" autocomplete="off" readonly="readonly" />
+                            <span asp-validation-for="StartDate" class="form-control-feedback text-danger"></span>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label for="isIndefined">Fecha Fin Indefinida</label><br />
+                            <input id="isIndefined" name="isIndefined" class="cuack" type="checkbox" disabled="@disabled">
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label asp-for="EndDate"></label>
+                            <input asp-for="EndDate" class="form-control bg-white" type="text" disabled="@(Model.EndDate==""||Model.EndDate=="Indefinida"?"disabled":"")" autocomplete="off" readonly="readonly" />
+                            <span asp-validation-for="EndDate" class="form-control-feedback text-danger"></span>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label asp-for="ResolutionDate"></label>
+                            <input asp-for="ResolutionDate" class="form-control bg-white" type="text" required disabled="@disabled" autocomplete="off" readonly="readonly" />
+                            <span asp-validation-for="ResolutionDate" class="form-control-feedback text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row" @visible>
+                        <div class="col-md-12 m-form__group-sub">
+                            <label asp-for="Description" class="form-control-label"></label>
+                            <textarea rows="5" class="form-control" asp-for="Description" disabled="@disabled"></textarea>
+                            <span asp-validation-for="Description" class="form-control-feedback text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row" @visible>
+                        @if ((string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Renovate)
+                        {
+                            <div class="col-md-2 m-form__group-sub">
+                                <label for="IsUrl">Agregar URL</label><br />
+                                <input id="IsUrl" name="IsUrl" class="cuack" type="checkbox" disabled="@disabled">
+                            </div>
+
+                            <div class="col-md-10 m-form__group-sub" style="display:none" id="urlfile">
+                                <label asp-for="UrlFile" class="form-control-label"></label>
+                                <input asp-for="UrlFile" class="form-control" type="url" autocomplete="off" value=" " />
+                                <span asp-validation-for="UrlFile" class="form-control-feedback text-danger"></span>
+                                <span class="m-form__help">La url debe contener http:// o https://</span>
+                            </div>
+                        }
+
+                        @if ((string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Details && (string)ViewData["Action"] != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Actions.Renovate)
+                        {
+                            <div class="col-md-10 m-form__group-sub" id="file--input">
+                                <label asp-for="File" class="form-control-label"></label>
+                                <div class="custom-file">
+                                    <input asp-for="File" type="file" class="custom-file-input" accept="application/msword, application/pdf" disabled="@disabled" lang="es" />
+                                    <label class="custom-file-label" for="File">
+                                        Seleccione un archivo
+                                    </label>
+                                </div>
+                                <span asp-validation-for="File" class="form-control-feedback text-danger"></span>
+                                <span class="m-form__help">Solo archivos .docx, .pdf - Tamaño maximo permitido 10MB</span>
+                            </div>
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.UrlFile))
+                    {
+                        @if (Model.FileType == AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.AgreementFileType.FILE)
+                        {
+                            <div class="form-group m-form__group row">
+                                <div class="col-md-12 m-form__group-sub">
+                                    <button data-id="@Model.Id" class="btn btn-primary btn-sm btn-download-document m-btn m-btn--icon" type="button">
+                                        <span>
+                                            <i class="la la-download"></i>
+                                            <span>Descargar Archivo</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-group m-form__group row">
+                                <div class="col-md-12 m-form__group-sub">
+                                    <a href="@Model.UrlFile" class="btn btn-primary btn-sm m-btn m-btn-icon" target="_blank">
+                                        <span>
+                                            <i class="la la-mail-forward"></i>
+                                            <span>Ir al enlace</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="AcademicAgreement" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            @if (!disabled)
+                            {
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-form-save">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Guardar</span>
+                                    </span>
+                                </button>
+                            }
+                            @if (disabled && (Model.Status != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Status.EXPIRED || Model.Status != AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Status.CLOSETOEXPIRE))
+                            {
+                                <a asp-action="Renovate" asp-controller="AcademicAgreement" asp-area="Admin" asp-route-id="@Model.Id" class="btn btn-secondary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Renovar contrato</span>
+                                    </span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var FacultiesIds = @Json.Serialize(Model.FacultyIds)
+    </script>
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script src="~/js/areas/admin/academicAgreement/addEdit.js" asp-append-version="true"></script>
+}

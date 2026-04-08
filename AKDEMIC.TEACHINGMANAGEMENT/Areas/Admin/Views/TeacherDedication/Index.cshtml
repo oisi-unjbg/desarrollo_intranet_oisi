@@ -1,0 +1,196 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.TeacherDedicationViewModel.TeacherDedicationViewModel
+@{
+    ViewBag.Title = "Dedicación de Docente";
+    ViewBag.SubTitle = "Listado de Dedicación de Docente";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+};
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#create_modal" class="btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva Dedicación de Docente</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="create_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nueva Dedicación de Docente
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-controller="TeacherDedication" asp-action="AddTeacherDedication" data-ajax="true" data-ajax-method="POST"
+                  data-ajax-begin="DefaultAjaxFunctions.beginAjaxCall" data-ajax-complete="DefaultAjaxFunctions.endAjaxCall" data-ajax-success="DefaultAjaxFunctions.ajaxSuccess" data-ajax-failure="DefaultAjaxFunctions.createFailure">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class=" row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label asp-for="Name">Nombre:</label>
+                            <input asp-for="Name" id="cName" class="form-control m-input" placeholder="Nombre de la Dedicación de Docente" required>
+                        </div>
+                    </div>
+                    <div class=" row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MaxLessonsHours">Max Horas Lectivas:</label>
+                            <input asp-for="MaxLessonsHours" id="cMaxLessonsHours" class="form-control m-input" placeholder="Max Horas Lectivas" required type="number">
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MinLessonsHours">Min Horas Lectivas:</label>
+                            <input asp-for="MinLessonsHours" id="cMinLessonsHours" class="form-control m-input" placeholder="Min Horas Lectivas" required type="number">
+                        </div>
+                    </div>
+                    <div class=" row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MaxNoLessonsHours">Max Horas Lectivas:</label>
+                            <input asp-for="MaxNoLessonsHours" id="cMaxNoLessonsHours" class="form-control m-input" placeholder="Max Horas No Lectivas" required type="number">
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MinNoLessonsHours">Min Horas Lectivas:</label>
+                            <input asp-for="MinNoLessonsHours" id="cMinNoLessonsHours" class="form-control m-input" placeholder="Min Horas No Lectivas" required type="number">
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label asp-for="Status">Estado:</label>
+                            <label class="m-checkbox">
+                                <input asp-for="Status" class="form-control" type="checkbox" value="true" id="cStatus" />
+                                <label asp-for="Status">Activo</label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="edit_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">
+                    Editar Dedicación de Docente
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="TeacherDedication" asp-action="EditTeacherDedication" data-ajax="true" data-ajax-method="POST"
+                  data-ajax-begin="DefaultAjaxFunctions.beginAjaxCall" data-ajax-complete="DefaultAjaxFunctions.endAjaxCall" data-ajax-success="DefaultAjaxFunctions.ajaxSuccess" data-ajax-failure="DefaultAjaxFunctions.editFailure">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="Id" id="eId" required hidden>
+                    <div class=" row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label asp-for="Name">Nombre:</label>
+                            <input asp-for="Name" id="eName" class="form-control m-input" placeholder="Nombre de la Dedicación de Docente" required>
+                        </div>
+                    </div>
+                    <div class=" row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MaxLessonsHours">Max Horas Lectivas:</label>
+                            <input asp-for="MaxLessonsHours" id="eMaxLessonsHours" class="form-control m-input" placeholder="Max Horas Lectivas" required type="number">
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MinLessonsHours">Min Horas Lectivas:</label>
+                            <input asp-for="MinLessonsHours" id="eMinLessonsHours" class="form-control m-input" placeholder="Min Horas Lectivas" required type="number">
+                        </div>
+                    </div>
+                    <div class=" row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MaxNoLessonsHours">Max Horas Lectivas:</label>
+                            <input asp-for="MaxNoLessonsHours" id="eMaxNoLessonsHours" class="form-control m-input" placeholder="Max Horas No Lectivas" required type="number">
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label asp-for="MinNoLessonsHours">Min Horas Lectivas:</label>
+                            <input asp-for="MinNoLessonsHours" id="eMinNoLessonsHours" class="form-control m-input" placeholder="Min Horas No Lectivas" required type="number">
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label asp-for="Status">Estado:</label>
+                            <label class="m-checkbox">
+                                <input asp-for="Status" class="form-control" type="checkbox" value="true" id="eStatus" />
+                                <label asp-for="Status">Activo</label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="editSubmit" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/jquery-ajax-unobtrusive.min.js"></script>
+    <script src="~/js/areas/admin/dedicationteacher/index.js"></script>
+}

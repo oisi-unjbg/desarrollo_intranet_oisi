@@ -1,0 +1,212 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.SerialNumberViewModels.IndexViewModel
+
+@{
+    ViewData["Title"] = "Gestión de números de serie";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Números de serie" }
+};
+
+    var hasOnlinePayment = Convert.ToBoolean(ViewBag.onlinePayment);
+}
+@*<style>
+    table.table-striped.table-bordered {
+        margin: 0 auto;
+        width: 100%;
+        clear: both;
+        border-collapse: collapse;
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+</style>*@
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de números de serie
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" id="add-serie" data-target="#addSeries" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva serie</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <table class="table table-striped table-bordered" id="users_table">
+                    <thead>
+                        <tr>
+                            <th>Tipo doc.</th>
+                            <th>Serie</th>
+                            <th>Usuario</th>
+                            @*<th>Nombre completo</th>*@
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+          
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addSeries" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nueva serie
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="createForm" asp-controller="SerialNumber" asp-action="Create" asp-area="Admin" class="m-form m-form--state">
+                <div class="modal-body">
+                    @*<div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="createAlert">
+            <div class="m-alert__text" id="createAlertText">
+                Oh rayos! Ocurri&oacute; un error en el servidor
+            </div>
+            <div class="m-alert__close">
+                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+            </div>
+        </div>*@
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="DocumentType"></label>
+                            <select asp-for="DocumentType" id="cDocumentType" asp-items="Model.DocumentTypes" class="form-control"></select>
+                            @*<input asp-for="DocumentType" id="cDocumentType" class="form-control m-input" placeholder="Tipo de documento" required autocomplete="off">*@
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Series"></label>
+                            <input asp-for="Series" id="cSeries" class="form-control m-input" placeholder="Nro. serie" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="UserId"></label>
+                        <select asp-for="UserId" class="form-control m-select2" id="cUser">
+                            <option></option>
+                        </select>
+                    </div>
+
+                    @if (hasOnlinePayment)
+                    {
+                        <div class="m-form__group form-group row">
+                            <label asp-for="IsBankSerialNumber" class="col-6 col-form-label"></label>
+                            <div class="col-3">
+                                <span class="m-switch">
+                                    <label>
+                                        <input asp-for="IsBankSerialNumber" id="cIsBankSerialNumber" type="checkbox" checked="checked">
+                                        <span></span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editSeries" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar serie
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="editForm" asp-controller="SerialNumber" asp-action="Update" asp-area="Admin" class="m-form m-form--state">
+                <input asp-for="Id" id="eId" hidden />
+                <div class="modal-body">
+                    @*<div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="createAlert">
+            <div class="m-alert__text" id="createAlertText">
+                Oh rayos! Ocurri&oacute; un error en el servidor
+            </div>
+            <div class="m-alert__close">
+                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+            </div>
+        </div>*@
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="DocumentType"></label>
+                            <select asp-for="DocumentType" id="eDocumentType" asp-items="Model.DocumentTypes" class="form-control"></select>
+                            @*<input asp-for="DocumentType" id="cDocumentType" class="form-control m-input" placeholder="Tipo de documento" required autocomplete="off">*@
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Series"></label>
+                            <input asp-for="Series" id="eSeries" class="form-control m-input" placeholder="Nro. serie" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="UserId"></label>
+                        <select asp-for="UserId" class="form-control m-select2" id="eUser">
+                            <option></option>
+                        </select>
+                    </div>
+
+                    @if (hasOnlinePayment)
+                    {
+                        <div class="m-form__group form-group row">
+                            <label asp-for="IsBankSerialNumber" class="col-6 col-form-label"></label>
+                            <div class="col-3">
+                                <span class="m-switch">
+                                    <label>
+                                        <input asp-for="IsBankSerialNumber" id="eIsBankSerialNumber" type="checkbox" checked="checked">
+                                        <span></span>
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/serialnumber/index.js" asp-append-version="true"></script>
+}
+

@@ -1,0 +1,111 @@
+﻿@model CommonReportServiceModel<LibraryReportViewModel>
+
+@{
+    ViewBag.Title = "Biblioteca";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Sistemas de Información", Controller = "InformationSystem", Action = "Index" },
+new BreadcrumbViewData { Name = "Biblioteca", Url= $"/sistemas-de-informacion/biblioteca"},
+new BreadcrumbViewData { Name = "Reporte general de biblioteca", Url= $"/sistemas-de-informacion/biblioteca/reporte-general-de-biblioteca"},
+};
+
+    var reportModel = Model.ReportModel;
+}
+@section Styles {
+
+    <style>
+
+        .section-container {
+            padding: 5px;
+        }
+
+        .index-section {
+            width: 100%;
+            /*height: 140px;*/
+            border-bottom-right-radius: 20px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .index-section-title-container {
+            width: 100%;
+        }
+
+        .index-section-title {
+            font-size: 15px;
+            font-weight: 500;
+            /*margin: 0;*/
+        }
+
+        .index-section-arrowbutton-container {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+        }
+    </style>
+
+}
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>@Model.ReportModel?.ReportCareer?.ReportName</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <table class="table table-striped table-bordered" id="datatable_Careers">
+                        <thead>
+                            <tr>
+                                <th>Carrera</th>
+                                <th>Cant.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+@*                            @foreach (var item in Model.ReportModel?.ReportCareer?.ListCareer)
+                            {
+                                <tr>
+                                    <td>@item.carrera</td>
+                                    <td>@item.cantidad</td>
+                                </tr>
+                            }*@
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>@Model.ReportModel?.ReportLibrary?.ReportName</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <table class="table table-striped table-bordered" id="datatable_Library">
+                        <thead>
+                            <tr>
+                                <th>Biblioteca</th>
+                                <th>Cant.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+@*                            @foreach (var item in Model.ReportModel?.ReportLibrary?.ListLibrary)
+                            {
+                                <tr>
+                                    <td>@item.biblioteca</td>
+                                    <td>@item.cantidad</td>
+                                </tr>
+                            }*@
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/views/informationsystems/report/library/generalreports.js"></script>
+}

@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = $"Cuestionario";
+    var postulationId = ViewBag.PostulationId;
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Postulaciones", Area ="Admin" ,Controller = "Postulation",Action ="Index"},
+new BreadcrumbViewData { Name = "Detalles Postulación", Url = $"/admin/postulaciones/detalles/{postulationId}"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a asp-area="Admin" asp-controller="Postulation" asp-action="QuestionnaireAsPDF" asp-route-postulationId="@postulationId" class="btn btn-primary btn-sm m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-download"></i>
+                        <span>Descargar Cuestionario</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <input type="hidden" value="@postulationId" id="postulationId" />
+        <div class="m-portlet__body">
+            <div id="questionnaire_section"></div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link href="~/css/views/publication/respondQuestionaire.css" rel="stylesheet"/>
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/postulation/questionnaire.js"></script>
+}

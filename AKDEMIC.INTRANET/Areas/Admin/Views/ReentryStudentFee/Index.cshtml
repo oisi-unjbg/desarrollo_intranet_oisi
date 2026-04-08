@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewBag.Title = "Asignación de Escala";
+    ViewBag.SubTitle = "Asignar escala de estudiantes reingresantes";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="form-group m-form__group row">
+                <div class="col-xl-10 order-2 order-xl-1">
+                    <div class="row">
+                        <div class="form-group m-form__group col-xl-3">
+                            <label>Periodo Académico</label>
+                            <select class="form-control m-input m-select2 select2-terms"></select>
+                        </div>
+                        <div class="form-group m-form__group col-xl-3">
+                            <label>Escuela</label>
+                            <select class="form-control m-input m-select2 select2-careers"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 order-1 order-xl-2 m--align-right">
+                </div>
+            </div>
+            <table class="table table-hover table-striped table-bordered students-datatable"></table>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Asignar escala
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-action="UpdateStudentFee">
+                <div class="modal-body">
+                    <input hidden id="edit-student-id" name="studentId" />
+                    <input hidden id="current-fee" />
+                    <input hidden id="current-fee-term" />
+                    <div class="form-group m-form__group">
+                        <label>Escala de Pago</label>
+                        <select id="scale-select" class="form-control m-input m-select2" disabled></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Cantidad de Cuotas</label>
+                        <select id="enrollment-fee-select" name="enrollmentFeeId" class="form-control m-input m-select2" disabled></select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/reentrystudentfee/index.js" asp-append-version="true"></script>
+}

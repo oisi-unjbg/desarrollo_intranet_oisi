@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.SurveyManagementViewModels
+{
+    public class QuestionViewModel
+    {
+        public Guid Id { get; set; }
+
+        public Guid SurveyId { get; set; }
+
+        [Display(Name = "Tipo de Pregunta")]
+        public int Type { get; set; }
+
+        public Guid SurveyItemId { get; set; }
+
+        [Display(Name = "Descripción")]
+        public string Description { get; set; }
+
+        public List<AnswerViewModel> Answers { get; set; }
+    }
+    
+    public class QuestionCreateViewModel: QuestionCommonFieldsViewModel
+    {
+        [Required]
+        public Guid SurveyItemId { get; set; }
+    }
+
+    public class QuestionCommonFieldsViewModel
+    {
+        [Required]
+        [Display(Name = "Tipo de Pregunta")]
+        public int Type { get; set; }
+
+        [Required]
+        [Display(Name = "Descripción")]
+        public string Description { get; set; }
+
+        public List<AnswerCreateViewModel> Answers { get; set; }
+    }
+
+    public class QuestionEditViewModel: QuestionCommonFieldsViewModel
+    {
+        [Required]
+        public Guid Id { get; set; }
+
+    }
+
+
+}

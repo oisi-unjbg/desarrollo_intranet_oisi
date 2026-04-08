@@ -1,0 +1,252 @@
+﻿@using AKDEMIC.JOBEXCHANGE.Areas.Company.ViewModels.JobOfferViewModels
+@model CreateViewModel
+@{
+    ViewData["Title"] = "Ofertas laborales";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "JobOffer", Action = "Index", Area = "Company" },
+new BreadcrumbViewData { Name = "Crear Oferta" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "JobOffer", new { area = "Company" });
+}
+
+@section Styles {
+    <link href="~/css/areas/company/joboffer/create.css" rel="stylesheet" type="text/css" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Nueva oferta laboral
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+        <form id="form" class="m-form m-form--state" method="post" enctype="multipart/form-data" >
+            <div class="m-portlet__body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="m-form__content">
+                        <div class="m-alert alert-dismissible alert alert-danger" role="alert" id="termAlert">
+                            <div class="m-alert__text" id="termAlertText">
+                                <div asp-validation-summary="All"></div>
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                    <div class="m-form__section m-form__section--first">
+                        <div class="m-form__heading">
+                            <h3 class="m-form__heading-title">Acerca de la postulaci&oacute;n</h3>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="Position" class="form-control-label"></label>
+                                <input asp-for="Position" class="form-control" required autocomplete="off" maxlength="200" />
+                            </div>
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="Area" class="form-control-label"></label>
+                                <input asp-for="Area" class="form-control" type="text" required maxlength="200" autocomplete="off" />
+                            </div>
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="Location" class="form-control-label">Lugar de puesto de trabajo</label>
+                                <input asp-for="Location" class="form-control" required autocomplete="off" maxlength="500" />
+                            </div>
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="Salary" class="form-control-label"></label>
+                                <input asp-for="Salary" class="form-control" type="number" autocomplete="off" min="0" />
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-12 m-form__group-sub">
+                                <label><b>Sólo se permite archivos de tipo .pdf</b></label>
+                                <div class="custom-file">
+                                    <input asp-for="DocumentFile" type="file" class="custom-file-input" placeholder="Documento" accept="application/pdf">
+                                    <label class="custom-file-label" for="DocumentFile">Seleccione archivo</label>
+                                </div>
+                                <label>Tama&ntilde;o máximo del archivo: 10MB </label>
+                            </div>                       
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="Vacancies" class="form-control-label"></label>
+                                <input asp-for="Vacancies" class="form-control" required autocomplete="off" type="number" min="0" />
+                            </div>
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="WorkType" class="form-control-label"></label>
+                                <select asp-for="WorkType" asp-items="Model.WorkTypes" class="form-control" required></select>
+                            </div>
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="Type" class="form-control-label"></label>
+                                <select asp-for="Type" asp-items="Model.Types" class="form-control" required></select>
+                            </div>
+                            <div class="col-md-3 m-form__group-sub">
+                                <label asp-for="MinimumFormationRequired" class="form-control-label"></label>
+                                <select asp-for="MinimumFormationRequired" asp-items="Model.MinimumFormationRequireds" class="form-control" required></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-md-6 m-form__group-sub">
+                                <label asp-for="Benefits" class="form-control-label"></label>
+                                <textarea asp-for="Benefits" class="form-control" required autocomplete="off" style="height:140px; resize:none;" maxlength="1000"></textarea>
+                            </div>
+                            <div class="col-md-6 m-form__group-sub">
+                                <label asp-for="Functions" class="form-control-label"></label>
+                                <textarea asp-for="Functions" class="form-control" required autocomplete="off" style="height:140px; resize:none;" maxlength="1000"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Tiempo de visibilidad</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4 m-form__group-sub">
+                            <label asp-for="StartDate" class="form-control-label"></label>
+                            <input asp-for="StartDate" class="form-control" required autocomplete="off" />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label asp-for="EndDate" class="form-control-label"></label>
+                            <input asp-for="EndDate" class="form-control" required autocomplete="off" />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="m-form__section m-form__section--last">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Acerca del postulante</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label asp-for="Careers" class="form-control-label"></label>
+                            <select asp-for="Careers" required></select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4 m-form__group-sub">
+                            <label asp-for="Requirements" class="form-control-label"></label>
+                            <textarea asp-for="Requirements" class="form-control" required autocomplete="off" style="height:200px; resize:none;" maxlength="1000"></textarea>
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label class="form-control-label">
+                                Habilidades Requeridas
+                                <i class="la la-info-circle" data-toggle="m-popover" data-content="Las habilidades solicitadas se mostrarán previa revisión del administrador" data-original-title="" title=""></i>
+                                <i id="add-ability-new" class="la la-plus m--font-success" style="cursor:pointer;" data-toggle="m-popover" data-content="Solicitar habilidad"></i>
+                            </label>
+                            
+                            <div class="row mb-2">
+                                <div class="col-md-12 mb-2">
+                                    <select id="selectAbilities" class="form-control m-select2" required>
+                                        <option id="@Guid.Empty"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select id="abilityLevel" asp-items="@AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.AbilityLevel.VALUES.Select(x => new SelectListItem { Value = x.Key.ToString(), Text = x.Value}).ToList()" class="form-control"></select>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary btn-block" onclick="InitApp.addAbility()" type="button">Agregar</button>
+                                </div>
+                            </div>
+                            <div id="abilitiesContainer">
+                            </div>
+                            <select asp-for="Abilities" class="form-control" hidden></select>
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label asp-for="Languages" class="form-control-label "></label>
+
+                            <div class="row mb-2">
+                                <div class="col-md-12 mb-2">
+                                    <select id="selectLanguages" class="form-control m-select2" required>
+                                        <option id="@Guid.Empty"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select id="languageLevel" asp-items="@AKDEMIC.JOBEXCHANGE.Helpers.ConstantHelpers.LanguageLevel.VALUES.Select(x => new SelectListItem { Value = x.Key.ToString(), Text = x.Value}).ToList()" class="form-control" ></select>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary btn-block" onclick="InitApp.addLanguage()" type="button">Agregar</button>
+                                </div>
+                            </div>
+                            <div id="languagesContainer" >
+                            </div>
+                            <select asp-for="Languages" class="form-control" hidden></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="JobOffer" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Cancelar</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Crear oferta laboral</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div id="AddAbilityModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Solicitar habilidad
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-ability-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripci&oacute;n:</label>
+                            <input id="Description" name="Description" type="text" class="form-control m-input" placeholder="Descripción de la habilidad" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/company/joboffer/create.js"></script>
+}

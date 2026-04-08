@@ -1,0 +1,76 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Student.ViewModels.PaymentViewModels.SuccessViewModel
+
+@{
+    ViewData["Title"] = "Deudas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Deudas Pendientes", Action = "Index", Controller = "Payment", Area = "Student" },
+new BreadcrumbViewData { Name = "Pago Satisfactorio" },
+};
+}
+
+<div class="m-content">
+    <div class="row">
+        <div class="offset-md-3 col-md-6">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Pago satisfactorio
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="text-center">
+                        <i class="la la-check-circle m--font-success" style="font-size: 150px;"></i>
+                    </div>
+
+                    <h4 class="text-center m--font-success">Tu pago ha sido exitoso</h4>
+
+                    <div class="text-center">
+
+                        <table style="text-align: left; margin: auto;">
+                            <tr>
+                                <td width="80">Total:</td>
+                                <td>S/. @Model.Total</td>
+                            </tr>
+                            <tr>
+                                <td>Tarjeta:</td>
+                                <td>@Model.CreditCard</td>
+                            </tr>
+                            <tr>
+                                <td align="left">Fecha:</td>
+                                <td>@Model.Date</td>
+                            </tr>
+                            <tr>
+                                <td align="left">Hora:</td>
+                                <td>@Model.Time</td>
+                            </tr>
+                            <tr>
+                                <td align="left">Código:</td>
+                                <td>@Model.TransactionId</td>
+                            </tr>
+                        </table>
+
+                        @if (!string.IsNullOrEmpty(Model.FileLink))
+                        {
+                            <br>
+                            <a target="_blank" href="@Model.FileLink" class="btn btn-info m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-download"></i>
+                                    <span>Descargar Comprobante</span>
+                                </span>
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div class="m-portlet__foot">
+                    <div class="text-center">
+                        <a asp-controller="Payment" asp-area="Student" asp-action="Index" class="btn btn-secondary"> Volver </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

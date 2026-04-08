@@ -1,0 +1,208 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Support.FrequentQuestionViewModel
+@using System.Globalization
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Title = "EditQuestion";
+    ViewBag.Section = "Support";
+}
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    var format = "";
+    if (currentCultureName == "es")
+    {
+        format = "DD/MM/YYYY";
+    }
+    else if (currentCultureName == "en")
+    {
+        format = "MM/DD/YYYY";
+    }
+    else if (currentCultureName == "pt")
+    {
+        format = "DD/MM/YYYY";
+    }
+}
+@section scripts{
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+    <style>
+        .popover {
+            display: none;
+        }
+    </style>
+}
+
+<script src="@Url.Content("~/app/Controllers/FrequentQuestionController.js")"></script>
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","FrequentQuestion")">@SharedLocalizer["SupportIndexQuestionsTitle"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["EditQuestion"]</a></li>
+    </ul>
+</div>
+<script src="~/app/Controllers/FrequentQuestionController.js"></script>
+<div ng-app="myApp" ng-controller="AddFrequentQuestionController" class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a class="btn btn-back btn-sm" href="@Url.Action("Index", "FrequentQuestion")">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["EditQuestion"]</h3>
+        </div>
+        <div class="panel-body">
+            <div id="example1" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                <div role="document">
+                    <form action="@Url.Action("EditQuestion","FrequentQuestion")"
+                          class="form-horizontal" method="post" id="editQuestion">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <div>
+                                @Html.HiddenFor(x => x.FrequentQuestionId, new { @class = "form-control" })
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <input ng-click="TitleTouched=true"
+                                               ng-init="TitleTouched=true;Title='@Model.Title'"
+                                               ng-model="Title"
+                                               name="Title"
+                                               id="Title"
+                                               maxlength="200"
+                                               class="form-control"
+                                               placeholder="@SharedLocalizer["AddHomeworkWriteTitle"]"
+                                               ng-class="{'input-validation-error' : TitleTouched &&!getstateTitle()}" />
+                                    </div>
+                                </div>
+                                <div ng-if="TitleTouched &&!getstateTitle()" class="form-group row">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div style="color:red; display: inline-block;" class="col-md-10">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddAnnouncementDescription"]*</label>
+                                    </div>
+                                    <span id="html" hidden>@Model.Description</span>
+                                    <div class="col-md-10">
+                                        <textarea ng-click="ContentTouched=true"
+                                                  ng-init="TitleTouched=true;Content='@Model.Description'"
+                                                  ng-model="Content"
+                                                  name="Description"
+                                                  id="Description"
+                                                  class="form-control"
+                                                  maxlength="1200"
+                                                  rows="7"
+                                                  placeholder="@SharedLocalizer["AddHomeworkWriteDescription"]"
+                                                  ng-class="{'input-validation-error' : ContentTouched &&!getstateContent()}">
+                                        </textarea>
+                                    </div>
+                                </div>
+                                <div ng-if="ContentTouched &&!getstateContent()" class="form-group row">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div style="color:red; display: inline-block;" class="col-md-10">
+                                        @SharedLocalizer["FieldRequiredErroMessage"]
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddAnnouncementState"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @if (Model.State)
+                                        {
+                                            <input value="{{State}}"
+                                                   ng-init="State='@Model.State'"
+                                                   type="checkbox"
+                                                   name="State"
+                                                   id="State"
+                                                   ng-checked="State"
+                                                   ng-click="setstate()" if />
+                                        }
+                                        else
+                                        {
+                                            <input value="{{State}}"
+                                                   ng-init="State=@Model.State"
+                                                   type="checkbox"
+                                                   name="State"
+                                                   id="State"
+                                                   ng-checked="State"
+                                                   ng-click="setstate()" if />
+                                        }
+                                        <label ng-click="setstate()" class="checkbox-inline">
+                                            @SharedLocalizer["Enabled"]
+                                        </label>
+                                    </div>
+                                </div>
+                                <div ng-init="GetFrequentQuestionLinks('@Model.FrequentQuestionId')">
+                                    <div class="form-group row" ng-repeat="link in Links">
+                                        <div class="col-md-2">
+                                            <label class="form-control-label">@SharedLocalizer["AddUrlValid"]*</label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="text" name="Links[{{$index}}].Url" ng-model="link.url" ng-change="validate();" class="form-control" placeholder="@SharedLocalizer["AddUrlValid"]" ng-class="{'input-validation-error' : link.url == ''}" required />
+                                        </div>
+                                        <div class="col-md-1">
+                                            <a style="float: right;margin-right: 10px; cursor: pointer;">
+                                                <i style="font-size:22px;" ng-click="DeleteUrl($index);" onclick="event.stopPropagation()" class="fa fa-trash pull-right icon-def"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex;">
+                                <div class="pull" style="margin:10px">
+                                    <input type="button" class="btn btn-sm btn-primary" ng-click="AddLink();" value="@SharedLocalizer["AddUrl"]">
+                                </div>
+                                <button style="margin:10px" ng-disabled="!addAnnouncementSate()" type="submit" class="btn btn-custom btn-sm">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+        <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+    </div>
+</div>
+<script>
+    $('#editQuestion').submit(function () {
+        var loader = document.getElementById("loader");
+        loader.style.height = loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+        loader.style.marginTop = "-" + loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.display = "block";
+        return true;
+    });
+    $('.datepicker-init').datetimepicker({
+        widgetPositioning: {
+            horizontal: 'left'
+        },
+        icons: {
+            time: "fa fa-clock-o",
+            date: "fa fa-calendar",
+            up: "fa fa-arrow-up",
+            down: "fa fa-arrow-down"
+        },
+        format: '@format',
+    });
+    $('.datepicker-init').click(function () {
+        var input = $('.datepicker-init');
+        input.trigger('input'); // Use for Chrome/Firefox/Edge
+        input.trigger('change'); // Use for Chrome/Firefox/Edge + IE11
+    });
+    $("#DateBegin").on("dp.change", function (e) {
+        $('#DateEnd').data("DateTimePicker").minDate($('#DateBegin').data("DateTimePicker").date());
+    });
+</script>

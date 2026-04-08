@@ -1,0 +1,30 @@
+﻿
+var study = function () {
+
+    var config = {
+        init: function () {
+            $("#detail-info input, select").attr("disabled", true);
+
+            $(".btn-back").on("click", function () {
+                var userid = $(this).data("userid");
+                window.location.href = `/educacion/usuarios/${userid}`
+            });
+            $(".btn-edit").on("click", function () {
+                var userid = $(this).data("userid");
+                var studyid = $(this).data("studyid");
+                window.location.href = `/educacion/usuarios/${userid}/estudios-tecnicos/${studyid}/editar`
+            });
+        }
+    };
+    
+    return {
+        init: function () {
+            config.init();
+        }
+    };
+
+}();
+
+$(function () {
+    study.init();
+});

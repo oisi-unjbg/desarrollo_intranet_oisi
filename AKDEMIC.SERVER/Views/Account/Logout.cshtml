@@ -1,0 +1,50 @@
+﻿@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment env
+@model AKDEMIC.SERVER.ViewModels.Account.LogoutViewModel
+@{
+    ViewData["Title"] = "Home";
+    var isDevelopment = env.EnvironmentName == Microsoft.Extensions.Hosting.Environments.Development;
+}
+
+@section Styles {
+    @*    <link rel="stylesheet" href="~/css/custom.css" />*@
+
+}
+<section class="panel panel-with-borders panel-with-sidebar sidebar-large" style="background-color:#fff !important;">
+    <div class="panel-sidebar">
+        <div class="row">
+            <div class="col-12 container-ak-brand" style="height: 600px;">
+                <img class="img-responsive logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png">
+
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-sm-12 pl-14 pt-0 pb-0 text-center mtb-25">
+                    <span class="campus-title" style="font-size: 25px;">
+                        Cerrando Sesi&oacute;n...
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (!string.IsNullOrEmpty(Model.IframeUrl))
+{
+    <iframe width="0" height="0" class="signout" src="@Model.IframeUrl" style="display: none;"></iframe>
+}
+
+@section Scripts {
+    @if (!string.IsNullOrEmpty(Model.ClientUrl))
+    {
+        <script asp-append-version="true">
+            $(document).ready(function () {
+                window.setTimeout(function () {
+                    window.location.href = '@Model.ClientUrl';
+                }, 2000);
+            });
+        </script>
+    }
+}

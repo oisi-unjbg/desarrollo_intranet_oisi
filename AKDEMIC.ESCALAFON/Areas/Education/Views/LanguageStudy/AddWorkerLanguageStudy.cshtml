@@ -1,0 +1,48 @@
+﻿@inject IViewLocalizer Localizer
+
+@{
+    ViewBag.Title = "Estudios de Idiomas";
+    ViewBag.SubTitle = "Creación de Estudio de Idioma";
+
+    ViewBag.BackUrl = Url.Action("Index", "WorkerEducation", new { Area = "Education" });
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = "Gestión", Area = "Admin", Controller = "User", Action = "Index"},
+        new BreadcrumbViewData { Name = "Detalle", Url =$"/admin/usuarios/{Model.UserId}/detalle"},
+        new BreadcrumbViewData { Name = "Formación Académica", Url = $"/educacion/usuarios/{Model.UserId}"},
+        new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="add-form" asp-area="Education" asp-controller="LanguageStudy" asp-action="AddWorkerLanguageStudyPost" enctype="multipart/form-data" class="m-form m-form--state m-form--fit">
+            <div class="m-portlet__body">
+                @await Html.PartialAsync("_LanguageStudyForm")
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+                <div class="m-form__actions">
+                    <button type="button" data-userid="@Model.UserId" class="btn btn-secondary m-btn m-btn--custom m-btn--icon m--margin-right-5 btn-back">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary m-btn m-btn--custom m-btn--icon btn-submit">
+                        <i class="la la-save"></i>&nbsp;Guardar
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/education/language-study/add.js" asp-append-version="true"></script>
+}

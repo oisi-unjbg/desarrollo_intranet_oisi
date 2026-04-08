@@ -1,0 +1,326 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Treasury.ViewModels.BudgetBalanceViewModels.KardexViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Boleta</title>
+    <style>
+            @@page {
+                margin: 0
+            }
+
+            body {
+                margin: 0
+            }
+
+            .sheet {
+                margin: 0;
+                overflow: hidden;
+                position: relative;
+                box-sizing: border-box;
+                page-break-after: always;
+            }
+
+
+/*            body.A4 .sheet {
+                width: 210mm;
+                height: 296mm
+            }
+
+            body.A4.landscape .sheet {
+                width: 297mm;
+                height: 209mm;
+                padding: 10px;
+            }
+
+       
+            @@media screen {
+                body {
+                    background: #e0e0e0
+                }
+
+                .sheet {
+                    background: white;
+                    box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);
+                    margin: 5mm;
+                }
+            }*/
+
+            /** Fix for Chrome issue #273306 **/
+            /*@@media print {
+                body.A3.landscape {
+                    width: 420mm
+                }
+
+                body.A3, body.A4.landscape {
+                    width: 297mm
+                }
+
+                body.A4, body.A5.landscape {
+                    width: 210mm
+                }
+
+                body.A5 {
+                    width: 148mm
+                }
+            }*/
+        </style>
+    <!-- Set page size here: A5, A4 or A3 -->
+    <!-- Set also "landscape" if you need -->
+    <style>
+        @@page {
+            size: A5 landscape
+        }
+    </style>
+    <!-- Custom styles for this document -->
+
+    <style>
+        body {
+            font-family: Calibri;
+        }
+
+        h1 {
+            font-family: sans-serif;
+            font-size: 12px;
+            margin: 0;
+            margin-bottom: 5px;
+        }
+
+        h2, h3 {
+            font-family: sans-serif;
+            font-size: 10px;
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        /*body.A5.landscape .sheet {
+            width: 159mm;
+            height: 102mm;
+        }
+
+        body.A4.landscape .sheet {
+            width: 296mm;
+            height: 210mm;
+        }*/
+
+        .table {
+            border-spacing: 0px;
+            border-collapse: collapse;
+        }
+
+        .table > thead {
+            font-size: 11px;
+        }
+        .table > tbody {
+            font-size: 11px;
+        }
+
+            .table > tbody > tr {
+                page-break-inside: avoid;
+            }
+
+                .table > thead > tr > th,
+                .table > tbody > tr > th,
+                .table > tbody > tr > td {
+                    line-height: 1.4;
+                    vertical-align: middle;
+                    border: 1px solid black;
+                    padding: 2px 3px;
+                }
+
+                    .table > tbody > tr > td.td-name {
+                        width: 33mm;
+                        max-width: 33mm;
+                        text-transform: uppercase;
+                        white-space: nowrap;
+
+                        text-overflow: ellipsis;
+                        overflow: hidden;
+                    }
+
+                    .table > tbody > tr > td.td-unit {
+                        width: 20mm;
+                        max-width: 20mm;
+                        text-transform: uppercase;
+                        white-space: nowrap;
+                        text-overflow: ellipsis;
+                        overflow: hidden;
+                    }
+
+                .table > tbody > tr > td.td-cost {
+                    width: 20mm;
+                    text-align: right;
+                }
+    </style>
+</head>
+
+<body class="A4 landscape">
+    <section class="sheet">
+        <div class="invoice-header" style="display: inline-block;">
+            <div style="display: inline-block">
+                <img src="@Model.Logo" style="margin-top: 5px; height: 60px;" />
+            </div>
+            <div style="display: inline-block">
+                <h1 style="text-align:center; width: 300px">@GeneralHelpers.GetInstitutionName().ToUpper()</h1>
+                <h2 style="text-align:center; width: 300px">DIRECCIÓN GENERAL DE ADMINISTRACIÓN</h2>
+                <h2 style="text-align:center; width: 300px">OFICINA DE TESORERIA</h2>
+            </div>
+            
+        </div>
+
+        <div style="margin-bottom: 10px">
+            <table style="font-size: 12px; width: 100%; table-layout: fixed; border-spacing: 0px; border-collapse: collapse;">
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>Cta. Cte.</td>
+                    <td>@Model.IncomeCurrentAccount</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td> AUXILIAR ESTANDAR </td>
+                    <td></td>
+                    <td></td>
+                    <td>Cta. Cte.</td>
+                    <td>@Model.OutcomeCurrentAccount</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="font-size: 12px; border: 1px solid black;"><b>MES: @Model.Month.ToUpper()</b></td>
+                    <td style="font-size: 12px; border: 1px solid black;"><b>AÑO: @Model.Year</b></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td colspan="2" style="font-size: 12px;"><b>CUENTA DEL MAYOR</b></td>
+                    <td>-</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+ 
+        <div class="row table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width: 13mm;">FECHA</th>
+                        <th rowspan="2" style="width: 12mm;">SIAF</th>
+                        <th rowspan="2" style="width: 12mm;">RECIBO INGRESO</th>
+                        <th rowspan="2">DOCUMENTO REFERENCIA</th>
+                        <th rowspan="2">A LA ORDEN DE</th>
+                        <th rowspan="2" style="width: 50mm;">CONCPETO</th>
+                        <th rowspan="2" style="width: 13mm;">MES DE PAGO</th>
+                        <th rowspan="2">UNIDAD OPERATIVA</th>
+                        <th rowspan="2">TRANSFERENCIA INTERNA</th>
+                        <th rowspan="2">PROVISIÓN DE GASTOS</th>
+
+                        <th colspan="3">MOVIMIENTO</th>
+
+                        <th rowspan="2">SALDO DISPONIBLE</th>
+                    </tr>
+                    <tr>
+                        <th>DEBE</th>
+                        <th>HABER</th>
+                        <th>SALDO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.Details)
+                    {
+                        <tr>
+                            <td> <span>@detail.Date</span> </td>
+                            <td> <span>@detail.Siaf</span> </td>
+                            <td> <span>@detail.Invoice</span> </td>
+                            <td class="td-name"> <span>@detail.Document</span> </td>
+                            <td class="td-name"> <span>@detail.Order</span> </td>
+                            <td class="td-name"> <span>@detail.Concept</span> </td>
+
+                            <td> <span>@detail.Month</span> </td>
+                            <td class="td-unit"> <span>@detail.Unit</span> </td>
+
+                            <td class="td-cost"> <span>@detail.Transfer.ToString("#,##0.00")</span> </td>
+                            <td class="td-cost"> <span>@detail.Provision.ToString("#,##0.00")</span> </td>
+                            <td class="td-cost"> <span>@detail.Income.ToString("#,##0.00")</span> </td>
+                            <td class="td-cost"> <span>@detail.Expense.ToString("#,##0.00")</span> </td>
+                            <td class="td-cost"> <span>@detail.TotalAmount.ToString("#,##0.00")</span> </td>
+                            <td class="td-cost"> <span>@detail.AvailableAmount.ToString("#,##0.00")</span> </td>
+                        </tr>
+                    }
+
+                    @{
+                        <tr>
+                            @*<td> <span> &nbsp; </span> </td>
+                            <td> <span> </span> </td>
+                            <td> <span> </span> </td>
+                            <td class="td-name"> <span> </span> </td>
+                            <td class="td-name"> <span> </span> </td>
+                            <td class="td-name"> <span> </span> </td>
+                            <td> <span> </span> </td>
+                            <td> <span> </span> </td>*@
+                            <td style="text-align:center" colspan="8"> <span> <b>TOTAL</b> </span> </td>
+                            <td class="td-cost"> <span> <b>@Model.Details.Sum(x => x.Transfer).ToString("#,##0.00")</b> </span> </td>
+                            <td class="td-cost"> <span> <b>@Model.Details.Sum(x => x.Provision).ToString("#,##0.00")</b> </span> </td>
+                            <td class="td-cost"> <span> <b>@Model.Details.Sum(x => x.Income).ToString("#,##0.00")</b> </span> </td>
+                            <td class="td-cost"> <span> <b>@Model.Details.Sum(x => x.Expense).ToString("#,##0.00")</b> </span> </td>
+                            <td class="td-cost"> <span> <b>@Model.Details.Sum(x => x.Income - x.Expense + x.Transfer).ToString("#,##0.00")</b> </span> </td>
+                            <td class="td-cost"> <span> <b>@Model.Details.Sum(x => x.Income - x.Expense + x.Transfer - x.Provision).ToString("#,##0.00")</b> </span> </td>
+                        </tr>
+                    }
+
+                    @{
+                        var totalPerPage = 40;
+                        var fillingRows = 0;
+
+                        fillingRows = (totalPerPage * int.Parse(Math.Ceiling(Model.Details.Count * 1.0M / totalPerPage).ToString())) - (Model.Details.Count + 1);
+
+                    }
+
+                    @*@for (int i = 0; i < fillingRows; i++)
+                    {
+                        <tr>
+                            <td> <span> &nbsp; </span> </td>
+                            <td> <span> </span> </td>
+                            <td> <span> </span> </td>
+                            <td class="td-name"> <span> </span> </td>
+                            <td class="td-name"> <span> </span> </td>
+                            <td class="td-name"> <span> </span> </td>
+                            <td> <span> </span> </td>
+                            <td> <span> </span> </td>
+                            <td class="td-cost"> <span> </span> </td>
+                            <td class="td-cost"> <span> </span> </td>
+                            <td class="td-cost"> <span> </span> </td>
+                            <td class="td-cost"> <span> </span> </td>
+                            <td class="td-cost"> <span> </span> </td>
+                            <td class="td-cost"> <span> </span> </td>
+                        </tr>
+                    }*@
+                </tbody>
+            </table>
+        </div>
+        @*<div class="row">
+            <span class="invoice-total"> @Model.TotalAmount </span>
+        </div>*@
+
+    </section>
+</body>
+</html>

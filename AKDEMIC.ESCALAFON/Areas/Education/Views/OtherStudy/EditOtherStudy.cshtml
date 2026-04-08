@@ -1,0 +1,81 @@
+﻿
+@inject IViewLocalizer Localizer
+ 
+
+@{
+    ViewBag.Title = "Otros Estudios";
+    ViewBag.SubTitle = "Edición de Otro Estudio";
+
+    ViewBag.BackUrl = Url.Action("Index", "WorkerEducation", new { Area = "Education" });
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Gestión", Area = "Admin", Controller = "User", Action = "Index"},
+new BreadcrumbViewData { Name = "Detalle", Url =$"/admin/usuarios/{Model.UserId}/detalle"},
+new BreadcrumbViewData { Name = "Formación Académica", Url = $"/educacion/usuarios/{Model.UserId}"},
+new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="edit-form" asp-area="Education" asp-controller="OtherStudy" asp-action="EditOtherStudyPost" enctype="multipart/form-data" class="m-form m-form--state m-form--fit">
+            <div class="m-portlet__body">
+                @await Html.PartialAsync("_OtherStudyForm")
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+                <div class="m-form__actions">
+                    <button type="button" data-userid="@Model.UserId" class="btn btn-secondary m-btn m-btn--custom m-btn--icon m--margin-right-5 btn-back">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary m-btn m-btn--custom m-btn--icon btn-submit">
+                        <i class="la la-save"></i>&nbsp;Guardar
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="addModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form-modal" asp-controller="WorkerPersonalIdentification" asp-action="AddManagementType" asp-area="Admin" method="post">
+                <input id="Type" name="Type" type="hidden" required />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label id="labelName" class="form-control-label"></label>
+                            <input id="Name" name="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/education/other-study/edit.js" asp-append-version="true"></script>
+}

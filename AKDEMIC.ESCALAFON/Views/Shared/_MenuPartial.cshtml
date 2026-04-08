@@ -1,0 +1,182 @@
+﻿
+@inject IViewLocalizer Localizer
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                @Localizer["Home"]
+            </span>
+        </a>
+    </li>
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ESCALAFON_ADMIN))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-share"></i>
+                <span class="m-menu__link-text">
+                    @Localizer["LaborParametersAdmin"]
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicDepartment">
+                        <a asp-area="Admin" asp-controller="AcademicDepartment" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["AcademicDepartments"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="workerLaborRegime">
+                        <a asp-area="Admin" asp-controller="workerLaborRegime" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["LaborRegimeAdmin"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="WorkerLaborCondition">
+                        <a asp-area="Admin" asp-controller="WorkerLaborCondition" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["LaborCondition"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="WorkerLaborCategory">
+                        <a asp-area="Admin" asp-controller="WorkerLaborCategory" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["LaborCategory"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="WorkerPositionClassification">
+                        <a asp-area="Admin" asp-controller="WorkerPositionClassification" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["PositionClassification"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="WorkerCapPosition">
+                        <a asp-area="Admin" asp-controller="WorkerCapPosition" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["CapPosition"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="WorkerManagementPosition">
+                        <a asp-area="Admin" asp-controller="WorkerManagementPosition" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["ManagementPosition"]
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        @*<li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-share"></i>
+                <span class="m-menu__link-text">
+                    @Localizer["ResolutionAdministration"]
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ResolutionType">
+                        <a asp-area="Admin" asp-controller="ResolutionType" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["ResolutionTypesAdmin"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AssignResolutionType">
+                        <a asp-area="Admin" asp-controller="AssignResolutionType" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["AssignResolutionTypes"]
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>*@
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="User">
+            <a asp-area="Admin" asp-controller="User" asp-action="Index" class="m-menu__link">
+                <i class="m-menu__link-icon flaticon-users"></i>
+                <span class="m-menu__link-text">
+                    @Localizer["UsersAdministration"]
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-statistics"></i>
+                <span class="m-menu__link-text">
+                    @Localizer["Reports"]
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="SystemReport" asp-controller="ScaleReport">
+            <a asp-area="SystemReport" asp-controller="ScaleReport" asp-action="Index" class="m-menu__link">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                    @Localizer["ReportBenefit"]
+                </span>
+            </a>
+        </li>*@
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="SystemReport" asp-controller="ResolutionReport">
+                        <a asp-area="SystemReport" asp-controller="ResolutionReport" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["ReportResolution"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="SystemReport" asp-controller="LaborReport">
+                        <a asp-area="SystemReport" asp-controller="LaborReport" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["ReportLabor"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="SystemReport" asp-controller="GeographicalReport">
+                        <a asp-area="SystemReport" asp-controller="GeographicalReport" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["ReportGeographical"]
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="SystemReport" asp-controller="Permit">
+                        <a asp-area="SystemReport" asp-controller="Permit" asp-action="Index" class="m-menu__link">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                @Localizer["ReportVacation"]
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+</ul>

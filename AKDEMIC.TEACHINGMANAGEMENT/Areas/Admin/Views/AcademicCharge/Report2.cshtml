@@ -1,0 +1,150 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.AcademicChangeViewMdel.Report2ViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        table tr {
+            page-break-inside: avoid
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr style="height:100px">
+                <th colspan="1" style="text-align: center;padding: 0px 20px;">
+                    <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.image" />
+                    <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@Model.HeaderText</P>
+                </th>
+                <th colspan="13"></th>
+            </tr>
+            <tr>
+                <th colspan="20">
+                    <div class="unk-header" style="font-size:14px;">
+                        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+                        <p style="margin:0px;" class="negrita">CARGA ACADÉMICA DE LAS ESCUELAS PROFESIONALES</p>
+                        <p style="margin:0px;text-align:left" class="negrita">FACULTAD:&emsp;@(string.IsNullOrEmpty(Model.Faculty) ? "Todas" : Model.Faculty)</p>
+                        <p style="margin:0px;text-align:left" class="negrita">ESCUELA PROFESIONAL:&emsp;@(string.IsNullOrEmpty(Model.Career) ? "Todas" : Model.Career)</p>
+                        <p style="margin:0px;text-align:left" class="negrita">PLAN DE ESTUDIO:&emsp;@Model.Curriculum</p>
+                    </div>
+                </th>
+            </tr>
+            <tr>
+                <th style="background-color:lightgray" class="border">NOMBRE DEL COMPONENTE <br />CURRICULAR</th>
+                <th style="background-color:lightgray" class="border">CICLO</th>
+                <th style="background-color:lightgray" class="border">TIPO</th>
+                <th style="background-color:lightgray" class="border">HT</th>
+                <th style="background-color:lightgray" class="border">HP</th>
+                <th style="background-color:lightgray" class="border">HS</th>
+                <th style="background-color:lightgray" class="border">HV</th>
+                <th style="background-color:lightgray" class="border">TH</th>
+                <th style="background-color:lightgray" class="border">GRUPO</th>
+                <th style="background-color:lightgray" class="border">TURNO</th>
+                <th style="background-color:lightgray" class="border">N° ESTUDIANTES</th>
+                <th style="background-color:lightgray" class="border">NOMBRE DEL DOCENTE</th>
+                <th style="background-color:lightgray" class="border">DEP. ACAD&Eacute;MICO.</th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center;font-size:12px">
+            @for (int i = 0; i < Model.List.Count; i++)
+            {
+            <tr>
+                <td class="border">@Model.List[i].Course</td>
+                <td class="border">@Model.List[i].Cycle</td>
+                <td class="border">@(Model.List[i].IsElective ? "E" : "O")</td>
+                <td class="border">@Model.List[i].TheoricalHours</td>
+                <td class="border">@Model.List[i].PracticalHours</td>
+                <td class="border">@Model.List[i].SeminarHours</td>
+                <td class="border">@Model.List[i].VirtualHours</td>
+                <td class="border">@Model.List[i].TotalHours</td>
+                <td class="border">@Model.List[i].Group</td>
+                <td class="border">@Model.List[i].Turn</td>
+                <td class="border">@Model.List[i].NumberStudents</td>
+                <td class="border">@Html.Raw(string.Join("<br>", Model.List[i].Teachers))</td>
+                <td class="border">@Html.Raw(string.Join("<br>", Model.List[i].AcademicDepartments))</td>
+            </tr>
+            }
+            @if (Model.List.Count == 0)
+            {
+                <tr>
+                    <td colspan="13" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,303 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    String currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<!DOCTYPE html>
+<html ng-app="App" translate="no">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Aula Virtual | @GeneralHelpers.GetInstitutionAbbreviation()</title>
+    <link href="~/images/themes/@GeneralHelpers.GetTheme()/favicon.ico" rel="icon">
+    <link href="~/css/bundle.min.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/select2/dist/css/select2.min.css" />
+
+    <link href="~/css/themes/@(GeneralHelpers.GetTheme())/theme-admin.css" rel="stylesheet" asp-append-version="true" />
+    @RenderSection("styles", required: false)
+
+    <script src="~/js/bundle.min.js" asp-append-version="true"></script>
+    <script src="@Url.Content("~/assets/vendors/select2/dist/js/select2.full.min.js")"></script>
+
+    @RenderSection("scripts", required: false)
+
+    <!-- Angular -->
+    <script src="~/app/app.js" asp-append-version="true"></script>
+
+    @RenderSection("angular", required: false)
+    <!-- Angular -->
+</head>
+<body class="theme-dark colorful-enabled" ng-controller="AdminCtrl" ng-cloak>
+    <nav class="left-menu" left-menu>
+        <a asp-controller="Home" asp-action="Index" style="display: block; text-align: center;">
+            <img class="logo-inverse" src="~/images/themes/@(GeneralHelpers.GetTheme())/logo.png" />
+        </a>
+        <div class="left-menu-inner scroll-pane">
+            <ul class="left-menu-list left-menu-list-root list-unstyled">
+                <li>
+                    <a class="left-menu-link" asp-controller="Home" asp-action="ProfileUser">
+                        @SharedLocalizer["LayoutHello"] {{User.name}} <img src="~/images/loadingText.svg" ng-if="!User" style="width: 20px; margin-left: 10px" />
+                    </a>
+                </li>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.REPORT_QUERIES))
+                {
+                    <li class=@(ViewBag.Section == "Users" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="User" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-users"><!-- --></i>
+                            @SharedLocalizer["LayoutUsers"]
+                        </a>
+                    </li>                    
+                    <li class="left-menu-list-submenu @(ViewBag.Section == "Supervisor" ? "left-menu-list-opened" : "")">
+                        <a class="left-menu-link" href="javascript: void(0);">
+                            <i class="left-menu-link-icon icmn-file-excel"></i>
+                            @SharedLocalizer["LayoutSupervisor"]
+                        </a>
+                        <ul class="left-menu-list list-unstyled" style="display: @(ViewBag.Section == "Supervisor" ? "block" : "none")">
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Activity" ? "active" : "" )" asp-controller="Supervisor" asp-action="Career" style="padding-left: 25px;">
+                                    @SharedLocalizer["Careers"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Consolidated" ? "active" : "")" asp-controller="Supervisor" asp-action="Department" style="padding-left: 25px;">
+                                    @SharedLocalizer["Departments"]
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class=@(ViewBag.Section == "Courses" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-action="ListCourses" asp-controller="Course">
+                            <i class="left-menu-link-icon icmn-collaboration"><!-- --></i>
+                            @SharedLocalizer["LayoutCourses"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "News" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="New" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-newspaper"><!-- --></i>
+                            @SharedLocalizer["LayoutNew"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "Contest" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="Contest" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-trophy"> </i>
+                            @SharedLocalizer["Contests"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "Certificate" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="Certificate" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-certificate"> </i>
+                            @SharedLocalizer["Certificates"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "Announcements" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="GeneralAnnouncement" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-book"><!-- --></i>
+                            @SharedLocalizer["LayoutAnnouncements"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "Manuals" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="Manual" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-notebook"><!-- --></i>
+                            @SharedLocalizer["LayoutManuals"]
+                        </a>
+                    </li>
+                    <li class="left-menu-list-submenu @(ViewBag.Section == "Reports" ? "left-menu-list-opened" : "")">
+                        <a class="left-menu-link" href="javascript: void(0);">
+                            <i class="left-menu-link-icon icmn-file-excel"></i>
+                            @SharedLocalizer["Reports"]
+                        </a>
+                        <ul class="left-menu-list list-unstyled" style="display: @(ViewBag.Section == "Reports" ? "block" : "none")">
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Activity" ? "active" : "" )" asp-controller="Report" asp-action="Activity" style="padding-left: 25px;">
+                                    @SharedLocalizer["Activity"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Consolidated" ? "active" : "")" asp-controller="Report" asp-action="Consolidated" style="padding-left: 25px;">
+                                    @SharedLocalizer["Consolidated"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Videoconference" ? "active" : "")" asp-controller="Report" asp-action="Videoconference" style="padding-left: 25px;">
+                                    Videoconferencias
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="left-menu-list-separator"><!-- --></li>
+                    <li class=@(ViewBag.Section == "VirtualClass" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" href="@Url.Action("ClassSupervision", "Conference")">
+                            <i class="left-menu-link-icon icmn-la icmn-eye"><!-- --></i>
+                            @SharedLocalizer["SupervisionVirtualClasses"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "Notifications" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" href="@Url.Action("Notification", "Support")">
+                            <i class="left-menu-link-icon icmn-lamp4"><!-- --></i>
+                            @SharedLocalizer["LayoutNotifications"]
+                        </a>
+                    </li>
+                    <li class="left-menu-list-submenu @(ViewBag.Section == "Support" ? "left-menu-list-opened" : "")">
+                        <a class="left-menu-link" href="javascript: void(0);">
+                            <i class="left-menu-link-icon icmn-server"><!-- --></i>
+                            @SharedLocalizer["IndexCourseAVSupportTitle"]
+                        </a>
+                        <ul class="left-menu-list list-unstyled" style="display: @(ViewBag.Section == "Support" ? "block" : "none")">
+                            <li>
+                                <a class="left-menu-link" href="@Url.Action("Index", "FrequentQuestion")" style="padding-left: 25px;">
+                                    @SharedLocalizer["LayoutFrequentQuestions"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link" href="@Url.Action("Index", "ConsultType")" style="padding-left: 25px;">
+                                    @SharedLocalizer["LayoutConsultType"]
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                {
+                    <li class=@(ViewBag.Section == "Users" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-controller="User" asp-action="Index">
+                            <i class="left-menu-link-icon icmn-users"><!-- --></i>
+                            @SharedLocalizer["LayoutUsers"]
+                        </a>
+                    </li>
+                    <li class=@(ViewBag.Section == "Courses" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" asp-action="ListCourses" asp-controller="Course">
+                            <i class="left-menu-link-icon icmn-collaboration"><!-- --></i>
+                            @SharedLocalizer["LayoutCourses"]
+                        </a>
+                    </li>
+                    <li class="left-menu-list-submenu @(ViewBag.Section == "Reports" ? "left-menu-list-opened" : "")">
+                        <a class="left-menu-link" href="javascript: void(0);">
+                            <i class="left-menu-link-icon icmn-file-excel"></i>
+                            @SharedLocalizer["Reports"]
+                        </a>
+                        <ul class="left-menu-list list-unstyled" style="display: @(ViewBag.Section == "Reports" ? "block" : "none")">
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Activity" ? "active" : "" )" asp-controller="Report" asp-action="Activity" style="padding-left: 25px;">
+                                    @SharedLocalizer["Activity"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Consolidated" ? "active" : "")" asp-controller="Report" asp-action="Consolidated" style="padding-left: 25px;">
+                                    @SharedLocalizer["Consolidated"]
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class=@(ViewBag.Section == "VirtualClass" ? "left-menu-list-active" : "")>
+                        <a class="left-menu-link" href="@Url.Action("ClassSupervision", "Conference")">
+                            <i class="left-menu-link-icon icmn-la icmn-eye"><!-- --></i>
+                            @SharedLocalizer["Supervisión de clases virtuales"]
+                        </a>
+                    </li>
+                }
+                else if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.REPORT_QUERIES))
+                {
+                    <li class="left-menu-list-submenu @(ViewBag.Section == "Reports" ? "left-menu-list-opened" : "")">
+                        <a class="left-menu-link" href="javascript: void(0);">
+                            <i class="left-menu-link-icon icmn-file-excel"></i>
+                            @SharedLocalizer["Reports"]
+                        </a>
+                        <ul class="left-menu-list list-unstyled" style="display: @(ViewBag.Section == "Reports" ? "block" : "none")">
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Activity" ? "active" : "" )" asp-controller="Report" asp-action="Activity" style="padding-left: 25px;">
+                                    @SharedLocalizer["Activity"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Consolidated" ? "active" : "")" asp-controller="Report" asp-action="Consolidated" style="padding-left: 25px;">
+                                    @SharedLocalizer["Consolidated"]
+                                </a>
+                            </li>
+                            <li>
+                                <a class="left-menu-link @(ViewBag.SubSection == "Videoconfenrece" ? "active" : "")" asp-controller="Report" asp-action="Videoconference" style="padding-left: 25px;">
+                                    Videoconferencias
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                <li class="left-menu-list-separator"><!-- --></li>
+                <li class="left-menu-list-submenu">
+                    <a class="left-menu-link" href="javascript: void(0);">
+                        <i class="left-menu-link-icon fa fa-language"><!-- --></i>
+                        @SharedLocalizer["LoginLanguage"]
+                    </a>
+                    <ul class="left-menu-list list-unstyled">
+                        <li>
+                            <a class="left-menu-link @(currentCultureName == "es" ? "active" : "")" href="@Url.Action("SetCulture","Home",new { culture = "es", returnUrl = currentUrl })" style="padding-left: 25px;">
+                                <img style="width:20px;" src="~/images/layout/icons/leng/es.svg" />
+                                &nbsp; Español
+                            </a>
+                        </li>
+                        <li>
+                            <a class="left-menu-link @(currentCultureName == "en" ? "active" : "")" href="@Url.Action("SetCulture","Home",new { culture = "en", returnUrl = currentUrl })" style="padding-left: 25px;">
+                                <img style="width:20px;" src="~/images/layout/icons/leng/en.svg" />
+                                &nbsp; English
+                            </a>
+                        </li>
+                        <li>
+                            <a class="left-menu-link @(currentCultureName == "pt" ? "active" : "")" href="@Url.Action("SetCulture","Home",new { culture = "pt", returnUrl = currentUrl })" style="padding-left: 25px;">
+                                <img style="width:20px;" src="~/images/layout/icons/leng/pt.svg" />
+                                &nbsp; Portugués
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    @using (Html.BeginForm("Logout", "Account", FormMethod.Get, new { id = "logoutForm", @class = "navbar-right" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <a class="left-menu-link" href="javascript:document.getElementById('logoutForm').submit()">
+                            <i class="left-menu-link-icon icmn-exit"><!-- --></i>
+                            @SharedLocalizer["LayoutExit"]
+                        </a>
+                    }
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <nav class="top-menu" ng-class="{'hidden-top-menu': hideTopMenu}" style="background:transparent;border-bottom:0px;position:absolute;">
+        <div class="menu-icon-container hidden-md-up">
+            <div class="animate-menu-button left-menu-toggle">
+                <div><!-- --></div>
+            </div>
+        </div>
+        <div class="menu">
+            <div class="menu-info-block">
+                <div class="right hidden-xs-down m-separatorL" style="height: 34px; padding-top:4px">
+                    <a asp-controller="Home" asp-action="ProfileUser">
+                        <span class="text-def" style="font-size:16px;">{{User.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!User" style="width: 20px; margin-left: 10px" />
+                    </a>
+                </div>
+                <div class="menu-user-block m-separator" style="border:none">
+                    @using (Html.BeginForm("Logout", "Account", FormMethod.Get, new { id = "logoutForm2" }))
+                    {
+                        <div class="">
+                            <a href="javascript:document.getElementById('logoutForm2').submit()" class="" aria-expanded="false">
+                                <span style="text-align:center" href="javascript:void(0);">
+                                    <img style="width:31px;margin-top:6px;" class="img-bar-menu" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-signout.svg" title=@SharedLocalizer["Logout"]>
+                                </span>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section class="page-content">
+        @RenderBody()
+    </section>
+    <div class="main-backdrop"></div>
+</body>
+@Html.Raw(TempData["SweetAlert"])
+</html>

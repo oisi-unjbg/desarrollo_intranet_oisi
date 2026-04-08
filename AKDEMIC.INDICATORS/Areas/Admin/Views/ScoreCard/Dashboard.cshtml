@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Gestión de Calidad";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+@section Styles{
+    <style>
+        .row .col-md-3 {
+            text-align: center;
+            font-weight: bolder;
+            font-size: 24px;
+        }
+
+            .row .col-md-3 label {
+                margin-top: 3vw;
+                font-size: 18px;
+                height: 51px;
+            }
+    </style>
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-sm-3">
+                    Sistemas de información
+                </div>
+                <div class="col-sm-3">
+                    <select class="form-control system-select2">
+                        <option value="0">--General--</option>
+                        @foreach (var item in AKDEMIC.INDICATORS.Helpers.ConstantHelpers.InformationSystems.MAIN_DICTIONARY_CODE[ConstantHelpers.GENERAL.Institution.Value])
+                        {
+                            <option value="@item.Key">@item.Value</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-sm-3">
+                    <button class="btn btn-primary btn-block">Actualizar</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3" style="display:none;">
+                    <label>GESTIÓN ESTRATÉGICA</label>
+                    <div id="d1" class="chart"></div>
+                </div>
+                <div class="col-md-3" style="display:none;">
+                    <label>FORMACIÓN INTEGRAL</label>
+                    <div id="d2" class="chart"></div>
+                </div>
+                <div class="col-md-3" style="display:none;">
+                    <label>SOPORTE INSTITUCIONAL</label>
+                    <div id="d3" class="chart"></div>
+                </div>
+                <div class="col-md-3" style="display:none;">
+                    <label>RESULTADOS</label>
+                    <div id="d4" class="chart"></div>
+                </div>
+            </div>
+            <div class="m-datatable" id="datatable"></div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/solid-gauge.js"></script>
+    <script src="~/js/areas/admin/scorecard/dashboard.js"></script>
+}

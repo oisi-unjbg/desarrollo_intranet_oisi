@@ -1,0 +1,70 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.StudentCourseManage
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Sections";
+}
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index", "Section")">@SharedLocalizer["LayoutSections"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["ManageStudent"]</a></li>
+    </ul>
+</div>
+
+<div class="page-content-inner">
+    <section class="panel" style="background:#fff">
+        <div class="panel-body">
+            <div class="row">
+                <div class="panel-heading">
+                    <h3>@SharedLocalizer["ManageStudent"]</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="table-responsive">
+                    <table id="sectionStudentTable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["Code"]</th>
+                                <th>@SharedLocalizer["Name"]</th>
+                                <th>@SharedLocalizer["Mail"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.LstSectionStudent)
+                            {
+                                <tr>
+                                    <td>@item.Student.User.UserName</td>
+                                    <td>@item.Student.User.FullName</td>
+                                    <td>@item.Student.User.Email</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    $('#sectionStudentTable').DataTable({
+        "order": [[1, "asc"]],
+        responsive: true,
+        "paging": true,
+        "language": {
+            "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+            "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_",
+            "sSearch": "@SharedLocalizer["Search"]:",
+            "infoEmpty": "@SharedLocalizer["Nodata"]",
+            "emptyTable": "@SharedLocalizer["TableNoData"]",
+            "infoFiltered": "(filtered from _MAX_ total records)",
+            "paginate": {
+                "previous": "@SharedLocalizer["Previous"]",
+                "next": "@SharedLocalizer["Next"]"
+            }
+        }
+    });
+</script>

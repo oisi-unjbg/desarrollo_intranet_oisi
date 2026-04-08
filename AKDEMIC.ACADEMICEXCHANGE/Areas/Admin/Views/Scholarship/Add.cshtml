@@ -1,0 +1,132 @@
+﻿@model AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Scholarship.ScholarshipViewModel
+
+@{
+    ViewData["Title"] = "Nueva Convocatoria";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Convocatorias", Area ="Admin" ,Controller = "Scholarship",Action ="Index"},
+new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+<div class="m-content">
+    <div class="m-portlet" id="new__portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+        <form id="new_scholarship">
+            <div class="m-portlet__body">
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control m-input letters" autocomplete="off" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Programs"></label>
+                        <select asp-for="Programs" class="form-control m-select2">
+                            <option></option>
+                            @foreach (var item in AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.PROGRAMS.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Target"></label>
+                        <select asp-for="Target" class="form-control m-select2">
+                            <option></option>
+                            @foreach (var item in AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.SCHOLARSHIPTARGET.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="TermId"></label>
+                        <select asp-for="TermId" class="form-control m-select2">
+                            <option></option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="FacultyId"></label>
+                        <select asp-for="FacultyId" class="form-control m-select2">
+                            <option></option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="CareerId"></label>
+                        <select asp-for="CareerId" class="form-control m-select2">
+                            <option></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="StartDate"></label>
+                        <input asp-for="StartDate" class="form-control m-imput" autocomplete="off" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="EndDate"></label>
+                        <input asp-for="EndDate" class="form-control m-imput" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Requirements"></label>
+                        <textarea asp-for="Requirements" class="form-control m-imput" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form m-form__group col-lg-12">
+                        <label asp-for="Banner"></label>
+                        <div class="document-file custom-file">
+                            <input asp-for="Banner" type="file" class="document-file-input custom-file-input" accept="image/jpg, image/jpeg, image/png" />
+                            <label class="document-file-label custom-file-label" for="Banner">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                        <span class="m-form__help">Tamaño maximo permitido 10MB</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h5>Documentos de Requisitos</h5><br />
+                    <div class="text-left">
+                        <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#modal-add-file">Agregar Archivos</button>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="table_Files">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row col-12">
+                    <div class="col-6">
+                        <button type="button" id="btn-back" class="btn btn-secondary">Atrás</button>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class=" pull-right btn btn-primary">Agregar Beca</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_PartialAddFile")
+
+@section Scripts {
+    <script src="~/js/areas/admin/scholarship/add.js" asp-append-version="true"></script>
+}

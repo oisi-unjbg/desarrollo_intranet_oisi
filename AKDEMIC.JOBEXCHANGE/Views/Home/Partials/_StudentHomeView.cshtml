@@ -1,0 +1,134 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Models.HomeStudentViewModel
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Mis últimas encuestas pendientes y las últimas ofertas laborales publicadas
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <!--Start Survey Section-->
+                <div class="col-xl-6 section-container">
+                    <div class="index-section bg-secondary">
+                        <div class="index-section-type-container">
+                            <p class="index-section-type">Encuestas</p>
+                        </div>
+                        <div class="index-section-title-container">
+                            <p class="index-section-title text-primary">MIS ENCUESTAS PENDIENTES</p>
+                        </div>
+                        @if (Model.Surveys.Count == 0)
+                        {
+                            <div class="alert alert-success bg-primary" style="border-color:inherit" role="alert">
+                                <strong class="text-secondary">No tienes encuestas pendientes</strong>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-success bg-primary" style="border-color:inherit" role="alert">
+                                <strong class="text-secondary">Últimos encuestas pendientes</strong>
+                            </div>
+                            <div class="tab-content">
+                                <div class="m-widget2">
+                                    @foreach (var item in Model.Surveys)
+                                    {
+                                        <div class="m-widget2__item m-widget2__item--primary" style="display:table">
+                                            <div class="m-widget2__checkbox">
+                                            </div>
+                                            <div class="m-widget2__desc">
+                                                <span class="m-widget2__text">
+                                                    <b>@item.Title</b>
+                                                </span>
+                                                <br />
+                                                <span class="m-widget2__user-name">
+                                                    <a href="/alumno/informes/encuestas/@item.SurveyUserId" asp- class="m-widget2__link">
+                                                        <i class="la la-edit"></i>C&oacute;digo:  @item.Code
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <div class="index-section-arrowbutton-container">
+                            <a href="/alumno/informes/encuestas" class="btn m-btn m-btn--icon btn-lg m-btn--icon-only m-btn--pill bg-primary text-white">
+                                <i class="la la-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--End Survey Section-->
+                <!--Start JobOffer Section-->
+                <div class="col-xl-6 section-container">
+                    <div class="index-section bg-secondary">
+                        <div class="index-section-type-container">
+                            <p class="index-section-type">Ofertas Laborales</p>
+                        </div>
+                        <div class="index-section-title-container">
+                            <p class="index-section-title text-primary">&Uacute;LTIMAS OFERTAS LABORALES</p>
+                        </div>
+                        @if (Model.JobOffers.Count == 0)
+                        {
+                            <div class="alert alert-success bg-primary" style="border-color:inherit" role="alert">
+                                <strong class="text-secondary">No se encontraron ofertas laborales</strong>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-success bg-primary" style="border-color:inherit" role="alert">
+                                <strong class="text-secondary">Últimas ofertas laborales</strong>
+                            </div>
+                            <div class="tab-content">
+                                <div class="m-widget2">
+                                    @foreach (var item in Model.JobOffers.Where(x => x.TimeLeft > -1))
+                                    {
+                                        <div class="m-widget2__item m-widget2__item--primary" style="display:table">
+                                            <div class="m-widget2__checkbox">
+                                            </div>
+                                            <div class="m-widget2__desc">
+                                                <span class="m-widget2__text">
+                                                    <strong>Empresa:</strong> @item.CompanyName ,
+                                                    <strong>Tipo Trabajo:</strong> @item.WorkType
+                                                </span>
+                                                <br />
+                                                <span class="m-widget2__user-name">
+                                                    <a href="/alumno/ofertas-laborales/detalle/@item.JobOfferId" asp- class="m-widget2__link">
+                                                        <i class="la la-edit"></i>Posici&oacute;n:  @item.Position
+                                                    </a>
+                                                </span>
+                                            </div>
+                                            <span class="m-widget4__ext">
+                                                <span class="m-widget4__number m--font-brand">
+                                                    @if (item.Applied)
+                                                    {
+                                                        <strong class="m--font-success">APLICASTE</strong>
+                                                    }
+                                                    else
+                                                    {
+                                                        <strong>PENDIENTE</strong>
+                                                    }
+                                                </span>
+                                            </span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <div class="index-section-arrowbutton-container">
+                            <a href="/ofertas-laborales" class="btn m-btn m-btn--icon btn-lg m-btn--icon-only m-btn--pill bg-primary text-white">
+                                <i class="la la-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--End JobOffer Section-->
+            </div>
+        </div>
+    </div>
+</div>

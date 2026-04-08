@@ -1,0 +1,225 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.AddUserViewModel
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Users";
+}
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","User")">@SharedLocalizer["Users"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["AddUser"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel" style="background:#fff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a href="@Url.Action("Index","User")" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["AddUser"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <form class="form-horizontal" method="post" action="@Url.Action("AddUser","User")" id="addUser">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["ProfileEmail"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.Email, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.Email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["PlaceHolderPassword"]</label>
+                        </div>
+                        <div class="col-md-10 input-append input-group">
+                            @Html.PasswordFor(x => x.Password, new { @class = "form-control", @id = "Password" })
+                            <span class="add-on input-group-addon" id="toggle-password" toggle="#Password" style="cursor: pointer;"><i class="icon-eye-open icmn-eye"></i></span>
+                        </div>
+                        <div class="col-md-10 col-md-offset-2">
+                            @Html.ValidationMessageFor(x => x.Password, "", new { @class = "text-danger", @id = "password-error" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["ConfirmPassword"]</label>
+                        </div>
+                        <div class="col-md-10 input-append input-group">
+                            @Html.PasswordFor(x => x.ConfirmPassword, new { @class = "form-control", @id = "ConfirmPassword" })
+                            <span class="add-on input-group-addon" id="toggle-confirm-password" toggle="#ConfirmPassword" style="cursor: pointer;"><i class="icon-eye-open icmn-eye"></i></span>
+                        </div>
+                        <div class="col-md-10 col-md-offset-2">
+                            @Html.ValidationMessageFor(x => x.ConfirmPassword, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["ProfileUserName"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.UserName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["Code"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.Code, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.Code, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["CourseNames"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.FirstName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.FirstName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row" style="display:none;">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["MiddleName"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.MiddleName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.MiddleName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["ProfileLastName"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.LastName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.LastName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["ProfileMLastName"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.MLastName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.MLastName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["Rol"]*</label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(x => x.Rol, new SelectList(Model.ListRoles, "key", "value"), "-- " + SharedLocalizer["SelectRolePlaceholder"].Value + " --", new { @class = "form-control", required = "required" })
+                            @Html.ValidationMessageFor(x => x.Rol,"", new { @class = "text-danger" })
+                            <label id="last"></label>
+                        </div>
+                    </div>
+                    @*<div class="form-group row">
+                        <div class="col-md-2">
+                            <label class="form-control-label">@SharedLocalizer["State"]</label>
+                        </div>
+                        <div class="col-md-10">
+                            <div class="checkbox">
+                                <label style="margin-top: 5px;">
+                                    @Html.CheckBoxFor(x => x.State)
+                                    @SharedLocalizer["Enabled"]
+                                </label>
+                            </div>
+                            @Html.ValidationMessageFor(x => x.State, "", new { @class = "text-danger" })
+                        </div>
+                    </div>*@
+                    @Html.HiddenFor(x => x.Id)
+                    <div class="form-group row">
+                        <div class="col-md-offset-2 col-lg-10">
+                            <button type="submit" class="btn btn-custom">@SharedLocalizer["Save"]</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+<div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+    <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+</div>
+<script>
+    $('#addUser').submit(function () {
+        if (document.getElementById("Email").value == "")
+            return false;
+        if (document.getElementById("Password").value == "")
+            return false;
+        if (document.getElementById("ConfirmPassword").value == "")
+            return false;
+        if (document.getElementById("UserName").value == "")
+            return false;
+        if (document.getElementById("Code").value == "")
+            return false;
+        if (document.getElementById("FirstName").value == "")
+            return false;
+        if (document.getElementById("LastName").value == "")
+            return false;
+        if (document.getElementById("Rol").value == "") 
+            return false;
+        var errors = document.getElementsByClassName("text-danger");
+        for (var i = 0; i < errors.length; i++) {
+            if (errors[0].childNodes.length > 0 && errors[0].childNodes[0].innerHTML != "")
+                return false;
+        }
+        var loader = document.getElementById("loader");
+        loader.style.height = loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+        loader.style.marginTop = "-" + loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.display = "block";
+        return true;
+    });
+    $("#toggle-password").click(function () {
+
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") == "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+    $("#toggle-confirm-password").click(function () {
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") == "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+
+    $('#Rol').change(function () {
+        if ($("#Rol").val() == "")
+            $("#last").text("");
+        else {
+            $.ajax({
+                url: "../user/last?r=" + $("#Rol").val(),
+                dataType: "json",
+                type: "GET",
+                beforeSend: function () {
+                    $("#last").text("");
+                },
+                complete: function (jqXHR, textStatus) {
+                },
+                success: function (result) {
+                    if (result.value.data == "")
+                        $("#last").text("");
+                    else
+                        $("#last").text('Último usuario creado: ' + result.value.data);
+                }
+            });
+        }
+    });
+</script>
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

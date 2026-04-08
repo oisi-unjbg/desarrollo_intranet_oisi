@@ -1,0 +1,117 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Resolution.ViewModels.Permit.PermitViewModel
+
+ 
+
+<input type="hidden" asp-for="PermitId" />
+<input type="hidden" asp-for="UserId" />
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.FullName</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="DocumentType" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="DocumentType" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.SCALERESOLUTION_DOCUMENT_TYPE.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ResolutionNumber" class="required-form-label"></label>
+        <input asp-for="ResolutionNumber" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="LicenseResolutionTypeId" class="required-form-label"></label>
+        <div class="input-group" style="flex-wrap:initial">
+            <select asp-for="LicenseResolutionTypeId" class="form-control m-input m-select2" required>
+                <option value="0" disabled selected>Selecciona un Tipo de Licencia</option>
+            </select>
+            <div class="input-group-append">
+                <button id="btnLicenseResolutionTypeAdd" class="btn btn-primary" type="button">+</button>
+            </div>
+        </div>
+        <input type="hidden" id="LicenseResolutionTypeDefault" value=@Model.LicenseResolutionTypeId />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Reason" class="required-form-label"></label>
+        <input asp-for="Reason" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ResolutionDocument" class="@(Model.PermitId.HasValue ? "form-control-label" : "required-form-label")"></label>
+        <div class="m-input-icon m-input-icon--right">
+
+            @if (Model.PermitId.HasValue)
+            {
+                <input asp-for="ResolutionDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            }
+            else
+            {
+                <input asp-for="ResolutionDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" required />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="IssueAgency" class="form-control-label"></label>
+        <input asp-for="IssueAgency" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-xs-12 col-sm-12 col-md-12 col-lg-3">
+        <label asp-for="IsRemunerated" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right m--padding-left-25">
+            <input asp-for="IsRemunerated" type="checkbox" />
+        </div>
+    </div>
+    <div class="m-form__group-sub col-xs-12 col-sm-12 col-md-12 col-lg-3">
+        <label asp-for="PermitHour" class="required-form-label"></label>
+        <input asp-for="PermitHour" class="form-control m-input" min="1" />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ExpeditionDate" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="ExpeditionDate" class="form-control m-input" required />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="BeginDate" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="BeginDate" class="form-control m-input" required />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="EndDate" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="EndDate" class="form-control m-input" required />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <label asp-for="Observation" class="form-control-label"></label>
+        <input asp-for="Observation" class="form-control m-input" />
+    </div>
+</div>

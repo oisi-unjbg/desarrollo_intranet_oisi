@@ -1,0 +1,57 @@
+﻿<!--begin::Modal-->
+<div class="modal fade" id="edit_modal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="edit-modal-label">
+                    Detalle de Tutor&iacute;a
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-fill nav-tabs m-tabs-line m-tabs-line--2x m-tabs-line--primary" role="tablist" id="tabContent">
+                    <li class="nav-item m-tabs__item"><a class="nav-link" href="#general" data-toggle="tab"><i class="la la-info-circle"></i> Informaci&oacute;n</a></li>
+                    @*<li class="nav-item m-tabs__item"><a class="nav-link" href="#problems" data-toggle="tab"><i class="la la-thumbs-down"></i> Problemas Identificados</a></li>*@
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane" id="general" role="tabpanel">
+                        <form id="edit-form" asp-controller="TutoringSession" asp-action="Edit" class="m-form m-form--state">
+                            <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_form_msg">
+                                <div class="m-alert__icon">
+                                    <i class="la la-warning"></i>
+                                </div>
+                                <div class="m-alert__text" id="edit_form_msg_txt">
+                                    Oh rayos! Ocurri&oacute; un error en el servidor
+                                </div>
+                                <div class="m-alert__close">
+                                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+
+                            @await Html.PartialForAsync(m => m, "_TutoringSessionEntryForm", "Edit")
+
+                            <hr id="separator" />
+                            <div class="pull-right">
+                                <button id="btnDelete" type="button" class="btn btn-danger m-btn--icon m-btn--icon-left"><i class="la la-trash"></i></button>
+                                <button id="btnCancelEdit" type="button" class="btn btn-secondary m-btn--icon m-btn--icon-left"><span><i class="la la-close"></i><span>Cancelar Edici&oacute;n</span></span></button>
+                                <button id="btnEdit" type="button" class="btn btn-primary m-btn m-btn--icon m-btn--icon-left"><span><i class="la la-edit"></i><span>Editar</span></span></button>
+                                <button id="btnSave" type="submit" class="btn btn-primary m-btn m-btn--icon m-btn--icon-left">
+                                    <span>
+                                        <i class="la la-save"></i>
+                                        <span>Guardar</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="tab-pane" id="problems" role="tabpanel">
+                        <div class="problems-datatable"></div>
+                    </div>           
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->

@@ -1,0 +1,116 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Student.Models.EnrollmentSurvey.EnrollmentSurveyViewModel
+@{
+    ViewData["Title"] = "ENCUESTA DE DIAGNÓSTICO DE RECURSOS INFORMÁTICOS Y CONECTIVIDAD";
+}
+
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-grid__item m-topbar-desktop">
+        <div class="m-container m-container--fluid m-container--full-height">
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <!-- BEGIN: Brand -->
+                <!-- END: Brand -->
+                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">
+                    <!-- BEGIN: Horizontal Menu -->
+                    <div class="m-header-menu ">
+                    </div>
+                    <!-- END: Horizontal Menu -->
+                    <!-- BEGIN: Topbar -->
+                    <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general">
+                        <div class="m-stack__item m-topbar__nav-wrapper">
+                            @await Html.PartialAsync("Templates/Default/Partials/_TopBarPartial")
+                        </div>
+                    </div>
+                    <!-- END: Topbar -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-content">
+        <div class="m-portlet m-portlet--responsive-mobile m-portlet--primary m-portlet--head-solid-bg m-portlet--bordered">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <span class="m-portlet__head-icon">
+                            <i class="flaticon-technology"></i>
+                        </span>
+                        <h3 class="m-portlet__head-text">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <form class="m-form m-form--fit m-form--label-align-right m-form--group-seperator-dashed" id="main_form">
+                <div class="m-portlet__body">
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6">
+                            <label asp-for="HasComputerOrLaptop"></label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio m-radio--solid">
+                                    <input asp-for="HasComputerOrLaptop" type="radio" value="true"> Sí
+                                    <span></span>
+                                </label>
+                                <label class="m-radio m-radio--solid">
+                                    <input asp-for="HasComputerOrLaptop" type="radio" value="false"> No
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <label asp-for="HasSmartphone"></label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio m-radio--solid">
+                                    <input asp-for="HasSmartphone" type="radio" value="true"> Sí
+                                    <span></span>
+                                </label>
+                                <label class="m-radio m-radio--solid">
+                                    <input asp-for="HasSmartphone" type="radio" value="false"> No
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-6">
+                            <label asp-for="HasInternet"></label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio m-radio--solid">
+                                    <input asp-for="HasInternet" type="radio" value="true"> Sí
+                                    <span></span>
+                                </label>
+                                <label class="m-radio m-radio--solid">
+                                    <input asp-for="HasInternet" type="radio" value="false"> No
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <label asp-for="InternetConnectionType"></label>
+                            <div class="m-radio-inline">
+                                @foreach (var item in AKDEMIC.ENROLLMENT.Helpers.ConstantHelpers.ENROLLMENT_SURVEY.INTERNET_CONNECTION_TYPE.VALUES)
+                                {
+                                    <label class="m-radio m-radio--solid">
+                                        <input asp-for="InternetConnectionType" type="radio" value="@item.Key"> @item.Value
+                                        <span></span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__foot text-right">
+                    <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-send-o"></i>
+                            <span>Enviar</span>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/student/enrollmentsurvey/index.js" asp-append-version="true"></script>
+}

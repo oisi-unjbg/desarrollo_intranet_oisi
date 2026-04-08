@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Sugerencias y tips", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text" style="display:initial;">Sugerencias y tips</h3>
+                </div>
+            </div>
+            @if (User.IsInRole(ConstantHelpers.ROLES.INSTITUTIONAL_WELFARE))
+            {
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <button type="button" id="add_modal_button" class="btn btn-sm btn-success"><i class="la la-plus"></i></button>
+                        </li>
+                    </ul>
+                </div>
+            }
+
+        </div>
+        <div class="m-portlet__body">
+            <div style="padding-bottom:25px;width:50%;">
+                <select id="welfareCategorySelect2" class="form-control m-select2"></select>
+            </div>
+
+            <ul class="nav nav-tabs" role="tablist" id="list-tabs">
+                <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#m_tabs_1_1" id="first_tab">
+                        Sugerencias
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#m_tabs_1_2">
+                        Tips
+                    </a>
+                </li>
+            </ul>
+
+            <div id="body_container_data"></div>
+        </div>
+    </div>
+</div>
+
+@if (User.IsInRole(ConstantHelpers.ROLES.INSTITUTIONAL_WELFARE))
+{
+<div id="addModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar sugerencia o tip
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Categor&iacute;a:</label>
+                            <select id="welfareCategorySelect2_a" name="WelfareCategoryId" class="form-control m-select2"></select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tipo:</label>
+                            <select class="form-control m-input m-select2" name="Type" id="type_a">
+                                @foreach (var item in ConstantHelpers.SUGGESTION_AND_TIP.VALUES)
+                                {
+                                    <option value="@(item.Key)"> @(item.Value)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">T&iacute;tulo General:</label>
+                            <input id="general_title_a" name="GeneralTitle" type="text" class="form-control m-input" placeholder="Título general" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">T&iacute;tulo:</label>
+                            <input id="title_a" name="Title" type="text" class="form-control m-input" placeholder="Título de la sugerencia o tip" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripci&oacute;n:</label>
+                            <textarea style="resize:none; height:200px;" id="description_a" name="Description" type="text" class="form-control m-input" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+}
+
+
+@section Scripts{
+    <script src="~/js/areas/welfare/suggestion-and-tips/index.js"></script>
+}

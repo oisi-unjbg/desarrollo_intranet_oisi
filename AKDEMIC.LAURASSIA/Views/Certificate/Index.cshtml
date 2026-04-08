@@ -1,0 +1,156 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Index";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Certificate";
+}
+@section angular{
+    <script src="~/app/Controllers/CertificateController.js"></script>
+}
+@section scripts{
+}
+@section styles{
+    <style>
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 75%;
+        }
+
+        table.dataTable.nowrap th, table.dataTable.nowrap td {
+            white-space: pre-line;
+        }
+
+        .note-popover .popover-content, .panel-heading.note-toolbar {
+            padding: 0 0 5px 5px !important;
+        }
+
+        table .flex {
+            display: flex;
+        }
+    </style>
+}
+<div ng-controller="index">
+    <div class="row" style="padding:5px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li class="breadcrumb-active"><a class="text-def" href="#">@SharedLocalizer["Certificados"]</a></li>
+        </ul>
+    </div>
+    <div class="page-content-inner">
+        <section class="panel" style="background:#ffffff">
+            <div class="panel-heading">
+                <div class="pull-right">
+                    <a class="btn btn-custom btn-sm" data-toggle="modal" data-target="#add">@SharedLocalizer["Create"]</a>
+                    <a href="@Url.Action("DownloadAll","Certificate")" target="_blank" class="btn btn-custom btn-sm">Descargar todo</a>
+                </div>
+                <h3>@SharedLocalizer["Certificates"]</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="table-responsive">
+                        <table id="data" class="table table-hover nowrap" style="width:100% !important">
+                            <thead>
+                                <tr>
+                                    <th>@SharedLocalizer["Correlative"]</th>
+                                    <th>@SharedLocalizer["Name"]</th>
+                                    <th class="text-center">@SharedLocalizer["Options"]</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="modal fade modal-size-large" id="add" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" ng-submit="submit();">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 ng-if="form.id == ''" class="modal-title" style="color: #FFF"><i class="icmn-plus2"></i>&nbsp;&nbsp;Crear certificado</h4>
+                        <h4 ng-if="form.id != ''" class="modal-title" style="color: #FFF"><i class="icmn-plus2"></i>&nbsp;&nbsp;Editar Certificado</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">Nombre*</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input type="text" ng-model="form.name" ng-change="validate();" maxlength="150" class="form-control" placeholder="Nombre" ng-class="{'input-validation-error' : form.name == undefined}" required />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">Curso*</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input type="text" ng-model="form.course" ng-change="validate();" maxlength="150" class="form-control" placeholder="Curso" ng-class="{'input-validation-error' : form.course == undefined}" required />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">Horas*</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input type="number" ng-model="form.hours" ng-change="validate();" class="form-control" placeholder="Horas" ng-class="{'input-validation-error' : form.hours == undefined}" required />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">Alumno*{{$scope.form.studentId}}</label>
+                            </div>
+                            <div class="col-md-10">
+                                <select class="form-control" id="studentId" ng-class="{'input-validation-error' : form.studentId == undefined}" style="width:100%" required>                                    
+                                    <option value="{{option.id}}" ng-repeat="option in listStudent">{{option.text}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="submit" class="btn btn-custom" ng-disabled="invalid">@SharedLocalizer["ScheduleIndexSave"]</button>
+                    </div>
+                </div>
+                <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+                    <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    var lang = {
+        "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+        "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]",
+        "sSearch": "@SharedLocalizer["Search"]:",
+        "infoEmpty": "@SharedLocalizer["Nodata"]",
+        "emptyTable": "@SharedLocalizer["TableNoData"]",
+        "infoFiltered": "",
+        "paginate": {
+            "first": "<<",
+            "last": ">>",
+            "previous": "<",
+            "next": ">"
+        }
+    };
+</script>

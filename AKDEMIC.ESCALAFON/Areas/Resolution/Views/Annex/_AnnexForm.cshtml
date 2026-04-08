@@ -1,0 +1,100 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Resolution.ViewModels.Annex.AnnexViewModel
+
+ 
+
+<input type="hidden" asp-for="AnnexId" />
+<input type="hidden" asp-for="UserId" />
+<input type="hidden" asp-for="ScaleSectionId" />
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.FullName</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Name" class="required-form-label"></label>
+        <input asp-for="Name" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="DocumentNumber" class="form-control-label"></label>
+        <input asp-for="DocumentNumber" class="form-control m-input" />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="IssueAgency" class="form-control-label"></label>
+        <input asp-for="IssueAgency" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="AnnexDocument" class="@(Model.AnnexId.HasValue ? "form-control-label" : "required-form-label")"></label>
+        <div class="m-input-icon m-input-icon--right">
+
+            @if (Model.AnnexId.HasValue)
+            {
+                <input asp-for="AnnexDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            }
+            else
+            {
+                <input asp-for="AnnexDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" required />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="ExpeditionDate" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="ExpeditionDate" class="form-control m-input" />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="BeginDate" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="BeginDate" class="form-control m-input" />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="EndDate" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="EndDate" class="form-control m-input" />
+            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <label asp-for="Description" class="form-control-label"></label>
+        <input asp-for="Description" class="form-control m-input" />
+    </div>
+</div>
+
+@if (Model.SectionNumber == AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.RESOLUTION_SECTIONS.INVESTIGATION)
+{
+    <div class="form-group m-form__group row">
+        <div class="m-form__group-sub col-lg-6">
+            <label class="form-control-label">Tipo</label>
+            <input asp-for="Type" class="form-control m-input" />
+        </div>
+        <div class="m-form__group-sub col-lg-6">
+            <label class="form-control-label">Condici&oacute;n</label>
+            <input asp-for="Condition" class="form-control m-input" />
+        </div>
+    </div>
+
+}

@@ -1,0 +1,57 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admission.ViewModels.AdmittedViewModels
+@model ResultsViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Public/_Layout.cshtml";
+    ViewData["Title"] = $"Resultados de Admisión {Model.Name}";
+}
+
+<div class="m-content">
+    
+    @if (Model.WasPublished)
+    {
+        <div class="m-portlet">
+            <div class="m-portlet__body">
+                <div class="m-form--label-align-right m--margin-bottom-30">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-4">
+                                    <label>Escuela Profesional:</label>
+                                    <select id="career_list" class="m-select2"></select>
+                                </div>
+                                <div class="form-group m-form__group col-xl-4">
+                                    <label>&emsp;</label>
+                                    <div class="m-input m-input-icon m-input-icon--left">
+                                        <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                                            <span><i class="la la-search"></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right"></div>
+                    </div>
+                </div>
+                <div class="m-datatable" id="ajax_data"></div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="m-alert m-alert--icon alert alert-danger" role="alert">
+            <div class="m-alert__icon">
+                <i class="la la-warning"></i>
+            </div>
+            <div id="error-text" class="m-alert__text">
+                &nbsp; Los resultados del Periodo de Admisión @Model.Name aún no han sido publicados
+            </div>                   
+        </div>
+    }
+</div>
+@section Scripts {
+    @if (Model.WasPublished)
+    {
+        <script src="~/js/areas/admission/admitted/results.js"></script>
+    }
+}

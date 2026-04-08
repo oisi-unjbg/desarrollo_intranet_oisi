@@ -1,0 +1,93 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels.NoDebtViewModel;
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Constancia de no adeudo de bienes a la universidad</title>
+    <style>
+        .squre {
+            font-size: 27pt;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header2.cshtml", GeneralHelpers.GetInstitutionName())
+    <div style="margin:0px 50px; height:1120px;">
+        <div style="font-size:20px;">
+            <div style="font-size:18px;margin-left:20px;">CT-N° @Model.CTNumber</div>
+            <div style="font-size:18px;margin-left:20px;">Rec. N° @Model.Rec</div>
+            <div style="text-align:center;margin-top:35px;font-size:21px;">
+                <div>
+                    <u><b>CONSTANCIA</b></u>
+                    <br />
+                    <div style="height:15px;"></div>
+                    <u><b>DE NO ADEUDO DE BIENES A LA UNIVERSIDAD</b></u>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="content">
+                <label>La Unidad de Patrimonio de la Oficina de Logística de la @Model.UniversityName, hace constar que:</label>
+            </div>
+            <div style="margin-top:20px;margin-bottom:0px;text-align:center;font-size:21px;">
+                El Sr(ta):<span class="upper-bold"> @Model.FullName</span>
+            </div>
+            <table style="width:80%;margin-left:10%;">
+                <tbody>
+                    <tr>
+                        <td style="width:33.33%;text-align:center;"><span>Bachiller</span>&emsp;<span class="squre">&#9633;</span></td>
+                        <td style="width:33.33%;text-align:center;">Docente&emsp;<span class="squre">&#9633;</span></td>
+                        <td style="width:33.33%;text-align:center;">Administrativo&emsp;<span class="squre">&#9633;</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="content-text" style="margin:25px 0px;">
+                <div>
+                    @{
+                        var t1 = "Con código de matrícula N°";
+                        var _t1 = t1.Split(" ");
+                        foreach (var item in _t1)
+                        {
+                            <div style="display:inline-block">@item</div>
+                        }
+                        <div class="upper-bold" style="display:inline-block">@Model.EnrollmentCode,</div>
+                        var t2 = "DNI N°";
+                        var _t2 = t2.Split(" ");
+                        foreach (var item in _t2)
+                        {
+                            <div style="display:inline-block">@item</div>
+                        }
+                        <div class="upper-bold" style="display:inline-block">@Model.Dni</div>
+                        var t3 = "de la Unidad Orgánica y/o Escuela Profesional de";
+                        var _t3 = t3.Split(" ");
+                        foreach (var item in _t3)
+                        {
+                            <div style="display:inline-block">@item</div>
+                        }
+                        var t4 = $"{Model.Career} NO REGISTRA DEUDA DE BIENES";
+                        var _t4 = t4.Split(" ");
+                        foreach (var item in _t4)
+                        {
+                            <div class="upper-bold" style="display:inline-block">@item</div>
+                        }
+                        var t5 = $"en ninguna Unidad Operativa ni en el Sistema de Control Patrimonial de la {Model.UniversityName}.";
+                        var _t5 = t5.Split(" ");
+                        foreach (var item in _t5)
+                        {
+                            <div style="display:inline-block">@item</div>
+                        }
+                    }
+                    <br />
+                    <div style="margin-top:10px;">Por lo que, a solicitud del interesado, se expide la presente para los fines que considere conveniente.</div>
+                </div>
+            </div>
+            <div style="float:right;margin-top:70px;font-size:19px; text-rendering:geometricPrecision;">
+                @GeneralHelpers.GetInstitutionLocation(), ____ de __________________ del 20__
+            </div>
+        </div>
+    </div>
+</body>
+</html>

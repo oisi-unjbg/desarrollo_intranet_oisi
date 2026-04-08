@@ -1,0 +1,137 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.TermViewModels
+@model EditTermViewModel
+@{
+    ViewData["Title"] = "Periodos Académicos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "Term", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Detalle Periodo" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Term", new { area = "Admin" });
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Información del periodo académico @Model.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools"></div>
+        </div>
+        <div class="m-portlet__body m-form m-form--state">
+
+            <div class="form-group m-form__group row">
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="MinGrade">Nota m&iacute;nima:</label>
+                    <input asp-for="MinGrade" class="form-control m-input" placeholder="Nota mínima aprobatoria" disabled="disabled">
+                </div>
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="AbsencePercentage">Max. Faltas (%):</label>
+                    <input asp-for="AbsencePercentage" class="form-control m-input" placeholder="Max. Faltas" disabled="disabled">
+                </div>
+            </div>
+
+            <div class="form-group m-form__group">
+                <div class="m-checkbox-list">
+                    <label class="m-checkbox">
+                        <input asp-for="IsSummer" class="form-control" type="checkbox" value="true" disabled />   <label asp-for="IsSummer"></label>
+                        <span></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group m-form__group row">
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="StartDate">Inicio del periodo</label>
+                    <input asp-for="StartDate" class="form-control" placeholder="Seleccione una fecha" disabled="disabled" />
+                </div>
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="EndDate">Fin del periodo</label>
+                    <input asp-for="EndDate" class="form-control" placeholder="Seleccione una fecha" disabled="disabled" />
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="EnrollmentStartDate">Inicio de matr&iacute;cula</label>
+                    <input asp-for="EnrollmentStartDate" class="form-control" placeholder="Seleccione una fecha" disabled="disabled" />
+                </div>
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="EnrollmentEndDate">Fin de matr&iacute;cula</label>
+                    <input asp-for="EnrollmentEndDate" class="form-control" placeholder="Seleccione una fecha" disabled="disabled" />
+                </div>
+            </div>
+            <div class="form-group m-form__group row">
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="ClassStartDate">Inicio de clases</label>
+                    <input asp-for="ClassStartDate" class="form-control" placeholder="Seleccione una fecha" disabled="disabled" />
+                </div>
+                <div class="col-md-6 m-form__group-sub">
+                    <label asp-for="ClassEndDate">Fin de clases</label>
+                    <input asp-for="ClassEndDate" class="form-control" placeholder="Seleccione una fecha" disabled="disabled" />
+                </div>
+            </div>
+
+            <div class="m-form__section m-form__section--last">
+                <div class="m-form__heading">
+                    <h3 class="m-form__heading-title">Resoluci&oacute;n de creaci&oacute;n</h3>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="Resolution" class="form-control-label"></label>
+                        <input asp-for="Resolution" class="form-control" disabled="disabled" />
+                        <span asp-validation-for="Resolution" class="form-control-feedback"></span>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="ResolutionDate" class="form-control-label"></label>
+                        <input asp-for="ResolutionDate" class="form-control" type="text" disabled="disabled" />
+                        <span asp-validation-for="ResolutionDate" class="form-control-feedback"></span>
+                    </div>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ResolutionFileUrl))
+            {
+                <div class="form-group m-form__group">
+                    <label>
+                        Descargue la resoluci&oacute;n actual <a asp-action="DownloadResolution" asp-controller="Term" asp-area="Admin" asp-route-id="@Model.Id">aqu&iacute;</a>
+                    </label>
+                </div>
+            }
+            else
+            {
+                <div class="form-group m-form__group">
+                    <label>
+                        No cuenta con resoluci&oacute;n actual
+                    </label>
+                </div>
+            }
+
+        </div>
+    </div>
+
+
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Calendario académico @Model.Name
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <input id="term" value="@Model.Id" hidden />
+            <div class="offset-md-1 col-md-10">
+                <div class="m-datatable" id="ajax_data"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/term/detail.js"></script>
+}

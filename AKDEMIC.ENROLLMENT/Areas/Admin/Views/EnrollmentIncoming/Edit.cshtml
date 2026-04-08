@@ -1,0 +1,358 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.EnrollmentIncomingViewModels
+@model EditViewModel
+@{
+    ViewData["Title"] = "Matrícula ingresantes";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "EnrollmentIncoming", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Editar matrícula" }
+};
+}
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" rel="stylesheet" type="text/css" />
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Matr&iacute;cula del estudiante Ingresante
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <input asp-for="Id" type="hidden" id="student_id" />
+            <div class="row align-items-center">
+                <div class="col-md-1">
+                    @if (string.IsNullOrEmpty(Model.Picture))
+                    {
+                        <img class="img-fluid" src="~/images/demo/user.png" />
+                    }
+                    else
+                    {
+                        <img class="img-fluid" src="@($"/imagenes/{Model.Picture}")" />
+                    }
+                </div>
+                <div class="col-md-11">
+                    <div class="row">
+                        <div class="col-md-6">
+                            Estudiante&emsp;: @Model.FullName.ToUpper()
+                        </div>
+                        <div class="col-md-6">
+                            Escuela Profesional&emsp;&emsp;&emsp;: @Model.Career.ToUpper()
+                            @*@if (Model.CareerNumber == 1)
+                                {*@
+                            <label class=""> <b>(Nro.: @Model.CareerNumber.ToString("00"))</b> </label>
+                            @*}
+                                else
+                                {
+                                    <label class="m--font-danger"> <b>(Nro.: @Model.CareerNumber.ToString("00"))</b> </label>
+                                }*@
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            Código&emsp;: @Model.StudentCode.ToUpper()
+                        </div>
+                        <div class="col-md-6">
+                            Ciclo&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;: @Model.AcademicYear
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            Periodo&emsp;: @Model.Term.ToUpper()
+                        </div>
+                        <div class="col-md-6">
+                            Cr&eacute;ditos disponibles&emsp;&emsp;&emsp;: @( Model.MaxCredits > 0 ? Model.MaxCredits.ToString() : "--" )
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            Dni&emsp;&emsp;&emsp;: @Model.Dni.ToUpper()
+                        </div>
+                        <div class="col-md-6">
+                            Programa Acad&eacute;mico&emsp;&emsp;: @Model.AcademicProgram
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            @if (Model.HasStudentInformation)
+                            {
+                                <label class="m--font-success"> <b>Ficha Socioeconómica Registrada </b><i class="fa fa-check m--font-success"></i> </label>
+                                <button id="btnSocioEconomicReport" class="btn btn-brand btn-sm m-btn m-btn--icon report" target="_blank"><span><i class="la la-file-text-o"></i><span> Ficha</span></span></button>
+                            }
+                            else
+                            {
+                                <label class="m--font-danger"> <b>Ficha Socioeconómica Pendiente </b><i class="fa fa-times m--font-danger"></i> </label>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            @if (Model.HasMedicalInformation)
+                            {
+                                <label class="m--font-success"> <b>Ficha Médica Registrada </b><i class="fa fa-check m--font-success"></i> </label>
+                                <button id="btnMedicalReport" class="btn btn-brand btn-sm m-btn m-btn--icon report" target="_blank"><span><i class="la la-file-text-o"></i><span> Ficha</span></span></button>
+                            }
+                            else
+                            {
+                                <label class="m--font-danger"> <b>Ficha Médica Pendiente </b><i class="fa fa-times m--font-danger"></i> </label>
+                            }
+                        </div>
+                    </div>
+                    @*<div class="row">
+                            <div class="col-md-6">
+                            </div>
+                            <div class="col-md-6">
+                                @if (Model.CareerNumber == 1)
+                                {
+                                    <label class=""> <b>Nro. de escuela: @Model.CareerNumber</b> </label>
+                                }
+                                else
+                                {
+                                    <label class="m--font-danger"> <b>Nro. de escuela: @Model.CareerNumber</b><i class="fa fa-times m--font-danger"></i> </label>
+                                }
+                            </div>
+                        </div>*@
+                </div>
+            </div>
+
+            <br />
+
+            @if (Model.HasEnrolledCourses)
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="m-alert m-alert--icon alert alert-danger" role="alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div id="error-text" class="m-alert__text">
+                                &nbsp;El estudiante ya realiz&oacute; la matr&iacute;cula. En caso de requerir un cambio se tendr&aacute; que realizar una rectificaci&oacute;n de matr&iacute;cula
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-md-12">
+
+                    <h5>Cursos matriculados</h5>
+                    <br />
+                    <table class="table table-striped table-bordered" id="courses_enrolled_table">
+                        <tfoot>
+                            <tr>
+                                <th colspan="5" style="text-align:right">Créditos totales:</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+
+            @if (Model.HasEnrolledCourses)
+            {
+                <br />
+                <br />
+                <div class="row">
+                    <div class="col-sm-12 col-md-8 offset-md-2">
+                        <a asp-action="EnrollmentReport" asp-controller="Enrollment" asp-area="Admin" asp-route-studentId="@Model.Id" target="_blank" class="btn btn-primary btn-block" id="btn-report">Imprimir ficha de matr&iacute;cula</a>
+                    </div>
+                </div>
+            }
+            <br />
+
+
+            @if (!Model.HasEnrolledCourses)
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5>Cursos disponibles</h5>
+                        @*<br />*@
+                        @*<div class="m-datatable" id="availablecourses_table"></div>*@
+                        <div class="form-group m-form__group row align-items-center">
+                            <div class="col-md-4">
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="generalSearch">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <table class="table table-striped table-bordered" id="availablecourses_table"></table>
+
+                    </div>
+                </div>
+
+                <br />
+                <br />
+
+                <form id="enrollment-form" asp-action="ConfirmEnrollment" asp-controller="Enrollment" asp-area="Admin" enctype="multipart/form-data">
+                    <h5>Propuesta de matr&iacute;cula</h5>
+                    <br />
+                    <table class="table table-striped table-bordered" id="courses_table">
+                        <tfoot>
+                            <tr>
+                                <th colspan="5" style="text-align:right">Créditos totales:</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <br />
+
+                    <input name="Id" value="@Model.Id" type="hidden" />
+
+                    <br />
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8 offset-md-2">
+                            @*<button onclick="InitApp.confirmation()" class="btn btn-primary btn-block">Confirmar matr&iacute;cula</button>*@
+                            <button type="submit" class="btn btn-primary btn-block">Confirmar matr&iacute;cula</button>
+                        </div>
+                    </div>
+                </form>
+
+                <br />
+                <br />
+
+                <h5>Horario del estudiante</h5>
+                <br />
+                <div class="m-calendar__container">
+                    <div id="m_calendar"></div>
+                </div>
+
+                <br />
+
+            }
+
+
+
+            <br />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-center">Foto de Postulaci&oacute;n</h5>
+                    <div class="row">
+                        <div class="offset-md-3 col-md-6">
+                            <div class="text-center">
+                                @if (string.IsNullOrEmpty(Model.PicturePostulant))
+                                {
+                                    <img id="postulation-img" class="img-fluid" src="~/images/demo/user.png" style="width: 200px; height: 200px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <img id="postulation-img" class="img-fluid" src="@($"/imagenes/{Model.PicturePostulant}")" style="width: 200px; height: 200px; object-fit: cover;" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="text-center">Foto de Control</h5>
+                    <div class="row">
+                        <div class="offset-md-3 col-md-6">
+                            <div class="text-center">
+                                @if (string.IsNullOrEmpty(Model.PictureControl))
+                                {
+                                    <img id="control-img" class="img-fluid" src="~/images/demo/user.png" style="width: 200px; height: 200px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <img id="control-img" class="img-fluid" src="@($"/imagenes/{Model.PictureControl}")" style="width: 200px; height: 200px; object-fit: cover;" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="schedules_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Seleccione un horario
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="schedule-form" asp-controller="Enrollment" asp-action="CreateTmpEnrollment" asp-area="Admin">
+                <input name="studentId" value="@Model.Id" type="hidden" />
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div id="course-information">
+                        <div class="row">
+                            <div class="col-md-6">
+                                C&oacute;digo&emsp;: <label id="course-code"></label>
+                            </div>
+                            <div class="col-md-6">
+                                Curso&emsp;: <label id="course-name"></label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                Plan de estudios&emsp;: <label id="curriculum"></label>
+                            </div>
+                            <div class="col-md-6">
+                                Ciclo&emsp;: <label id="academicyear"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-striped table-bordered" id="schedules_table">
+                        <thead>
+                            <tr>
+                                <th>&nbsp;</th>
+                                <th>Secci&oacute;n</th>
+                                <th>Horario</th>
+                                <th>Profesor(es)</th>
+                                <th>Vacantes</th>
+                            </tr>
+                        </thead>
+                    </table>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Agregar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+
+    @if (!Model.HasEnrolledCourses)
+    {
+        <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+        <script src="~/js/areas/admin/enrollment/edit.js"></script>
+    }
+    else
+    {
+        <script src="~/js/areas/admin/enrollment/detail.js"></script>
+    }
+}

@@ -1,0 +1,149 @@
+﻿@{
+
+    var categoryId = ViewBag.CategoryId;
+    var categoryName = ViewBag.CategoryName;
+    ViewData["Title"] = categoryName;
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Foros", Url= Url.Action("Index","Forum") },
+new BreadcrumbViewData { Name = categoryName }
+};
+}
+@section Styles {
+    <link href="~/css/views/forum/category.css" rel="stylesheet" />
+}
+
+<input id="forumId" value="@categoryId" hidden />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__body">
+            <div class="m-form m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="form-group m-form__group row align-items-center">
+                            <div class="col-md-4">
+                                <div class="m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                            @if (!User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.STUDENTS))
+                            {
+                                <div class="col-md-8 col-md-offset-4 col-new-theme">
+                                    <button class="btn btn-primary m-btn m-btn--icon btn-sm" data-toggle="modal" data-target="#addModal">
+                                        <span>
+                                            <i class="la la-plus"></i>
+                                            <span>Agregar Tema</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="topicsContainer"></div>
+
+        </div>
+    </div>
+
+@*    <div class="modal fade" id="forums-modal-create" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuevo tema</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="forums-modal-create-form" enctype="multipart/form-data">
+                        <div class="form-group m-form__group">
+                            <label for="Title">Nombre</label>
+                            <input name="Title" class="form-control m-input" placeholder="Nombre" required>
+                        </div>                        
+                        
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-12">
+                                <div class="custom-file">
+                                    <input id="File" type="file" name="File" class="custom-file-input" lang="es" required />
+                                    <label class="custom-file-label" for="file">
+                                        Añadir un archivo
+                                    </label>
+                                </div>
+                                <label>Tamaño máximo del archivo: 2MB (sólo word, pdf y excel)</label>
+                            </div>
+
+                        </div>
+                        
+                        <input hidden name="ForumId" value="@categoryId" />
+                        <div class="form-group m-form__group">
+                            <label for="Message">Mensaje</label>
+                            <textarea name="Message" class="form-control" placeholder="Mensaje" style="height: 80px; resize: none" maxlength="200" required></textarea>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-add" data-dismiss="modal"> Cerrar </button>
+                            <button type="submit" class="btn btn-primary"> Guardar </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>*@
+</div>
+
+<div class="modal fade" id="addModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                     Nuevo Tema
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" class="m-form m-form--state" asp-controller="Forum" asp-action="CreateTopic"  method="post" enctype="multipart/form-data">
+                <input name="ForumId" value="@categoryId" hidden />
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label">Nombre:</label>
+                            <input name="Title" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <div class="custom-file m-input-icon m-input-icon--right">
+                                <input id="File" type="file" name="File" class="custom-file-input" accept="application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf" lang="es" required />
+                                <label class="custom-file-label" for="file">
+                                    Añadir un archivo
+                                </label>
+                            </div>
+                            <label>Tamaño máximo del archivo: 2MB (sólo word, pdf y excel)</label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label">Mensaje:</label>
+                            <textarea name="Message" type="text" class="form-control m-input" placeholder="Mensaje" required rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/views/forum/category.js" type="text/javascript" asp-append-version="true"></script>
+}

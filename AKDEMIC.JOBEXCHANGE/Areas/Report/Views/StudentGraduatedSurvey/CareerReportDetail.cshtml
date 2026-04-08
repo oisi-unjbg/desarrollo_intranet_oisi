@@ -1,0 +1,235 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Report.ViewModels.StudentGraduatedSurveyViewModels.CareerViewModel
+
+@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes general por escuela profesional", Area="Report", Controller = "StudentGraduatedSurvey" , Action = "CareerReport" },
+new BreadcrumbViewData { Name = Model.Name }
+};
+}
+<input id="careerId" value="@Model.Id"  hidden>
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Escuela Profesional: @Model.Name
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Periodo Académico</label>
+                                <select id="terms" class="m-select2">
+                                    <option value="0" disabled>Seleccione un Periodo Académico</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Periodo de Egreso</label>
+                                <select id="graduationTerms" class="m-select2">
+                                    <option value="0" selected>Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <br />
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Número de egresados - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="studentcountbycareer-chart-report-container">
+                            <div id="studentcountbycareer-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="studentpercentagebycareer-chart-report-container">
+                            <div id="studentpercentagebycareer-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados que marcaron laborando - @Model.Name </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="studentcurrentworking-chart-report-container">
+                            <div id="studentcurrentworking-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados por situación laboral - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="employmentsituation-chart-report-container">
+                            <div id="employmentsituation-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados por rango de sueldo - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="studentaveragesalary-chart-report-container">
+                            <div id="studentaveragesalary-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados por tipo de empresa - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="studentcompanytype-chart-report-container">
+                            <div id="studentcompanytype-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados por grado de estudio - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="studentdegree-chart-report-container">
+                            <div id="studentdegree-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados según actividad económica por sección - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="economicactivitysection-chart-report-container">
+                            <div id="economicactivitysection-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados según actividad económica por división - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="economicactivitydivision-chart-report-container">
+                            <div id="economicactivitydivision-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-12">
+                <div class="m-portlet">
+                    <div class="m-portlet__head" style="background-color: lightgrey;">
+                        <div class="m-portlet__head-caption" style="width:100%">
+                            <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Porcentaje de egresados según actividad económica por clase - @Model.Name</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div id="economicactivity-chart-report-container">
+                            <div id="economicactivity-chart-report" class="chart" style="height:500px"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/areas/report/charts.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>
+
+    <script src="~/js/areas/report/studentgraduatedsurvey/careerreportdetail.js" asp-append-version="true"></script>
+}

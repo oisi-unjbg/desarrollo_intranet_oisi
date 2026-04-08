@@ -1,0 +1,159 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Treasury.ViewModels.ExoneratePaymentViewModels.ExonerationViewModel
+@{
+    ViewData["Title"] = "Exoneración de Pagos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Exoneración Pagos" }
+};
+
+    //var integrated = (bool)ViewData["Integrated"];
+    //var method = (byte)ViewData["PaymentMethod"];
+    //var multiplePayments = (bool)ViewData["MultiplePayments"];
+}
+<style>
+    table.table-striped.table-bordered {
+        margin: 0 auto;
+        width: 100%;
+        clear: both;
+        border-collapse: collapse;
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+</style>
+<div class="m-content">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="m-portlet">
+                <div class="m-portlet__body">
+                    <label>B&uacute;squeda por c&oacute;digo de usuario</label>
+                    <div class="input-group">
+                        <input id="code_user" type="text" class="form-control" placeholder="Buscar...">
+                        <div class="input-group-append">
+                            <button id="code_search" class="btn btn-primary" type="button"><i class="la la-search"></i></button>
+                            <button class="btn btn-secondary" type="button" data-toggle="modal" data-target="#users_modal"><i class="la la-users"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="m-portlet m--hide" id="info-portlet">
+                <div class="m-portlet__body m-form">
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Código de usuario</label>
+                            <input id="code" class="form-control" disabled />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Nombre completo</label>
+                            <input id="fullname" class="form-control" disabled />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Documento</label>
+                            <input id="dni" class="form-control" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Pagos pendientes
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    @*<li class="m-portlet__nav-item">
+                            <button id="btn-new" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#concept_modal" style="display: none">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nuevo concepto</span>
+                                </span>
+                            </button>
+                        </li>*@
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <h6 id="empty-message" class="m--align-center">Ingrese un c&oacute;digo de usuario</h6>
+
+            <form id="create-form" asp-controller="ExoneratePayment" asp-action="ExoneratePayments" asp-area="Treasury">
+                <input id="user" name="UserName" hidden />
+                <div class="m-datatable" id="ajax_data"></div>
+
+                <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30 collapse" id="m_datatable_group_action_form">
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Observations" class="form-control-label">Observaciones</label>
+                            <textarea asp-for="Observations" class="form-control" required autocomplete="off" style="resize: none; height: 100px;"></textarea>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label class="form-control-label" for="File">Archivo adjunto</label>
+                            <div class="custom-file">
+                                <input class="custom-file-input" type="file" asp-for="File" autocomplete="off">
+                                <label class="custom-file-label" for="File" id="file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center">
+                        <div class="offset-md-3 col-md-6"><button type="submit" class="btn btn-primary btn-block">Exonerar pagos</button></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="users_modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Búsqueda por nombre o documento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-10">
+                        <label>Seleccione un usuario</label>
+                        <select type="text" class="form-control m-select2" id="user-select">
+                            <option></option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label class="d-block">&nbsp;</label>
+                        <button class="btn btn-primary m-btn m-btn--icon" id="btn-user">
+                            <span><i class="fa fa-arrow-alt-circle-right"></i><span>Mostrar</span></span>
+                        </button>
+                    </div>
+                </div>
+
+                @*<div class="form-group m-form__group">
+                        <label></label>
+                        <select class="form-control m-input m-input--solid" placeholder="Buscar..." id="user-select"></select>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        const multiplePaymetnsEnabled = "true";
+    </script>
+
+    <script src="~/js/areas/treasury/exoneratepayment/index.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Subida de experiencias laborales", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-object-group">&ensp;</i>Subida de experiencias laborales</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+
+                        <a download href="~/files/Formato de experiencias laborales.xlsx" class="btn btn-sm btn-success btn-excel">
+                            Descargar formato excel <i style="margin-left:4px;" class="fa fa-download"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="file-form" enctype="multipart/form-data" asp-action="LoadArchive" asp-controller="UploadStudentExperiences" asp-area="Admin">
+                <div class="m-portlet__body">
+                    <label>Importar formato excel</label>
+                    <div class="row">
+                        <div class="form-group m-form__group col">
+                            <div></div>
+                            <div class="custom-file">
+                                <input id="input_file" type="file" name="file" class="custom-file-input" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" lang="es" required />
+                                <label class="custom-file-label" for="file">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-auto m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Procesar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="m-section__content" id="message-alert" style="display: none;">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>Trabajo realizado!</strong> <span id="text-count"></span>.
+                </div>
+            </div>
+            <br />
+            <div id="div_datatable" style="display: none;">
+                <h5>Lista de errores en el Excel</h5>
+                <table class="table table-striped table-bordered" id="tbl-data">
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts{
+    <script src="~/js/areas/admin/uploadstudentexperiences/index.js"></script>
+}

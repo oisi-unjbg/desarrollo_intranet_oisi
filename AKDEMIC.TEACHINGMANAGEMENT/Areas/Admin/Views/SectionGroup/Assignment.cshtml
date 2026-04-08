@@ -1,0 +1,111 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.SectionGroupViewModels.SectionViewModel
+@{
+    ViewBag.Title = "Asignación de Estudiantes";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Gestión de grupos para Secciones", Controller = "SectionGroup", Action = "Index", Area="Admin"},
+new BreadcrumbViewData { Name = "Asignación", Controller = null, Action = null }
+};
+}
+
+<div class="m-content" style="padding-bottom:0px !important">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Detalles Generales
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form__section m-form__section--first">
+                <div class="row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Section">Secci&oacute;n</label>
+                        <input asp-for="Section" class="form-control m-input" disabled />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Course">Curso : </label>
+                        <input asp-for="Course" class="form-control m-input" disabled />
+                    </div>
+                    <div class="form-group m-form__group col-lg-12">
+                        <label>Docentes: </label>
+                        <input class="form-control m-input" disabled value="@string.Join("; ",Model.Groups.Select(x=>x.Teacher).Distinct())"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Estudiantes sin Grupo Asignado
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item m-dropdown m-dropdown--inline m-dropdown--arrow m-dropdown--align-right m-dropdown--align-push" m-dropdown-toggle="hover" aria-expanded="true">
+                        <a href="#" class="m-portlet__nav-link m-dropdown__toggle dropdown-toggle btn btn-sm  btn-primary m-btn m-btn--pill">
+                            Opciones
+                        </a>
+                        <div class="m-dropdown__wrapper" style="z-index: 101;">
+                            <span class="m-dropdown__arrow m-dropdown__arrow--right m-dropdown__arrow--adjust" style="left: auto; right: 33px;"></span>
+                            <div class="m-dropdown__inner">
+                                <div class="m-dropdown__body">
+                                    <div class="m-dropdown__content">
+                                        <ul class="m-nav">
+                                            <li class="m-nav__item">
+                                                <a href="javascript:;" id="group_alphabetically" class="m-nav__link">
+                                                    <i class="m-nav__link-icon flaticon-list-3"></i>
+                                                    <span class="m-nav__link-text">Agrupar Alfab&eacute;ticamente</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="student_section_datatable"></table>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Grupos Asignados a la Secci&oacute;n
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <input asp-for="SectionId" type="hidden" />
+            @foreach (var item in Model.Groups)
+            {
+                <div class="row mb-2">
+                    <span class="col-lg-6 h5 m--font-boldest2">Grupo : @item.GroupCode</span>
+                </div>
+                <div class="datatable_container">
+                    <input type="hidden" class="sectionGroupId" value="@item.SectionGroupId" />
+                    <table class="table_students table table-striped table-bordered"></table>
+                </div>
+                <div class="m-divider mb-5 mt-5"><span></span></div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/sectiongroup/assignment.js"></script>
+}

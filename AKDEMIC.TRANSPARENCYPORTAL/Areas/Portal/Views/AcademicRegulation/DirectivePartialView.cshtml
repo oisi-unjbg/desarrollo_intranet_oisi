@@ -1,0 +1,99 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Portal.Models.RegulationViewModels.PaginatedListViewModel<AKDEMIC.TRANSPARENCYPORTAL.Areas.Portal.Models.AcademicRegulationViewModels.DirectiveViewModel>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+@foreach (var item in Model)
+{
+    <div class="m-portlet m-portlet--skin-dark m-portlet--bordered-semi m--bg-primary">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon">
+                        <i class="flaticon-statistics"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        @item.Title
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools align-items-center">
+                @if (item.IsLink)
+                {
+                    <a href="@item.Path" target="_blank" class="btn btn-secondary btn-sm m-btn m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-external-link"></i>
+                            <span>Enlace</span>
+                        </span>
+                    </a>
+                }
+                else
+                {
+                    <a href="/documentos/@item.Path" target="_blank" class="btn btn-secondary btn-sm m-btn  m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-file-pdf-o"></i>
+                            <span>Descargar</span>
+                        </span>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+
+<div class="text-center">
+    <a id="prev" data-url="@Url.Action("DirectivePartialView", "AcademicRegulation")" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-url="@Url.Action("DirectivePartialView", "AcademicRegulation")" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>
+
+<script>
+    $("#prev").click(function () {
+        var _this = $(this);
+        var prevPage = _this.data('id') - 1;
+
+        mApp.block("#container_directives", {
+            message: "Cargando información..."
+        });
+
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            data: {
+                page: prevPage
+            }
+        }).done(function (data) {
+            $("#container_directives").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#container_directives");
+        });
+    });
+
+    $("#next").click(function () {
+        var _this = $(this);
+        var nextPage = _this.data('id') + 1;
+
+        mApp.block("#container_directives", {
+            message: "Cargando información..."
+        });
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            data: {
+                page: nextPage
+            }
+        }).done(function (data) {
+            $("#container_directives").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#container_directives");
+        });
+    });
+</script>

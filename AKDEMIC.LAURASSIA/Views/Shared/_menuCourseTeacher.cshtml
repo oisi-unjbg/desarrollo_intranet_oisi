@@ -1,0 +1,117 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject IViewLocalizer Localizer
+
+<style>
+    .row a p.title-def {
+        color: #363636 !important;
+    }
+</style>
+<div class="row" @*ng-if="Section" *@>
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("Index","Unit")?s={{SectionId}}">
+            <div id="fifth_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-unidades.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["IndexUnitTitle"].Value</p>
+            </div>
+        </a>
+    </div>
+    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+    {
+        @if (DateTime.UtcNow > AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.BlockDateTimeUTC)
+        {
+            <div class="col-md-3 col-xs-6">
+                <a href="@Url.Action("ListAllTests","Evaluations")?s={{SectionId}}">
+                    <div id="fourth_element_to_target" class="tool-item item-hover">
+                        <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-evaluaciones.svg" />
+                        <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseOnlineTestTitle"].Value</p>
+                    </div>
+                </a>
+            </div>
+        }
+    }
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("Index","Forum")?s={{SectionId}}">
+            <div id="sixth_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-foro.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseForumsTitle"].Value</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("Index","Reading")?s={{SectionId}}">
+            <div id="seventh_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-lecturas.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseReadingTitle"]</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("Index","Homework")?s={{SectionId}}">
+            <div id="eighth_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-tareas.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseHomeworksTitle"]</p>
+            </div>
+        </a>
+    </div>
+    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+    {
+        <div class="col-md-3 col-xs-6">
+            <a href="@Url.Action("Index", "Qualification")?s={{SectionId}}">
+                <div id="nineth_element_to_target" class="tool-item item-hover">
+                    <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-calificaciones.svg" />
+                    <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseQualificationsTitle"]</p>
+                </div>
+            </a>
+        </div>
+    }
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("Index","Calendar")?s={{SectionId}}">
+            <div id="tenth_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-calendario.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseCalendar"]</p>
+            </div>
+        </a>
+    </div>
+    @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER))
+    {
+        <div class="col-md-3 col-xs-6">
+            <a href="@Url.Action("Index", "Chat")?s={{SectionId}}">
+                <div id="eleventh_element_to_target" class="tool-item item-hover">
+                    <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-chat.svg" />
+                    <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseChatTitle"]</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <a href="@Url.Action("Index", "Group")?s={{SectionId}}">
+                <div id="eleventh_element_to_target" class="tool-item item-hover">
+                    <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-grupos.svg" />
+                    <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseGroup"]</p>
+                </div>
+            </a>
+        </div>
+    }
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("IndexTeacher", "Conference")?s={{SectionId}}">
+            <div id="15_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-clasevirtual.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["IndexCourseClassroom"]</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 col-xs-6">
+        <a href="@Url.Action("Index", "Report")?s={{SectionId}}">
+            <div id="eleventh_element_to_target" class="tool-item item-hover">
+                <img src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-report.svg" />
+                <p class="dots-1-lines title-def">@SharedLocalizer["Reports"]</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<style>
+    .tool-item img {
+        max-height: 45px !important;
+    }
+</style>

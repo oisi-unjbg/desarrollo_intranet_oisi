@@ -1,0 +1,209 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admission.ViewModels.AdmittedViewModels.ComprobantInscriptionViewModels
+
+@{
+    ViewData["Title"] = "ComprobantInscription";
+
+    var system = "";
+
+    if (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.Project.SYSTEM == ConstantHelpers.AdmissionSystem.SECOND_SPECIALTY)
+    {
+        system = "SEGUNDA ESPECIALIDAD";
+    }
+    if (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.Project.SYSTEM == ConstantHelpers.AdmissionSystem.POSGRADUATE_ADMISSION)
+    {
+        system = "POSGRADO";
+    }
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link href="~/css/pages/pdf/curriculumreport.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+    <div style="width: 100%; display: flex;">
+        <table style="width: 100%; padding-right: 50px; padding-left: 50px">
+            <tr>
+                <th width="25%"> <img style="max-height:100px;max-width:100px;  " class="img-logo" src="@Model.Logo" /></th>
+                <th style="width:74%">
+                    <div class="title">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName()</div>
+                    <div class="subtitle">@Model.Header</div>
+                    <div class="subtitle" style="font-weight: 600;">@Model.SubHeader</div>
+                </th>
+            </tr>
+        </table>
+        <table style="width: 100%; padding-right: 50px; padding-left: 50px">
+            <tr>
+                <td colspan="3" style="text-align:center;font-size:28px">
+                    CONSTANCIA DE INGRESO @system
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;width:35%;padding:20px">
+                    C&Oacute;DIGO DE ESTUDIANTE
+                </td>
+                <td style="text-align: center; padding: 10px; border-bottom: 1px solid black; font-weight: 600;width:45%;padding:20px">
+                    @Model.Code
+                </td>
+                <td rowspan="4" style="width:20%;">
+                    <div style="width:70%;height:160px;margin:auto;border:1px solid black;padding:20px;">
+                        <img src='@(Model.Image)' width="160" height="160" />
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right;width:35%;padding:20px">
+                    APELLIDOS
+                </td>
+                <td style="text-align:center;padding:10px;border-bottom:1px solid black;font-weight: 600;width:45%;padding:20px">
+                    @Model.LastNames
+                </td>
+                @*<td style="width:30%;padding:20px">
+
+            </td>*@
+            </tr>
+            <tr>
+                <td style="text-align:right;width:35%;padding:20px">
+                    NOMBRES
+                </td>
+                <td style="text-align:center;padding:10px;border-bottom:1px solid black;font-weight: 600;width:45%;padding:20px">
+                    @Model.Name
+                </td>
+                @*<td style="width:30%;padding:20px">
+
+            </td>*@
+            </tr>
+            <tr>
+                <td style="text-align:right;width:35%;padding:20px">
+                    @Model.DocumentType N°
+                </td>
+                <td style="        text-align: center;
+        padding: 10px;
+        border-bottom: 1px solid black;
+        font-weight: 600;
+        width: 45%;
+        padding: 20px">
+                    @Model.Document
+                </td>
+                @*<td  style="width: 30%; padding: 20px ">
+
+            </td>*@
+            </tr>
+            <tr>
+                <td style="        text-align: right;
+        width: 35%;padding:20px
+">
+                    ESCUELA PROF.
+                </td>
+                <td style="        text-align: center;
+        padding: 10px;
+        border-bottom: 1px solid black;
+        font-weight: 600;
+        width: 45%;padding:20px
+">
+                    @Model.Careers
+                </td>
+                <td style="width:20%;padding:20px">
+                </td>
+            </tr>
+            <tr>
+                <td style="        text-align: right;
+        width: 35%;padding:20px
+">
+                    MODALIDAD
+                </td>
+                <td style="        text-align: center;
+        padding: 10px;
+        border-bottom: 1px solid black;
+        font-weight: 600;
+        width: 45%;padding:20px">
+                    @Model.Modality
+                </td>
+                <td style="width:20%;padding:20px">
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: right;width: 35%;padding:20px">
+                    @if (!string.IsNullOrEmpty(Model.Score))
+                    {
+                        <span>PUNTAJE</span>
+                    }
+                </td>
+                <td style="text-align:center;padding:10px;border-bottom:1px solid black;font-weight: 600;width:45%;padding:20px">
+                    @if (!string.IsNullOrEmpty(Model.Score))
+                    {
+                        <span>@Model.Score</span>
+                    }
+                </td>
+                <td rowspan="4" style="width:20%;padding:20px;text-align:center">
+                    <div style="width:85%;height:140px;margin:auto;border:1px solid black;">
+
+                    </div>
+                    Huella digital
+                </td>
+            </tr>
+
+            @if (!string.IsNullOrEmpty(Model.OrderMeritGeneral))
+            {
+                <tr>
+                    <td style="text-align:right;width:35%;padding:20px">
+                        O.M. GENERAL
+                    </td>
+                    <td style="text-align:center;padding:10px;border-bottom:1px solid black;font-weight: 600;width:45%;padding:20px">
+                        @Model.OrderMeritGeneral
+                    </td>
+                    <td style="width:30%;padding:20px"></td>
+                </tr>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.OrderMeritBySchool))
+            {
+                <tr>
+                    <td style="text-align:right;width:35%;padding:20px">
+                        O.M. ESCUELA
+                    </td>
+                    <td style="text-align:center;padding:10px;border-bottom:1px solid black;font-weight: 600;width:45%;padding:20px">
+                        @Model.OrderMeritBySchool
+                    </td>
+                    <td style="width:30%;padding:20px"></td>
+                </tr>
+            }
+
+            <tr>
+                <td style="text-align:right;width:35%;padding:20px">
+                    RESOLUCI&Oacute;N N°
+                </td>
+                <td style="text-align:center;padding:10px;border-bottom:1px solid black;font-weight: 600;width:45%;padding:20px">
+                    @Model.Resolution
+                </td>
+                <td style="width:20%;padding:20px">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align:center;padding:45px;font-weight: 600;">
+                    @Model.LocationDate
+                </td>
+            </tr>
+        </table>
+        <br />
+        <br />
+        <br />
+        <br />
+        <table style="width: 100%; padding-right: 50px; padding-left: 50px; margin-top: 35px">
+            <tr>
+                <th style="width: 40%;">
+                </th>
+                <th style="width: 59%; border-top:1px solid black">
+
+                    <br />
+
+                </th>
+            </tr>
+        </table>
+
+
+    </div>
+
+
+</body>
+</html>

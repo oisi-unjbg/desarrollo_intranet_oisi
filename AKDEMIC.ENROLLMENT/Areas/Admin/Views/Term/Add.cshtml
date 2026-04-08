@@ -1,0 +1,86 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.TermViewModels
+@model AddTermViewModel
+@{
+    ViewData["Title"] = "Periodos Académicos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "Term", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Agregar Periodo" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Term", new { area = "Admin" });
+}
+
+@*@section Styles {
+   <link type="text/css" href="~/css/areas/admin/term/add.css" rel="stylesheet"/>
+}*@
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Nuevo Periodo Acad&eacute;mico
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+
+        <form id="termForm" class="m-form m-form--state" asp-action="Add" asp-controller="Term" asp-area="Admin" enctype="multipart/form-data">
+            <div class="m-portlet__body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="m-form__content">
+                        <div class="m-alert alert-dismissible alert alert-danger" role="alert" id="termAlert">
+                            <div class="m-alert__text" id="termAlertText">
+                                <div asp-validation-summary="All"></div>
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="Year" class="form-control-label"></label>
+                        <input asp-for="Year" class="form-control m-input" placeholder="Año académico" required min="1900" max="3000" autocomplete="off">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label asp-for="Number">Ciclo:</label>
+                        <input asp-for="Number" class="form-control m-input" placeholder="Ciclo académico" required min="0" max="10" autocomplete="off">
+                    </div>
+                </div>
+                @await Html.PartialAsync("_TermForm")
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="Term" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/term/add.js"></script>
+}

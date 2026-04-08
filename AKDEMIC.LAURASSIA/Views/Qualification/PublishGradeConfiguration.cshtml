@@ -1,0 +1,269 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Qualification.PublishGradeViewModel;
+<script src="~/js/shared.js"></script>
+<script asp-append-version="true" src="~/app/Controllers/QualificationController.js"></script>
+@section styles{
+    @*<link href="~/css/indexUnits.css" rel="stylesheet" />*@
+}
+<style>
+    /* #tbl-data_processing {
+            line-height: 0.1;
+            background: #000000BB !important;
+            color: white;
+        }*/
+    #table-configuration td {
+        padding: 5px;
+    }
+
+    #table-buttons td {
+        padding: 5px;
+    }
+
+    #table-tabs > div > div.selected {
+        border-color: black !important;
+        background-color: #F1F2F2;
+        font-weight: bold;
+    }
+
+    #table-tabs > div > div:hover {
+        border-color: gray !important;
+    }
+</style>
+
+<div ng-controller="publishGrade">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index", "Qualification")?s={{SectionId}}">Calificaciones</a></li>
+            <li> <a href="@Url.Action("PublishGrade", "Qualification")?s={{SectionId}}">Publicar notas</a></li>
+            <li class="breadcrumb-active"><a href="#">Gestión de evaluaciones</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calificaciones.svg" style="height:28px" />
+                <span class="title-header title-def">&nbsp;Gestión de evaluaciones</span>
+                <a style="float: right;border:1px solid !important" class="btn btn-back btn-sm" href="@Url.Action("PublishGrade", "Qualification")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+            </div>
+            <div class="col-lg-12" style="margin: 8px 0px;; border-bottom: 1px solid black; display:flow-root; padding-bottom: 7px;">
+                <span class="float-left">&nbsp;<b> @Model.Title.ToUpper() - PORCENTAJE : @(Model.Percentaje)% </b></span>
+            </div>
+            <div class="col-lg-12" style="margin: 8px 0px; border-bottom: 1px solid black; display:flow-root; padding-bottom: 7px;">
+                <div class="col-lg-12">
+                    <span style="display: contents;margin-bottom:10px; " class="float-left">&nbsp; CONFIGURACIÓN </span>
+                    <button class="btn btn-sm btn-success float-right" id="plus-item" data-toggle="modal" data-target="#add-activity">@SharedLocalizer["Add"] <i class="fa fa-plus"></i></button>&ensp;
+                    <button ng-if="listGradeConfigurations.length > 0" class="btn btn-sm btn-success float-right" ng-click="samePercent();">Mismo porcentaje</button>
+                </div>
+
+                <div class="col-lg-12" style="margin-bottom: 10px;">
+                    <table class="table table-hover">
+                        <thead style="background-color:white">
+                            <tr class="title-def">
+                                <th class="text-center" style="width:5%"></th>
+                                <th class="text-center" style="width:40%">Actividad</th>
+                                <th class="text-center" style="width:20%">Peso</th>
+                                <th class="text-center" style="width:20%">Fecha ev</th>
+                                <th class="text-center" style="width:15%"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in listGradeConfigurations">
+
+                                <td ng-show="item.type == '1'" style="width:5%;line-height: 2.5;"><img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" style="height:28px" /></td>
+                                <td ng-show="item.type == '2'" style="width:5%;line-height: 2.5;"><img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" style="height:28px" /></td>
+                                <td ng-show="item.type == '3'" style="width:5%;line-height: 2.5;"><img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-unidades.svg" style="height:28px" /></td>
+                                <td ng-show="item.type == '4'" style="width:5%;line-height: 2.5;"><img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-tareas.svg" style="height:28px" /></td>
+
+                                <td style="width:40%;line-height: 2.5;">{{item.name}}</td>
+                                <td style="width:20%">
+                                    <div class="input-group" style=" width: 100%;">
+                                        <input ng-blur="changePercent(item.activityId,$event);" type="text" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <=57" maxlength="3" value="{{item.percent}}">
+                                        <span class="input-group-addon"><i class="fa fa-percent"></i></span>
+                                    </div>
+                                </td>
+                                <td style="width:20%;line-height: 2.5; text-align:center;">{{item.date}}</td>
+
+                                <td style="width:15%;">
+                                    @*<button class="btn btn-sm btn-info" id="delete-id"><i class="fa fa-eye"></i></button>*@
+                                    <button class="btn btn-sm btn-danger" ng-click="deleteGradeConfiguration(item.activityId, item.type)"><i class="fa fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr ng-show="!listGradeConfigurations.length">
+                                <td style="text-align:center;width:100%;line-height: 2.5;" colspan="5">Agregue registros</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-12" style="margin: 8px 0px; border-bottom: 1px solid black; display:flow-root; padding-bottom: 21px">
+
+                <div class="row" style="text-align:center;margin-top:10px;">
+                    <div class="col-lg-3"></div>
+                    <div class="col-lg-6">
+                        <table id="table-buttons" style="width:100%;">
+                            <tbody>
+                                <tr>
+                                    <td width="20%" style="text-align:right;">
+                                    </td>
+                                    <td width="70%" ng-show="!dataCompleted">
+                                        <button ng-disabled="btnPrevisualizationDisabled" ng-click="Previsualization();" style="width: 100%;" class="btn btn-sm btn-back">Previsualizar</button>
+                                    </td>
+                                    <td width="35%" ng-show="dataCompleted">
+                                        <button ng-disabled="!btnPrevisualizationDisabled" ng-click="Previsualization();" style="width: 100%;" class="btn btn-sm btn-back">Previsualizar</button>
+                                    </td>
+                                    <td width="35%" ng-show="dataCompleted">
+                                        <button  ng-click="PublishResults();" ng-disabled="btnPublishDisabled" style="width: 100%;" class="btn btn-sm btn-back">Publicar</button>
+                                    </td>
+                                    <td width="10%">
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-lg-3">
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12" ng-show="loader && !dataCompleted">
+                <div style="display: block;background:white;opacity:0.5;text-align: center;margin-left: 55px;" id="loader">
+                    <img src="/images/loading.gif">
+                </div>
+            </div>
+            <div class="col-lg-12" ng-show="dataCompleted">
+               
+                <table class="table table-hover">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center" style="width:35%">Nombres Completos</th>
+                            <th class="text-center" style="width:35%">Nota Final</th>
+                            <th class="text-center" style="width:30%"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listPrevisualization | orderBy:'-score'">
+                            <td style="width:35%;line-height: 2.5; text-align:center;">{{item.fullName}}</td>
+                            <td style="width:35%;line-height: 2.5; text-align:center;">
+                                {{item.score}}
+                            </td>
+                            <td style="width:30%;line-height: 2.5; text-align:center;">
+                                <button ng-click="ViewDetails(item.acumulativeScore)" class="btn btn-sm btn-back"><i class="fa fa-eye"></i>Ver Detalles</button>
+                            </td>
+                        </tr>
+                        <tr ng-show="!listPrevisualization.length && !dataCompleted">
+                            <td style="text-align:center;width:100%;line-height: 2.5;" colspan="2">Sin datos</td>
+                        </tr>   
+
+                    </tbody>
+                </table>
+            </div>           
+
+        </div>
+        <div class="col-lg-3 col-sm-12">
+            <div class="row row-header-qualification col-lg-12 dots-1-lines">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" />
+                <span class="title-header" ng-if="Section">{{Section.name}}</span><img src="~/images/loadingText.svg" ng-if="!Section" style="width:20px;margin-left:10px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+    <div id="add-activity" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content ">
+                <div class="modal-header">
+                    <button type="button" class="close"  style="color:white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h5 class="modal-title">
+                        Actividades
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row" id="table-tabs">
+                        <div class="col-md-3">
+                            <div ng-click="selectedFunction('1');" ng-class="{'selected' : stated === '1'}" style="text-align: center; border: 3px solid #e9e9e9; border-style: groove; padding: 10px; margin: 10px; cursor: pointer; border-radius: 6%; transition: 0.5s; ">
+                                <img style=" width: 60px; height: 60px; padding: 10px;" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-evaluaciones.svg" />
+                                <p style="text-align:center; margin-bottom:0px;">Exámenes</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div ng-click="selectedFunction('4');" ng-class="{'selected' : stated == '4'}" style="text-align: center; border: 3px solid #e9e9e9; border-style: groove; padding: 10px; margin: 10px; cursor: pointer; border-radius: 6%; transition: 0.5s; ">
+                                <img style=" width: 60px; height: 60px; padding: 10px;" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-tareas.svg" />
+                                <p style="text-align:center; margin-bottom:0px;">Tareas</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div ng-click="selectedFunction('2');" ng-class="{'selected' : stated === '2'}" style="text-align: center; border: 3px solid #e9e9e9; border-style: groove; padding: 10px; margin: 10px; cursor: pointer; border-radius: 6%; transition: 0.5s; ">
+                                <img style=" width: 60px; height: 60px; padding: 10px;" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-foro.svg" />
+                                <p style="text-align:center; margin-bottom:0px;">Foros</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div ng-click="selectedFunction('3');" ng-class="{'selected' : stated === '3'}" style="text-align: center; border: 3px solid #e9e9e9; border-style: groove; padding: 10px; margin: 10px; cursor: pointer; border-radius: 6%; transition: 0.5s; ">
+                                <img style=" width: 60px; height: 60px; padding: 10px;" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-unidades.svg" />
+                                <p style="text-align:center; margin-bottom:0px;">Otras calificaciones</p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr style="margin-top:10px;border-color:black;margin-bottom:10px;" />
+
+                    <div>
+                        <table class="table cell-border" ng-show="stated === '1'">
+                            <tbody>
+                                <tr ng-repeat="item in ListEvaluations">
+                                    <td style="width:70%;line-height: 2.5;">{{item.title}}</td>
+                                    <td style="width:20%;line-height: 2.5;">{{item.dateEnd}}</td>
+                                    <td style="width:10%"><button ng-disabled="item.selected" ng-click="addGradeConfiguration(item.evaluationId,item.title,item.dateEnd,'1')" class="btn btn-sm btn-info" id="item-select">Seleccionar</button></td>
+                                </tr>
+
+                                <tr ng-show="!ListEvaluations.length">
+                                    <td style="text-align:center;width:100%;line-height: 2.5;">No se encontraron registros</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table cell-border" ng-show="stated === '2'">
+                            <tbody>
+                                <tr ng-repeat="item in listForums">
+                                    <td style="width:70%;line-height: 2.5;">{{item.name}}</td>
+                                    <td style="width:20%;line-height: 2.5;">{{item.dateEndView}}</td>
+                                    <td style="width:10%"><button ng-disabled="item.selected" ng-click="addGradeConfiguration(item.forumId,item.name,item.dateEndView,'2')" class="btn btn-sm btn-info" id="item-select">Seleccionar</button></td>
+                                </tr>
+                                <tr ng-show="!listForums.length">
+                                    <td style="text-align:center;width:100%;line-height: 2.5;">No se encontraron registros</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table cell-border" ng-show="stated === '3'">
+                            <tbody>
+                                <tr ng-repeat="item in listOthers">
+                                    <td style="width:70%;line-height: 2.5;">{{item.name}}</td>
+                                    <td style="width:20%;line-height: 2.5;">{{item.unidadName}}</td>
+                                    <td style="width:10%"><button ng-disabled="item.selected" ng-click="addGradeConfiguration(item.id,item.name,'','3')" class="btn btn-sm btn-info" id="item-select">Seleccionar</button></td>
+                                </tr>
+                                <tr ng-show="!listOthers.length">
+                                    <td style="text-align:center;width:100%;line-height: 2.5;">No se encontraron registros</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table cell-border" ng-show="stated === '4'">
+                            <tbody>
+                                <tr ng-repeat="item in listHomeworks">
+                                    <td style="width:70%;line-height: 2.5;">{{item.title}}</td>
+                                    <td style="width:20%;line-height: 2.5;">{{item.dateEnd}}</td>
+                                    <td style="width:10%"><button ng-disabled="item.selected" ng-click="addGradeConfiguration(item.id,item.title,item.dateEnd,'4')" class="btn btn-sm btn-info" id="item-select">Seleccionar</button></td>
+                                </tr>
+                                <tr ng-show="!listHomeworks.length">
+                                    <td style="text-align:center;width:100%;line-height: 2.5;">No se encontraron registros</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

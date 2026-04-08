@@ -1,0 +1,89 @@
+﻿@using AKDEMIC.ADMISSION.Areas.Admin.ViewModels.AdmissionExamViewModels
+@model AdmissionExamViewModel
+
+<div id="admission-exam-modal-create" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Nuevo Exámen de Admisión
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="admission-exam-modal-create-form" class="m-form m-form--label-align-right m-form--state" asp-action="CreateAdmissionExam" asp-area="Admin" asp-controller="AdmissionExam">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="admission-exam-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4 form-group m-form__group-sub">
+                            <label asp-for="Code">Código:</label>
+                            <input asp-for="Code" class="form-control m-input" placeholder="Código del Exámen" required>
+                        </div>
+                        <div class="col-md-8 form-group m-form__group-sub">
+                            <label asp-for="Name">Nombre:</label>
+                            <input asp-for="Name" class="form-control m-input" placeholder="Nombre de Exámen" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-3 form-group m-form__group-sub">
+                            <label asp-for="Weight">Peso:</label>
+                            <input asp-for="Weight" type="number" class="form-control m-input" placeholder="Peso del Exámen" required min="1">
+                        </div>
+                        <div class="col-md-3 form-group m-form__group-sub">
+                            <label asp-for="MinimumScore">Puntaje mínimo:</label>
+                            <input asp-for="MinimumScore" type="number" class="form-control m-input" placeholder="Puntaje mínimo" required>
+                        </div>
+                    <div class="col-md-6 form-group m-form__group-sub">
+                        <label asp-for="Date">Fecha del Examen:</label>
+                        <input asp-for="Date" class="form-control m-input" placeholder="Fecha" required>
+                    </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ApplicationTerms">Procesos Académicos:</label>
+                        <select asp-for="ApplicationTerms" class="form-control m-input aplicationterm-select2" multiple required></select>
+                    </div>
+                    @if (Model.AllowChannelSelection)
+                    {
+                        <div class="form-group m-form__group">
+                            <label asp-for="Channels">Canales:</label>
+                            <select asp-for="Channels" class="form-control m-input channel-select2" multiple required></select>
+                        </div>
+                    }
+
+                    <div class="form-group m-form__group">
+                        <div asp-for="IsPrincipal">¿Es Exámen Principal?</div>
+                        <span class="m-switch">
+                            <label>
+                                <input asp-for="IsPrincipal" type="checkbox" id="checkall">
+                                <span></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

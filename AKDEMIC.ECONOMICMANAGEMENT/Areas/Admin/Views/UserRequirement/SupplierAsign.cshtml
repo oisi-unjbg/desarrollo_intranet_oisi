@@ -1,0 +1,196 @@
+﻿@*@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.RequirementViewModel
+    @model RequirementViewModel*@
+@{
+    ViewBag.Title = "Asignación de Requerimiento";
+    ViewBag.SubTitle = "Asignación de Requerimiento";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Home" },
+new BreadcrumbViewData { Name = "Listado de requerimientos de usuario", Action ="Index", Area = "Admin",Controller ="UserRequirement" },
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <form id="edit-selection-process-office-form">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Asignación de proveedor
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="msg_txt">
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="Id" name="Id" type="hidden" class="form-control m-input" value="@ViewBag.UserRequirementId" />
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Proveedor:</label>
+                            <select id="spofSupplierId" name="SupplierId" class="form-control m-input .select2-supplier" required></select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Fecha de Contratación
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Convocado:</label>
+                            <select id="summoned" name="summoned" class="form-control m-input" required></select>
+                            <label id="summonedDateLb" class="form-control-label mt-2">Fecha de Convocado:</label>
+                            <input id="summonedDate" class="form-control" type="datetime" name="summonedDate" required />
+                        </div>
+
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Adjudicado:</label>
+                            <select id="awarded" name="awarded" class="form-control m-input" required></select>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label id="awardedDateLb" class="form-control-label mt-2">Fecha de Adjudicado:</label>
+                                    <input id="awardedDate" class="form-control" type="datetime" name="awardedDate" required />
+                                </div>
+                                <div class="col-6" id="descriptionAwardedDiv">
+                                    <label id="descriptionAwardedLb" class="form-control-label mt-2">Descripción de Adjudicación:</label>
+                                    <input id="descriptionAwarded" class="form-control" type="text" name="descriptionAwarded" required />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+
+                        </div>
+
+                        <div class="form-group m-form__group col-md-6 mt-3" id="ratioAwarded">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <label><input type="radio" name="ratioAwarded" value="1" checked style="margin-right:10px;">Cancelado</label>
+                                </div>
+                                <div class="col-4">
+                                    <label><input type="radio" name="ratioAwarded" value="2" style="margin-right:10px;">Nulidad</label>
+                                </div>
+                                <div class="col-4">
+                                    <label><input type="radio" name="ratioAwarded" value="3" style="margin-right:10px;">Desierto</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Otorgamiento de la Buena Pro:</label>
+                            <select id="grantingGoodPro" name="grantingGoodPro" class="form-control m-input" required></select>
+                            <label id="grantingGoodProDateLb" class="form-control-label mt-2">Fecha de Otorgamiento:</label>
+                            <input id="grantingGoodProDate" class="form-control" type="datetime" name="grantingGoodProDate" required />
+                        </div>
+
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Consentido:</label>
+                            <select id="spoiled" name="spoiled" class="form-control m-input" required></select>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label id="spoiledDateLb" class="form-control-label mt-2">Fecha de Consentido:</label>
+                                    <input id="spoiledDate" class="form-control" type="datetime" name="spoiledDate" required />
+                                </div>
+                                <div class="col-6" id="descriptionSpoiledDiv">
+                                    <label id="descriptionSpoiledLb" class="form-control-label mt-2">Descripción de Consentimiento:</label>
+                                    <input id="descriptionSpoiled" class="form-control" type="text" name="descriptionSpoiled" required />
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Fase de Ejecución
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Número de Contratación:</label>
+                            <input id="contractNumber" name="contractNumber" class="form-control m-input" type="number" readonly />
+                            @*<label class="form-control-label mt-2">Monto Adjudicado:</label>
+                            <input id="amountAwarded" name="amountAwarded" class="form-control m-input" type="number" readonly />*@
+
+                        </div>
+
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Tipo:</label>
+                            <select id="serviceOrPurchaseOrder" name="serviceOrPurchaseOrder" class="form-control m-input" disabled></select>
+                            @*<label class="form-control-label mt-2">Número:</label>
+                            <input id="serviceOrPurchaseOrderNumber" class="form-control" type="number" name="serviceOrPurchaseOrderNumber" disabled />*@
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Fecha Inicio:</label>
+                            <input id="startDateExecution" name="startDateExecution" class="form-control m-input" type="datetime" readonly />
+                        </div>
+
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Días Plazo:</label>
+                            <input id="termDateExecution" name="termDateExecution" class="form-control m-input" type="number" readonly />
+                        </div>
+
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="form-control-label">Fecha Fin:</label>
+                            <input id="endDateExecution" name="endDateExecution" class="form-control m-input" type="datetime" readonly value="" />
+                            <input id="endDateExecutionSet" name="endDateExecutionSet" class="form-control m-input" type="hidden" />
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/requerimentuser/asignrequirement.js"></script>
+}

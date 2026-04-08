@@ -1,0 +1,82 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.WorkerTraining.WorkerTrainingViewModel
+
+<input type="hidden" asp-for="UserId" />
+<input type="hidden" asp-for="WorkerTrainingId" />
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.FullName</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Institution" class="required-form-label"></label>
+        <input asp-for="Institution" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Type" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="Type" asp-items="@(new SelectList(AKDEMIC.CORE.Helpers.ConstantHelpers.WORKER_TRAINING_TYPE.VALUES, "Key", "Value"));" class="form-control m-input m-select2" required>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Modalidad de Estudio</label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="WorkerStudyModality" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.SCALE_WORKER_STUDY_MODALITY.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value="-1" disabled selected>Selecciona un Modalidad de Estudio</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <label class="form-control-label">Documento de Capacitación</label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="TrainingDocument" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+            <label class="custom-file-label selected">
+                Seleccione un Documento
+            </label>
+            @if(!string.IsNullOrEmpty(Model.TrainingDocumentUrl)){
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            }
+        </div>
+    </div>
+</div>
+
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="RegisterNumber" class="form-label"></label>
+        <input asp-for="RegisterNumber" class="form-control m-input" />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="TotalHours" class="required-form-label"></label>
+        <input asp-for="TotalHours" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-4">
+        <label asp-for="Credits" class="required-form-label"></label>
+        <input asp-for="Credits" class="form-control m-input" required />
+    </div>
+</div>
+
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="StartDate" class="required-form-label"></label>
+        <input asp-for="StartDate" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="EndDate" class="required-form-label"></label>
+        <input asp-for="EndDate" class="form-control m-input" required />
+    </div>
+</div>
+

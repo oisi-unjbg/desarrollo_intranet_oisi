@@ -1,0 +1,96 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserInternalProcedureViewModels
+@model UserInternalProcedureViewModel
+
+<div id="user-internal-procedure-modal-create" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar Destinatario
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="user-internal-procedure-modal-create-form" class="m-form m-form--label-align-right m-form--state" onsubmit="testingMultipleCreate(this, event)">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="user-internal-procedure-modal-create-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo Destinario</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="addressee_cbk" value="1" required> Personal
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" name="addressee_cbk" value="2" required> Varios
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="container_addressee_uniq" class="d-none">
+                        <div class="form-group m-form__group">
+                            <label asp-for="DependencyId" class="required-form-label">Dependencia</label>
+                            <select name="DependencyId" class="form-control m-input m-select2 dependency-select2">
+                                @if (ViewBag.DependencyInternalId != Guid.Empty)
+                                {
+                                    <option value="@ViewBag.DependencyId" selected>@ViewBag.DependencyId</option>
+                                }
+                                else
+                                {
+
+                                    <option value=""></option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group">
+                            <label asp-for="UserId">Usuario</label>
+                            <select name="UserId" class="form-control m-input m-select2 user-select2">
+                                @if (!String.IsNullOrEmpty(ViewBag.UserId))
+                                {
+                                    <option value="@ViewBag.UserId" selected>@ViewBag.FullName</option>
+                                }
+                                else
+                                {
+
+                                    <option value=""></option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="container_addressee_multiple" class="d-none">
+                        <div class="form-group m-form__group">
+                            <label asp-for="DependencyId" class="required-form-label">Dependencia</label>
+                            <select name="DependenicesMultiple" class="form-control m-input m-select2 dependency-select2-multiple" multiple>
+                            </select>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button name="Send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

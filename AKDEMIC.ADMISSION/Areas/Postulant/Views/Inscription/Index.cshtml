@@ -1,0 +1,213 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Postulant.ViewModels.InscriptionViewModels.ApplicationFormViewModel
+@{
+    ViewData["Title"] = "Inscripción de Postulante";
+    Layout = "~/Views/Shared/Templates/Inscription/_Layout.cshtml";
+}
+
+@section Styles {
+    <link href="~/css/areas/postulant/inscription/index.css" rel="stylesheet" />
+}
+<div class="m-grid__item m-grid__item--fluid m-grid m-grid--ver-desktop m-grid--desktop ">
+    <div style=" width: 100%; height: 100%;  display: flex;">
+        <div style="height: auto;  margin: auto;">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="m-portlet" style="width: 510px">
+                        <div class="m-portlet__body">
+
+                            <div class="m-section" style="text-align:center">
+                                <h2 class="m-section__heading"><b> REGISTRO DE POSTULANTE</b></h2>
+                                <div class="m-section__content">
+                                </div>
+                            </div>
+
+                            <div class="m-separator m-separator--fit"></div>
+                            <form id="form" asp-action="Validate" asp-controller="Inscription" asp-area="Postulant">
+                                <div class="form-group m-form__group">
+                                    <label class="form-label">Tipo de documento :</label>
+                                    <select asp-for="DocumentType" class="form-control m-input m-select2" required>
+                                        @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.VALUES)
+                                        {
+                                            if (AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.DNI == item.Key)
+                                            {
+                                                <option selected value="@(item.Key)">@(item.Value)</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@(item.Key)">@(item.Value)</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label class="form-label">Documento:</label>
+                                    <input asp-for="Document" class="form-control m-input" placeholder="Documento" autocomplete="off" required />
+                                </div>
+                                @if (Model.validateAdmissionFolder)
+                                {
+                                    <div class="form-group m-form__group">
+                                        <label class="form-label">Carpeta (Prospecto):</label>
+                                        <input asp-for="AdmissionFolder" class="form-control m-input" placeholder="Carpeta (Prospecto)" autocomplete="off" required />
+                                    </div>
+                                }
+
+                                <div class="form-group m-form__group">
+                                    <label class="form-label">Proceso de admisión :</label>
+                                    <select asp-for="ApplicationTermId" class="form-control m-input m-select2" required></select>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label class="form-label">Modalidad de admisión :</label>
+                                    <select asp-for="AppTermAdmissionTypeId" class="form-control m-input m-select2" required></select>
+                                </div>
+
+                                <div class="form-group m-form__group">
+                                    <label class="form-control-label">Tipo de colegio</label>
+                                    <div class="m-radio-inline">
+                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                            <input name="SecondaryEducationType" id="SecondaryEducationType1" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.PUBLIC" required />
+                                            @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.PUBLIC]
+                                            <span></span>
+                                        </label>
+
+                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                            <input name="SecondaryEducationType" id="SecondaryEducationType2" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.PRIVATE" required />
+                                            @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.PRIVATE]
+                                            <span></span>
+                                        </label>
+
+                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                            <input name="SecondaryEducationType" id="SecondaryEducationType3" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.FOREIGN" required />
+                                            @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.FOREIGN]
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                @if (Model.RequireVoucher)
+                                {
+                                    <div class="form-group m-form__group">
+                                        <label class="form-label">Adjuntar pago :</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" placeholder="S/. 0.00" id="PaidAmount" disabled>
+                                            <div class="input-group-append">
+                                                <button id="btn-payment-modal" class="btn btn-info" data-toggle="modal" href="#payment_modal" type="button" disabled>Validar</button>
+                                            </div>
+                                        </div>
+
+                                        @*               <input type="text" asp-for="Voucher" class="form-control" id="InvoiceId" required hidden>
+                                    <input type="text" asp-for="PaymentType" class="form-control" id="PaymentType" required hidden>*@
+                                    </div>
+                                }
+                                else
+                                {
+                                    @*                     <input type="text" asp-for="Voucher" class="form-control" id="InvoiceId" hidden value="@Guid.Empty">
+                                <input type="number" asp-for="PaymentType" class="form-control" id="PaymentType" hidden value="0">*@
+                                }
+
+                                <div class="form-group m-form__group" style="text-align:center;">
+                                    <button type="submit" class="btn btn-success">Ir a la ficha</button>
+                                    @if (!string.IsNullOrEmpty(Model.PostulantHandbookPath))
+                                    {
+                                        <a href="/documentos/@Model.PostulantHandbookPath" type="button" class="btn btn-success" download>Descargar Manual</a>
+                                    }
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="payment_modal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="payment_modal_title">Datos del pago</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add_payment_form" autocomplete="off" asp-controller="Inscription" asp-action="ValidatePayment" asp-area="Postulant">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-4">
+                            <label for="Headline">Pago por:</label>
+                            <select name="PaymentType" class="form-control m-input select-place-payment">
+
+                                @{
+                                    @foreach (var item in ConstantHelpers.PLACE_OF_PAYMENT.VALUES)
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-group m-form__group col-md-4 cash-section" style="display:none">
+                            <label for="Serie">N° Serie</label>
+                            <input name="Serie" id="Serie" class="form-control m-input" placeholder="N° Serie" />
+                        </div>
+                        <div class="form-group m-form__group col-md-4 cash-section" style="display:none">
+                            <label for="Receipt">N° Recibo</label>
+                            <input name="Receipt" id="Receipt" class="form-control m-input" placeholder="N° Recibo" />
+                        </div>
+
+                        <div class="form-group m-form__group col-md-4 bank-section">
+                            <label for="Sequence">Nro. Operación</label>
+                            <input name="Sequence" id="Sequence" class="form-control m-input" required placeholder="Nro. Operación" />
+                        </div>
+                    </div>
+                    @*                    <div class="row cash-section" style="display:none">
+                    <div class="form-group m-form__group col-lg-6">
+                    <label for="Serie">N° Serie</label>
+                    <input name="Serie" id="Serie" class="form-control m-input" placeholder="N° Serie" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                    <label for="Receipt">N° Recibo</label>
+                    <input name="Receipt" id="Receipt" class="form-control m-input" placeholder="N° Recibo" />
+                    </div>
+                    </div>*@
+
+                    <div class="row">
+
+                        <div class="form-group m-form__group col-md-4">
+                            <label for="Amount">Monto</label>
+                            <input name="Amount" id="Amount" class="form-control m-input" required placeholder="Monto" type="number" step="0.01" min="0" />
+                        </div>
+                        <div class="form-group m-form__group col-md-4">
+                            <label for="PaymentDate">Fecha</label>
+                            <div class="input-group">
+                                <input name="PaymentDate" id="PaymentDate" class="form-control m-input datepicker-paymentdate" placeholder="Fecha de pago" required oninput="this.onchange();" onkeyup="this.onchange();" onpaste="this.onchange();" />
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group col-md-4">
+                            <label class="d-block">&nbsp;</label>
+                            <button type="button" class="btn btn-primary" id="btn-add-payment">Agregar</button>
+                        </div>
+                    </div>
+
+                    <table id="payments-table" class="table table-striped table-bordered"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary btn-save-payment">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/moment.js/moment.min.js"></script>
+    <script src="~/js/areas/postulant/inscription/index.js" asp-append-version="true"></script>
+}

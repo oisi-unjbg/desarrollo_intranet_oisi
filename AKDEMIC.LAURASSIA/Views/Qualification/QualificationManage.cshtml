@@ -1,0 +1,102 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "QualificationManage";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Qualifications";
+}
+<style>
+    .modal {
+        text-align: center;
+        padding: 0 !important;
+    }
+
+        .modal:before {
+            content: '';
+            display: inline-block;
+            height: 100%;
+            vertical-align: middle;
+            margin-right: -4px;
+        }
+
+    .modal-dialog {
+        display: inline-block;
+        text-align: left;
+        vertical-align: middle;
+        width: 75%;
+    }
+</style>
+
+
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/QualificationController.js"></script>
+}
+@section scripts{
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="#">@SharedLocalizer["BreadCrumpsAddExam"]</a></li>
+    </ul>
+</div>
+
+<div ng-app="myApp" ng-controller="evaluation">
+    <div class="page-content-inner">
+        <section class="panel" style="background:#ffffff">
+            <div class="panel-heading">
+                <h3>@SharedLocalizer["BreadCrumpsAddExam"]</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <form class="form-horizontal" method="post" id="addUser">
+                        <input name="calificationId" value="{{calificationId}}" type="hidden" />
+                        <div ng-if="calificationPoints!=-1" class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["CalificationPoints"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input class="form-control" type="number" name="calificationPoints" ng-blur="validate();" ng-model="calificationPoints" id="calificationPoints" />
+                            </div>
+                        </div>
+                        <div ng-if="calificationPoints==-1" class="form-group row">
+                            <div class="col-md-12">
+                                <img src="@Url.Content("~/images/loading.gif")" style="height:39px;margin: 0 auto;display: block;" />
+                            </div>
+                        </div>
+                        <div ng-if="approbedMinimum!=-1" class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["ApprobedMinimum"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input class="form-control" type="number" name="approbedMinimum" ng-blur="validate();" ng-model="approbedMinimum" id="approbedMinimum" />
+                            </div>
+                        </div>
+                        <div ng-if="approbedMinimum==-1" class="form-group row">
+                            <div class="col-md-12">
+                                <img src="@Url.Content("~/images/loading.gif")" style="height:39px;margin: 0 auto;display: block;" />
+                            </div>
+                        </div>
+                        <div ng-if="approbedMinimum!=-1" class="form-group row">
+                            <div class="col-md-offset-2 col-lg-10">
+                                <button type="button" class="btn btn-custom" onclick="load()" ng-click="Update();">@SharedLocalizer["Save"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+            <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+        </div>
+    </div>
+</div>
+<script>
+    function load() {
+        var loader = document.getElementById("loader");
+        loader.style.height = loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.width = loader.parentNode.getBoundingClientRect().width + "px";
+        loader.style.marginTop = "-" + loader.parentNode.getBoundingClientRect().height + "px";
+        loader.style.display = "block";
+    };
+</script>

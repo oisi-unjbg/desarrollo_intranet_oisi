@@ -1,0 +1,61 @@
+﻿@model AKDEMIC.TUTORING.Areas.Tutor.ViewModels.TutoringStudentViewModels.TutoringStudentMessageViewModel
+
+<!--begin::Modal-->
+<div class="modal fade" id="add_modal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-modal-label">
+                    Enviar Mensaje
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" asp-controller="TutoringStudent" asp-action="SendMessage" class="m-form m-form--state">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="StudentId" hidden />
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="Title" class="required-form-label"></label>
+                            <input asp-for="Title" class="form-control m-input" required />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12 note-editor">
+                            <label asp-for="Body" class="required-form-label"></label>
+                            <textarea asp-for="Body" class="form-control m-input summernote" required></textarea>
+                            <span id="maxContentPost"></span>
+                            <span asp-validation-for="Body" class="text-danger"></span>
+                            <h5 id="limite_vermelho" style="text-align:right;color:red"></h5>
+                            <h5 id="limite_normal" style="text-align:right"></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span><i class="la la-plus"></i></span>
+                        <span class="ladda-label">Agregar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->

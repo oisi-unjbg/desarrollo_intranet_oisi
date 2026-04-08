@@ -1,0 +1,225 @@
+﻿@using Microsoft.AspNetCore.Http
+@using AKDEMIC.ECONOMICMANAGEMENT.Helpers
+@model AKDEMIC.ECONOMICMANAGEMENT.ViewModels.TemplateViewModels.InvoiceViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Boleta</title>
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+            width: 3.875in;
+        }
+
+        @@media screen {
+            body {
+                /*background: #e0e0e0*/
+            }
+
+            .sheet {
+                background: white;
+                /*box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);*/
+                /*margin: 5mm;*/
+            }
+        }
+
+        /** Fix for Chrome issue #273306 **/
+        @@media print {
+            body {
+                width: 80mm;
+            }
+        }
+    </style>
+    <style>
+        body {
+            font-family: monospace;
+            background: #4a4a4a;
+            /*font-weight: bold;*/
+        }
+
+        .invoice {
+            padding: 0;
+            font-size: 18px;
+            padding: 30mm 3mm;
+        }
+
+            .invoice table {
+                table-layout: fixed;
+                width: 100%;
+            }
+
+            .invoice .invoice-header {
+                text-align: center;
+            }
+
+                .invoice .invoice-header span {
+                    display: block;
+                }
+
+            .invoice .table-container {
+                padding: 2mm 0 2mm 0;
+            }
+
+        .table > thead > tr > th {
+            border-top: 1px dashed;
+            border-bottom: 1px dotted;
+            font-weight:normal;
+        }
+
+        .table > tbody {
+            /*font-size: 16.5px;*/
+        }
+
+            .table > tbody > tr > th,
+            .table > tbody > tr > td {
+                vertical-align: top;
+            }
+
+                .table > tbody > tr > td.td-qty {
+                    width: 20mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-qty span {
+                        padding: 1mm 6mm 0 0;
+                    }
+
+                .table > tbody > tr > td.td-name {
+                    width: 72mm;
+                    text-transform: uppercase;
+                }
+
+                .table > tbody > tr > td.td-cost {
+                    width: 27mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-cost span {
+                        padding: 0 5mm 0 0;
+                    }
+
+        .invoice .invoice-total {
+            display: block;
+            text-align: right;
+            padding-right: 5mm;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="sheet invoice">
+        <div class="invoice-header">
+            <span>UNIVERSIDAD NACIONAL "SAN LUIS GONZAGA" DE ICA</span>
+            <span>RUC: 20148421014</span>
+            <span>CALL CENTER (056) 284399</span>
+            <br />
+            <span>@Model.Title</span>
+            <span>@Model.Number</span>
+            <br />
+        </div>
+        <table>
+            <tr>
+                <td>Cliente </td>
+                <td colspan="3">@Model.FullName</td>
+            </tr>
+            <tr>
+                <td>Doc. Ident. </td>
+                <td colspan="3">@Model.Ruc</td>
+            </tr>
+            <tr>
+                <td>Direccion </td>
+                <td colspan="3">@Model.Address</td>
+            </tr>
+            <tr>
+                <td>Fecha Emis. </td>
+                <td>@Model.Date </td>
+
+                <td align="right">Hora </td>
+                <td>@DateTime.UtcNow.TimeOfDay.ToLocalTimeSpanUtc().ToString(@"hh\:mm")</td>
+            </tr>
+            <tr>
+                <td>Usuario </td>
+                <td colspan="3">@Model.User.ToUpper()</td>
+            </tr>
+            <tr>
+                <td>Moneda </td>
+                <td colspan="3">Soles</td>
+            </tr>
+        </table>
+        <div class="row table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Cant.</th>
+                        <th>Und</th>
+                        <th>Precio</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var detail in Model.Details)
+                    {
+                        <tr>
+                            <td colspan="4">@detail.Concept</td>
+                        </tr>
+                        <tr>
+                            <td class="td-qty"> <span>1.000</span> </td>
+                            <td align="center"> <span>UND</span> </td>
+                            <td align="right"> <span>@detail.Amount</span> </td>
+                            <td align="right"> <span>@detail.Amount</span> </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+        <div>TEXTO GENERAL AL PIE DE PAGINA</div>
+        <hr style="border-style:dashed !important" />
+
+        <table style="text-align:right">
+            <tr>
+                <td colspan="2">Decuento</td>
+                <td>0.00</td> @*style="text-align: left !important; padding-left: 20px;"*@
+            </tr>
+            <tr>
+                <td colspan="2">Gravado</td>
+                <td>@Model.SubTotal</td>
+            </tr>
+
+            <tr>
+                <td colspan="2">IGV</td>
+                <td>@Model.Igv</td>
+            </tr>
+            <tr>
+                <td colspan="2">TOTAL VEN S/</td>
+                <td>@Model.TotalAmount</td>
+            </tr>
+        </table>
+
+        <br />
+        <div>Son: @Model.AmountAsWords SOLES</div>
+        <br />
+        <div>En Efectivo: @Model.TotalAmount</div>
+        <br />
+        <br />
+    </section>
+</body>
+</html>

@@ -1,0 +1,193 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admin.ViewModels.PostulantBenefitViewModels.PostulantBenefitViewModel
+
+@{
+    ViewBag.Title = "Beneficios de Postulantes";
+    ViewBag.SubTitle = "Listado de postulantes con beneficio";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button id="m-btn-add" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add" data-toggle="modal" data-target="#create-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo registro</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="create-modal" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Nuevo registro
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-action="Insert">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Document" class="form-control-label"></label>
+                            <input asp-for="Document" class="form-control m-input" required autocomplete="off">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Name" class="form-control-label"></label>
+                            <input asp-for="Name" class="form-control m-input" required autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="PaternalSurname" class="form-control-label"></label>
+                            <input asp-for="PaternalSurname" class="form-control m-input" required autocomplete="off">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="MaternalSurname" class="form-control-label"></label>
+                            <input asp-for="MaternalSurname" class="form-control m-input" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ParentUserId" class="form-control-label"></label>
+                        <select asp-for="ParentUserId" id="cParentUserId" class="form-control m-select2 select2-users" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ApplicationTermId" class="form-control-label"></label>
+                        <select asp-for="ApplicationTermId" id="cApplicationTermId" class="form-control m-select2 select2-applicationterms" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="edit-modal" tabindex="-1000" role="dialog" aria-labelledby="editLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                    Editar registro
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-action="Update">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="Id" id="eId" hidden />
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Document" class="form-control-label"></label>
+                            <input asp-for="Document" id="eDocument" class="form-control m-input" required autocomplete="off">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Name" class="form-control-label"></label>
+                            <input asp-for="Name" id="eName" class="form-control m-input" required autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="PaternalSurname" class="form-control-label"></label>
+                            <input asp-for="PaternalSurname" id="ePaternalSurname" class="form-control m-input" required autocomplete="off">
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="MaternalSurname" class="form-control-label"></label>
+                            <input asp-for="MaternalSurname" id="eMaternalSurname" class="form-control m-input" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="ParentUserId" class="form-control-label"></label>
+                        <select asp-for="ParentUserId" id="eParentUserId" class="form-control m-select2 select2-users" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ApplicationTermId" class="form-control-label"></label>
+                        <select asp-for="ApplicationTermId" id="eApplicationTermId" class="form-control m-select2 select2-applicationterms" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/postulantbenefit/index.js" asp-append-version="true"></script>
+}

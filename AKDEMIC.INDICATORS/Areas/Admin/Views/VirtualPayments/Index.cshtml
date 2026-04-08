@@ -1,0 +1,100 @@
+﻿
+@{
+    ViewBag.Title = "Reporte de Pagos Virtuales por Mes/Año o por rango de Fechas";
+    ViewBag.SubTitle = "Listado de Montos recaudados en Pagos Virtuales por Mes/Año o rango de Fechas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-lg-3 order-2 order-xl-3">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>Tipo Filtro</label>
+                                <select class="m-select2 select2-type" id="filterType">
+                                    <option value="0" selected disabled>Selecciona un Tipo de Filtro</option>
+                                    <option value="1" >Fechas Inicio y Fin</option>
+                                    <option value="2" >Mes y Año</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 order-2 order-xl-3" id="flyear" style="display: none">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>Año</label>
+                                <select class="m-select2 select2-year" id="iyear">
+                                    <option value="0" selected disabled>Selecciona un A&ntilde;o</option>
+                                    @for (var i = DateTime.Now.Year - 3; i <= DateTime.Now.Year; i++)
+                                    {
+                                        <option value="@i" >@i</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 order-2 order-xl-3" id="flmonth" style="display: none">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>Mes</label>
+                                <select class="m-select2 select2-month" id="imonth">
+                                    <option value="0" selected disabled>Selecciona un Mes</option>
+                                    @foreach (var item in ConstantHelpers.MONTHS.VALUES)
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 order-2 order-xl-3" id="date_start" style="display: none">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12" >
+                                <label>Fecha Inicio</label>
+                                <input type="text" class="form-control datepicker" id="idate_start"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 order-2 order-xl-3" id="date_end" style="display: none">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>Fecha Fin</label>
+                                <input type="text" class="form-control datepicker" id="idate_end"/>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="col-lg-3 order-1 order-xl-3 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--air m-btn--icon btn-chart">
+                            <span>
+                                <i class="la la-bar-chart-o"></i>
+                                <span>Ver Gr&aacute;fico</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-hover table-striped table-bordered" id="virtualpayment-datatable"></table>
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("_ReportModal")
+
+@section Scripts {
+    <script src="~/js/areas/admin/virtualpayment/index.js"></script>
+}

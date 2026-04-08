@@ -1,0 +1,51 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Admin.ViewModels.SurveyVIewModels.SurveyViewModel
+<input type="hidden" asp-for="Id">
+<input type="hidden" asp-for="Type" />
+<div class=" row">
+    <div class="form-group m-form__group col-lg-12">
+        <label asp-for="Name"></label>
+        <textarea asp-for="Name" class="form-control m-input letters" autocomplete="off" rows="4" minlength="5" maxlength="200" required></textarea>
+    </div>
+</div>
+<div class="row">
+    <div class="form-group m-form__group col-lg-12">
+        <label asp-for="Code">C&oacute;digo </label>
+        <input asp-for="Code" placeholder="Código" class="form-control m-input" required>
+        <span asp-validation-for="Code" class="form-control-feedback"></span>
+    </div>
+</div>
+@if (User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOBEXCHANGE_COORDINATOR))
+{
+    <div id="careers" class=" row">
+        <div class="form-group m-form__group col-lg-12">
+            <label> Escuela Profesional</label>
+            <select asp-for="CareerId" class="m-select2 careers-modal-select">
+                <option value="0" disabled selected>Seleccione una Escuela Profesional</option>
+            </select>
+        </div>
+    </div>
+}
+else
+{
+    <input type="hidden" asp-for="CareerId" />
+}
+<div id="dates" class="row" style="display:none;">
+    <div class="form-group m-form__group col-lg-6">
+        <label asp-for="PublishStringDate">Fecha de Publicaci&oacute;n</label>
+        <div class="input-group">
+            <input asp-for="PublishStringDate" placeholder="Fecha de Publicación" class="form-control datepicker-input" />
+            <div class="input-group-append">
+                <span class="input-group-text"><i class="la la-calendar"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="form-group m-form__group col-lg-6">
+        <label asp-for="FinishStringDate">Fecha de Culminaci&oacute;n</label>
+        <div class="input-group">
+            <input asp-for="FinishStringDate" placeholder="Fecha de Culminación" class="form-control datepicker-input" />
+            <div class="input-group-append">
+                <span class="input-group-text"><i class="la la-calendar"></i></span>
+            </div>
+        </div>
+    </div>
+</div>

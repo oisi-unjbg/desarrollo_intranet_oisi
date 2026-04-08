@@ -1,0 +1,48 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "ListAllManualsProfessor";
+}
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Manuals"]</a></li>
+    </ul>
+</div>
+
+<div ng-controller="ManualController">
+    <div class="row row-header">
+        <img class="img-header" src="@Url.Content("~/images/Artboard 95.svg")" />
+        <span class="title-header title-def">@SharedLocalizer["Manuals"]</span>
+    </div>
+    <div class="text-center" ng-if="!ManualsProfessor"><img src="@Url.Content("~/images/loading.gif")" /></div>
+    <div class="row row-body thousand_element_to_target" id="box-Announcement">
+        <div class="row row-Announcement row-eq-height" ng-repeat="item in ManualsProfessor">
+            <div class="col-sm-1 center-block">
+                <div class="row img-Announcement center-block">
+                    <img src="@Url.Content("~/Content/images/Artboard 9.svg")" />
+                </div>
+            </div>
+            <div class="col-sm-11 item-Announcement">
+                <h3 class="title-def">{{item.Title}}</h3>
+                <p>{{item.Content}}</p>
+                <a class="btn btn-download btn-def thousand_element_to_target" href="/manual/descarga/{{item.id}}" target="_blank">@SharedLocalizer["Download"]</a>
+            </div>
+        </div>
+        <p class="no-data-message thousand_element_to_target" ng-if="ManualsProfessor.length == 0">@SharedLocalizer["NoManual"]</p>
+    </div>
+    @*<ul id="tlyPageGuide" data-tourtitle="@SharedLocalizer["GuideSubtitle"]">
+        <li class="tlypageguide_left" data-tourtarget=".thousand_element_to_target">
+            @SharedLocalizer["TourManualIndex"]
+        </li>
+    </ul>*@
+</div>
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexAnnouncement.css")">
+}
+
+@section scripts{
+    <script src="@Url.Content("~/js/indexAnnouncement.js")"></script>
+}

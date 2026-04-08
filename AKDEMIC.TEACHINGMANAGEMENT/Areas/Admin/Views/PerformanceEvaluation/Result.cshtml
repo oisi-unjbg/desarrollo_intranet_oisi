@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = $"Resultados de Docente - {ViewBag.EvaluationName}";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Evaluación de desempeño", Area = "Admin", Controller = "PerformanceEvaluation", Action = "Index" },
+    new BreadcrumbViewData { Url=$"/admin/evaluacion-desempenio/plantilla/{ViewBag.TemplateId}" , Name="Departamentos Académicos"},
+    new BreadcrumbViewData { Name ="Usuarios evaluados", Url = $"/admin/evaluacion-desempenio/usuarios-evaluados/{ViewBag.TemplateId}/departamento-academico/{ViewBag.AcademicDepartmentId}"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+<input type="hidden" value="@ViewBag.TemplateId" id="templateId" />
+<input type="hidden" value="@ViewBag.ToUserId" id="toUserId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a target="_blank" asp-controller="PerformanceEvaluation" asp-action="GetTeacherResultConsolidatedBySectionEXCEL" asp-area="Admin" asp-route-performanceEvaluationId="@ViewBag.TemplateId" asp-route-teacherId="@ViewBag.ToUserId"  class="btn btn-primary m-btn btn-sm m-btn m-btn--icon mr-1">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Consolidado</span>
+                    </span>
+                </a>
+                <a target="_blank" asp-controller="PerformanceEvaluation" asp-action="GetExcelReprotCommentariesByTeacher" asp-area="Admin" asp-route-evaluationId="@ViewBag.TemplateId" asp-route-teacherId="@ViewBag.ToUserId" class="btn btn-primary m-btn btn-sm m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Exportar Comentarios</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-5">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>Rol que evalu&oacute;</label>
+                                <select id="select_rol" class="m-select2"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-7 d-none" id="container_select_section">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-12">
+                                <label>Curso - Sección</label>
+                                <select id="select_section" class="m-select2">
+                                    <option value="0">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="result"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        var CurrentSvgGraph;
+    </script>
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>
+    <script src="~/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/performance-evaluation/result.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,66 @@
+﻿@model AKDEMIC.TUTORING.Areas.Tutor.ViewModels.TutoringAssistanceViewModels.TutoringSessionViewModel
+@{
+    ViewBag.Title = "Toma de Asistencia";
+    ViewBag.SubTitle = $"Listado de Tutorados para la clase del {Model.Date} {Model.StartTime} - {Model.EndTime} en {Model.Campus} aula {Model.Classroom}";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = ViewBag.Title }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form id="form" class="m-form m-form--state" asp-controller="TutoringAssistance" asp-action="RegisterAssistance" method="post">
+            <div class="m-portlet__body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="form_msg">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="form_msg_txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="m-form--label-align-right m--margin-bottom-20">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-4">
+                                    <label>&emsp;</label>
+                                    <div class="m-input m-input-icon m-input-icon--left">
+                                        <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                                            <span><i class="la la-search"></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-hover table-striped table-bordered students-datatable"></table>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row align-items-center">
+                    <div class="col-lg-12 m--align-right">
+                        <button id="btnAssists" type="submit" class="btn btn-primary m-btn m-btn--icon"><span><i class="la la-save"></i><span>Guardar Asistencia</span></span></button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/tutor/tutoring-assistance/index.js"></script>
+}

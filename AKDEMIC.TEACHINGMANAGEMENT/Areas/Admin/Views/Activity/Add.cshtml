@@ -1,0 +1,36 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.ActivityViewModels
+@model ActivityViewModel
+@{
+    ViewBag.Title = "Registrar Actividad Lectiva";
+    ViewBag.Subtitle = "Datos de la Actividad";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Gestión de Actividades Lectivas", Controller = "Activity", Action = "Index", Area="Admin"},
+new BreadcrumbViewData { Name = "Registrar", Controller = null, Action = null }
+};
+} 
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Subtitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body"> 
+            <form id="form-validate" enctype="multipart/form-data" method="post" action="@Url.Action("Add","Activity",new { Area="admin"})">
+                @await Html.PartialAsync("_ActivityForm", new ActivityViewModel())
+                <div class="col-xl-12 m--align-right save">
+                    <button type="submit" class="btn btn-primary btn-submit">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript" src="~/js/areas/admin/activity/add.js"></script>
+}

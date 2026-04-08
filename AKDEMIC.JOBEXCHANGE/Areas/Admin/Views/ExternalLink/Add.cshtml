@@ -1,0 +1,78 @@
+﻿
+@{
+    ViewData["SubTitle"] = "Nuevo Enlace Externo";
+    ViewData["Breadcrumbs"] = new[] {
+    new AKDEMIC.JOBEXCHANGE.ViewModels.BreadcrumbViewData { Name = "Gestión de Enlaces Externos", Action="Index", Controller="ExternalLink",Area="Admin"},
+    new AKDEMIC.JOBEXCHANGE.ViewModels.BreadcrumbViewData { Name = "Crear" }
+    };
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form class="m-form m-form--state m-form--fit" id="add-form" method="post" asp-controller="ExternalLink" asp-area="Admin" asp-action="CreateExternalLink" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="m-card-profile" style="width:100%">
+                        <div class="m-card-profile__title">
+                            Imagen
+                        </div>
+                        <div class="m-card-user" style="margin:auto">
+                            <div class="m-card-profile" style="text-align:center">
+                                <img id="current-picture" style="width:50%;height:100%;" src=~/images/default-banner.jpg />
+                            </div>
+                        </div>
+                        <div class="m-card-profile__details">
+                            <div class="form-group m-form__group row">
+                                <div class="m-form__group-sub col-lg-6 mx-auto">
+                                    <div class="custom-file">
+                                        <input name="ImageFile" type="file" class="custom-file-input" placeholder="Documento" accept="image/jpg, image/jpeg, image/png" required>
+                                        <label class="custom-file-label">Seleccione archivo</label>
+                                    </div>
+                                    <label><b>Sólo se permite archivos de tipo .jpg, .png, .jpeg</b></label>
+                                    <br />
+                                    <label>Tamaño máximo del archivo: 20MB  </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <label class="required-form-label">Descripción</label>
+                        <textarea name="Description" class="form-control m-input" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Tipo de Enlace Externo</label>
+                        <select name="Type" class="form-control" required>
+                            <option value="-1" selected disabled>Seleccione un Tipo de Enlace Externo</option>
+                        </select>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Enlace Externo</label>
+                        <input name="ExternalUrl" class="form-control m-input" required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btnSave" type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/externallink/add.js" asp-append-version="true" type="text/javascript"></script>
+}

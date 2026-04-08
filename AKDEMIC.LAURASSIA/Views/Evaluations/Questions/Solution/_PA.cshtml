@@ -1,0 +1,19 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div>
+    <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Solution/_Image_Preview.cshtml")
+    <div class="row" ng-repeat='sub in question.subQuestions' style="padding: 10px 0px;">
+        <div class="col-md-2" style="font-weight:bold;text-align: center;">{{$index+1}}.</div>
+        <div class="col-md-4">{{sub.description}}</div>
+        <div class="col-md-2" style="text-align: center;" ng-if="!question.subquestions[$index].isDistractor">
+            <select ng-model="question.subquestions[$index].selected" disabled>
+                <option ng-repeat="o in question.options" value="{{o}}">{{$index+1}}</option>
+            </select>
+        </div>
+        <div class="col-md-4">{{question.subquestions[$index].Answer}}</div>
+    </div>
+</div>
+<div ng-if="question.detail.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.detail.feedback)"></div>
+</div>

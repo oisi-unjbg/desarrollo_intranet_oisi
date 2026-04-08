@@ -1,0 +1,182 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Index";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Supervisor";
+}
+
+@section angular {
+    <script src="~/app/Controllers/SupervisorController.js" asp-append-version="true"></script>
+}
+
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+
+    .form-control {
+        padding: 5px 15px;
+        margin: 5px;
+    }
+
+    #datatable tbody .dataTables_empty {
+        cursor: default
+    }
+
+    #datatable_processing {
+        background-color: #000000BB;
+        color: white;
+    }
+</style>
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["LayoutSupervisor"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner" id="UserView" ng-controller="career">
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>@SharedLocalizer["LayoutSupervisor"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <table cellpadding="3" cellspacing="0" border="0" style="width: 67%; margin: 0 auto 2em auto;">
+                        <tbody>
+                            <tr id="filter_col1" data-column="1">
+                                <td>@SharedLocalizer["ProfileUserName"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col1_filter"></td>
+                            </tr>
+                            <tr id="filter_col2" data-column="2">
+                                <td>@SharedLocalizer["Name"]</td>
+                                <td align="center"><input type="text" class="column_filter form-control" id="col2_filter"></td>
+                            </tr>
+                            <tr>
+                                <td align="right" colspan="2">
+                                    <button data-toggle="modal" data-target="#sections-list" class="btn btn-custom btn-sm">@SharedLocalizer["AddSupervisor"] <i class="fa fa-plus"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table id="datatable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["ProfileUserName"]</th>
+                                <th>@SharedLocalizer["Name"]</th>
+                                <th>@SharedLocalizer["Careers"]</th>
+                                <th>@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade modal-size-large" id="sections-list" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="careers-form" action="#" method="post" class="form">
+                <div class="modal-content">
+                    <div class="modal-header background-def" style="">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="myModalLabel" style="color: #FFF">
+                            <i class="icmn-display"></i>&nbsp;&nbsp;@SharedLocalizer["Careers"]
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="col-lg-12">@SharedLocalizer["Careers"]</label>
+                                <div class="col-lg-12">
+                                    <select class="form-control" id="careers-select" name="CareerId" style="width:100%" required>
+                                        <option value="@Guid.Empty">@SharedLocalizer["All"]</option>
+                                        <option value="{{item.id}}" ng-repeat="item in listsections">{{item.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="col-lg-12">@SharedLocalizer["Users"]</label>
+                                <div class="col-lg-12">
+                                    <select class="form-control" id="users-select" name="UserId" style="width:100%" required>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="submit" class="btn btn-sm btn-primary">@SharedLocalizer["Save"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+   function confirmation(id, Title, Message, Button, ButtonCancel) {
+        swal({
+            title: Title,
+            text: Message,
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: Button,
+            cancelButtonText: ButtonCancel,
+            closeOnConfirm: false,
+            showLoaderOnConfirm: true
+        },function (isconfirm) {
+            if (isconfirm) {
+                angular.element(document.getElementById('UserView')).scope().delete(id);
+            }
+        })
+    }
+
+    $('#datatable').DataTable({
+        sPaginationType: "full_numbers",
+        ordering: false,
+        responsive: true,
+        paging: true,
+        processing: true,
+        serverSide: true,
+        language: {
+            "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+            "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_" + " (_TOTAL_ de " + "_MAX_ " + "@SharedLocalizer["Filer2"]" ,
+            "sSearch": "@SharedLocalizer["Search"]:",
+            "infoEmpty": "@SharedLocalizer["Nodata"]",
+            "emptyTable": "@SharedLocalizer["TableNoData"]",
+            "infoFiltered": "",// "@SharedLocalizer["Filter1"]" + " _MAX_ " + "@SharedLocalizer["Filer2"]",
+            "paginate": {
+                "first": "@SharedLocalizer["First"]",
+                "last": "@SharedLocalizer["Last"]",
+                "previous": "@SharedLocalizer["Previous"]",
+                "next": "@SharedLocalizer["Next"]"
+            }
+        },
+        "bProcessing": true,
+        ajax: {
+            url: "../supervisor/escuelas/usuarios"
+        },
+        columns: [
+            { data: "username" },
+            { data: "userFullname" },
+            { data: "career" },
+            {
+                "mRender": function (data, type, row) {
+                    return "<a href=\"#\"><i onclick=\"javascript:confirmation('"+row.id+"','@SharedLocalizer["DeleteSupervisorTitleMessageAlert"].Value','@SharedLocalizer["DeleteQuestionMsgMessageAlert"].Value','@SharedLocalizer["ButtonOkMessageAlert"].Value','@SharedLocalizer["ButtonCancelMessageAlert"].Value');event.preventDefault();\" class=\"fa fa-trash\" style=\"cursor: pointer;font-size:18px;margin-right: 5px;\"></i></a>";
+                }
+            }
+        ],
+        "lengthMenu": [[10, 25, 50, 100], [10, 25, 50, 100]]
+    });
+
+    $('input.column_filter').on('keyup', function (e) {
+        var i = $(this).parents('tr').attr('data-column');
+        $('#datatable').DataTable().column(i).search($('#col' + i + '_filter').val()).draw()
+    });
+</script>

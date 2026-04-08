@@ -1,0 +1,182 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.PerformanceEvaluationViewModel.TeacherResultViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte de Encuesta por Asignatura</title>
+    <style>
+        body {
+            font-family: "Arial";
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Image" />
+        <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@Model.HeaderText</P>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="unk-header">
+        <p style="margin:0px;text-transform: uppercase; font-size:18px;" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px; font-size:18px;" class="negrita">
+            REPORTE DE ENCUESTA POR ASIGNATURA
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">EVALUACIÓN : &emsp; @Model.Evaluation</p>
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">ROL QUE EVALUÓ : &emsp; @Model.FromRole.ToUpper() </p>
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">PERIODO : &emsp; @Model.Term </p>
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">DOCENTE : &emsp; @Model.Teacher</p>
+        <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">DEPARTAMENTO ACADÉMICO : &emsp; @Model.AcademicDepartment</p>
+
+        @if (!string.IsNullOrEmpty(Model.Section))
+        {
+            <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">CURSO : &emsp; @Model.Course</p>
+            <p style="margin:0px;text-align:left; font-weight:bold !important;" class="negrita">SECCIÓN : &emsp; @Model.Section</p>
+        }
+
+    </div>
+
+    @if (Model.UserDetail.Criterions == null || !Model.UserDetail.Criterions.Any())
+    {
+        <table>
+            <tbody style="text-align:center;">
+                <tr>
+                    <th style="background-color:lightgray; font-weight:bold; font-size:12px !important;" class="border">Nro</th>
+                    <th style="background-color:lightgray; font-weight:bold; font-size:12px !important;" class="border">Descripción</th>
+                    <th style="background-color:lightgray; font-weight:bold; font-size:12px !important;" class="border">Promedio</th>
+
+                </tr>
+                @for (int i = 1; i <= Model.UserDetail.Questions.Count; i++)
+                {
+                    <tr>
+                        <td class="border" style="font-size:12px !important;">@i</td>
+                        <td class="border" style="font-size:12px !important;">@Model.UserDetail.Questions[(i-1)].Description</td>
+                        <td class="border" style="font-size:12px !important;">@Model.UserDetail.Questions[(i-1)].Average</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    }
+    else
+    {
+        <table>
+            <tbody style="text-align:center;">
+                <tr>
+                    <th style="background-color:lightgray; font-weight:bold; font-size:12px !important;" class="border">Nro</th>
+                    <th style="background-color:lightgray; font-weight:bold; font-size:12px !important;" class="border">Descripción</th>
+                    <th style="background-color:lightgray; font-weight:bold; font-size:12px !important;" class="border">Promedio</th>
+
+                </tr>
+
+                @{
+                    var index = 1;
+                }
+
+                @foreach (var item in Model.UserDetail.Criterions)
+                {
+                    <tr>
+                        <td colspan="3" class="border" style="font-size:12px !important; font-weight:bold; text-align:left;">@item.Name</td>
+                    </tr>
+
+                    @foreach (var ques in Model.UserDetail.Questions.Where(y => y.CriterionId == item.Id))
+                    {
+                        <tr>
+                            <td class="border" style="font-size:12px !important;">@index</td>
+                            <td class="border" style="font-size:12px !important;">@ques.Description</td>
+                            <td class="border" style="font-size:12px !important;">@ques.Average</td>
+                        </tr>
+
+                        index++;
+                    }
+
+                    <tr>
+                        <td colspan="2" class="border" style="font-size:12px !important;"></td>
+                        <td class="border" style="font-size:12px !important; font-weight:bold;">PROMEDIO : @(Math.Round(Model.UserDetail.Questions.Where(y => y.CriterionId == item.Id).Average(x=>x.Average),2,MidpointRounding.AwayFromZero))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</body>
+</html>

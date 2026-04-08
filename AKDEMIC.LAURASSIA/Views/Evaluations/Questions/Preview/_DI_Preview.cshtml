@@ -1,0 +1,109 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<style>
+    .drag-DDI {
+        position: absolute;
+        -webkit-transform: translate(0px, 0px);
+        cursor: pointer;
+    }
+    .drop-DDI[drop-active=true] {
+        background-color: black;
+        border: white dashed 2px;
+        opacity: 0.5;
+    }
+
+    #images-preview-drag[drop-active=true] {
+        background-color: darkgray;
+        box-shadow: 2px white initial;
+        opacity: 0.8;
+    }
+        .drag-DDI:hover {
+            opacity: 0.5;
+        }
+    .drop-DDI {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        background-color: darkgray;
+        opacity: 0.5;
+    }
+</style>
+<script src="~/js/views/evaluations/DI-prev.js"></script>
+<div id="div-modal-DDI-Preview" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div>
+            <div class="col-xs-12 background-def" Style="border-top: 5px;">
+                <h4 style="margin:15px;color: white !important;">@SharedLocalizer["PreviewQuestion"]</h4>
+            </div>
+            <div class="modal-body" style="padding:20px !important;background-color: #FFF;">
+                <div ng-if="preview.state<3" class="form-group">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["EvaluationsAddQuestionQuestionLabel"]</h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]: {{preview.value}}</label>
+                    </div>
+                    @*Preview*@
+                    <div ng-if="(preview.state==1)" class="col-md-9" style="background-color: #F1F2F2;padding: 20px 20px 0px;">
+                        <label style="margin:0px -8px 8px -8px;white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        <div class="form-group row" id="preview" ng-init="plus=20*(question.subImagens.length>4)">
+                            <div id="images-preview" style="position:relative" ng-style="{height : question.h*394.5/question.w+'px'}">
+                                <img id="photo-preview" ng-src="{{question.imageRoute}}" style="width:100%;position:absolute">
+                                <div ng-repeat="si in question.subImagens" id="photo-{{$index+1}}-preview" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="leaveDropZone(event)" class="drop-DDI"
+                                     ng-style="{width : si.w*394.5/question.w + 'px',height : si.h*394.5/question.w + 'px','position':'absolute','transform':'translate(' + si.x*394.5/question.w + 'px,' + si.y*394.5/question.w + 'px)'}"></div>
+                            </div><br />
+                            <div id="images-preview-drag" ondrop="dropBack(event)" ondragover="allowDrop(event)" style="position: relative;" ng-style="{height:plus+(rows*question.subImagens[0].w*394.5/question.w)+'px'}" ondragleave="leaveDropZone(event)">
+                                <div ng-repeat="si in question.subImagens" class="drag-DDI" id="photo-{{$index+1}}-preview-drag" draggable="true" ondragstart="drag(event)"
+                                     ng-style="{width : si.w*394.5/question.w + 'px',height : si.h*394.5/question.w + 'px',top:($index<=3)?'0px':'94.56px',left: ($index<=3)?($index)*(104.8--0) + 'px' : ($index-4)*(104.8--0),'transform':'translate(0px, 0px)'}" style="background-color:white;position:absolute;">
+                                    <img ng-src="{{si.imageRoute}}" style="max-height: 90%;max-width: 90%;width: auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;pointer-events: none;" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*Answers*@
+                    <div ng-if="(preview.state==2)" class="col-md-9" style="background-color: #F1F2F2;padding: 20px 20px 0px;pointer-events:none;">
+                        <label style="margin:0px -8px 8px -8px;white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        <div class="form-group row" id="preview">
+                            <div style="position:relative" ng-style="{height : (question.h*394.5/question.w)+'px'}">
+                                <img ng-src="{{question.imageRoute}}" style="width:100%;position:absolute">
+                                <div ng-repeat="si in question.subImagens" class="drag-DDI"
+                                     ng-style="{width : si.w*394.5/question.w + 'px',height : si.h*394.5/question.w + 'px','position':'absolute','transform':'translate(' + si.x*394.5/question.w + 'px,' + si.y*394.5/question.w + 'px)'}" style="background-color:white;position:absolute;">
+                                    <img ng-src="{{si.imageRoute}}" style="max-height: 90%;max-width: 90%;width: auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;pointer-events: none;" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*Reply*@
+                <div ng-if="preview.state==3" class="form-group" style="pointer-events:none;">
+                    <div class="col-md-3">
+                        <h5>@SharedLocalizer["Results"] </h5>
+                        <label style="text-align: justify;margin-bottom: 0px;">@SharedLocalizer["ScoreLabel"]: {{preview.score}}</label>
+                    </div>
+                    <div class="col-md-9" style="background-color: #F1F2F2;padding: 20px;margin: -8px;">
+                        <label style="margin:0px -8px 8px -8px;white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+                        <div class="form-group row">
+                            <div style="position:relative" ng-style="{height : (question.h*394.5/question.w)+'px'}">
+                                <img ng-src="{{question.imageRoute}}" style="width:100%;position:absolute">
+                                <div ng-repeat="si in question.subImagens" class="drag-DDI" ng-style="{width : si.w*394.5/question.w + 'px',height : si.h*394.5/question.w + 'px','position':'absolute','transform':'translate(' + si.x*394.5/question.w + 'px,' + si.y*394.5/question.w + 'px)'}" style="background-color:white;position:absolute;">
+                                    <img ng-if="si.select!=-1" ng-src="{{question.subImagens[si.select-1].imageRoute}}" style="max-height: 90%;max-width: 90%;width: auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;pointer-events: none;" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" id="result"></div>
+                        <div style="display:inline-block;font-weight: bold;">@SharedLocalizer["AddFeedBack"]: <text ng-bind-html="html(preview.feedback)"></text></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                <span>
+                    <button ng-hide="(preview.state!=1)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="VerifyDI();(preview.state=3);">@SharedLocalizer["Reply"]</button>
+                    <button ng-hide="(preview.state!=2)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=1)">@SharedLocalizer["StopSeeingAnswers"]</button>
+                    <button ng-hide="(preview.state!=1)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=2)">@SharedLocalizer["ForumIndexAnswersLabel"]</button>
+                </span>
+                <span>
+                    <button ng-hide="(preview.state!=3)" class="btn btn-def btn-sm" style="margin: 0px 5px !important; border-radius: 5px;" ng-click="(preview.state=1)">@SharedLocalizer["Back"]</button>
+                </span>
+                <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal" ng-click="(preview.state=0)">@SharedLocalizer["Cancel"]</button>
+            </div>
+        </div>
+    </div>
+</div>

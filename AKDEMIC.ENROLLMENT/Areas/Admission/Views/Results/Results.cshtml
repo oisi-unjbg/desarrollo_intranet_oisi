@@ -1,0 +1,120 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admission.Models.ResultsViewModels
+@model ResultsViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Public/_Layout.cshtml";
+    ViewData["Title"] = $"Resultados de Admisión {Model.Name}";
+}
+
+@section styles {
+    <style>
+        .m-widget28 .m-widget28__pic {
+            background-color: transparent;
+        }
+
+        .m-widget28 .m-widget28__pic {
+            position: relative;
+            min-height: 220px;
+        }
+    </style>
+}
+
+<div class="m-content">
+
+    @if (Model.WasPublished)
+    {
+        <div class="row">
+            <div class="offset-md-4 col-md-4">
+                <div class="m-portlet">
+                    <div class="m-portlet__body">
+                        <label>Ingrese su DNI</label>
+                        <div class="input-group">
+                            <input id="user" type="text" class="form-control" placeholder="Buscar..." maxlength="8" autocomplete="off">
+                            <div class="input-group-append">
+                                <button id="code_search" class="btn btn-primary" type="button"><i class="la la-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="offset-md-4 col-md-4">
+                <div class="m-portlet m-portlet--head-overlay m-portlet--full-height  m-portlet--rounded-force m--hide" id="informationPortlet">
+                    <div class="m-portlet__head m-portlet__head--fit">
+                        <div class="m-portlet__head-caption">
+                            <div class="m-portlet__head-title">
+                                <h3 class="m-portlet__head-text m--font-light">
+                                    PUNTAJE FINAL
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-portlet__body">
+                        <div class="m-widget28">
+                            <div class="m-widget28__pic m-portlet-fit--sides">
+                                <div class="m-widget28__pic">
+                                    <h3 class="m-widget28__title m--font-light">
+                                        <span id="score"><span>pts.</span> </span>
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="m-widget28__container">
+                                <!-- begin::Tab Content -->
+                                <div class="m-widget28__tab tab-content">
+                                    <div id="menu11" class="m-widget28__tab-container tab-pane active">
+                                        <div class="m-widget28__tab-items">
+                                            <div class="m-widget28__tab-item">
+                                                <span>Nombres</span>
+                                                <span id="name"></span>
+                                            </div>
+                                            <div class="m-widget28__tab-item">
+                                                <span>Apellido Paterno</span>
+                                                <span id="paternalSurname"></span>
+                                            </div>
+                                            <div class="m-widget28__tab-item">
+                                                <span>Apellido Materno</span>
+                                                <span id="maternalSurname"></span>
+                                            </div>
+                                            <div class="m-widget28__tab-item">
+                                                <span>Orden de Mérito</span>
+                                                <span id="meritOrder"></span>
+                                            </div>
+                                            <div class="m-widget28__tab-item">
+                                                <span>Condición</span>
+                                                <span id="condition"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- end::Tab Content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="offset-md-4 col-md-4">
+                <div class="m-alert m-alert--icon alert alert-danger" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div id="error-text" class="m-alert__text">
+                        Los resultados del Periodo de Admisión @Model.Name aún no han sido publicados
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+</div>
+@section Scripts {
+    @if (Model.WasPublished)
+    {
+        <script src="~/js/areas/admission/results/results.js"></script>
+    }
+}

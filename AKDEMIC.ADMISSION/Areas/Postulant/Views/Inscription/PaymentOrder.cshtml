@@ -1,0 +1,222 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Postulant.ViewModels.InscriptionViewModels.PaymentOrderViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: Arial;
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        table tr {
+            page-break-inside: avoid
+        }
+
+        #registration-table td {
+            padding: 2px
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 80px;
+        }
+
+            .report-header .logo-container {
+                position: absolute;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 80px;
+                    width: 80px
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                font-size: 20px;
+                text-align: center;
+                line-height: 40px;
+            }
+    </style>
+</head>
+<body style="">
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Image" />
+        </div>
+        <div class="title-container">
+            <div class="title" style="font-size: 22px;">@GeneralHelpers.GetInstitutionName().ToUpper()</div>
+            <div class="title">VICERRECTORADO ACADÉMICO</div>
+            <div class="title">OFICINA GENERAL DE ADMISI&Oacute;N</div>
+        </div>
+    </div>
+
+    <br />
+    <br />
+
+    <table style="width: 100%">
+        <tbody>
+            <tr>
+                <td colspan="2" style="font-size:20px;text-align:center" class="negrita">
+                    ORDEN DE PAGO
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="font-size:18px;text-align:center">
+                    C&Oacute;DIGO DE POSTULANTE: @Model.Code
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br />
+
+    <table style="padding-left:50px; padding-right:50px; width: 100%;">
+        <tbody>
+            <tr>
+                <td colspan="3" style="font-size:20px;font-weight: bold;">
+                    DATOS PERSONALES
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr style="font-size:20px; font-weight: bold;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Nro de @Model.DocumentType
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.Document
+                </td>
+            </tr>
+            <tr style="font-size:18px;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Apellidos
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.Surname
+                </td>
+            </tr>
+            <tr style="font-size:18px;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Nombres
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.Name
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br />
+
+    <table style="padding-left:50px; padding-right:50px; width: 100%;">
+        <tbody>
+            <tr>
+                <td colspan="3" style="font-size:20px;font-weight: bold;">
+                    DATOS A LA QUE POSTULA
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+
+            <tr style="font-size:18px;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Modalidad
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.AdmissionType.ToUpper()
+                </td>
+            </tr>
+            <tr style="font-size:18px;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Tipo de Modalidad
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.Term.ToUpper()
+                </td>
+            </tr>
+            <tr style="font-size:18px;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Tipo de Colegio
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.EducationType.ToUpper()
+                </td>
+            </tr>
+
+            <tr style="font-size:18px;">
+                <td width="30%" style="padding-bottom: 10px;">
+                    Escuela Profesional
+                </td>
+                <td width="10%" style="padding-bottom: 10px;">
+                    :
+                </td>
+                <td width="60%" style="padding-bottom: 10px;">
+                    @Model.Career.ToUpper()
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br />
+
+    <table width="100%">
+        <tr style="font-size:20px;font-weight: bold;">
+            <td style="text-align:center">MONTO A PAGAR (S/.) : @Model.Amount</td>
+        </tr>
+    </table>
+
+    @if (!string.IsNullOrEmpty(Model.InformationText))
+    {
+        <br />
+        <br />
+
+        <table width="100%">
+            <tr style="">
+                <td>@Model.InformationText</td>
+            </tr>
+        </table>
+    }
+
+</body>
+</html>

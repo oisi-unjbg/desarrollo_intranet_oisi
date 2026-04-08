@@ -1,0 +1,167 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Report.ViewModels.ConceptIncome.DetailedPdfViewModel
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        .border-title {
+            border: 1px solid black;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: start;
+            background-color: lightgray;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style=" position: absolute; text-align: center; padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Img" />
+        @*<P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@Model.HeaderText</P>*@
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px;" class="negrita">
+            VENTAS MENSUALES - DETALLE POR COMPROBANTE
+        </p>
+        <p style="margin:0px;" class="negrita">
+            @Model.DateRange
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left" class="negrita">@Model.CashierUserName</p>
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">TIPO</th>
+                <th style="background-color:lightgray" class="border">SERIE</th>
+                <th style="background-color:lightgray" class="border">NÚMERO</th>
+                <th style="background-color:lightgray" class="border">FECHA DE PAGO</th>
+                <th style="background-color:lightgray" class="border">DNI CLIENTE</th>
+                <th style="background-color:lightgray" class="border">CLIENTE</th>
+                <th style="background-color:lightgray" class="border">CUENTA CORRIENTE</th>
+                <th style="background-color:lightgray" class="border">CONCEPTO</th>
+                <th style="background-color:lightgray" class="border">CANTIDAD</th>
+                <th style="background-color:lightgray" class="border">MONTO TOTAL</th>
+            </tr>
+            @foreach (var item in Model.Payments)
+            {
+                <tr>
+                    <td class="border">@item.Type</td>
+                    <td class="border">@item.Serie</td>
+                    <td class="border">@item.Number</td>
+                    <td class="border">@item.PaymentDate</td>
+                    <td class="border">@item.ClientDNI</td>
+                    <td class="border">@item.Client</td>
+                    <td class="border">@item.AccountingPlan</td>
+                    <td class="border">@item.Concept</td>
+                    <td class="border">@item.Quantity</td>
+                    <td class="border">@item.TotalAmount</td>
+                </tr>
+            }
+
+            @if (!Model.Payments.Any())
+            {
+                <tr>
+                    <td class="border" style="text-align:center;" colspan="10">Sin registros</td>
+                </tr>
+            }
+
+            <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class="border">S/. @Model.Payments.Sum(x => x.TotalDecimal)</td>
+                </tr>
+        </tbody>
+
+    </table>
+</body>
+</html>

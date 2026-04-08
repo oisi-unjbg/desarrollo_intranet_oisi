@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Gestión de empresas";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Gestión de empresas", Controller="CompanyManagement", Action="Index", Area = "Admin"},
+new BreadcrumbViewData {Name="Agregar empresa", Controller=null, Action=null},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-plus">&ensp;</i>Agregar Empresa</h3>
+                </div>
+            </div>
+        </div>
+        <form id="companyAddForm" method="POST">
+            <div class="m-portlet__body">
+                <h4><b>Datos de usuario</b></h4>
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Usuario</label>
+                        <input name="userName" type="text" class="form-control m-input" required placeholder="Usuario" autocomplete="off" maxlength="113">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Correo</label>
+                        <input name="email" type="email" class="form-control m-input" required placeholder="Correo electrónico" autocomplete="off" maxlength="113">
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Contrase&ntilde;a</label>
+                        <input name="password" type="password" class="form-control m-input" required placeholder="Contraseña" autocomplete="off" maxlength="113" minlength="6">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Confirme la contrase&ntilde;a</label>
+                        <input name="confirmedPassword" type="password" class="form-control m-input" placeholder="Confirmar Contraseña" autocomplete="off" minlength="6">
+                    </div>
+                </div>
+                <br />
+                <br />
+                <h4><b>Informaci&oacute;n de la empresa</b> </h4>
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Nombre de la empresa</label>
+                        <input name="organizationName" type="text" class="form-control m-input" required placeholder="Nombre de la empresa" autocomplete="off" maxlength="113">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Fecha de Formación</label>
+                        <input id="formationTime" name="formationTime" type="text" class="form-control m-input" required placeholder="Fecha de formación" autocomplete="off">
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Descripci&oacute;n</label>
+                        <textarea name="Description" style="height:102px; resize:none;" type="text" class="form-control m-input" required placeholder="Descripción" autocomplete="off" maxlength="1200"></textarea>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Tipo de empresa</label>
+                        <select name="companyType" class="form-control m-input select2-company-types" required></select>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-12 m-form__group-sub">
+                        <label class="form-control-label">Convenio</label>
+                        <select name="AgreementId" class="form-control m-input select2-agreements"></select>
+                    </div>
+                    
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">RUC</label>
+                        <input name="RUC" type="number" class="form-control m-input" placeholder="RUC" required autocomplete="off" maxlength="11" minlength="11" pattern="^[0-9]*$">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Sector</label>
+                        <select name="sector" class="form-control m-input select2-sectors" required></select>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Url</label>
+                        <input name="url" type="text" class="form-control m-input" placeholder="URL de la empresa" autocomplete="off">
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Tama&ntilde;o de la empresa</label>
+                        <select name="companySize" type="text" class="form-control m-input select2-company-sizes" required></select>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Actividad Económica</label>
+                        <select name="economicActivity" type="text" class="form-control m-input select2-economic-activities" required></select>
+                    </div>
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Teléfono</label>
+                        <input name="phone" type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57' class="form-control m-input" required placeholder="Teléfono" autocomplete="off" maxlength="9" minlength="7">
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-6 m-form__group-sub">
+                        <label class="form-control-label">Dirección</label>
+                        <input name="address" type="text" class="form-control m-input" placeholder="Dirección de la empresa" required autocomplete="off">
+                    </div>
+                </div>
+                <br />
+                <div style="text-align:right;">
+                    <input id="btnSave" type="submit" class="btn btn-primary" value="Guardar">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/areas/admin/companymanagement/add_company.js"></script>
+}

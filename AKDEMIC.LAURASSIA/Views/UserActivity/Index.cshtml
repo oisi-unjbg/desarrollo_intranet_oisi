@@ -1,0 +1,79 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Section = "Activity";
+}
+
+@section angular{
+    <script src="~/app/Controllers/AdminController.js"></script>
+}
+
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["Activity"]</a></li>
+    </ul>
+</div>
+
+<div ng-controller="ActivityController" class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <div class="pull-right">
+                        <div class="dropdown">
+                            <a download href="https://akdemic.blob.core.windows.net/content/Asistencia.xlsx" class="btn btn-sm btn-back">Reporte <i class="fa fa-file-excel-o"></i></a>
+                        </div>
+                        <br />
+                    </div>
+                    <table id="AnnouncementTable" class="table table-hover nowrap" style="width:100% !important">
+                        <thead>
+                            <tr>
+                                <th>@SharedLocalizer["User"]</th>
+                                <th>@SharedLocalizer["LastLogin"]</th>
+                                <th>@SharedLocalizer["Role"]</th>
+                                <th>@SharedLocalizer["State"]</th>
+                                <th>@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="user in listUserActivity">
+                                <th>{{user.name}}</th>
+                                <th>{{user.datetimeLastLogin.dateLogin || '-'}}</th>
+                                <th>
+                                    <span ng-repeat="rol in user.roles" class="label label-primary">{{rol.name}}</span>
+                                </th>
+                                <th>
+                                    <small class="messaging-time">
+                                        <span ng-class="{connected : user.state, disconnected: !user.state}" class="status-circle"></span>
+                                    </small>
+                                </th>
+                                <th>
+                                    <div class="dropdown">
+                                        <a download href="https://akdemic.blob.core.windows.net/content/Asistencia%20Personalizada.xlsx" class="btn btn-sm btn-back"><i class="fa fa-list"></i></a>
+                                    </div>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td class="text-center" ng-if="!listUserActivity" colspan="5"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" ng-if="!listUserActivity" colspan="5"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" ng-if="!listUserActivity" colspan="5"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" ng-if="!listUserActivity" colspan="5"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" ng-if="!listUserActivity" colspan="5"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

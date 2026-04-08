@@ -1,0 +1,143 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ENROLLMENT.Areas.Report.ViewModels.StudentEquivalenceViewModels.StudentCoursesReportViewModel
+
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style type="text/css">
+
+        body {
+            font-family: Arial;
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+
+        table.table-fixed {
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        tr.table-border td, tr.table-border th {
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        .table-padding td, .table-padding th {
+            padding: 5px;
+        }
+
+        .table-padding-3 td, .table-padding-3 th {
+            padding: 3px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <table class="">
+        <thead>
+            <tr>
+                <td colspan="7" style="text-align: center;">
+                    <div style="font-weight: bold; font-size: 14; margin-bottom: 10px;">@GeneralHelpers.GetInstitutionName().ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="7" style="text-align: center;">
+                    <span style="font-size: 14;">VICERRECTORADO ACADÉMICO</span>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="7" style="text-align: center;">
+                    <h2 style="margin-bottom: 15px;margin-top: 10px;">FICHA DE ADECUACIÓN</h2>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="7">
+                    <table class="table-fixed table-padding-3">
+                        <tr>
+                            <td><b>FACULTAD</b></td>
+                            <td colspan="3">: @Model.Faculty</td>
+
+                            <td></td>
+                            <td></td>
+
+                            <td><b>PLAN</b></td>
+                            <td>: @Model.Curriculum</td>
+                        </tr>
+                        <tr>
+                            <td><b>CAR.PROF.</b></td>
+                            <td colspan="3">: @Model.Career</td>
+
+                            <td></td>
+                            <td></td>
+
+                            <td><b>PERIODO</b></td>
+                            <td>: @Model.Term</td>
+                        </tr>
+                        <tr>
+                            <td><b>SITUACIÓN MAT.</b></td>
+                            <td>: @Model.EnrollmentSituation</td>
+
+                            <td><b>FECHA ADEC.</b></td>
+                            <td>@Model.Date</td>
+
+                            <td><b>@AKDEMIC.CORE.Helpers.ConstantHelpers.Institution.Locations[AKDEMIC.CORE.Helpers.ConstantHelpers.GENERAL.Institution.Value].ToUpper()</b></td>
+                            <td><b>P</b></td>
+
+                            <td><b>N° ADEC</b></td>
+                            <td>: @Model.EquivalenceResolution</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <th colspan="7">&nbsp;</th>
+            </tr>
+
+            <tr class="table-border">
+                <td colspan="2" style="text-align: center;">@Model.UserName</td>
+                <td colspan="5">@Model.FullName</td>
+            </tr>
+            <tr class="table-border">
+                <th style="width: 20px;">N°</th>
+                <th style="width: 70px;">CÓDIGO</th>
+                <th>ASIGNATURA</th>
+                <th style="width: 40px;">NOTA</th>
+                <th colspan="2">ASIGNATURA ANTERIOR</th>
+                <th style="width: 60px;">FECHA</th>
+            </tr>
+        </thead>
+        <tbody class="table-padding" style="font-size: 11px;">
+            @{
+                var count = 1;
+            }
+
+            @foreach (var item in Model.Courses)
+            {
+                <tr>
+                    <td style="text-align: right;">@count</td>
+                    <td>@item.CourseCode</td>
+                    <td>@item.CourseName</td>
+                    <td style="text-align: center; font-weight: bold;">@item.Grade</td>
+                    <td style="width: 90px;">@item.Type</td>
+                    <td>@item.OldCourseCode - @item.OldCourseName</td>
+                    <td style="text-align: center;">@item.Date</td>
+                </tr>
+
+                count++;
+            }
+        </tbody>
+    </table>
+</body>
+</html>

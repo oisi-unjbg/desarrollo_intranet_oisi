@@ -1,0 +1,173 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+
+@{
+    ViewData["Title"] = "Reportes de Pagos y Deudas";
+
+    ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Reportes de pagos y deudas" }
+        };
+
+    var partialPaymentconfiguration = await _configurationService.GetByKey(ConstantHelpers.Configuration.EconomicManagement.PARTIAL_PAYMENT);
+    var hasPartialPayment = false;
+
+    if (partialPaymentconfiguration != null)
+    {
+        hasPartialPayment = bool.Parse(partialPaymentconfiguration.Value);
+    }
+
+}
+
+@section Styles {
+
+    <style>
+        a {
+            text-decoration: none !important;
+        }
+
+            a:hover .m-portlet {
+                box-shadow: 0px 1px 15px 1px rgba(69, 65, 78, 0.7);
+            }
+
+            a i {
+                font-size: 120px;
+            }
+    </style>
+}
+
+<div class="m-content">
+    <h4 class="text-center">REPORTES DE PAGOS Y DEUDAS</h4>
+    <br />
+    <div class="row">
+        @if (User.IsInRole(ConstantHelpers.ROLES.TREASURY)
+        || User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+        {
+            <div class="col-md-3">
+                <a asp-action="Index" asp-controller="BankPayment" asp-area="Report">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Reporte de Pagos en Banco</h4>
+                            <span>&nbsp;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+        {
+            <div class="col-md-3">
+                <a asp-action="Index" asp-controller="BankLoad" asp-area="Report">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Reporte de Fechas Batch</h4>
+                            <span>&nbsp;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+        {
+            <div class="col-md-3">
+                <a asp-area="Report" asp-controller="PostulantPayment" asp-action="Index">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Pagos Postulantes</h4>
+                            <span>&nbsp;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+        {
+            <div class="col-md-3">
+                <a asp-area="Report" asp-controller="StudentPayment" asp-action="Index">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Reporte de Pagos Estudiantes</h4>
+                            <span>&nbsp;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+        {
+            <div class="col-md-3">
+                <a asp-area="Report" asp-controller="UserPayment" asp-action="Index">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Pagos por Usuario</h4>
+                            <span>&nbsp;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+        {
+            <div class="col-md-3">
+                <a asp-controller="Payment" asp-action="Index" asp-area="Admin">
+                    <div class="m-portlet m-portlet--rounded text-center">
+                        <div class="m-portlet__body">
+                            <div class="text-primary">
+                                <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                            </div>
+                            <h4>Estado de Deudas y Pagos</h4>
+                            <span>&nbsp;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN))
+        {
+            if (hasPartialPayment)
+            {
+                <div class="col-md-3">
+                    <a asp-action="Index" asp-controller="Debt" asp-area="Report">
+                        <div class="m-portlet m-portlet--rounded text-center">
+                            <div class="m-portlet__body">
+                                <div class="text-primary">
+                                    <i class="la la-bar-chart" style="font-size: 120px;"></i>
+                                </div>
+                                <h4>Pagos Parciales</h4>
+                                <span>&nbsp;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        }
+    </div>
+</div>

@@ -1,0 +1,201 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CurriculumViewModels
+@model AddCourseViewModel
+
+<div class="modal fade" id="addCourse" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right mb-0" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" href="#tab_1" data-toggle="tab" role="tab">
+                            <i class="fa fa-users"></i>
+                            Nuevo Curso
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" href="#tab_2" data-toggle="tab" role="tab">
+                            <i class="la la-pencil"></i>
+                            Buscar Curso
+                        </a>
+                    </li>
+                </ul>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_1" role="tabpanel">
+                    <form id="new-course-form" asp-controller="Curriculum" asp-action="CreateCourse" class="m-form m-form--state" data-ajax="true" data-ajax-method="POST"
+                          data-ajax-begin="AjaxEvents.beginAjaxCall" data-ajax-complete="AjaxEvents.endAjaxCall" data-ajax-success="AjaxEvents.cNewCourseSuccess" data-ajax-failure="AjaxEvents.cNewCourseFailure">
+                        <div class="modal-body">
+                            <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="new_course_msg">
+                                <div class="m-alert__text" id="new_course_msg_txt">
+                                    Oh rayos! Ocurri&oacute; un error en el servidor
+                                </div>
+                                <div class="m-alert__close">
+                                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+                            <input asp-for="CurriculumId" class="hidden" type="hidden" value="@Model.CurriculumId">
+                            <input id="course_career" asp-for="CareerId" hidden />
+
+                            <div class="m-form__section m-form__section--first">
+                                <div class="m-form__heading">
+                                    <h3 class="m-form__heading-title">Información general</h3>
+                                </div>
+                                <div class="form-group m-form__group row">
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>C&oacute;digo:</label>
+                                        <input asp-for="ShortCode" class="form-control m-input" placeholder="Código">
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Nombre:</label>
+                                        <input asp-for="Name" class="form-control m-input" placeholder="Nombre" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label> Horas Teor&iacute;a:</label>
+                                        <input asp-for="TheoreticalHours" class="form-control m-input course-hours" placeholder="H. Teoría" required min="0">
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label>Horas Pr&aacute;ctica:</label>
+                                        <input asp-for="PracticalHours" class="form-control m-input course-hours" placeholder="H. Prácticas" required min="0">
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label>Horas Seminario:</label>
+                                        <input asp-for="SeminarHours" class="form-control m-input" placeholder="H. Seminario" required min="0">
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 m-form__group-sub">
+                                        <label>Horas Virtual:</label>
+                                        <input asp-for="VirtualHours" class="form-control m-input" placeholder="H. Virtual" required min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label>Cr&eacute;ditos:</label>
+                                        <input type="number" class="form-control m-input" asp-for="Credits" placeholder="Créditos" required min="1" />
+                                    </div>
+
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label>Cr&eacute;ditos prerrequisitos:</label>
+                                        <input asp-for="RequiredCredits" class="form-control m-input" placeholder="Créditos prerrequisitos" required min="0">
+                                        <span class="m-form__help">Cr&eacute;ditos para llevar el curso (0 = no requiere)</span>
+                                    </div>
+
+                                    <div class="col-md-4 m-form__group-sub">
+                                        <label>Ciclo:</label>
+                                        <select asp-for="AcademicYear" id="newcourse_year" class="form-control m-select2" required>
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Tipo:</label>
+                                        <select asp-for="TypeId" id="course_type" class="form-control m-select2" required="">
+                                            <option></option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label for="">Condici&oacute;n:</label>
+                                        <div class="m-checkbox-inline">
+                                            <label class="m-checkbox">
+                                                <input type="checkbox" asp-for="IsElective" id="newcourse_condition"> ¿Es electivo?
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group row">
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Área:</label>
+                                        <select asp-for="AreaId" id="course_area" class="form-control m-select2">
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 m-form__group-sub">
+                                        <label>Componentes del curso:</label>
+                                        <select asp-for="ComponentId" id="course_component" class="form-control m-select2" required>
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-form__group m--hide" id="program-container">
+                                    <label>Programa acad&eacute;mico / Mención:</label>
+                                    <select asp-for="AcademicProgramId" id="academic_program" class="form-control m-select2">
+                                        <option></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cancelar </button>
+                            <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab_2" role="tabpanel">
+                    <form id="course-form" asp-controller="Curriculum" asp-action="CreateAcademicYearCourse" class="m-form" asp-route-curriculum="@Model.CurriculumId">
+                        <div class="modal-body">
+                            <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="course_msg">
+                                <div class="m-alert__text" id="course_msg_txt">
+                                    Oh rayos! Ocurri&oacute; un error en el servidor
+                                </div>
+                                <div class="m-alert__close">
+                                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+
+                            <input id="cAcademicYear" name="Id" hidden />
+                            <div class="form-group m-form__group">
+                                <label for="Course">Buscar curso:</label>
+                                <select name="Course" class="form-control m-select2" id="cCourseSearch" required>
+                                    <option></option>
+                                </select>
+                            </div>
+
+                            <div class="form-group m-form__group row">
+                                <div class="col-md-4 m-form__group-sub">
+                                    <label for="">Condici&oacute;n:</label>
+                                    <div class="m-checkbox-inline">
+                                        <label class="m-checkbox">
+                                            <input type="checkbox" asp-for="IsElective" id="course_condition"> ¿Es electivo?
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 m-form__group-sub">
+                                    <label>Cr&eacute;ditos prerrequisitos:</label>
+                                    <input asp-for="RequiredCredits" id="required_credits" class="form-control m-input" placeholder="Créditos prerrequisitos" required min="0">
+                                    <span class="m-form__help">Cr&eacute;ditos para llevar el curso (0 = no requiere)</span>
+                                </div>
+
+                                <div class="col-md-4 m-form__group-sub">
+                                    <label>Ciclo:</label>
+                                    <select asp-for="AcademicYear" id="course_year" class="form-control m-select2" required>
+                                        <option></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                            <button id="btnCreate" type="submit" class="btn btn-primary btn-submit">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Student.Models
+@model EnrollmentErrowViewModel
+@{
+    ViewData["Title"] = "Matrícula";
+}
+
+@section Styles {
+    <link href="~/css/areas/student/enrollment/index.css" rel="stylesheet" type="text/css" />
+}
+
+<!-- BEGIN: Left Aside -->
+<button class="m-aside-left-close  m-aside-left-close--skin-dark " id="m_aside_left_close_btn">
+    <i class="la la-close"></i>
+</button>
+<div id="m_aside_left" class="m-grid__item	m-aside-left  m-aside-left--skin-dark ">
+    <!-- BEGIN: Aside Menu -->
+    <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-dark m-aside-menu--submenu-skin-dark " data-menu-vertical="true" data-menu-scrollable="false" data-menu-dropdown-timeout="500">
+        @*<div class="m-menu__title">
+                Cursos Disponibles <i class="la la-briefcase m-menu__credits"></i>
+            </div>*@
+        <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow"></ul>
+    </div>
+    <!-- END: Aside Menu -->
+</div>
+<!-- END: Left Aside -->
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-grid__item m-topbar-desktop">
+        <div class="m-container m-container--fluid m-container--full-height">
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <!-- BEGIN: Brand -->
+                <!-- END: Brand -->
+                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">
+                    <!-- BEGIN: Horizontal Menu -->
+                    <div class="m-header-menu ">
+                    </div>
+                    <!-- END: Horizontal Menu -->
+                    <!-- BEGIN: Topbar -->
+                    <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general">
+                        <div class="m-stack__item m-topbar__nav-wrapper">
+                            @await Html.PartialAsync("Templates/Default/Partials/_TopBarPartial")
+                        </div>
+                    </div>
+                    <!-- END: Topbar -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="m-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="m-alert m-alert--icon alert alert-danger" role="alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div id="error-text" class="m-alert__text">
+                        &nbsp;@Model.Message
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        moment.locale("es-do");
+
+        var time = "@Model.Time";
+
+        jQuery(document).ready(function() {
+            if (time != null && time !== "") {
+                var m = moment(time);
+                var localTime = m.format('LLLL');
+
+                var div = document.getElementById('error-text');
+
+                console.log(div.innerHTML);
+
+                div.innerHTML += localTime;
+            }
+        });
+    </script>
+}
+

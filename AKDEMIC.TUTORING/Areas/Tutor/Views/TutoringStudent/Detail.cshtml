@@ -1,0 +1,123 @@
+﻿@model AKDEMIC.TUTORING.Areas.Tutor.ViewModels.TutoringStudentViewModels.StudentViewModel
+@{
+    ViewBag.Title = "Detalle de Tutorado";
+    ViewBag.ErrorMessage = "¡Ups! Parece que hubo un error con los datos ingresados. Revíselo e intente otra vez.";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Mis Tutorados", Area = "Tutor", Controller = "TutoringStudent", Action = "Index"},
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+    ViewBag.BackUrl = Url.Action("Index", "TutoringStudent");
+}
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" type="text/css" rel="stylesheet" />
+    <link href="~/css/areas/tutor/tutoring-student/detail.css" rel="stylesheet" type="text/css" asp-append-version="true"/>
+}
+
+<div class="m-content">
+    <div class="col-info">
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <a class="btn btn-secondary m-btn m-btn--icon" asp-action="Index">
+                            <span>
+                                <i class="la la-angle-left"></i>
+                                <span>Atrás</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            @if (Model.PrevStudentId.HasValue)
+                            {
+                            <a asp-action="Detail" asp-route-id="@Model.PrevStudentId" asp-route-termId="@Model.CurrentTermId" class="btn btn-secondary m-btn m-btn--icon m-btn--icon-only"><i class="la la-angle-left"></i></a>
+                            }
+                            else
+                            {
+                            <a href="javascript:void(0)" class="btn btn-secondary m-btn m-btn--icon m-btn--icon-only disabled"><i class="la la-angle-left"></i></a>
+                            }
+                        </li>
+                        <li class="m-portlet__nav-item">
+                            @if (Model.NextStudentId.HasValue)
+                            {
+                            <a asp-action="Detail" asp-route-id="@Model.NextStudentId" asp-route-termId="@Model.CurrentTermId" class="btn btn-secondary m-btn m-btn--icon m-btn--icon-only"><i class="la la-angle-right"></i></a>
+                            }
+                            else
+                            {
+                            <a href="javascript:void(0)" class="btn btn-secondary m-btn m-btn--icon m-btn--icon-only disabled"><i class="la la-angle-right"></i></a>
+                            }
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="m-portlet__body container">
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="CurrentTermId" type="hidden" />
+                <input asp-for="IsBachelor" type="hidden" />
+
+                <div class="row student-profile-section ">
+                    <div class="col-8">
+                        <div class="row">
+                            <div class="col-4">
+                                <label class="title">Código:</label>
+                                <label class="code" id="student-code">@Model.Code</label>
+                            </div>
+                            <div class="col-8">
+                                <label class="fullname" id="student-fullname">
+                                    @Model.FullName
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4">
+                                <label class="code" id="student-career">@Model.Career</label>
+                            </div>
+                            <div class="col-8">
+                                <label class="title">Mod. ingreso:</label>
+                                <label class="code" id="student-modality">@Model.Modality</label>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <span class="m-badge m-badge--primary m-badge--wide">PPA: @(Model.AverageGrade < 0 ? "--" : Model.AverageGrade.ToString())</span>
+                            <span class="m-badge m-badge--info m-badge--wide">PPS: @(Model.CumulativeGrade < 0 ? "--" : Model.CumulativeGrade.ToString())</span>
+                            <span class="m-badge m-badge--brand m-badge--wide">Periodo: @Model.CurrentTerm</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-right">
+                            <img src="@(string.IsNullOrEmpty(Model.Picture) ? "/images/demo/user.png" : "/imagenes/" + Model.Picture)" class="m--img-rounded m--img-centered @(Model.Risk ? "m--img-risk" : Model.Disapproved ? "m--img-disapproved" : "")" alt="" id="student-picture" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+
+
+        <div class="col-12 col-options">
+            <div class="m-portlet" id="option-block">
+                @await Html.PartialAsync("_Options", Model)
+            </div>
+            <div class="m-portlet m--hide" id="information-block">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    @*<script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>*@
+
+    <script src="~/js/areas/tutor/tutoring-student/detail.js" asp-append-version="true"></script>
+}

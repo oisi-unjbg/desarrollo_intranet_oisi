@@ -1,0 +1,152 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Report.ViewModels.IncomeReceipt.ClassifierReportPdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <style>
+        body {
+            font-family: Arial;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+
+        table.table-fixed {
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        table.table-border {
+            border-collapse: collapse;
+            border: 1px solid black;
+        }
+
+            table.table-border td, table.table-border th {
+                border: 1px solid black;
+                padding: 3px;
+            }
+
+        .report-header {
+            /*margin-bottom: 5px;*/
+            /*min-height: 60px;*/
+        }
+
+            .report-header .logo-container {
+                /*display: inline-block;*/
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    text-align: center;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+
+    <style type="text/css">
+        table {
+            page-break-inside: auto
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto
+        }
+
+        thead {
+            display: table-header-group
+        }
+
+        tfoot {
+            display: table-footer-group
+        }
+    </style>
+</head>
+
+<body>
+    <table style="width: 100%">
+        <thead>
+            <tr>
+                <td>
+                    <table class="logo-container">
+                        <tr>
+                            <td><img src="@Model.Logo" style="height: 60px;" /></td>
+                            <td class="title" style="width: 220px; font-size: 11px; text-align: center;">@GeneralHelpers.GetInstitutionName().ToUpper()<br />OFICINA DE TESORERÍA</td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="font-weight: bold; font-size: 20px; text-align: center;">
+                    <span style="margin-bottom: 0; padding-bottom: 0;">RECIBO DE INGRESOS</span>
+                    <hr style="width: 230px; margin-top: 0.5px; border-color: black;" />
+                </td>
+                <td>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 30%">
+                    <div>
+                        <table class="table-border table-fixed" style="width: 220px;">
+                            <tr>
+                                <td colspan="4" style="height: 35px; font-size: 12px; font-weight: bold;">REG. SIAF N°</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center; height:20px; width: 15%; font-weight: bold;">D</td>
+                                <td></td>
+                                <td style="text-align: center; width: 15%; font-weight: bold;">R</td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+                <td style="text-align: center; font-size: 18px;vertical-align: top;">
+                    @if (Model.IsPublicSector)
+                    {
+                        <div>OPERACIONES RECÍPROCAS</div>
+                    }
+
+                    @*&nbsp;*@
+                    @if (!string.IsNullOrEmpty(Model.DateRangeText))
+                    {
+                        <span>@Model.DateRangeText</span>
+                    }
+                    else
+                    {
+                        <span>&nbsp;</span>
+                    }
+                </td>
+                <td width="33">
+                    <table class="table-border table-fixed" style="width: 250px;">
+                        <tr>
+                            <td style="width: 45%; text-align: center; height: 30px;font-weight: bold;">NRO.</td>
+                            <td style="text-align: center; font-size: 11px;font-weight: bold;">Día</td>
+                            <td style="text-align: center; font-size: 11px;font-weight: bold;">Mes</td>
+                            <td style="text-align: center; font-size: 11px;font-weight: bold;">Año</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td style="text-align: center; /*height:20px;*/">@Model.IncomeReceipt.Date.Day.ToString().PadLeft(2, '0')</td>
+                            <td style="text-align: center;">@Model.IncomeReceipt.Date.Month.ToString().PadLeft(2, '0')</td>
+                            <td style="text-align: center;">@Model.IncomeReceipt.Date.Year.ToString()</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </thead>
+    </table>
+</body>
+</html>

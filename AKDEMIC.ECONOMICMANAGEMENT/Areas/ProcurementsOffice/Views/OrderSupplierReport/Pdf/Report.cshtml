@@ -1,0 +1,52 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.ProcurementsOffice.ViewModels.OrderSupplierReportViewModels.PdfViewModels
+@model ReportViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <table class="mainTable">
+        <tr>
+            <td colspan="3">
+                <div class="title">REPORTE DE CONTRATACIONES POR PROVEEDOR</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p> <span class="boldWord">PROVEEDOR: </span> @Model.SupplierViewModel.Name</p>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3">
+                <table class="firstChildTable">
+                    <tr>
+                        <td>TÍTULO</td>
+                        <td>COSTO</td>
+                        <td>FECHA DE INICIO</td>
+                        <td>FECHA DE FIN</td>
+                        <td>ESTADO</td>
+                    </tr>
+                    @foreach (var orderViewModel in Model.OrderViewModels)
+                    {
+                    <tr>
+                        <td>@orderViewModel.Title</td>
+                        <td>S/. @orderViewModel.Cost</td>
+                        <td>@orderViewModel.ParsedStartDate</td>
+                        <td>@orderViewModel.ParsedEndDate</td>
+                        <td>@ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[orderViewModel.Status]</td>
+                    </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"></td>
+        </tr>
+    </table>
+</body>
+</html>

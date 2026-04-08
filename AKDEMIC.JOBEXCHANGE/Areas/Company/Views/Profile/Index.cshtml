@@ -1,0 +1,630 @@
+﻿@model AKDEMIC.JOBEXCHANGE.Areas.Company.ViewModels.ProfileViewModels.CompanyProfileViewModel
+@{
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = "Home", Controller = "Home", Action = "Index" },
+new BreadcrumbViewData {Name="Perfil", Controller=null, Action=null}
+};
+}
+
+@section Styles{
+    <link href="~/css/areas/company/profile/dropzone.css" rel="stylesheet" />
+}
+
+<div class="m-content">
+    <input id="SectorIdInput" name="SectorIdInput" type="hidden" value='@Model.SectorId' />
+    <div class="row">
+        <div class="col-xl-4">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-archive">&ensp;</i>Perfil de la empresa</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a id="modelEditProfile" style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="m-portlet__body">
+                    <div class="panel-heading user-profile-title col-xl-12" style="text-align:center; display:block;">
+                        <a href="javascript:void(0);" style="height: auto; display: inline-flex; width: 100%; min-height:100px; min-width:100px">
+                            <img id="currentPicture" src="@Model.ImagePath" data-toggle="modal" data-target="#fotoperfil" style="margin: auto; width: 200px; height: 167px;">
+                        </a>
+                    </div>
+                    <div class="col-xl-12" style="padding: 25px;">
+                        <div class="company-container" style="width: 100%;   overflow: hidden;  text-overflow: ellipsis; font-size: 20px; color: #717075;text-align:center">
+                            <span id="currentFullName" style="font-size:15px"><b>@Model.FullName.ToUpper()</b> </span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-briefcase">&ensp;</i>Datos personales</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-address-card"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Razón social</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-fullname" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.FullName) ? "--" : Model.FullName)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-address-card"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">RUC</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-ruc" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.RUC) ? "--" : Model.RUC) </span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-birthday-cake"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Año de consolidación</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-formation-time" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.FormationTime) ? "--" : Model.FormationTime)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-phone"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Teléfono Fijo</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-phone" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Phone) ? "--" : Model.Phone)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-users"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Tama&ntilde;o de la empresa</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-enterprise-size" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.EnterpriseSize) ? "--" : Model.EnterpriseSize)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-suitcase"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Tipo de empresa</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-enterprise-tipe" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.EnterpriseType) ? "--" : Model.EnterpriseType)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-industry"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Actividad Económica</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-economic-activity" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.EconomicActivity) ? "--" : Model.EconomicActivity)</span>
+                                </span>
+                            </span>
+                            <span class="m--font-primary" style="padding-bottom:0px;position: relative;align-items: initial;">
+                                <i class="fa fa-home"></i>
+                                <span>
+                                    <span style="font-size: 15px; padding-left: 0px;">Sector</span>
+                                </span>
+                            </span>
+                            <span style="display: flex; position: relative; align-items: initial; padding-bottom: 10px;">
+                                <span style="padding-left:40px">
+                                    <span id="s-sector" style="width: 100%;  overflow: hidden;  text-overflow: ellipsis;  color: #acb7bf; word-wrap: break-word;">@(String.IsNullOrEmpty(Model.Sector) ? "--" : Model.Sector)</span>
+                                </span>
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-xl-8">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fa fa-list-ul">&ensp;</i>Acerca de la empresa</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a id="modelEditProfileDescription" style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <label id="descriptionChanged" class="pull-left">@Model.Description</label>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fas fa-map-marker-alt">&ensp;</i>Sedes</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" id="modelEditOffices" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div>
+                        <div class="row" id="OfficeContent">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fas fa-check">&ensp;</i>Contáctanos</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a id="modelEditChannelTypes" style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="TypeChannelContent">
+
+                    </div>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="far fa-images">&ensp;</i>Galería de imágenes</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" href="javascript:void(0);" id="modelEditImages">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="ImageContent">
+
+                    </div>
+                </div>
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="fas fa-shield-alt">&ensp;</i>Cambio de contrase&ntilde;a</h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            <li class="m-portlet__nav-item">
+                                <i style="margin-right:3px;" class="fa fa-edit"></i><a style="font-size:15px;color:black; margin-top:3px;" id="modelEditPassword" href="javascript:void(0);">Editar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div id="fotoperfil" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Cargar foto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="form-horizontal" enctype="multipart/form-data" id="uploadImageFrm" method="post" name="uploadImageFrm" role="form">
+                <input asp-for="UserId" type="hidden">
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label><b>Sólo se permite archivos de tipo .jpg, .png, .jpeg</b></label>
+                        </div>
+                        <div class="col-md-12 m-form__group-sub">
+                            <div class="custom-file">
+                                <input asp-for="Picture" type="file" class="custom-file-input" placeholder="Documento" accept="image/jpg, image/jpeg, image/png">
+                                <label class="custom-file-label" for="Picture">Seleccione archivo</label>
+                            </div>                        
+                        </div>
+                        <div class="col-md-12 m-form__group-sub">
+                            <label>Tama&ntilde;o máximo del archivo: 2MB </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditProfile" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar datos personales
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="editBasicInformationForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Nombre de la empresa:</label>
+                            <input asp-for="FullName" type="text" class="form-control m-input" placeholder="Empresa" maxlength="150" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Año de Fundación:</label>
+                            <input asp-for="FormationTime" type="text" class="form-control m-input" placeholder="Año de fundación" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">RUC:</label>
+                            <input asp-for="RUC" type="text" class="form-control m-input" placeholder="RUC" maxlength="11" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Teléfono:</label>
+                            <input asp-for="Phone" type="text" class="form-control m-input" placeholder="Teléfono" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Tipo de empresa:</label>
+                            <select asp-for="EnterpriseTypeId" class="form-control select2">                               
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Tamaño de empresa:</label>
+                            <select asp-for="EnterpriseSizeId" class="form-control select2">
+                               
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Actividad Económica:</label>
+                            <select asp-for="EconomicActivityId" class="form-control select2"></select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Sector:</label>
+                            <select asp-for="SectorId" class="form-control select2"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditDescriptionCompany" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Acerca de la empresa
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-profile-description" method="post">
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripci&oacute;n:</label>
+                            <textarea maxlength="600" style="resize:none; height:200px;" name="Description" type="text" class="form-control m-input" placeholder="Descripción" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditChannelTypes" class="modal fade" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar canales de contacto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-channel-type-modal-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tipo de contacto:</label>
+                            <select id="TypeChannel" name="TypeChannel" class="form-control select2">
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.CONTACT_CHANNEL_TYPE.VALUES)
+                                {
+                                    <option value="@((byte)item.Key)">@(item.Value)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Datos de contacto:</label>
+                            <input maxlength="200" id="ChannelDescription" name="ChannelDescription" type="text" class="form-control m-input" placeholder="Datos de contacto" autocomplete="off" required>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <button id="AddChannelType" name="AddChannelType" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Agregar</span>
+                        </button>
+                    </div>
+
+                </div>
+                <div class="row padding-top-20">
+                    <div class="col-lg-12">
+                        <div class="col-lg-12">
+                            <div class="col-lg-12 user-profile-contenedor">
+                                Canales de contacto registrados :
+                                <div class="row" style="margin-top:7px; ">
+                                    <div style="padding-left:0px; padding-bottom:20px">
+                                        <div id="contenedorCanales"><label style="margin-left: 15px;" class="pull-left"> Aún no ha agregado ningún canal de contacto</label></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button id="SendChannelTypeList" name="SendChannelTypeList" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="EditOffices" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar Sedes
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-office-modal-form">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Nombre de la sede:</label>
+                            <input id="OfficeName" maxlength="150" name="OfficeName" type="text" class="form-control m-input" placeholder="Nombre de la sede" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Departamento:</label>
+                            <select id="DepartmentId" class="m-select2"></select>
+                        </div>
+                        <div class="form-group m-form__group col-md-6">
+                            <label class="form-control-label">Provincia:</label>
+                            <select id="ProvinceId" class="m-select2"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Distrito:</label>
+                            <select id="DistrictId" class="m-select2"></select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Dirección:</label>
+                            <input id="AddressOffice" name="AddressOffice" type="text" class="form-control m-input" placeholder="Dirección exacta" required>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <button id="AddOffice" name="AddOffice" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Agregar</span>
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Sedes registradas :</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12" id="lstOfficeServer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button id="SendOfficeList" name="SendOfficeList" type="button" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div id="EditImages" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Cargar imágenes a tu empresa
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="mydropzone" asp-action="SaveCompanyImages" asp-controller="Profile" asp-area="Company" class="dropzone" enctype="multipart/form-data" method="post" role="form" style="border:0px;">
+                    
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="uploadbutton">
+                    <i class="fa fa-upload"></i> Subir
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div id="EditPassword" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar contrase&ntilde;a
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form-edit-password">
+                <div class="modal-body">
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="form-control-label" for="Password">Contraseña</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input id="Password" name="Password" class="form-control m-input" placeholder="Contraseña" type="password" required autocomplete="off" />
+
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-user-secret"></i>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="form-control-label" for="NewPassword">Nueva Contraseña</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input id="NewPassword" name="NewPassword" class="form-control m-input" placeholder="Nueva Contraseña" type="password" required pattern="^[\w\-\_\.\@@\$\#\%\&\*\!\+\ñ]{6,255}$" autocomplete="off" />
+
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-user-secret"></i>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="form-control-label" for="ConfirmedPassword">Confirmar contraseña</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input id="ConfirmedPassword" name="ConfirmedPassword" class="form-control m-input" placeholder="Confirmar contraseña" type="password" required autocomplete="off" />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-user-secret"></i>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/lib/dropzone.js/dropzone.js"></script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/areas/company/profile/index.js"></script>
+}
+
+
+

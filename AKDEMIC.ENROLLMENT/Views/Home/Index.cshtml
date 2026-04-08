@@ -1,0 +1,132 @@
+﻿@using AKDEMIC.ENROLLMENT.ViewModels.HomeViewModels
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+
+@section Styles {
+    <style>
+        .carousel-control-next,
+        .carousel-control-prev /*, .carousel-indicators */ {
+            filter: invert(100%);
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">@*@await Html.PartialAsync("_Trends")*@</div>
+    </div>
+    @*<div class="row">
+            <div class="col-xl-12">
+                @await Html.PartialAsync("_SecondSection")
+            </div>
+        </div>*@
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.ENROLLMENT_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR))
+    {
+        <div class="row">
+            <div class="col-xl-6">
+
+                <div class="m-portlet">
+                    <div class="m-portlet__body">
+                        <h5>Rectificaciones de matr&iacute;cula pendientes</h5>
+                        <table class="table table-striped table-bordered" id="data-table"></table>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-xl-6">
+                <div class="row">
+                    <div class="col-md-6">
+                        <a asp-controller="EnrollmentReport" asp-area="Report" asp-action="Index" style="text-decoration: none !important;">
+                            <div class="m-portlet m-portlet--border-bottom-info">
+                                <div class="m-portlet__body" style="padding: 2.2rem 1.2rem;">
+                                    <div class="row align-items-center justify-content-between no-gutters">
+                                        <div class="col-auto">
+                                            <div style="width: 55px;">
+                                                <i class="la la-bar-chart" style="font-size: 50px;"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <span style="font-size: 20px;">Reportes Consolidados</span>
+                                        </div>
+
+                                        <div class="col-auto">
+                                            <div style="width: 50px; text-align:right;">
+                                                <i class="la la-angle-double-right" style="font-size: 50px;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a asp-controller="EnrollmentReport" asp-area="Report" asp-action="Detailed" style="text-decoration: none !important;">
+                            <div class="m-portlet m-portlet--skin-dark m-portlet--border-bottom-info m--bg-primary">
+                                <div class="m-portlet__body" style="padding: 2.2rem 1.2rem;">
+                                    <div class="row align-items-center justify-content-between no-gutters">
+                                        <div class="col-auto">
+                                            <div style="width: 55px;">
+                                                <i class="la la-table" style="font-size: 50px;"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <span style="font-size: 20px;">Reportes Detallados</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div style="width: 50px; text-align:right;">
+                                                <i class="la la-angle-double-right" style="font-size: 50px;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <h5 class="m--font-boldest2 total_enrollment_text d-none">Total de matriculados periodo actual : <span id="total_enrollment"></span></h5>
+            </div>
+        </div>
+    }
+    <div class="row">
+        <div class="col-xl-4"></div>
+        <div class="col-xl-4"></div>
+        <div class="col-xl-4"></div>
+    </div>
+    <div class="row">
+        <div class="col-xl-8"></div>
+        <div class="col-xl-4"></div>
+    </div>
+    @*<div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de postulantes
+                    </h3>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+
+            </div>
+        </div>*@
+</div>
+
+
+<partial name="Partials/_ModalBeginningAnnouncement" model="Model.BeginningAnnouncements" />
+<partial name="Partials/_ModalUserAnnouncement" model="Model.UserAnnouncement" />
+
+@section Scripts {
+    <script src="~/js/pages/home/index.js" asp-append-version="true"></script>
+    <script src="~/js/views/home/beginningannouncements.js" asp-append-version="true"></script>
+    <script src="~/js/views/home/userannouncements.js"></script>
+
+}

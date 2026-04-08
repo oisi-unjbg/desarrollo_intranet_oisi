@@ -1,0 +1,192 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["EvaluationsAddQuestionsLabelQuestion"]</label>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="EN")' data-html="true" data-toggle="DescriptionEN" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionEN"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="MC")' data-html="true" data-toggle="DescriptionMCO" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionMCO"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="SC")' data-html="true" data-toggle="DescriptionSCO" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionSCO"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="PA")' data-html="true" data-toggle="DescriptionPAIR" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionPAIR"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="DT")' data-html="true" data-toggle="DescriptionDDT" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionDDT"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="DI")' data-html="true" data-toggle="DescriptionDDI" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionDDI"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="NU")' data-html="true" data-toggle="DescriptionNUM" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionNUM"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="LW")' data-html="true" data-toggle="DescriptionLW" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionLW"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="CA")' data-html="true" data-toggle="DescriptionCAL" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionCAL"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a style="float: right;padding-top: 7px;" ng-show='(question.type=="TF")' data-html="true" data-toggle="DescriptionTF" data-trigger="hover"
+           data-content="@SharedLocalizer["DesciptionTF"]">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+
+        <script>
+            $(function () {
+                $("[data-toggle=DescriptionTF]").popover();
+                $("[data-toggle=DescriptionEN]").popover();
+                $("[data-toggle=DescriptionDDT]").popover();
+                $("[data-toggle=DescriptionDDI]").popover();
+                $("[data-toggle=DescriptionCMC]").popover();
+                $("[data-toggle=DescriptionCAL]").popover();
+                $("[data-toggle=DescriptionLW]").popover();
+                $("[data-toggle=DescriptionNUM]").popover();
+                $("[data-toggle=DescriptionPAIR]").popover();
+                $("[data-toggle=DescriptionMCO]").popover();
+                $("[data-toggle=DescriptionSCO]").popover();
+                $("[data-toggle=DescriptionEN]").popover();
+            });
+
+        </script>
+    </div>
+    <div class="col-md-8">
+        <textarea id="Description" ng-model="question.description" type="text" maxlength="1000" rows="5" class="form-control" ng-class="{'input-validation-error' : question.description==''||question.description==undefined}" ng-change="Analize();"></textarea>        
+    </div>
+</div>
+<div class="form-group row" ng-if="Examen.timePerQuestion == true">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["Tiempo"]</label>
+        <a style="float: right;padding-top: 7px;" data-html="true" data-toggle="TimerPerQuestion" data-trigger="hover"
+           data-content="Tiempo en minutos asignado para resolver la pregunta">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <script>
+            $(function () {
+                $("[data-toggle=TimerPerQuestion]").popover();
+            });
+
+        </script>
+    </div>
+    <div class="col-md-8">
+        <input ng-model="question.duration" name="Duration" type="number" class="form-control"
+               ng-class="{'input-validation-error' : question.duration == 0 || question.duration == null}"
+               min="1" max="60" required />
+    </div>
+</div>
+
+@* opcion multiple, verdadero falso, enunciado *@
+@* imagen de pregunta  *@
+<div class="form-group row" ng-if="question.type == 'NU'|| question.type == 'SC'||question.type == 'MC'|| question.type == 'TF'||question.type == 'EN'">
+    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+    {
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">@SharedLocalizer["FIleNeeded"]</label>
+            </div>
+            <div class="col-md-8">
+                <input type="checkbox" style="margin-top:13px" ng-click="fileNeededCheck();" ng-checked="{{question.fileNeeded}}">
+            </div>
+        </div>
+        <div class="form-group row" ng-if="question.fileNeeded">
+            <div class="col-md-4">
+                <label class="form-control-label">@SharedLocalizer["AddReadingFile"]</label>
+            </div>
+            <div class="col-md-8">
+                <span class="btn btn-success fileinput-button">
+                    <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                    <span>@SharedLocalizer["AddFile"]</span>
+                    <input ng-model="question.fileVal" class="imgInp" type="file" name="File" data-title="@SharedLocalizer["AlertUploadLargeFile"]" data-title2="@SharedLocalizer["ErrorMessageAlert"]" data-subtitle="@String.Format(SharedLocalizer["FileSizeMaximun"].Value, 20)" data-subtitle2="@SharedLocalizer["EmptyFile"]" data-answer="@SharedLocalizer["ButtonOkMessageAlert"]">
+                </span>
+                <a ng-if="question.file != '' && question.file != null && !question.isImage" ng-click="DownloadFile(question.file);">
+                    <i style="font-size: 30px;float:  right;" class="fa fa-cloud-download ng-scope"></i>
+                </a>
+                <small id="blah" style="margin-right: 5px;"></small><i style="cursor: pointer;" ng-show="question.fileVal != ''&&question.fileVal != null" class="fa fa-trash" ng-click="clearFile();"></i>
+                <br />
+                <small>@string.Format(SharedLocalizer["FileSizeMaximun"].Value, AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small>
+            </div>
+        </div>
+        <div ng-show="question.file!=null && question.isImage">
+            <div>
+                <img class="photo" ng-src="{{question.file}}" style="max-height: 100%;max-width: 100%;" />
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="form-group row" ng-if="question.QuestionId && question.file!='' &&question.file!=null && !question.isImage">
+            <div class="col-md-4">
+                <label class="form-control-label">@SharedLocalizer["AddReadingFile"]</label>
+            </div>
+            <div class="col-md-8">
+                <a ng-click="DownloadFile(question.file);">
+                    <i style="font-size: 30px;float:  right;" class="fa fa-cloud-download ng-scope"></i>
+                </a>
+            </div>
+        </div>
+    }
+</div>
+@* imagen de pregunta  *@
+
+    <script ng-if="question.type != 'LW' && question.type != 'DT'">
+        $(function () {
+            $("#Description").summernote({
+                popover: {
+                    image: [],
+                    link: [],
+                    air: []
+                },
+                toolbar: [
+                    ['style', ['bold', 'italic', 'underline', 'clear']],
+                    ['font', ['strikethrough', 'superscript', 'subscript']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['view', ['fullscreen', 'codeview']],
+                ],
+                height: 150
+            });
+
+            $("#Description").on("summernote.change", function (e) {
+                 var scope = angular.element(document.getElementById('Description')).scope();
+                    scope.question.description = e.target.value;
+                    scope.Analize();
+                 scope.$apply();
+            });
+        });
+    </script>
+    
+    <script ng-if="question.type == 'LW' || question.type == 'DT'">
+        $(function () {
+            $("#Description").summernote({
+                popover: {
+                    image: [],
+                    link: [],
+                    air: []
+                },
+                toolbar: [
+                    
+                ],
+                height: 150
+            });
+
+            $("#Description").on("summernote.change", function (e) {
+                 var scope = angular.element(document.getElementById('Description')).scope();
+                    scope.question.description = e.target.value;
+                    scope.Analize();
+                 scope.$apply();
+            });
+        });
+    </script>

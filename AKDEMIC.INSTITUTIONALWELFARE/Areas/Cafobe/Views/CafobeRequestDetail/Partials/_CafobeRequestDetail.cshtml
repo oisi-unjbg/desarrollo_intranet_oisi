@@ -1,0 +1,167 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.InstitutionalWelfare.Template.CafobeRequest.CafobeRequestDetailTemplate
+
+@*Modal Content*@
+
+<div class="modal-content">
+    <div class="modal-body p-0">
+        <div class="m-portlet m-portlet--tabs m-portlet--unair m-0">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text"></h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="nav nav-tabs m-tabs m-tabs-line m-tabs-line--right" role="tablist" id="files-nav">
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link modal-nav  active show" data-toggle="tab" href="#file-tab-0" role="tab" title="Información de la solicitud de apoyo económico" aria-selected="true">
+                                <i class="flaticon-list-3"></i> Info
+                            </a>
+                        </li>
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link modal-nav" data-toggle="tab" href="#file-tab-1" role="tab" title="Documento de rendición de cuenta" aria-selected="true">
+                                <i class="flaticon-list-3"></i> Documento
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="tab-content" id="files-container">
+                    <div class="tab-pane modal-nav active show" id="file-tab-0" role="tabpanel">
+                        <h4>Información de la solicitud</h4>
+                        <br />
+                        <span class="m--font-bolder"> Estudiante: </span> @Model.UserName - @Model.FullName
+                        <br />
+                        <span class="m--font-bolder"> Escuela Profesional: </span> @Model.CareerName
+                        <br />
+                        <span class="m--font-bolder"> Periodo: </span> @Model.TermName
+                        <br />
+                        <span class="m--font-bolder"> Solicitud: </span> @Model.CafobeRequestTypeText
+                        <br />
+                        <span class="m--font-bolder"> Estado: </span>
+                        @switch (Model.Status)
+                        {
+                            case ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.PENDING:
+                                <span class="m--font-warning m--font-bolder"> @Model.StatusText </span>
+                                break;
+                            case ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.APPROVED:
+                                <span class="m--font-success m--font-bolder"> @Model.StatusText </span>
+                                break;
+                            case ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.DENIED:
+                                <span class="m--font-danger m--font-bolder"> @Model.StatusText </span>
+                                break;
+                            case ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.OBSERVED:
+                                <span class="m--font-primary m--font-bolder"> @Model.StatusText </span>
+                                break;
+                            case ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.CORRECTED:
+                                <span class="m--font-secondary m--font-bolder"> @Model.StatusText </span>
+                                break;
+                            default:
+                                break;
+                        }
+                        <br />
+                        <h4 style="border-top: 1px solid #ebedf2; margin-top:8px; margin-bottom:8px;padding-top:10px">Realizar un cambio</h4>
+                        <form id="add-form" class="m-form m-form--fit" asp-controller="CafobeRequestDetail" asp-action="CafobeRequestChangeStatus" asp-area="Cafobe" method="post">
+                            <input name="CafobeRequestId" value="@Model.CafobeRequestId" hidden>
+                            <div class="form-group m-form__group">
+                                <label class="form-control-label">Estado</label>
+                                <select name="Status" id="status_modal" class="form-control m-input m-select2">
+                                    <option value="-1" selected disabled>Selecciona una opción</option>
+                                    <option value="@ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.APPROVED">Aprobar</option>
+                                    <option value="@ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.DENIED">Denegar</option>
+                                    <option value="@ConstantHelpers.CAFOBE_REQUEST_DETAIL.STATUS.OBSERVED">Observar</option>
+                                </select>
+                            </div>
+                            <div id="observationContainer" class="form-group m-form__group" style="display:none">
+                                <label class="form-control-label">Comentario:</label>
+                                <input name="Comentary" type="text" class="form-control m-input" placeholder="Comentario">
+                            </div>
+                            <div class="form-group m-form__group">
+                                <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                                    <span class="ladda-label">Guardar</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="tab-pane modal-nav" id="file-tab-1" role="tabpanel">
+                        <h5>Documento de Rendición de Cuenta</h5>
+                        <br />
+                        @if (!string.IsNullOrEmpty(Model.FileDetailUrl))
+                        {
+                            @if (System.IO.Path.GetExtension(Model.FileDetailUrl) == ".pdf")
+                            {
+                                <object width="100%" height="500" hspace="0" vspace="0" src="/archivos/@(Model.FileDetailUrl)">
+                                    <embed width="100%" height="500" hspace="0" vspace="0" src="/archivos/@(Model.FileDetailUrl)">
+                                </object>
+                            }
+                            else if (System.IO.Path.GetExtension(Model.FileDetailUrl) == ".doc" ||
+                                    System.IO.Path.GetExtension(Model.FileDetailUrl) == ".docx" ||
+                                    System.IO.Path.GetExtension(Model.FileDetailUrl) == ".xlsx")
+                            {
+                                var filePublicUrl = $"https://view.officeapps.live.com/op/embed.aspx?src={Model.SystemUrl}/archivos/{Model.FileDetailUrl}";
+                                <iframe src='@filePublicUrl' width='100%' height='500' frameborder='0'>
+                                    Documento embebido
+                                    <a target='_blank' href='http://office.com'>Microsoft Office</a> document, powered by
+                                    <a target='_blank' href='http://office.com/webapps'>Office Online</a>.
+                                </iframe>
+                            }
+
+                        }
+                        else
+                        {
+                            <span>No se ha encontrado este documento</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">
+            Cerrar
+        </button>
+    </div>
+</div>
+
+<script>
+    $("#status_modal").select2({
+        dropdownParent: $("#cafoberequestdetail-modal")
+    });
+
+    $("#status_modal").on("change", function () {
+        var id = $(this).val();
+
+        if (id == 1) { //Aprobar
+            $("#observationContainer").css("display", "none");
+        } else if (id == 2) { //Denegar
+            $("#observationContainer").css("display", "none");
+        } else if (id == 3) { //Observar
+            $("#observationContainer").css("display", "block");
+        }
+
+    });
+
+    $("#add-form").validate({
+        submitHandler: function (formElement, e) {
+            $("#btnSave").addLoader();
+            e.preventDefault();
+            $.ajax({
+                url: $(formElement).attr("action"),
+                type: "POST",
+                data: $(formElement).serialize()
+            }).done(function () {
+                $("#cafoberequestdetail-modal").modal("hide");
+                $(".m-alert").addClass("m--hide");
+                InitApp.reloadTable();
+                toastr.success(_app.constants.toastr.message.success.task, _app.constants.toastr.title.success);
+            }).fail(function (error) {
+                toastr.error(error.responseText, _app.constants.toastr.title.error);
+                $("#btnSave").removeLoader();
+            }).always(function () {
+
+            });
+        }
+    });
+
+</script>

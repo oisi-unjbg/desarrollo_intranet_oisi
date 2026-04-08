@@ -1,0 +1,236 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.SystemReport.ViewModels.LicenseReport.LicenseReportPdfViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body:after {
+            font-size: 15em;
+            color: rgba(52, 166, 214, 0.4);
+            opacity: 0.2;
+            filter: alpha(opacity=25);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 300px;
+            right: 0;
+            bottom: 0;
+            left: 250px;
+            -webkit-pointer-events: none;
+            -moz-pointer-events: none;
+            -ms-pointer-events: none;
+            -o-pointer-events: none;
+            pointer-events: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -o-user-select: none;
+            user-select: none;
+            transform: translate(10px);
+        }
+
+        table.minimalistBlack {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+            table.minimalistBlack td, table.minimalistBlack th {
+                border: 1px solid #000000;
+                padding: 5px 4px;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            table.minimalistBlack thead {
+            }
+
+                table.minimalistBlack thead th {
+                    font-size: 15px;
+                    font-weight: bold;
+                    color: #000000;
+                    text-align: center;
+                    font-family: Arial, Helvetica, sans-serif;
+                }
+
+            table.minimalistBlack tfoot td {
+                font-size: 14px;
+            }
+
+        .created-font {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            font-style: italic;
+            font-variant: normal;
+            text-transform: uppercase;
+        }
+
+        .sign-name-title {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-variant: normal;
+            font-size: 25px;
+            text-align: center;
+        }
+
+        .sign-name-subtitle {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: -0.8px;
+            word-spacing: 0.8px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: underline;
+            font-style: italic;
+            font-variant: normal;
+            text-transform: uppercase;
+            font-size: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <img style="width:100px; float: left;" src="@Model.ImagePathLogo" />
+        <p class="sign-name-title" style="text-transform: uppercase">
+            @GeneralHelpers.GetInstitutionName()
+        </p>
+    </div>
+
+    <div style="text-align:center;">
+        <p class="sign-name-subtitle">
+            INFORME DE LICENCIAS
+        </p>
+    </div>
+
+    <table style="padding-top: 20px;">
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="15%">FACULTAD: </td>
+            <td>:</td>
+            <td width="5%"></td>
+            <td width="80%" style="text-align:justify; font-weight: 200; text-transform: initial;">
+                @Model.Faculty
+            </td>
+        </tr>
+    </table>
+
+    <hr />
+    @{int i = 1;}
+    @foreach (var teacher in Model.Teachers)
+    {
+        <!--Seccion Datos Personales-->
+        <table style="padding-top: 20px">
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 20px">@i .</td>
+                <td width="95%" style="padding-left: 20px;">@teacher.FullName</td>
+            </tr>
+        </table>
+
+        <table>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">*</td>
+                <td width="30%" style="padding-left: 20px">DNI</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @teacher.Dni
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">*</td>
+                <td width="30%" style="padding-left: 20px">DIRECCIÓN</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @teacher.Address
+                </td>
+            </tr>
+            <tr class="created-font" style="page-break-inside:avoid">
+                <td width="5%" style="padding-left: 40px">*</td>
+                <td width="30%" style="padding-left: 20px">TELEFONO</td>
+                <td width="10%">:</td>
+                <td width="55%" style="text-align: justify; font-weight: 200; text-transform: initial;">
+                    @teacher.PhoneNumber
+                </td>
+            </tr>
+        </table>
+
+        i++;
+
+        if (teacher.Licenses.Count > 0)
+        {
+            <!--Seccion Record Licencias-->
+            <table class="minimalistBlack">
+                <thead>
+                    <tr style="page-break-inside:avoid">
+                        <th>MOTIVO</th>
+                        <th>VIGENCIA</th>
+                        <th>RESOLUCIÓN</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var license in teacher.Licenses)
+                    {
+                        <tr style="page-break-inside:avoid">
+                            <td>@license.Reason</td>
+                            <td>@license.Vigency</td>
+                            <td>@license.ResolutionNumber</td>
+                            <td>@license.Observation</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <table style="padding-top: 20px">
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td width="5%" style="padding-left: 20px"></td>
+                    <td width="85%" style="padding-left: 20px; text-transform: none;">Record de Licencias</td>
+                    <td width="5%"></td>
+                    <td width="5%" style="text-align: justify;"></td>
+                </tr>
+            </table>
+
+            <table class="minimalistBlack">
+                <tr class="created-font" style="page-break-inside:avoid">
+                    <td style="text-align: center; font-weight: 200;">
+                        No existen registros
+                    </td>
+                </tr>
+            </table>
+        }
+
+    }
+
+    <table style="padding-top: 20px">
+
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="55%"></td>
+            <td width="45%" style="text-align: right; font-weight: 200; text-transform: none;">
+                Es cuanto informo a Ud. para los fines convenientes.
+            </td>
+        </tr>
+        <tr class="created-font" style="page-break-inside:avoid">
+            <td width="55%"></td>
+            <td width="45%" style="text-align: justify; font-weight: 200; text-transform: none; text-align: right;">
+                Atentamente,
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

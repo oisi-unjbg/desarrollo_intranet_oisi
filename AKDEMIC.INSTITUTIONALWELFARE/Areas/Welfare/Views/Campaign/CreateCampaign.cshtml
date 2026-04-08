@@ -1,0 +1,191 @@
+﻿
+@using AKDEMIC.INSTITUTIONALWELFARE.ViewModels
+@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Welfare.Models.CampaignViewModels.CampaignViewModel
+@{
+    ViewData["Title"] = "Campañas de Bienestar";
+    ViewData["SubTitle"] = "Agregar Campaña";
+    ViewData["Breadcrumbs"] = new[]
+    {
+new BreadcrumbViewData { Name = (string)ViewBag.Title , Area = "Welfare", Controller = "Campaign", Action = "Index"},
+new BreadcrumbViewData { Name = "Crear" , Area = null, Controller = null , Action = null}
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form class="m-form" id="add-form" asp-area="Welfare" asp-controller="Campaign" asp-action="CreateCampaignList" method="post">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12 col-xs-12">
+                        <label asp-for="Topic" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="Topic" class="form-control m-input" required />
+                        </div>
+                        <span asp-validation-for="Topic" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="UserId" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <select asp-for="UserId" id="userrole" class="form-control m-input m-select2" required></select>
+                        </div>
+                        <span asp-validation-for="UserId" class="text-danger"></span>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="Place" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="Place" class="form-control m-input" required />
+                        </div>
+                        <span asp-validation-for="Place" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="DateInitTime" class="required-form-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="DateInitTime" class="form-control datepicker-input" required />
+                        </div>
+                        <span asp-validation-for="DateInitTime" class="text-danger"></span>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="DateFinishTime" class="required-form-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="DateFinishTime" class="form-control datepicker-input" required />
+                        </div>
+                        <span asp-validation-for="DateFinishTime" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6 col-xs-12">
+                        <div class="dropdown">
+                            <button class="btn btn-primary m-btn m-btn--air m-btn--icon dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Agregar Participante
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                                <a class="dropdown-item alumno" style="cursor: pointer">Alumno</a>
+                                <a class="dropdown-item alumno-externo" style="cursor: pointer">Participante Externo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-form__group-sub col-lg-6 col-xs-12 m--align-right">
+                        <button id="btnSave" class="btn btn-primary m-btn m-btn--air m-btn--icon" type="submit">
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+                <div id="psychologytestquestion-datatable" class="m-datatable"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+<!--begin::Modal-->
+<div class="modal fade" id="add_student_modal" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Participante Alumno
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label for="Student">Alumno</label>
+                        <select name="StudentId" id="StudentSelect" class="m-select2 select2-student" placeholder="Seleccione"></select>
+                        <input type="hidden" id="namestudenthidden"/>
+                    </div>                   
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <label for="comment">Comentario</label>
+                                <textarea id="comment" name="comment" class="form-control m-input"></textarea>                             
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary ladda-button btn-add" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+
+<div class="modal fade" id="add_student_extern_modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Participante Externo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+           <div class="modal-body">
+               <div class="form-group m-form__group">
+                   <label for="StudentExtern">Nombres y Apellidos</label>
+                   <input type="text" name="StudentExtern" id="studentexternal" class="form-control m-input" required/>
+               </div>
+               <div class="form-group m-form__group">
+                   <div class="row">
+                       <div class="col-lg-6">
+                           <label for="dni">Dni</label>
+                           <input type="number" name="dni" id="dni" min="8" max="8" class="form-control m-input" required/>
+                       </div>
+                       <div class="col-lg-6">
+                           <label for="Faculty">Celular</label>
+                           <input type="text" name="phone" id="phone" class="form-control m-input" required/>
+                       </div>
+                   </div>
+               </div>
+               <div class="form-group m-form__group">
+                   <div class="row">
+                       <div class="col-lg-12">
+                           <label for="comment">Comentario</label>
+                           <textarea id="comment2" name="comment2" class="form-control m-input"></textarea>
+                       </div>
+                   </div>
+               </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Cerrar
+                </button>
+                <button type="submit" class="btn btn-primary ladda-button btn-addExternal" data-style="slide-down">
+                    <span class="ladda-label">Guardar</span>
+                    <span class="ladda-spinner"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/welfare/campaign/create.js" asp-append-version="true"></script>
+    <script src="~/js/modules/form.js"></script>
+}

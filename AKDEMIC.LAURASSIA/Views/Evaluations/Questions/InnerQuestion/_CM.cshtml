@@ -1,0 +1,108 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+<div ng-show="TypeQuestion=='CMC'&& CheckView=='True'" class="col-lg-8 col-md-12 add-test-block title-def">
+    <br/>
+    <h3 class="title-def">Calculada Opción múltiple<a href="#" style="margin-left: 8px;">
+            <i class="fa fa-search" style="font-size: 18px;"></i>
+        </a>
+    </h3>
+    <br/>
+    @*@SharedLocalizer["EvaluationAddQuestionsLabelCalculatedMultipleOption"]*@
+    <form class="form-horizontal" name="QuestionForm">
+        @Html.AntiForgeryToken()
+        <input name="SectionId" value="{{Id}}" type="hidden" />
+        <input ng-model="question.QuestionId" type="hidden" />
+
+
+        @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Fórmula*</label>
+            </div>
+            <div class="col-md-8">
+                <input ng-model="question.Formula" name="Formula" class="form-control" ng-class="{'input-validation-error' : (QuestionForm.Formula.$error.required ) && QuestionForm.Formula.$touched}" ng-init="question.Formula = ''" type="text" required />
+                <div class="msg-block" ng-if="QuestionForm.Formula.$touched && QuestionForm.Formula.$invalid" ng-messages="QuestionForm.Formula.$error" style="color:red; display: inline-block;">
+                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Error*</label>
+            </div>
+            <div class="col-md-8">
+                <input ng-model="question.Error" name="Error" class="form-control" ng-class="{'input-validation-error' : (QuestionForm.Error.$error.required ) && QuestionForm.Error.$touched}" ng-init="question.Error = 0" type="number" min="0.0" step="0.1" required />
+                <div class="msg-block" ng-if="QuestionForm.Error.$touched && QuestionForm.Error.$invalid" ng-messages="QuestionForm.Error.$error" style="color:red; display: inline-block;">
+                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Tipo de error*</label>
+            </div>
+            <div class="col-md-8">
+                <select ng-model="question.TypeNumber" name="TypeNumber" class="form-control" required>
+                    <option value="" hidden></option>
+                    <option value="Relativa">Relativa</option>
+                    <option value="Nominal">Nominal</option>
+                    <option value="Geometrica">Geometrica</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Numero de decimales*</label>
+            </div>
+            <div class="col-md-8">
+                <input ng-model="question.NumberDecimals" name="NumberDecimals" class="form-control" ng-class="{'input-validation-error' : (QuestionForm.NumberDecimals.$error.required ) && QuestionForm.NumberDecimals.$touched}" ng-init="question.NumberDecimals = 0" type="number" min="0.0" step="1" required />
+                <div class="msg-block" ng-if="QuestionForm.NumberDecimals.$touched && QuestionForm.NumberDecimals.$invalid" ng-messages="QuestionForm.NumberDecimals.$error" style="color:red; display: inline-block;">
+                    <div ng-message="required">@SharedLocalizer["FieldRequiredErroMessage"]</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-4">
+                <label class="form-control-label">Formato*</label>
+            </div>
+            <div class="col-md-8">
+                <select ng-model="question.Format" name="Format" class="form-control" required>
+                    <option value="" hidden></option>
+                    <option value="decimales">Decimales</option>
+                    <option value="cifrasSignificativas">Cifras significativas</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-8 col-md-offset-4">
+                <label class="radio-inline" style="margin-bottom:8px;width:100%"><input type="radio" ng-model="Answers[0].isValid" value="true" style="margin-top:13px" ng-disabled="Answers[0].label == null || Answers[0].label == ''" ng-click="ChangeState(0); SaveProgress(question.questionId,Evaluation.examId)"><input id="1" class="form-control" ng-model="Answers[0].label" ng-change="Answers[0].label == '' ? Answers[0].isValid = false : Answers[0].isValid = Answers[0].isValid;" /></label><br />
+                <label class="radio-inline" style="margin-bottom:8px;width:100%"><input type="radio" ng-model="Answers[1].isValid" value="true" style="margin-top:13px" ng-disabled="Answers[1].label == null || Answers[1].label == ''" ng-click="ChangeState(1); SaveProgress(question.questionId,Evaluation.examId)"><input id="2" class="form-control" ng-model="Answers[1].label" ng-change="Answers[1].label == '' ? Answers[1].isValid = false : Answers[1].isValid = Answers[1].isValid;" /></label><br />
+                <label class="radio-inline" style="margin-bottom:8px;width:100%"><input type="radio" ng-model="Answers[2].isValid" value="true" style="margin-top:13px" ng-disabled="Answers[2].label == null || Answers[2].label == ''" ng-click="ChangeState(2); SaveProgress(question.questionId,Evaluation.examId)"><input id="3" class="form-control" ng-model="Answers[2].label" ng-change="Answers[2].label == '' ? Answers[2].isValid = false : Answers[2].isValid = Answers[2].isValid;" /></label><br />
+                <label class="radio-inline" style="margin-bottom:8px;width:100%"><input type="radio" ng-model="Answers[3].isValid" value="true" style="margin-top:13px" ng-disabled="Answers[3].label == null || Answers[3].label == ''" ng-click="ChangeState(3); SaveProgress(question.questionId,Evaluation.examId)"><input id="4" class="form-control" ng-model="Answers[3].label" ng-change="Answers[3].label == '' ? Answers[3].isValid = false : Answers[3].isValid = Answers[3].isValid;" /></label><br />
+                <label class="radio-inline" style="margin-bottom:8px;width:100%"><input type="radio" ng-model="Answers[4].isValid" value="true" style="margin-top:13px" ng-disabled="Answers[4].label == null || Answers[4].label == ''" ng-click="ChangeState(4); SaveProgress(question.questionId,Evaluation.examId)"><input id="5" class="form-control" ng-model="Answers[4].label" ng-change="Answers[4].label == '' ? Answers[4].isValid = false : Answers[4].isValid = Answers[4].isValid;" /></label><br />
+                <label class="radio-inline" style="margin-bottom:8px;width:100%"><input type="radio" ng-model="Answers[5].isValid" value="true" style="margin-top:13px" ng-disabled="Answers[5].label == null || Answers[5].label == ''" ng-click="ChangeState(5); SaveProgress(question.questionId,Evaluation.examId)"><input id="6" class="form-control" ng-model="Answers[5].label" ng-change="Answers[5].label == '' ? Answers[5].isValid = false : Answers[5].isValid = Answers[5].isValid;" /></label><br />
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-md-8 col-md-offset-4">
+                <button ng-click="SaveQuestion();(CheckView='');(littleview='');"
+                        type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+                <button style="background-color: #98999a!important;border-color: #98999a !important;" ng-click="(CheckView='');(littleview='');"
+                        type="button" class="btn btn-def">
+                    @SharedLocalizer["Cancel"]
+                </button>
+            </div>
+        </div>
+
+    </form>
+</div>

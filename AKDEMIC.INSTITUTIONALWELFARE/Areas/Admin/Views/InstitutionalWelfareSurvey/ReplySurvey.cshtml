@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "Ficha de Evaluación Socioeconómica";
+    ViewData["Breadcrumbs"] = new[] {
+     new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+};
+}
+
+<div class="m-content">
+
+    <!--Begin::Main Portlet-->
+    <div class="m-portlet m-portlet--full-height">
+
+        <!--begin: Portlet Head-->
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <a href="#" data-toggle="m-tooltip" class="m-portlet__nav-link m-portlet__nav-link--icon" data-direction="left" data-width="auto" title="La evaluación solo puede ser enviada una vez.">
+                            <i class="flaticon-info m--icon-font-size-lg3"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-wizard__form">
+            <!--
+            1) Use m-form--label-align-left class to alight the form input lables to the right
+            2) Use m-form--state class to highlight input control borders on form validation
+            -->
+            <form class="m-form m-form--label-align-left- m-form--state-" id="m_form" asp-controller="InstitutionalWelfareSurvey" asp-action="SendAnswers" asp-area="Admin"  enctype="multipart/form-data">
+                <!--begin: Form Body -->
+                <div class="m-portlet__body">
+                    <!--begin: Form Wizard Step 1-->
+                    <div class="row">
+                        <div class="col-6">
+                            <label>Estudiante</label>
+                            <div class="m-form__section m-form__section--first">
+                                <select name="StudentId" id="StudentId" class="m-input form-control select2-students" required>
+                                </select>                         
+
+                            </div>
+                        </div>
+                    </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="m-form__section m-form__section--first" id="rendering" style="display:none">
+                                    <div id="student-info" class="row col-12">
+                                        <div class="col-4">
+                                            <div class="form-group m-form__group">
+                                                <label class="form-control-label">Correo</label>
+                                                <input id="Email" name="Email" type="text" class="form-control m-input" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="form-group m-form__group">
+                                                <label class="form-control-label">Dni</label>
+                                                <input id="Dni" name="Dni" type="text" class="form-control m-input" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-5">
+                                            <div class="form-group m-form__group">
+                                                <label class="form-control-label">Escuela</label>
+                                                <input id="Career" name="Career" type="text" class="form-control m-input" disabled>
+                                            </div>
+                                        </div>                                      
+                                   
+                                    </div>
+                                    <br />
+                                    <div id="questions"></div>
+                                </div>
+                                <div class="m-form__section"></div>
+                            </div>
+                        </div>
+                    <!--end: Form Wizard Step 1-->
+                </div>
+
+                <!--end: Form Body -->
+                <!--begin: Form Actions -->
+                @*<div class="m-portlet__foot m-portlet__foot--fit m--margin-top-10">
+                    <div class="m-form__actions">
+                        <div class="row" style="float: right;">
+                            <div>
+                                <button class="btn btn-primary m-btn" data-wizard-action="submit" id="send_requeriments" style="display:none;">
+                                    <span>
+                                        <i class="la la-check"></i>&nbsp;&nbsp;
+                                        <span>Guardar Evaluaci&oacute;n</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+
+                <!--end: Form Actions -->
+            </form>
+        </div>
+    </div>
+
+    <!--End::Main Portlet-->
+</div>
+
+@section Styles{
+    <link href="~/css/areas/admin/institutionalWelfare/replysurvey.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/institutionalwelfaresurvey/replysurvey.js"></script>
+}

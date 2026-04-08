@@ -1,0 +1,102 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.TermInformViewModels
+@model AttachSolicitudeViewModel
+@{
+    ViewBag.Title = "Solicitud de Informe";
+    ViewBag.SubTitle = "Listado de Solicitudes";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="detail_modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Adjuntar Informe
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="m-form m-form--state m-form--fit" id="add-form" asp-action="AttachInform" asp-area="Admin" asp-controller="TermInform" method="post" enctype="multipart/form-data">
+                    <div class="m-portlet__body">
+                        <div class="m-form__content">
+                            <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="m-form_alert">
+                                <div class="m-alert__icon">
+                                    <i class="la la-warning"></i>
+                                </div>
+                                <div id="alert-text" class="m-alert__text">
+                                    @ViewBag.ErrorMessage
+                                </div>
+                                <div class="m-alert__close">
+                                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <input asp-for="TermInformId" type="hidden" />
+                        <label asp-for="File" class="form-control-label">Archivo</label>
+
+                        <div class="form-group m-form__group" style="padding-bottom: 20px;">
+                            <div id="file-selector-container" class="custom-file">
+                                <input asp-for="File" class="custom-file-input" accept="application/pdf" lang="es" required />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                        <button id="btnSaveSyllabus" type="submit" class="btn btn-primary"> Guardar </button>
+                    </div>
+                </form>
+                
+            </div>
+            
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/term-inform/index-teacher.js"></script>
+}

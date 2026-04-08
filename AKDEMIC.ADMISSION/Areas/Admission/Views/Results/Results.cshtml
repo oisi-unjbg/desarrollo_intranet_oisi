@@ -1,0 +1,92 @@
+﻿@{
+    Layout = "~/Views/Shared/Templates/Public/_Layout.cshtml";
+    ViewData["Title"] = $"Progreso de proceso de Admisión";
+}
+
+@section styles {
+    <link href="~/css/areas/admission/results/results.css" rel="stylesheet" />
+}
+<div class="m-content">
+    <input id="document" type="hidden" value="@((Guid?)ViewBag.PostulantId)" />
+
+    @*@if (Model.WasPublished)
+        {*@
+    <div class="row">
+        <div class="offset-md-3 col-md-6">
+            <div class="m-portlet">
+                <div class="m-portlet__body">
+                    <label>Ingrese su Documento</label>
+                    <div class="input-group">
+                        <input id="user" type="text" class="form-control" placeholder="Buscar..." autocomplete="off">
+                        <div class="input-group-append">
+                            <button id="code_search" class="btn btn-primary" type="button"><i class="la la-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="results-porlet">
+
+    </div>
+</div>
+
+
+<!--Reinscription Modal-->
+<div class="modal fade" id="reinscription-modal" tabindex="-1000" role="dialog">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Reinscripción
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="reinscription-form" asp-action="Reinscription" asp-controller="Postulant" asp-area="Admission">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="reinscription-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="reinscription-alert-text">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input name="PostulantId" id="reinscription-postulant-id" hidden/>
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label class="required-form-label">Procesos de Admission Activos</label>
+                        <select name="ApplicationTermId" class="form-control m-input m-select2 applicationTerm-select" required>
+                            <option value="0" disabled selected>Seleccione un Proceso de Admisión</option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Tipo de Postulación</label>
+                        <select name="AdmissionTypeId" class="form-control m-input m-select2 admissionType-select" required>
+                            <option value="0" disabled selected>Seleccione un Tipo de Postulación</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admission/results/results.js" asp-append-version="true"></script>
+}

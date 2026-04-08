@@ -1,0 +1,106 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Admin.ViewModels.ApplicationTermViewModels.SurveyViewModel
+@{
+    ViewBag.Title = "Cuestionario";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = (string)ViewBag.Title, Area="Admin",Controller="ApplicationTerm",Action="Index" },
+    new BreadcrumbViewData { Name = "Listado de Modalidades de admisión" },
+    new BreadcrumbViewData { Name = ViewBag.Title },
+    };
+}
+
+<input type="hidden" asp-for="ApplicationTermId" />
+<input type="hidden" asp-for="Id" />
+
+
+
+<div class="m-content">
+    @if (Model.AnyAnswerByUser)
+    {
+        <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-primary alert-dismissible fade show" role="alert">
+            <div class="m-alert__icon">
+                <i class="flaticon-exclamation-1"></i>
+                <span></span>
+            </div>
+            <div class="m-alert__text">
+                <strong>El cuestionario tiene respuetas asociadas.</strong>
+            </div>
+        </div>
+    }
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="form-group">
+                <div id="section_container" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="question_modal" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Nueva Pregunta
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="question_form">
+                <input type="hidden" name="SurveyId" value="@Model.Id"/>
+                <input type="hidden" name="Id"/>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label>Tipo</label>
+                            <select class="m-select2" name="Type">
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.ADMISSION_APPLICATION_TERM_SURVEY.APPLICATION_TERM_QUESTION_TYPE.VALUES)
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label>Descripción</label>
+                            <input name="Description" class="form-control m-input" required maxlength="200" />
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group div_with_answers d-none">
+                        <button class="btn btn-primary btn-sm m-btn--icon add-answer mb-4" id="add-answer" type="button">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Añadir respuesta</span>
+                            </span>
+                        </button>
+                        <div id="question-answers" class="formanswers"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/applicationterm/survey.js" asp-append-version="true"></script>
+} 

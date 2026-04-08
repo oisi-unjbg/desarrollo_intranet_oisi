@@ -1,0 +1,146 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Intranet.Templates.ClassSchedule.UnassignedSchedulesReportTemplate
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        th.border {
+            border: 1px solid black;
+            background-color: lightgray
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr style="height:100px">
+                <th colspan="14" style="padding: 0px 20px;">
+                    <img style="float:left; top: 0; left: 0; height: 60px;width:60px" src="@Model.Img" />
+                </th>
+            </tr>
+            <tr>
+                <th colspan="14">
+                    <div class="unk-header" style="font-size:16px;">
+                        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+                        <p style="margin:0px;" class="negrita">LISTADO DE HORARIOS SIN ASIGNAR</p>
+                        <br />
+                        <p style="margin:0px;text-align:left" class="negrita">Periodo Académico : @(string.IsNullOrEmpty(Model.Term) ? "Todos" : Model.Term)</p>
+                        <p style="margin:0px;text-align:left" class="negrita">Escuela Profesional : @(string.IsNullOrEmpty(Model.Career) ? "Todas" : Model.Career)</p>
+                        <p style="margin:0px;text-align:left" class="negrita">Plan de Estudio : @(string.IsNullOrEmpty(Model.Curriculum) ? "Todas" : Model.Curriculum)</p>
+                    </div>
+                </th>
+            </tr>
+            <tr>
+                <th class="border negrita">ESC. PROF.</th>
+                <th class="border negrita">PLAN</th>
+                <th class="border negrita">CICLO</th>
+                <th class="border negrita">COD</th>
+                <th class="border negrita">CURSO</th>
+                <th class="border negrita">SECC.</th>
+
+                <th class="border negrita" width="18%">HORARIOS</th>
+
+            </tr>
+        </thead>
+        <tbody style="text-align:center;">
+            @foreach (var item in Model.Sections)
+            {
+                <tr class="main-tr">
+                    <td style="height:30px !important;" class="border">@item.Career</td>
+                    <td class="border">@item.Curriculum</td>
+                    <td class="border">@item.AcademicYear</td>
+                    <td class="border">@item.CourseCode</td>
+                    <td class="border">@item.Course</td>
+                    <td class="border">@item.Section</td>
+
+                    <td class="border" style="text-align:left !important;">
+                        @Html.Raw(string.Join("<br>",item.Schedules.OrderBy(x=>x.WeekDay).ThenBy(x=>x.StartTime.ToLocalTimeSpanUtc()).Select(x=>$"<span>{ConstantHelpers.WEEKDAY.VALUES[x.WeekDay]}</span> <strong>({ConstantHelpers.SESSION_TYPE.VALUES[x.SessionType].Take(1).FirstOrDefault()})</strong> <span>{x.StartTime.ToLocalDateTimeFormatUtc()} - {x.EndTime.ToLocalDateTimeFormatUtc()}</span>").ToList()))
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.Sections.Any())
+            {
+                <tr>
+                    <td colspan="7" style="height:30px !important;" class="border">No se encontraron datos para mostrar</td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+</body>
+</html>

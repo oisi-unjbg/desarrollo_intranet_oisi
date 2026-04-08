@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewBag.Title = "Cumplimiento de Actividades No Lectivas Docente";
+    ViewBag.SubTitle1 = "Filtros";
+    ViewBag.SubTitle2 = "Resumen";
+    ViewBag.SubTitle3 = "Detalle";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = (string)ViewBag.Title }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle1
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body" id="filtersContent">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-2">
+                                <label>Periodo Acad&eacute;mico</label>
+                                <select class="m-select2 select2-terms" id="main-select2-terms"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-2">
+                                <label>Semana</label>
+                                <select class="m-select2 select2-weeks" id="main-select2-weeks"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Facultad</label>
+                                <select class="m-select2 select2-faculties" id="main-select2-faculties">
+                                    <option value="">Todas</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Dedicaci&oacute;n</label>
+                                <select class="m-select2 select2-dedications" id="main-select2-dedications">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--air m-btn--icon btn-chart">
+                            <span>
+                                <i class="la la-bar-chart-o"></i>
+                                <span>Ver Gr&aacute;fico</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle2
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-hover table-striped table-bordered" id="summary-datatable"></table>
+        </div>
+    </div>
+</div>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle3
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-hover table-striped table-bordered" id="details-datatable"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_ReportModal")
+
+@section Scripts {
+    <script src="~/js/areas/admin/teachernonactivity/index.js"></script>
+}

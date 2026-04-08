@@ -1,0 +1,149 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.Unit.UnitViewModel
+@{
+    ViewData["Title"] = "Index";
+    ViewData["Section"] = "Units";
+}
+@section angular{
+    <script src="~/app/admin/unit/student/index.js"></script>
+}
+@section scripts{
+    <script src="~/assets/vendors/media/audio.min.js"></script>
+    <script src="~/js/views/unit/index-teacher.js"></script>
+    <script src="~/js/views/unit/unit.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/group/group.css" />
+    <link href="~/css/views/unit/index.css" rel="stylesheet" />
+    <link href="~/css/indexUnits.css" rel="stylesheet" />
+}
+
+<div ng-controller="Index">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index","Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li class="breadcrumb-active"><a style="cursor:pointer">@SharedLocalizer["IndexUnitTitle"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" ng-show="view == 0">
+            <div class="course-container">
+                <div class="unit-title" style="font-size:25px;">
+                    Unidades del Curso
+                </div>
+                <div ng-if="units.length == 0" class="unit" style="width: 100%; text-align: center; padding: 10px;">
+                    <h5>No se encontraron unidades</h5>
+                </div>
+                <div ng-if="units == null" class="unit" style="width: 100%; text-align: center; padding: 10px;">
+                    <img src="~/images/loading.gif" />
+                </div>
+                <div ng-if="units == null" class="unit" style="width: 100%; text-align: center; padding: 10px;">
+                    <img src="~/images/loading.gif" />
+                </div>
+                <div ng-if="units == null" class="unit" style="width: 100%; text-align: center; padding: 10px;">
+                    <img src="~/images/loading.gif" />
+                </div>
+                <div ng-repeat="unit in units" class="unit">
+                    <div class="unit-title">
+                        <img class="unit-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-unidades.svg" />
+                        {{unit.name}}
+                    </div>
+                    <div class="content" ng-repeat="content in unit.contents">
+                        <div class="content-title" style="display:flex;">
+                            <text title="{{content.name}}" style="display: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;width:100%">{{content.name}}</text>
+                            <i class="fa" ng-class="'fa-chevron-' + (content.show ? 'up' : 'down')" ng-click="toggle(content)"></i>
+                        </div>
+                        <div ng-show="content.show">
+                            <div class="content-description" ng-if="content.description != null">
+                                <hr />
+                                {{content.description}}
+                                <hr />
+                            </div>
+                            <div class="resource" ng-repeat="activity in content.activities" ng-if="activity.show == true">
+
+                                <i ng-if="activity.activity == 'unit'" class="resource-icon" ng-class="class(activity);"></i>
+                                <img ng-if="activity.activity == 'forum'" class="resource-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-foro.svg" />
+                                <img ng-if="activity.activity == 'homework'" class="resource-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-tareas.svg" />
+                                <img ng-if="activity.activity == 'reading'" class="resource-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-lecturas.svg" />
+                                <img ng-if="activity.activity == 'exam'" class="resource-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-evaluaciones.svg" />
+                                <img ng-if="activity.activity == 'class'" class="resource-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-clasevirtual.svg" />
+
+                                <text ng-click="detail(activity);">{{activity.name}}</text>
+                                <i ng-if="activity.type != 1 && activity.activity == 'unit'" class="fa fa-download" ng-click="download(activity.id);"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Laurassia.VirtualClass.Integration.HasMeet())
+                {
+                    <div class="unit" style="margin-top: 10px;">
+                        <div class="unit-title" style="display:flex;">
+                            <div style="text-overflow: ellipsis;white-space: nowrap;overflow: hidden;width: 100%;">
+                                <img class="unit-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-unidades.svg" />
+                                Mis Grabaciones
+                            </div>
+                        </div>
+                        <div class="content" ng-repeat="vc in vcs" ng-show="vc.recordings.length > 0">
+                            <div class="content-title" style="display:flex;">
+                                <text title="{{vc.name}}" style="display: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;width:100%">{{vc.name}}</text>
+                                <i class="fa" ng-class="'fa-chevron-' + (content.show ? 'up' : 'down')" ng-click="toggleVcs(vc);"></i>
+                            </div>
+                            <div ng-show="vc.show">
+                                <div>
+                                    <div class="resource" ng-repeat="recording in vc.recordings">
+                                        <img class="resource-img" src="/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-clasevirtual.svg" />
+                                        <text ng-click="detailRecording(recording);">{{recording.name}}</text>
+                                        <i class="fa fa-eye" ng-click="detailRecording(recording);"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-9" ng-show="view == 3">
+            <div id="sectionviewer" style="padding:0px;">
+                <div style="background-color: lightgray;padding: 12px;">
+                    <i class="fa fa-chevron-left" ng-click="back();" style="font-size:24px;cursor:pointer;"></i>
+                    <text style="font-size: 21px;text-transform: uppercase;margin-left: 10px;">{{titleView}}</text>
+                </div>
+                <div style="width:100%;background-color:#525659;overflow: hidden;position: relative;padding:0px;height:790px">
+                    <img id="fileviewerImg" src="#" style="max-height: 100%;max-width: 100%;width:auto;height: auto;position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;display:none;" />
+                    <iframe id="fileviewer" src='' style="background-color:white;overflow:auto;height: 100%;width: 100%;position: absolute;right: 0;top: 0;display:none;"></iframe>
+                    <iframe id="fileviewerOffice" src='' style="overflow:auto;height: 100%;width: 100%;position: absolute;right: 0;top: 0;display:none;"></iframe>
+                    <iframe id="fileviewerPDF" src="" frameborder="0" width="100%" height="100%" marginheight="0" marginwidth="0" style="display:none;"></iframe>
+                    <div id="fileviewerVideo" style="width:100%;height:100%;display:none;">
+                        <video width="100%" height="100%" controls>
+                            <source id="mp4player" type="video/mp4" src="https://akdemic.blob.core.windows.net/content/c56e3dce-353c-4814-a423-cc87d56292c7.mp4">
+                            <source id="webmplayer" type='video/webm' />
+                            <source id="oggplayer" type="video/ogg">
+                        </video>
+                    </div>
+                    <iframe id="youtubeviewer" type="text/html" width="100%" height="100%" style="display:none;" src="" frameborder="0"></iframe>
+                    <div id="fileviewerAudio" style="width:100%;height:100%;display:none;">
+                        <audio id="Audioplayer" src="#" preload="none"></audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('.box-units').perfectScrollbar();
+    });
+</script>
+

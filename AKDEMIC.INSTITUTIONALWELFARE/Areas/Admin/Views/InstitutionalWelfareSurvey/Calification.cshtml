@@ -1,0 +1,76 @@
+﻿@using AKDEMIC.REPOSITORY.Repositories.InstitutionalWelfare.Template;
+@model List<StudentTextAnswerTemplate>
+
+@{
+    ViewData["Title"] = "Calificación";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Fichas de evaluación socioeconómica", Area ="Admin" ,Controller = "InstitutionalWelfareSurvey",Action ="Index"},
+        new BreadcrumbViewData { Name = "Calificación de Estudiantes", Url= Url.Action("StudentListCalification", "InstitutionalWelfareSurvey", new { recordId = ViewData["RecordId"]}) },
+        new BreadcrumbViewData { Name = "Calificación" },
+    };
+}
+
+<div class="m-content">
+
+    <div class="m-portlet m-portlet--full-height ">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="recordId" value="@(ViewData["RecordId"])" />
+        <input type="hidden" id="studentId" value="@(ViewData["StudentId"])" />
+        <div class="m-portlet__body">
+            @if (Model.Where(x => !x.WasEvaluated).Count() > 0)
+            {
+
+            <form id="form-answers" method="post">
+
+                @foreach (var item in Model.Where(x => !x.WasEvaluated))
+                {
+                    <div class="m-section" style="margin:0px;">
+                        <h2 style="display:contents;" class="m-section__heading">@(item.Question)</h2> <p style="color:red;display:contents;"> @($"({item.MaxScore} pts máximo)")</p>
+                        <div class="m-section__content">
+                            <p>
+                                @item.AnswerResponse
+                            </p>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label for="@item.Id">Puntaje :</label>
+                        <input style="width:7%;display:inline" name="@item.Id" data-id="@item.Id" class="form-control m-input inpt-response" type="number" min="1" max="@item.MaxScore" />
+                    </div>
+                    <div class="m-separator m-separator--fit"></div>
+                }
+                @if (Model.Where(x => !x.WasEvaluated).Count() > 0)
+                {
+                    <div style="text-align:right">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                }
+
+
+            </form>
+
+
+            }
+            else
+            {
+                <div class="m-widget3" style="text-align:center">
+                    <p>No se encontraron datos</p>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/institutionalwelfaresurvey/evaluateAnswers.js"></script>
+}

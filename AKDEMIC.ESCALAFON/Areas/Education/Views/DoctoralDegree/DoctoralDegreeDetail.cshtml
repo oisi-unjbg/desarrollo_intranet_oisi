@@ -1,0 +1,199 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.DoctoralDegree.DoctoralDegreeViewModel
+
+@inject IViewLocalizer Localizer
+ 
+
+@{
+    ViewBag.Title = "Estudios de Doctorado";
+    ViewBag.SubTitle = "Detalle de Estudio de Doctorado";
+
+    ViewBag.BackUrl = Url.Action("Index", "WorkerEducation", new { Area = "Education" });
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = "Gestión", Area = "Admin", Controller = "User", Action = "Index"},
+    new BreadcrumbViewData { Name = "Detalle", Url =$"/admin/usuarios/{Model.UserId}/detalle"},
+    new BreadcrumbViewData { Name = "Formación Académica", Url = $"/educacion/usuarios/{Model.UserId}"},
+    new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null },
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-form m-form--state m-form--fit" id="detail-info">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-12">
+                        <div class="m-form__custom-heading-subtitle">
+                            Usuario: <span class="grey-color">@Model.FullName</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="Abbreviation" class="form-control-label">Abreviatura</label>
+                        <input asp-for="Abbreviation" class="form-control m-input" required />
+                    </div>
+                    <div class="m-form__group-sub col-lg-8">
+                        <label asp-for="Specialty" class="form-control-label"></label>
+                        <input asp-for="Specialty" class="form-control m-input" required />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="form-control-label">Modalidad</label>
+                        <input asp-for="WorkerStudyModalityText" class="form-control m-input" required />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="InstitutionType" class="form-control-label"></label>
+                        <input value="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.INSTITUTION_TYPES.VALUES[Model.InstitutionType]" class="form-control m-input" required />
+                    </div>
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="IsApprovedBySunedu" class="form-control-label"></label>
+                        <input class="form-control m-input" id="IsApprovedBySuneduDefault" value="@(Model.IsApprovedBySunedu ? "Sí" : "No")" />
+                    </div>
+                </div>
+
+                <div id="SuneduFileContainer" class="form-group m-form__group row" style="display:none">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label class="required-form-label">Comentario Validación</label>
+                        <input asp-for="ValidationText" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-4">
+                        <label class="form-control-label">Documento de Validación</label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <a href="/documentos/@Model.StudyValidationDocumentUrl" class="btn btn-sm m-btn m-btn--icon" title='Descargar' download><img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image" /></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-control-label">Es Complementario</label>
+                        <input class="form-control m-input" id="IsComplementaryDefault" value="@(Model.IsComplementary ? "Sí" : "No")" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-label">Nro. de libro</label>
+                        <input asp-for="BookNumber" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-label">Código de Diploma</label>
+                        <input asp-for="DiplomaNumber" class="form-control m-input" />
+                    </div>
+                    <div class="m-form__group-sub col-lg-3">
+                        <label class="form-label">Nro. de registro de hojas</label>
+                        <input asp-for="FolioNumber" class="form-control m-input" />
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-6">
+                        <label asp-for="InstitutionName" class="form-control-label"></label>
+                        <input asp-for="InstitutionName" class="form-control m-input" />
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.DocumentUrl))
+                    {
+                        <div class="m-form__group-sub text-center col-lg-4">
+                            <label asp-for="Document" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <a href="/documentos/@Model.DocumentUrl" class="btn btn-sm m-btn m-btn--icon" title='Descargar' download><img src="@AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PDF_PICTURE" class="custom--document-image" /></a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="m-form__group-sub text-center col-lg-4">
+                            <label asp-for="Document" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                No ha subido un archivo
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="ExpeditionDate" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="ExpeditionDate" class="form-control m-input" required />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="BeginDate" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="BeginDate" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+
+                    <div class="m-form__group-sub col-lg-4">
+                        <label asp-for="EndDate" class="form-control-label"></label>
+                        <div class="m-input-icon m-input-icon--right">
+                            <input asp-for="EndDate" class="form-control m-input" />
+                            <span class="m-input-icon__icon m-input-icon__icon--right"><span><i class="la la-calendar"></i></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m--margin-top-10">
+                    <div class="m-form__heading m--margin-bottom-5">
+                        <div class="m-form__custom-heading-subtitle">
+                            Lugar de expedición del estudio
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-3 m-form__group-sub">
+                            <label asp-for="StudyCountryCode" class="form-control-label"></label>
+                            <input asp-for="StudyCountryName" class="form-control m-input" />
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(Model.StudyDepartmentName))
+                        {
+                            <div class="col-lg-3 m-form__group-sub">
+                                <label asp-for="StudyDepartmentId" class="form-control-label"></label>
+                                <input asp-for="StudyDepartmentName" class="form-control m-input" />
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.StudyProvinceName))
+                        {
+                            <div class="col-lg-3 m-form__group-sub">
+                                <label asp-for="StudyProvinceId" class="form-control-label"></label>
+                                <input asp-for="StudyProvinceName" class="form-control m-input" />
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.StudyDistrictName))
+                        {
+                            <div class="col-lg-3 m-form__group-sub">
+                                <label asp-for="StudyDistrictId" class="form-control-label"></label>
+                                <input asp-for="StudyDistrictName" class="form-control m-input" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit m--align-right m--margin-top-10">
+                <div class="m-form__actions">
+                    <button type="button" data-userid="@Model.UserId" class="btn btn-secondary m-btn m-btn--custom m-btn--icon m--margin-right-5 btn-back">
+                        Regresar
+                    </button>
+                    <button type="button" data-userid="@Model.UserId" data-studyid="@Model.StudyId" class="btn btn-primary m-btn m-btn--custom m-btn--icon btn-edit">
+                        <i class="la la-edit"></i>&nbsp;Editar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/education/doctoral-degree/detail.js" asp-append-version="true"></script>
+}

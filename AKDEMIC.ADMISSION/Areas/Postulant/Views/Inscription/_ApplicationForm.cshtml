@@ -1,0 +1,2192 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Postulant.ViewModels.InscriptionViewModels.IndexViewModel
+@{
+    ViewData["Title"] = "Ficha de Postulante";
+    Layout = "~/Views/Shared/Templates/Inscription/_Layout.cshtml";
+
+}
+@section Styles {
+<link href="~/assets/css/cropper/cropper.css" rel="stylesheet" />
+<link href="~/css/areas/postulant/inscription/index.css" rel="stylesheet" />
+}
+@{
+    var sectionHigherEducation = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.HIGHER_EDUCATION);
+    var sectionAdditionalInformation = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.ADDITIONAL_INFORMATION);
+    var sectionqualifiedAthletes = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.QUALIFIED_ATHLETES);
+    var sectionExternalTransfer = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.EXTERNAL_TRANSFER);
+    var sectionGraduates = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.GRADUATES);
+    var sectionInternalTransfer = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.INTERNAL_TRANSFER);
+    var sectionFFAA_PNP_Graduates = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.FFAA_PNP_GRADUATES);
+    var universityPreparation = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.UNIVERSITY_PREPARATION);
+    var originalLanguages = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.ORIGINAL_LANGUAGE);
+    var racialIdentitySection = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.RACIAL_IDENTITY);
+    var sectionExamCampus = Model.postulantCardSections.FirstOrDefault(x => x.SectionId == ConstantHelpers.POSTULANT_CARD.SECTION.EXAM_CAMPUS);
+}
+
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-content">
+        <!--Begin::Main Portlet-->
+        <div class="m-portlet m-portlet--full-height">
+            <!--begin: Portlet Head-->
+            <div class="m-portlet__head" style="text-align:center;">
+                <div class="m-portlet__head-caption mx-auto">
+                    <div class="m-portlet__head-title">
+                        <span class="m-portlet__head-icon m--hide">
+                            <i class="la la-gear"></i>
+                        </span>
+                        <h1 id="portlet-title" class="m-portlet__head-text text-primary">
+                            Ficha de Postulaci&oacute;n<br />
+                            <span class="portlet-subtitle">Periodo de Admisi&oacute;n <strong>@Model.ApplicationTerm</strong></span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <ul class="m-portlet__nav">
+                        <li class="m-portlet__nav-item">
+                            <a class="m-portlet__nav-link m-portlet__nav-link--icon">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!--end: Portlet Head-->
+            <!--begin: Form Wizard-->
+            <div class="m-wizard m-wizard--2 m-wizard--success m-wizard--step-first" id="m_wizard">
+                <!--begin: Message container -->
+                <div class="m-portlet__padding-x">
+                    <!-- Here you can put a message or alert -->
+                </div>
+                <!--end: Message container -->
+                <!--begin: Form Wizard Head -->
+                <div class="@(Model.HasVocationalTest ? "m-wizard__head m-portlet__padding-x" : "")">
+                    <!--begin: Form Wizard Progress -->
+                    @if (Model.HasVocationalTest)
+                    {
+                        <div class="m-wizard__progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    }
+
+                    <!--end: Form Wizard Progress -->
+                    <!--begin: Form Wizard Nav -->
+                    <div class="m-wizard__nav">
+                        <div class="m-wizard__steps">
+                            @if (Model.HasVocationalTest)
+                            {
+                                <div class="m-wizard__step m-wizard__step--current" m-wizard-target="m_wizard_form_step_1" style="@(Model.HasVocationalTest ? "" : "margin:auto;" )">
+                                    <a href="#" class="m-wizard__step-number">
+                                        <span><i class="fa  flaticon-placeholder"></i></span>
+                                    </a>
+                                    <div class="m-wizard__step-info">
+                                        <div class="m-wizard__step-title">
+                                            1. Datos de la ficha
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="m-wizard__step" m-wizard-target="m_wizard_form_step_2">
+                                    <a href="#" class="m-wizard__step-number">
+                                        <span><i class="fa  flaticon-layers"></i></span>
+                                    </a>
+                                    <div class="m-wizard__step-info">
+                                        <div class="m-wizard__step-title">
+                                            2. Test Vocacional
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="m-wizard__step m-wizard__step--current" m-wizard-target="m_wizard_form_step_1">
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <!--end: Form Wizard Nav -->
+                </div>
+                <!--end: Form Wizard Head -->
+                <!--begin: Form Wizard Form-->
+                <div class="m-wizard__form">
+                    <!--
+                    1) Use m-form--label-align-left class to alight the form input lables to the right
+                    2) Use m-form--state class to highlight input control borders on form validation
+                    -->
+                    <form class="m-form m-form--label-align-left- m-form--state-" id="m_form" enctype="multipart/form-data" method="post" autocomplete="off">
+                        <!--begin: Form Body -->
+                        <div class="m-portlet__body">
+                            <!--begin: Form Wizard Step 1-->
+                            <div class="m-wizard__form-step m-wizard__form-step--current" id="m_wizard_form_step_1">
+                                <input id="BirthCountryIdDefault" value="@Model.BirthCountryCode" hidden />
+                                <input asp-for="AppTermAdmissionTypeId" hidden />
+                                <input asp-for="ApplicationTermId" hidden />
+                                <input id="BirthDepartmentIdDefault" value="@Model.BirthDepartmentId" hidden />
+                                <input id="BirthProvinceIdDefault" value="@Model.BirthProvinceId" hidden />
+                                <input id="BirthDistrictIdDefault" value="@Model.BirthDistrictId" hidden />
+                                <input id="DepartmentIdDefault" value="@Model.DepartmentId" hidden />
+                                <input id="ProvinceIdDefault" value="@Model.ProvinceId" hidden />
+                                <input id="DistrictIdDefault" value="@Model.DistrictId" hidden />
+                                @*<input id="SecondaryEducationDepartmentIdDefault" value="@Model.SecondaryEducationDepartmentId" hidden />
+                                    <input id="SecondaryEducationProvinceIdDefault" value="@Model.SecondaryEducationProvinceId" hidden />
+                                    <input id="SecondaryEducationDistrictIdDefault" value="@Model.SecondaryEducationDistrictId" hidden />*@
+                                <input id="PostulationTypeIdDefault" value="@Model.PostulationTypeId" hidden />
+                                <input id="CareerIdDefault" value="@Model.CareerId" hidden />
+                                <input id="CampusIdDefault" value="@Model.CampusId" hidden />
+                                <input id="ExamCampusIdDefault" value="@Model.ExamCampusId" hidden />
+                                <input id="Admissionfolder" value="@Model.Admissionfolder" hidden />
+                                <input asp-for="PideSuccessfulRequest" hidden />
+                                <input asp-for="ReniecPictureBase64" hidden />
+
+                                <div class="col-xl-10 offset-xl-1">
+                                    @if (Model.CanUploadPicture)
+                                    {
+                                        <div class="row">
+                                            <div class="col-lg-6" style="margin:auto">
+                                                <div class="row">
+                                                    <div class="col-lg-12 align-self-center mt-2">
+                                                        <div class="m-form__group-sub col-lg-12 col-xs-12 upload-demo-wrap">
+                                                            <div id="upload-offi" style="text-align:center">
+                                                                <img id="img-offi-preview" style="border-radius:50%;width: 200px; height:200px;" src="@(string.IsNullOrEmpty(Model.PictureUrl) ? "/images/demo/user.png" : Model.PictureUrl)" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 align-self-center form-group m-form__group">
+                                                        @if (Model.UploadPictureRequired)
+                                                        {
+                                                            <label class="form-control-label">Registra tu fotograf&iacute;a *</label>
+                                                            <div class="row">
+                                                                <div class="col-md-10 pr-0">
+                                                                    <input id="imageFile" style="font-family:Montserrat;" type="text" class="form-control m-input" value="" placeholder="Adjuntar Fotografía" readonly required />
+                                                                </div>
+                                                                <div class="col-md-2 text-center pl-0">
+                                                                    <a href="#" class="btn btn-primary m-btn m-btn--icon m--margin-left-5 btn-image" title="Agregar Portada">
+                                                                        <i class="la la-plus"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <label class="form-control-label">Registra tu fotograf&iacute;a </label>
+                                                            <div class="row">
+                                                                <div class="col-md-10 pr-0">
+                                                                    <input id="imageFile" style="font-family:Montserrat;" type="text" class="form-control m-input" value="" placeholder="Adjuntar Fotografía" readonly />
+                                                                </div>
+                                                                <div class="col-md-2 text-center pl-0">
+                                                                    <a href="#" class="btn btn-primary m-btn m-btn--icon m--margin-left-5 btn-image" title="Agregar Portada">
+                                                                        <i class="la la-plus"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        }
+
+                                                        <input type="hidden" asp-for="urlCropImg" required />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    }
+
+                                    <div class="m-form__section m-form__section--first">
+                                        <div class="m-form__heading">
+                                            <h5 class="m-form__heading-title">
+                                                Datos Personales
+                                            </h5>
+                                        </div>
+                                        <div class="form-group m-form__group m-form__group--first row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Name" class="form-control-label"></label>
+                                                @if (Model.PideSuccessfulRequest)
+                                                {
+                                                    <input asp-for="Name" class="form-control m-input input_readonly_admi" placeholder="Nombres" required readonly />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="Name" class="form-control m-input" placeholder="Nombres" required />
+                                                }
+                                                <span asp-validation-for="Name" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="PaternalLastName" class="form-control-label"></label>
+                                                @if (Model.PideSuccessfulRequest)
+                                                {
+                                                    <input asp-for="PaternalLastName" class="form-control m-input input_readonly_admi" placeholder="Apellido paterno" required readonly />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="PaternalLastName" class="form-control m-input" placeholder="Apellido paterno" required />
+                                                }
+                                                <span asp-validation-for="PaternalLastName" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="MaternalLastName" class="form-control-label"></label>
+                                                @if (Model.PideSuccessfulRequest)
+                                                {
+                                                    <input asp-for="MaternalLastName" class="form-control m-input input_readonly_admi" placeholder="Apellido materno" required readonly />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="MaternalLastName" class="form-control m-input" placeholder="Apellido materno" required />
+                                                }
+                                                <span asp-validation-for="MaternalLastName" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="DocumentType" class="form-control-label"></label>
+                                                <select asp-for="DocumentType" class="form-control m-input m-select2 select2-documenttype" required>
+                                                    @foreach (var type in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.DOCUMENT_TYPES.VALUES.OrderBy(x => x.Value))
+                                                    {
+                                                        <option value="@(type.Key)">@(type.Value)</option>
+                                                    }
+                                                </select>
+                                                <span asp-validation-for="DocumentType" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Document" class="form-control-label"></label>
+                                                <input asp-for="Document" class="form-control m-input input_readonly_admi" placeholder="Documento de Indentidad" required pattern="^[0-9]{8,15}$" maxlength="15" readonly />
+                                                <span asp-validation-for="Document" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-lg-4 m-form__group-sub">
+                                                <label asp-for="Sex" class="form-control-label"></label>
+                                                <div class="m-radio-inline">
+                                                    @foreach (var g in ConstantHelpers.SEX.VALUES)
+                                                    {
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            @if (Model.Sex.Equals(g.Key))
+                                                            {
+                                                                <input asp-for="Sex" id="@($"Sex{g.Key}")" type="radio" value="@g.Key" checked />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input asp-for="Sex" id="@($"Sex{g.Key}")" type="radio" value="@g.Key" />
+                                                            }
+                                                            @g.Value
+                                                            <span></span>
+                                                        </label>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="BirthDate" class="form-control-label"></label>
+                                                <div class="input-group">
+                                                    <input asp-for="BirthDate" class="form-control m-input datepicker-birthdate" placeholder="Fecha de nacimiento" required oninput="this.onchange();" onkeyup="this.onchange();" onpaste="this.onchange();" />
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                                    </div>
+                                                </div>
+                                                <span asp-validation-for="BirthDate" class="text-danger"></span>
+                                            </div>
+                                            @{
+                                                var currentAge = 0;
+                                                if (!string.IsNullOrEmpty(Model.BirthDate))
+                                                {
+                                                    var date = ConvertHelpers.DatepickerToUtcDateTime(Model.BirthDate);
+                                                    var currentDate = DateTime.Now;
+                                                    currentAge = currentDate.Year - date.Year;
+                                                    if (date > currentDate.AddYears(-currentAge)) { currentAge--; }
+                                                }
+                                            }
+                                            <div class="col-md-2 m-form__group-sub">
+                                                <label asp-for="Age" class="form-control-label"></label>
+                                                <input asp-for="Age" class="form-control m-input" readonly disabled placeholder="Edad" value="@currentAge" />
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="MaritalStatus" class="form-control-label"></label>
+                                                <select asp-for="MaritalStatus" class="form-control m-input m-select2 select2-maritalstatus" required>
+                                                    @foreach (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.MaritalStatus m in Enum.GetValues(typeof(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.MaritalStatus)))
+                                                    {
+                                                        <option value="@((int)m)">@(EnumHelpers.GetDescription(m))</option>
+                                                    }
+                                                </select>
+                                                <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-lg-2 m-form__group-sub">
+                                                <label asp-for="Childrens" class="form-control-label"></label>
+                                                <input asp-for="Childrens" class="form-control m-input" type="number" min="0" required />
+                                                <span asp-validation-for="Childrens" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="NationalityCountryCode" class="form-control-label"></label>
+                                                <select asp-for="NationalityCountryCode" class="form-control m-input m-select2 select2-country" required></select>
+                                                <span asp-validation-for="NationalityCountryCode" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    <div class="m-form__section">
+                                        <div class="m-form__heading">
+                                            <h5 class="m-form__heading-title">
+                                                Lugar de Nacimiento
+                                                <i data-toggle="m-tooltip" data-width="auto" data-html="true" class="m-form__heading-help-icon flaticon-info" title="" data-original-title="<strong>Departamento</strong>, <strong>provincia</strong> y <strong>distrito</strong> , disponible sólo para <strong>Perú</strong>"></i>
+                                            </h5>
+                                        </div>
+
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-lg-3 m-form__group-sub">
+                                                <label asp-for="BirthCountryCode" class="form-control-label"></label>
+                                                <select asp-for="BirthCountryCode" class="form-control m-select2 m-input select2-country" required></select>
+                                                <span asp-validation-for="BirthCountryCode" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-lg-3 m-form__group-sub">
+                                                <label asp-for="BirthDepartmentId" class="form-control-label"></label>
+                                                <select asp-for="BirthDepartmentId" class="form-control m-select2 m-input select2-departments" disabled required></select>
+                                                <span asp-validation-for="BirthDepartmentId" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-lg-3 m-form__group-sub">
+                                                <label asp-for="BirthProvinceId" class="form-control-label"></label>
+                                                <select asp-for="BirthProvinceId" class="form-control m-select2 m-input select2-provinces" disabled required></select>
+                                                <span asp-validation-for="BirthProvinceId" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-lg-3 m-form__group-sub">
+                                                <label asp-for="BirthDistrictId" class="form-control-label"></label>
+                                                <select asp-for="BirthDistrictId" class="form-control  m-input m-select2 select2-districts" disabled required></select>
+                                                <span asp-validation-for="BirthDistrictId" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    <div class="m-form__section">
+                                        <div class="m-form__heading m-form__section--first">
+                                            <h5 class="m-form__heading-title">
+                                                Direcci&oacute;n Domiciliaria Actual
+                                            </h5>
+                                        </div>
+                                        <div class="form-group m-form__group m-form__group--first row">
+                                            <div class="col-lg-4 m-form__group-sub">
+                                                <label asp-for="DepartmentId" class="form-control-label"></label>
+                                                <select asp-for="DepartmentId" class="form-control m-input m-select2 select2-departments" disabled></select>
+                                                <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-lg-4 m-form__group-sub">
+                                                <label asp-for="ProvinceId" class="form-control-label"></label>
+                                                <select asp-for="ProvinceId" class="form-control m-input m-select2 select2-provinces" disabled></select>
+                                                <span asp-validation-for="ProvinceId" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-lg-4 m-form__group-sub">
+                                                <label asp-for="DistrictId" class="form-control-label"></label>
+                                                <select asp-for="DistrictId" class="form-control m-input m-select2 select2-districts" disabled></select>
+                                                <span asp-validation-for="DistrictId" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-lg-12 m-form__group-sub">
+                                                <label asp-for="Address" class="form-control-label"></label>
+                                                <input asp-for="Address" class="form-control m-input" placeholder="Dirección" required />
+                                                <span asp-validation-for="Address" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    <div class="m-form__section">
+                                        <div class="m-form__heading">
+                                            <h5 class="m-form__heading-title">
+                                                Informaci&oacute;n de Contacto
+                                            </h5>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Email" class="form-control-label"></label>
+                                                <input asp-for="Email" type="email" class="form-control m-input" placeholder="Correo electrónico" required />
+                                                <span asp-validation-for="Email" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Phone1" class="form-control-label"></label>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">
+                                                            <i class="la la-phone"></i>
+                                                        </span>
+                                                    </div>
+                                                    <input asp-for="Phone1" type="number" class="form-control m-input" placeholder="Teléfono 1" maxlength="9" required />
+                                                </div>
+                                                <span asp-validation-for="Phone1" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Phone2" class="form-control-label"></label>
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">
+                                                            <i class="la la-phone"></i>
+                                                        </span>
+                                                    </div>
+                                                    <input asp-for="Phone2" type="number" class="form-control m-input" placeholder="Celular" maxlength="9" />
+                                                </div>
+                                                <span asp-validation-for="Phone2" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    <div class="m-form__section">
+                                        <div class="m-form__heading">
+                                            <h3 class="m-form__heading-title">
+                                                Ocupaci&oacute;n
+                                                &emsp;
+                                                <label class="m-checkbox m-checkbox--air m-checkbox--solid m-checkbox--state-brand ">
+                                                    <input asp-for="WorkingCurrently" type="checkbox"> ¿Se encuentra trabajando?
+                                                    <span></span>
+                                                </label>
+                                            </h3>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Occupation" class="form-control-label"></label>
+                                                @if (Model.WorkingCurrently)
+                                                {
+                                                    <input asp-for="Occupation" class="form-control m-input" placeholder="Ocupación" required />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="Occupation" class="form-control m-input" placeholder="Ocupación" disabled required />
+                                                }
+                                                <span asp-validation-for="Occupation" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="EmploymentStatus" class="form-control-label"></label>
+                                                @if (Model.WorkingCurrently)
+                                                {
+                                                    <input asp-for="EmploymentStatus" class="form-control m-input" placeholder="Condición Laboral" required />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="EmploymentStatus" class="form-control m-input" placeholder="Condición Laboral" disabled required />
+                                                }
+                                                <span asp-validation-for="EmploymentStatus" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="Business" class="form-control-label"></label>
+                                                @if (Model.WorkingCurrently)
+                                                {
+                                                    <input asp-for="Business" class="form-control m-input" placeholder="Empresa" required />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="Business" class="form-control m-input" placeholder="Empresa" disabled required />
+                                                }
+                                                <span asp-validation-for="Business" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    <div class="m-form__section">
+                                        <div class="m-form__heading">
+                                            <h5 class="m-form__heading-title">
+                                                Familiares y/o Apoderado
+                                            </h5>
+                                        </div>
+                                        <div class="form-group m-form__group m-form__group--first row">
+                                            <div class="col-md-12 m-form__group-sub">
+                                                <div class="m-radio-inline">
+                                                    @foreach (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.RepresentativeType r in Enum.GetValues(typeof(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.RepresentativeType)))
+                                                    {
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="Representative" id="@($"Representative{(int)r}")" type="radio" value="@((int)r)" required />
+                                                            @(EnumHelpers.GetDescription(r))
+                                                            <span></span>
+                                                        </label>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="RepresentativeName" class="form-control-label"></label>
+                                                @if (!Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.NONE))
+                                                {
+                                                    <input asp-for="RepresentativeName" class="form-control m-input" placeholder="Nombres" required />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepresentativeName" class="form-control m-input" placeholder="Nombres" disabled />
+                                                }
+                                                <span asp-validation-for="RepresentativeName" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="RepresentativeRelation" class="form-control-label"></label>
+                                                @if (Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.NONE))
+                                                {
+                                                    <input asp-for="RepresentativeRelation" class="form-control m-input" placeholder="Relación" disabled />
+                                                }
+                                                else if (Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.MOTHER))
+                                                {
+                                                    <input asp-for="RepresentativeRelation" class="form-control m-input" placeholder="Relación" disabled value="Madre" />
+                                                }
+                                                else if (Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.FATHER))
+                                                {
+                                                    <input asp-for="RepresentativeRelation" class="form-control m-input" placeholder="Relación" disabled value="Padre" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepresentativeRelation" class="form-control m-input" placeholder="Relación" required />
+                                                }
+                                                <span asp-validation-for="RepresentativeRelation" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="RepresentativeOccupation" class="form-control-label"></label>
+                                                @if (!Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.NONE))
+                                                {
+                                                    <input asp-for="RepresentativeOccupation" class="form-control m-input" placeholder="Ocupación" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepresentativeOccupation" class="form-control m-input" placeholder="Ocupación" disabled />
+                                                }
+                                                <span asp-validation-for="RepresentativeOccupation" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="RepresentativeBusiness" class="form-control-label"></label>
+                                                @if (!Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.NONE))
+                                                {
+                                                    <input asp-for="RepresentativeBusiness" class="form-control m-input" placeholder="Empresa" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepresentativeBusiness" class="form-control m-input" placeholder="Empresa" disabled />
+                                                }
+                                                <span asp-validation-for="RepresentativeBusiness" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="RepresentativePhone" class="form-control-label"></label>
+                                                @if (!Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.NONE))
+                                                {
+                                                    <input asp-for="RepresentativePhone" type="number" class="form-control m-input" placeholder="Teléfono" required />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepresentativePhone" type="number" class="form-control m-input" placeholder="Teléfono" disabled />
+                                                }
+                                                <span asp-validation-for="RepresentativePhone" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="RepresentativeEmail" class="form-control-label"></label>
+                                                @if (!Model.Representative.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.REPRESENTATIVE_TYPE.NONE))
+                                                {
+                                                    <input asp-for="RepresentativeEmail" class="form-control m-input" placeholder="Correo" />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="RepresentativeEmail" class="form-control m-input" placeholder="Correo" disabled />
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+
+                                    @if (sectionHigherEducation.IsVisible && sectionHigherEducation.IsRequired)
+                                    {
+                                    }
+                                    else
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Estudios de Educaci&oacute;n Secundaria
+                                                </h5>
+                                            </div>
+                                            <div class="form-group m-form__group m-form__group--first row">
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SecondaryEducationType" class="form-control-label"></label>
+                                                    <div class="m-radio-inline">
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="SecondaryEducationType" id="SecondaryEducationType1" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.PUBLIC" required />
+                                                            @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.PUBLIC]
+                                                            <span></span>
+                                                        </label>
+
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="SecondaryEducationType" id="SecondaryEducationType2" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.PRIVATE" required />
+                                                            @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.PRIVATE]
+                                                            <span></span>
+                                                        </label>
+
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="SecondaryEducationType" id="SecondaryEducationType3" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.FOREIGN" required />
+                                                            @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.FOREIGN]
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <span asp-validation-for="SecondaryEducationType" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-auto m-form__group-sub">
+                                                    <label asp-for="SecondaryEducationFinished" class="form-control-label"></label>
+                                                    <div class="m-radio-inline">
+                                                        @foreach (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.FinishedSecondaryEducation f in Enum.GetValues(typeof(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.FinishedSecondaryEducation)))
+                                                        {
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="SecondaryEducationFinished" id="@($"SecondaryEducationFinished{(int)f}")" type="radio" value="@((int)f)" required>
+                                                                @(EnumHelpers.GetDescription(f))
+                                                                <span></span>
+                                                            </label>
+                                                        }
+                                                    </div>
+                                                    <span asp-validation-for="SecondaryEducationFinished" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-auto m-form__group-sub">
+                                                    <label class="form-control-label" style="width: 100%">&nbsp;</label>
+
+                                                    @if (!Model.SecondaryEducationFinished.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.FINISHED_SECONDARY_EDUCATION.ANOTHER_CASE))
+                                                    {
+                                                        <input asp-for="SecondaryEducationFinishedOther" class="form-control m-input" style="display: inline-block; width:150px" required disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SecondaryEducationFinishedOther" class="form-control m-input" style="display: inline-block; width:150px" required />
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group m-form__group row m--hide" id="local-school-information">
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label class="form-control-label">Departamento</label>
+                                                    <select id="SecondaryEducationDepartmentId" class="form-control m-input m-select2 select2-departments" disabled></select>
+                                                </div>
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label class="form-control-label">Provincia</label>
+                                                    <select id="SecondaryEducationProvinceId" class="form-control m-input m-select2 select2-provinces" disabled></select>
+                                                    <span class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-4 m-form__group-sub" id="local-school-info">
+                                                    <label asp-for="SecondaryEducationSchoolId" class="form-control-label"></label>
+                                                    <select asp-for="SecondaryEducationSchoolId" class="form-control m-input m-select2 select2-schools" disabled></select>
+                                                    <span asp-validation-for="SecondaryEducationSchoolId" class="text-danger"></span>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group m-form__group row m--hide" id="foreign-school-information">
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label asp-for="SecondaryEducationName" class="form-control-label"></label>
+                                                    <input type="text" class="form-control m-input" asp-for="SecondaryEducationName" placeholder="Institución secundaria">
+                                                    <span asp-validation-for="SecondaryEducationName" class="text-danger"></span>
+                                                </div>
+
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label asp-for="SecondaryEducationAddress" class="form-control-label"></label>
+                                                    <input asp-for="SecondaryEducationAddress" class="form-control m-input" placeholder="Dirección" />
+                                                    <span asp-validation-for="SecondaryEducationAddress" class="text-danger"></span>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group m-form__group row">
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label asp-for="SecondaryEducationStarts" class="form-control-label"></label>
+                                                    <div class="input-daterange input-group">
+                                                        <input type="text" class="form-control m-input" asp-for="SecondaryEducationStarts" placeholder="Inicia" required>
+                                                        <div class="input-group-append">
+                                                            <span class="input-group-text"><i class="la la-ellipsis-h"></i></span>
+                                                        </div>
+                                                        @if (!Model.SecondaryEducationFinished.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.FINISHED_SECONDARY_EDUCATION.NOT_YET))
+                                                        {
+                                                            <input type="text" class="form-control" asp-for="SecondaryEducationEnds" placeholder="Finaliza" required>
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="text" class="form-control" asp-for="SecondaryEducationEnds" placeholder="Finaliza" required disabled value="Actualidad">
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            @*<div class="form-group m-form__group row">
+                                                <div class="col-md-3 m-form__group-sub">
+                                                <label asp-for="SecondaryEducationName" class="form-control-label"></label>
+                                                <input asp-for="SecondaryEducationName" class="form-control m-input" placeholder="Nombre" required />
+                                                <span asp-validation-for="SecondaryEducationName" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="SecondaryEducationAddress" class="form-control-label"></label>
+                                                <input asp-for="SecondaryEducationAddress" class="form-control m-input" placeholder="Dirección" />
+                                                <span asp-validation-for="SecondaryEducationAddress" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-5 m-form__group-sub">
+                                                <label asp-for="SecondaryEducationStarts" class="form-control-label"></label>
+                                                <div class="input-daterange input-group">
+                                                <input type="text" class="form-control m-input" asp-for="SecondaryEducationStarts" placeholder="Inicia" required>
+                                                <div class="input-group-append">
+                                                <span class="input-group-text"><i class="la la-ellipsis-h"></i></span>
+                                                </div>
+                                                @if (!Model.SecondaryEducationFinished.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.FINISHED_SECONDARY_EDUCATION.NOT_YET))
+                                                {
+                                                <input type="text" class="form-control" asp-for="SecondaryEducationEnds" placeholder="Finaliza" required>
+                                                }
+                                                else
+                                                {
+                                                <input type="text" class="form-control" asp-for="SecondaryEducationEnds" placeholder="Finaliza" required disabled value="Actualidad">
+                                                }
+                                                </div>
+                                                </div>
+                                                </div>*@
+
+                                            @*<div class="form-group m-form__group row">
+                                                <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="SecondaryEducationDepartmentId" class="form-control-label"></label>
+                                                <select asp-for="SecondaryEducationDepartmentId" class="form-control m-input m-select2 select2-departments" disabled></select>
+                                                <span asp-validation-for="SecondaryEducationDepartmentId" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="SecondaryEducationProvinceId" class="form-control-label"></label>
+                                                <select asp-for="SecondaryEducationProvinceId" class="form-control m-input m-select2 select2-provinces" disabled></select>
+                                                <span asp-validation-for="SecondaryEducationProvinceId" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-4 m-form__group-sub">
+                                                <label asp-for="SecondaryEducationDistrictId" class="form-control-label"></label>
+                                                <select asp-for="SecondaryEducationDistrictId" class="form-control m-input m-select2 select2-districts" disabled></select>
+                                                <span asp-validation-for="SecondaryEducationDistrictId" class="text-danger"></span>
+                                                </div>
+                                                </div>*@
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+                                    @* SECCION DE EDUCACION SUPERIOR *@
+                                    @if (sectionHigherEducation != null && sectionHigherEducation.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Estudios Superiores
+                                                    &emsp;
+                                                    @*<label class="m-checkbox m-checkbox--air m-checkbox--solid m-checkbox--state-brand ">
+                                                        <input asp-for="HasOtherSuperiorEducation" type="checkbox"> ¿Ha tenido estudios superiores?
+                                                        <span></span>
+                                                        </label>*@
+                                                </h5>
+                                            </div>
+
+                                            @if (sectionHigherEducation.IsVisible && sectionHigherEducation.IsRequired)
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="SecondaryEducationType" class="form-control-label"></label>
+                                                        <div class="m-radio-inline">
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="SecondaryEducationType" id="SecondaryEducationType1" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.PUBLIC" required />
+                                                                @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.PUBLIC]
+                                                                <span></span>
+                                                            </label>
+
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="SecondaryEducationType" id="SecondaryEducationType2" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.PRIVATE" required />
+                                                                @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.PRIVATE]
+                                                                <span></span>
+                                                            </label>
+
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="SecondaryEducationType" id="SecondaryEducationType3" type="radio" value="@ConstantHelpers.SECONDARY_EDUCATION_TYPE.FOREIGN" required />
+                                                                @ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[ConstantHelpers.SECONDARY_EDUCATION_TYPE.FOREIGN]
+                                                                <span></span>
+                                                            </label>
+                                                        </div>
+                                                        <span asp-validation-for="SecondaryEducationType" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                            <div class="form-group m-form__group m-form__group--first row">
+                                                <div class="col-md-3 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationInstitution1" class="form-control-label"></label>
+                                                    @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution1" class="form-control m-input" placeholder="Institución" required />
+                                                    }
+                                                    else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution1" class="form-control m-input" placeholder="Institución" disabled />
+                                                    }
+                                                    else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution1" class="form-control m-input" placeholder="Institución" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution1" class="form-control m-input" placeholder="Institución" required disabled />
+                                                    }
+                                                    <span asp-validation-for="SuperiorEducationInstitution1" class="text-danger"></span>
+
+
+                                                </div>
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationCareer1" class="form-control-label"></label>
+                                                    @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer1" class="form-control m-input" placeholder="Estudios Realizados" required />
+                                                    }
+                                                    else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer1" class="form-control m-input" placeholder="Estudios Realizados" disabled />
+                                                    }
+                                                    else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer1" class="form-control m-input" placeholder="Estudios Realizados" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer1" class="form-control m-input" placeholder="Estudios Realizados" required disabled />
+                                                    }
+                                                    <span asp-validation-for="SuperiorEducationCareer1" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-3 m-form__group-sub">
+                                                    <label class="form-control-label">&emsp;</label>
+                                                    <label class="m-checkbox m-checkbox--air m-checkbox--solid m-checkbox--state-brand">
+                                                        @if (Model.HasOtherSuperiorEducation)
+                                                        {
+                                                            <input asp-for="SuperiorEducationFinished1" type="checkbox">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input asp-for="SuperiorEducationFinished1" type="checkbox" disabled>
+                                                        }
+                                                        ¿Estudios Concluídos?
+                                                        <span></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row">
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationStarts1" class="form-control-label"></label>
+                                                    <div class="input-daterange input-group">
+                                                        @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts1" placeholder="Inicia" required />
+                                                        }
+                                                        else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts1" placeholder="Inicia" disabled />
+                                                        }
+                                                        else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts1" placeholder="Inicia" disabled />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts1" placeholder="Inicia" required disabled />
+                                                        }
+                                                        <div class="input-group-append">
+                                                            <span class="input-group-text"><i class="la la-ellipsis-h"></i></span>
+                                                        </div>
+                                                        @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" required disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" required />
+                                                            }
+                                                        }
+                                                        else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" />
+                                                            }
+                                                        }
+                                                        else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" disabled />
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" required disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds1" placeholder="Finaliza" required disabled />
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationObtainedDegree1" class="form-control-label"></label>
+                                                    @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree1" class="form-control m-input" placeholder="Grado Obtenido" required />
+                                                    }
+                                                    else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree1" class="form-control m-input" placeholder="Grado Obtenido" disabled />
+                                                    }
+                                                    else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree1" class="form-control m-input" placeholder="Grado Obtenido" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree1" class="form-control m-input" placeholder="Grado Obtenido" required disabled />
+                                                    }
+                                                    <span asp-validation-for="SuperiorEducationObtainedDegree1" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                            <label class="m-checkbox m-checkbox--air m-checkbox--solid m-checkbox--state-brand">
+                                                @if (Model.HasOtherSuperiorEducation)
+                                                {
+                                                    <input asp-for="HasTwoSuperiorEducations" type="checkbox">
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="HasTwoSuperiorEducations" type="checkbox" disabled>
+                                                }
+                                                Otros Estudios
+                                                <span></span>
+                                            </label>
+                                            <div class="form-group m-form__group row">
+                                                <div class="col-md-3 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationInstitution2" class="form-control-label"></label>
+                                                    @if (Model.HasTwoSuperiorEducations && sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution2" class="form-control m-input" placeholder="Institución" required />
+                                                    }
+                                                    else if (Model.HasTwoSuperiorEducations && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution2" class="form-control m-input" placeholder="Institución" disabled />
+                                                    }
+                                                    else if (!Model.HasTwoSuperiorEducations && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution2" class="form-control m-input" placeholder="Institución" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SuperiorEducationInstitution2" class="form-control m-input" placeholder="Institución" required disabled />
+                                                    }
+                                                    <span asp-validation-for="SuperiorEducationInstitution2" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationCareer2" class="form-control-label"></label>
+                                                    @if (Model.HasTwoSuperiorEducations && sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer2" class="form-control m-input" placeholder="Estudios Realizados" required />
+                                                    }
+                                                    else if (Model.HasTwoSuperiorEducations && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer2" class="form-control m-input" placeholder="Estudios Realizados" disabled />
+                                                    }
+                                                    else if (!Model.HasTwoSuperiorEducations && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer2" class="form-control m-input" placeholder="Estudios Realizados" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SuperiorEducationCareer2" class="form-control m-input" placeholder="Estudios Realizados" required disabled />
+                                                    }
+                                                    <span asp-validation-for="SuperiorEducationCareer2" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-3 m-form__group-sub">
+                                                    <label class="m-checkbox m-checkbox--air m-checkbox--solid m-checkbox--state-brand ">
+                                                        @if (Model.HasTwoSuperiorEducations)
+                                                        {
+                                                            <input asp-for="SuperiorEducationFinished2" type="checkbox">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input asp-for="SuperiorEducationFinished2" type="checkbox" disabled>
+                                                        }
+                                                        ¿Estudios Concluídos?
+                                                        <span></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-form__group row">
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationStarts2" class="form-control-label"></label>
+                                                    <div class="input-daterange input-group">
+                                                        @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts2" placeholder="Inicia" required />
+                                                        }
+                                                        else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts2" placeholder="Inicia" disabled />
+                                                        }
+                                                        else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts2" placeholder="Inicia" disabled />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="text" class="form-control m-input" asp-for="SuperiorEducationStarts2" placeholder="Inicia" required disabled />
+                                                        }
+                                                        <div class="input-group-append">
+                                                            <span class="input-group-text"><i class="la la-ellipsis-h"></i></span>
+                                                        </div>
+                                                        @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" required disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" required />
+                                                            }
+                                                        }
+                                                        else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" />
+                                                            }
+                                                        }
+                                                        else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" disabled />
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            if (Model.SuperiorEducationFinished1)
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" required disabled value="Actualidad" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" class="form-control" asp-for="SuperiorEducationEnds2" placeholder="Finaliza" required disabled />
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 m-form__group-sub">
+                                                    <label asp-for="SuperiorEducationObtainedDegree2" class="form-control-label"></label>
+                                                    @if (Model.HasOtherSuperiorEducation && sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree2" class="form-control m-input" placeholder="Grado Obtenido" required />
+                                                    }
+                                                    else if (Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree2" class="form-control m-input" placeholder="Grado Obtenido" disabled />
+                                                    }
+                                                    else if (!Model.HasOtherSuperiorEducation && !sectionHigherEducation.IsRequired)
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree2" class="form-control m-input" placeholder="Grado Obtenido" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="SuperiorEducationObtainedDegree2" class="form-control m-input" placeholder="Grado Obtenido" required disabled />
+                                                    }
+                                                    <span asp-validation-for="SuperiorEducationObtainedDegree2" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+                                    @* SECCION DE EDUCACION SUPERIOR *@
+
+                                    @* SECCION DE INFORMACION ADICIONAL *@
+                                    @if (sectionAdditionalInformation != null && sectionAdditionalInformation.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Informaci&oacute;n Adicional
+                                                </h5>
+                                            </div>
+                                            <div class="form-group m-form__group row">
+                                                <div class="col-auto m-form__group-sub">
+                                                    <label asp-for="HasDiscapacity" class="form-control-label"></label>
+                                                    <div class="m-radio-inline">
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="HasDiscapacity" type="radio" value="false" required>Ninguna
+                                                            <span></span>
+                                                        </label>
+
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="HasDiscapacity" type="radio" value="true" required>Sí
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <span asp-validation-for="HasDiscapacity" class="text-danger"></span>
+                                                </div>
+
+                                                <div class="col-auto m-form__group-sub">
+                                                    <label asp-for="DiscapacityType" class="form-control-label d-block"> &nbsp; </label>
+                                                    @if (Model.HasDiscapacity && sectionAdditionalInformation.IsRequired)
+                                                    {
+                                                        <input asp-for="DiscapacityType" class="form-control m-input" style="width:250px" required />
+                                                    }
+                                                    else if (Model.HasDiscapacity && !sectionAdditionalInformation.IsRequired)
+                                                    {
+                                                        <input asp-for="DiscapacityType" class="form-control m-input" style="width:250px" disabled />
+                                                    }
+                                                    else if (!Model.HasDiscapacity && !sectionAdditionalInformation.IsRequired)
+                                                    {
+                                                        <input asp-for="DiscapacityType" class="form-control m-input" style="width:250px" disabled />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input asp-for="DiscapacityType" class="form-control m-input" style="width:250px" required disabled />
+                                                    }
+                                                    <span asp-validation-for="DiscapacityType" class="text-danger"></span>
+                                                </div>
+                                            </div>
+
+                                            @if (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.Project.SYSTEM != AKDEMIC.ADMISSION.Helpers.ConstantHelpers.AdmissionSystem.ADMISSION)
+                                            {
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-auto m-form__group-sub">
+                                                        <label asp-for="CvPostulant" class="form-control-label"></label>
+                                                        <div class="custom-file">
+                                                            <input asp-for="CvPostulant" class="form-control m-input custom-file-input" type="file" />
+                                                            <label class="custom-file-label selected" for="PhotoUrl">
+                                                                @("Seleccione Archivo")
+                                                            </label>
+                                                        </div>
+                                                        <span asp-validation-for="CvPostulant" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+                                    @* SECCION DE INFORMACION ADICIONAL *@
+
+                                    @if (sectionqualifiedAthletes != null && sectionqualifiedAthletes.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Deportista Calificado
+                                                </h5>
+                                            </div>
+                                            <div class="form-group m-form__group row">
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    @if (sectionqualifiedAthletes.IsRequired)
+                                                    {
+                                                        <label for="Sport" class="form-control-label">Deporte *</label>
+                                                        <input asp-for="Sport" class="form-control m-input" placeholder="Deporte" required />
+                                                    }
+                                                    else
+                                                    {
+                                                        <label for="Sport" class="form-control-label">Deporte</label>
+                                                        <input asp-for="Sport" class="form-control m-input" placeholder="Deporte" />
+                                                    }
+                                                    <span asp-validation-for="Sport" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+                                    @if (sectionExternalTransfer != null && sectionExternalTransfer.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Traslado Externo
+                                                </h5>
+                                            </div>
+                                            @if (sectionExternalTransfer.IsRequired)
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="OriginUniversity" class="form-control-label">Universidad de Origen *</label>
+                                                        <input asp-for="OriginUniversity" class="form-control m-input" placeholder="Universidad de origen" required />
+                                                        <span asp-validation-for="OriginUniversity" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="OriginAcademicProgam" class="form-control-label">Programa de estudio de origen *</label>
+                                                        <input asp-for="OriginAcademicProgam" class="form-control m-input" placeholder="Programa de estudio de origen" required />
+                                                        <span asp-validation-for="OriginAcademicProgam" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="LastEnrolledTermExternal" class="form-control-label">Último semestre matriculado *</label>
+                                                        <input asp-for="LastEnrolledTermExternal" class="form-control m-input" placeholder="Último semestre matriculado" required />
+                                                        <span asp-validation-for="LastEnrolledTermExternal" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="LastEnrolledYear" class="form-control-label">Año de la última matrícula *</label>
+                                                        <input asp-for="LastEnrolledYear" class="form-control m-input" placeholder="Año de la última matrícula" required />
+                                                        <span asp-validation-for="LastEnrolledYear" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="ApprovedCredits" class="form-control-label">Nro. créditos aprobados *</label>
+                                                        <input asp-for="ApprovedCredits" class="form-control m-input" placeholder="Nro de Créditos aprobados" required />
+                                                        <span asp-validation-for="ApprovedCredits" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="OriginUniversity" class="form-control-label"></label>
+                                                        <input asp-for="OriginUniversity" class="form-control m-input" placeholder="Universidad de origen" />
+                                                        <span asp-validation-for="OriginUniversity" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="OriginAcademicProgam" class="form-control-label"></label>
+                                                        <input asp-for="OriginAcademicProgam" class="form-control m-input" placeholder="Programa de estudio de origen" />
+                                                        <span asp-validation-for="OriginAcademicProgam" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="LastEnrolledTermExternal" class="form-control-label"></label>
+                                                        <input asp-for="LastEnrolledTermExternal" class="form-control m-input" placeholder="Último semestre matriculado" />
+                                                        <span asp-validation-for="LastEnrolledTermExternal" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="LastEnrolledYear" class="form-control-label"></label>
+                                                        <input asp-for="LastEnrolledYear" class="form-control m-input" placeholder="Año de la última matrícula" />
+                                                        <span asp-validation-for="LastEnrolledYear" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="ApprovedCredits" class="form-control-label"></label>
+                                                        <input asp-for="ApprovedCredits" class="form-control m-input" placeholder="Nro de Créditos aprobados" />
+                                                        <span asp-validation-for="ApprovedCredits" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+                                    @if (sectionGraduates != null && sectionGraduates.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Graduados o titulados
+                                                </h5>
+                                            </div>
+                                            @if (sectionGraduates.IsRequired)
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="GraduationUniversity" class="form-control-label">Universidad de Origen *</label>
+                                                        <input asp-for="GraduationUniversity" class="form-control m-input" placeholder="Universidad de origen" required />
+                                                        <span asp-validation-for="GraduationUniversity" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="GraduationAcademicProgam" class="form-control-label">Programa de estudio de origen *</label>
+                                                        <input asp-for="GraduationAcademicProgam" class="form-control m-input" placeholder="Programa de estudios de origen" required />
+                                                        <span asp-validation-for="GraduationAcademicProgam" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="StudyTerm" class="form-control-label">Periodo de estudio *</label>
+                                                        <input asp-for="StudyTerm" class="form-control m-input" placeholder="Periodo de estudio" required />
+                                                        <span asp-validation-for="StudyTerm" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="BachelorOrGraduate" class="form-control-label">Bachiller o titulado *</label>
+                                                        <select class="m-select2" asp-for="BachelorOrGraduate" required>
+                                                            <option disabled selected>Seleccionar...</option>
+                                                            <option value="1">Bachiller</option>
+                                                            <option value="2">Titulado</option>
+                                                        </select>
+                                                        <span asp-validation-for="BachelorOrGraduate" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="GraduationUniversity" class="form-control-label"></label>
+                                                        <input asp-for="GraduationUniversity" class="form-control m-input" placeholder="Universidad de origen" />
+                                                        <span asp-validation-for="GraduationUniversity" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="GraduationAcademicProgam" class="form-control-label"></label>
+                                                        <input asp-for="GraduationAcademicProgam" class="form-control m-input" placeholder="Programa de estudios de origen" />
+                                                        <span asp-validation-for="GraduationAcademicProgam" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="StudyTerm" class="form-control-label"></label>
+                                                        <input asp-for="StudyTerm" class="form-control m-input" placeholder="Periodo de estudio" />
+                                                        <span asp-validation-for="StudyTerm" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="BachelorOrGraduate" class="form-control-label">Bachiller o titulado *</label>
+                                                        <select class="m-select2" asp-for="BachelorOrGraduate" required>
+                                                            <option disabled selected>Seleccionar...</option>
+                                                            <option value="1">Bachiller</option>
+                                                            <option value="2">Titulado</option>
+                                                        </select>
+                                                        <span asp-validation-for="BachelorOrGraduate" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+                                    @if (sectionInternalTransfer != null && sectionInternalTransfer.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Traslado interno
+                                                </h5>
+                                            </div>
+                                            @if (sectionInternalTransfer.IsRequired)
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="InternalAcademicProgram" class="form-control-label">Programa de estudio de origen *</label>
+                                                        <select asp-for="InternalAcademicProgram" class="form-control m-input m-select2 select2-internalAcademicPrograms" required></select>
+                                                        <span asp-validation-for="InternalAcademicProgram" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="InternalLastEnrolledTerm" class="form-control-label">Último semestre matriculado *</label>
+                                                        <select asp-for="InternalLastEnrolledTerm" class="form-control m-input m-select2 select2-terms" required></select>
+                                                        <span asp-validation-for="InternalLastEnrolledTerm" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="InternalApprovedCredits" class="form-control-label">Nro. de créditos aprobados *</label>
+                                                        <input asp-for="InternalApprovedCredits" class="form-control m-input" placeholder="Nro. de créditos aprobados" required />
+                                                        <span asp-validation-for="InternalApprovedCredits" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group m-form__group m-form__group--first row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="InternalAcademicProgram" class="form-control-label"></label>
+                                                        <select asp-for="InternalAcademicProgram" class="form-control m-input m-select2 select2-internalAcademicPrograms"></select>
+                                                        <span asp-validation-for="InternalAcademicProgram" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="InternalLastEnrolledTerm" class="form-control-label"></label>
+                                                        <select asp-for="InternalLastEnrolledTerm" class="form-control m-input m-select2 select2-terms"></select>
+                                                        <span asp-validation-for="InternalLastEnrolledTerm" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="InternalApprovedCredits" class="form-control-label"></label>
+                                                        <input asp-for="InternalApprovedCredits" class="form-control m-input" placeholder="Nro. de créditos aprobados" />
+                                                        <span asp-validation-for="InternalApprovedCredits" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+                                    @if (sectionFFAA_PNP_Graduates != null && sectionFFAA_PNP_Graduates.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Graduados de las FF.AA y P.N.P
+                                                </h5>
+                                            </div>
+                                            @if (sectionFFAA_PNP_Graduates.IsRequired)
+                                            {
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="GraduationSchool" class="form-control-label">Escuela de Origen *</label>
+                                                        <input asp-for="GraduationSchool" class="form-control m-input" placeholder="Escuela de Origen" required />
+
+                                                        <span asp-validation-for="GraduationSchool" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="StudyTermPNP" class="form-control-label">Periodo de estudio *</label>
+                                                        <input asp-for="StudyTermPNP" class="form-control m-input" placeholder="Periodo de estudio" required />
+                                                        <span asp-validation-for="StudyTermPNP" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group m-form__group row">
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="GraduationSchool" class="form-control-label"></label>
+                                                        <input asp-for="GraduationSchool" class="form-control m-input" placeholder="Escuela de Origen" />
+
+                                                        <span asp-validation-for="GraduationSchool" class="text-danger"></span>
+                                                    </div>
+                                                    <div class="col-md-6 m-form__group-sub">
+                                                        <label asp-for="StudyTermPNP" class="form-control-label"></label>
+                                                        <input asp-for="StudyTermPNP" class="form-control m-input" placeholder="Periodo de estudio" />
+                                                        <span asp-validation-for="StudyTermPNP" class="text-danger"></span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+                                    @if (universityPreparation != null && universityPreparation.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Preparaci&oacute;n universitaria
+                                                </h5>
+                                            </div>
+                                            @if (universityPreparation.IsRequired)
+                                            {
+                                                <div class="form-group m-form__group row">
+
+                                                    <div class="col-md-6">
+                                                        <label class="control-label">Preparaci&oacute;n universitaria</label>
+                                                        <select asp-for="UniversityPreparationId" class="form-control select-universitypreparation" required>
+                                                            @foreach (var item in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.STUDENT_INFORMATION.PERSONAL_INFORMATION.PERSONAL_INFORMATION_UNIVERSITY_PREPARATION.UNIVERSITY_PREPARATION)
+                                                            {
+                                                                var text = item.Value;
+                                                                <option value="@((int)item.Key)">@(text)</option>
+                                                            }
+                                                        </select>
+                                                        <span asp-validation-for="UniversityPreparationId" class="text-danger"></span>
+
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group m-form__group row">
+
+                                                    <div class="col-md-6">
+                                                        <label class="control-label">Preparación universitaria</label>
+                                                        <select asp-for="UniversityPreparationId" class="form-control select-universitypreparation">
+                                                            @foreach (var item in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.STUDENT_INFORMATION.PERSONAL_INFORMATION.PERSONAL_INFORMATION_UNIVERSITY_PREPARATION.UNIVERSITY_PREPARATION)
+                                                            {
+                                                                var text = item.Value;
+                                                                <option value="@((int)item.Key)">@(text)</option>
+                                                            }
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+                                    <input type="hidden" asp-for="Survey.Enabled" />
+                                    @if (Model.Survey.Enabled)
+                                    {
+                                        <input type="hidden" asp-for="Survey.SurveyId" />
+
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    @Model.Survey.Name
+                                                </h5>
+                                            </div>
+                                            <div class="form-group m-form__group row">
+
+                                                @for (int i = 0; i < Model.Survey.Questions.Count; i++)
+                                                {
+                                                    <div class="col-md-4">
+                                                        <input type="hidden" name="Survey.AnswerByUser[@i].QuestionId" value="@Model.Survey.Questions[i].Id" />
+                                                        <label class="form-control-label">@Model.Survey.Questions[i].Description</label>
+
+                                                        @if (Model.Survey.Questions[i].Type == AKDEMIC.ADMISSION.Helpers.ConstantHelpers.ADMISSION_APPLICATION_TERM_SURVEY.APPLICATION_TERM_QUESTION_TYPE.TEXT_QUESTION)
+                                                        {
+                                                            <input class="form-control m-input" required name="Survey.AnswerByUser[@i].Response" />
+                                                        }
+                                                        else if (Model.Survey.Questions[i].Type == AKDEMIC.ADMISSION.Helpers.ConstantHelpers.ADMISSION_APPLICATION_TERM_SURVEY.APPLICATION_TERM_QUESTION_TYPE.SELECT_QUESTION)
+                                                        {
+                                                            <select class="form-control m-input m-select2 select-survey" name="Survey.AnswerByUser[@i].AnswerId" required>
+                                                                <option disabled selected>Seleccionar una opción</option>
+
+                                                                @foreach (var answer in Model.Survey.Questions[i].SurveyAnswers)
+                                                                {
+                                                                    <option value="@answer.Id">@answer.Description</option>
+                                                                }
+                                                            </select>
+                                                        }
+                                                    </div>
+                                                }
+                                            </div>
+
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+                                    @if (racialIdentitySection != null && racialIdentitySection.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Autoidentificación Étnica
+                                                </h5>
+                                            </div>
+                                            <div class="form-group m-form__group row">
+                                                @if (racialIdentitySection.IsRequired)
+                                                {
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="RacialIdentity" class="form-control-label"></label>
+                                                        <div class="m-radio-inline">
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="RacialIdentity" id="RacialIdentity1" type="radio" value="@AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.NATIVE" required>
+                                                                @(AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.VALUES[AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.NATIVE])
+                                                                <span></span>
+                                                            </label>
+
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="RacialIdentity" id="RacialIdentity1" type="radio" value="@AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.HALF_BLOOD" required>
+                                                                @(AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.VALUES[AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.HALF_BLOOD])
+                                                                <span></span>
+                                                            </label>
+                                                        </div>
+                                                        <span asp-validation-for="RacialIdentity" class="text-danger"></span>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="RacialIdentity" class="form-control-label"></label>
+                                                        <div class="m-radio-inline">
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="RacialIdentity" id="RacialIdentity1" type="radio" value="@AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.NATIVE">
+                                                                @(AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.VALUES[AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.NATIVE])
+                                                                <span></span>
+                                                            </label>
+
+                                                            <label class="m-radio m-radio--solid m-radio--brand">
+                                                                <input asp-for="RacialIdentity" id="RacialIdentity1" type="radio" value="@AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.HALF_BLOOD">
+                                                                @(AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.VALUES[AKDEMIC.CORE.Helpers.ConstantHelpers.Student.RacialIdentity.HALF_BLOOD])
+                                                                <span></span>
+                                                            </label>
+                                                        </div>
+                                                        <span asp-validation-for="RacialIdentity" class="text-danger"></span>
+                                                    </div>
+                                                }
+
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label class="form-control-label">Comunidad Nativa </label>
+
+                                                    @if (Model.RacialIdentity == AKDEMIC.ADMISSION.Helpers.ConstantHelpers.Student.RacialIdentity.NATIVE)
+                                                    {
+                                                        <select asp-for="RacialIdentityCommunity" class="m-input m-select2 select2-racial-identity" required>
+                                                            <option></option>
+                                                            @foreach (var m in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.OriginalLanguage.VALUES)
+                                                            {
+                                                                <option value="@(m.Key)">@(m.Value)</option>
+                                                            }
+                                                        </select>
+                                                    }
+                                                    else
+                                                    {
+                                                        <select asp-for="RacialIdentityCommunity" class="m-input m-select2 select2-racial-identity" required disabled>
+                                                            <option></option>
+                                                            @foreach (var m in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.OriginalLanguage.VALUES)
+                                                            {
+                                                                <option value="@(m.Key)">@(m.Value)</option>
+                                                            }
+                                                        </select>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+
+                                    @if (originalLanguages != null && originalLanguages.IsVisible)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Lenguajes originiarias
+                                                </h5>
+                                            </div>
+                                            <p>¿Conoce usted alguna lengua originaria del Perú?</p>
+                                            <div class="form-group m-form__group row" id="initial_language_div">
+
+                                                <div class="col-md-5">
+                                                    <label class="control-label">Lengua originaria </label>
+                                                    <select class="m-input m-select2 select-original-languages" data-count="1">
+                                                        <option></option>
+                                                        @foreach (var m in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.OriginalLanguage.VALUES)
+                                                        {
+                                                            <option value="@(m.Key)">@(m.Value)</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <label class="control-label">Dominio de lengua originaria </label>
+                                                    <select class="m-input m-select2 select-original-languages-level" data-count="1" multiple>
+                                                        @foreach (var m in AKDEMIC.ADMISSION.Helpers.ConstantHelpers.OriginalLanguageLevel.VALUES)
+                                                        {
+                                                            <option value="@(m.Key)">@(m.Value)</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-2" style=" margin-top: 25px;">
+                                                    <button type="button" class="btn btn-success" id="add_language_origin"> <i class="fa fa-plus"></i> </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+                                    <div class="m-form__section">
+                                        <div class="m-form__heading">
+                                            <h5 class="m-form__heading-title">
+                                                Datos de Postulaci&oacute;n
+                                            </h5>
+                                        </div>
+                                        <div class="form-group m-form__group m-form__group--first row">
+                                            <div class="col-md-auto m-form__group-sub">
+                                                <label asp-for="BroadcastMedium" class="form-control-label"></label>
+                                                <div class="m-radio-inline">
+                                                    @foreach (AKDEMIC.ADMISSION.Helpers.ConstantHelpers.BroadcastMedium b in Enum.GetValues(typeof(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.BroadcastMedium)))
+                                                    {
+                                                        <label class="m-radio m-radio--solid m-radio--brand">
+                                                            <input asp-for="BroadcastMedium" id="@($"BroadcastMedium{(int)b}")" type="radio" value="@((int)b)" required>
+                                                            @(EnumHelpers.GetDescription(b))
+                                                            <span></span>
+                                                        </label>
+                                                    }
+                                                </div>
+                                                <span asp-validation-for="BroadcastMedium" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-auto m-form__group-sub">
+                                                <label class="form-control-label" style="width: 100%">&nbsp;</label>
+
+                                                @if (Model.BroadcastMedium.Equals(AKDEMIC.ADMISSION.Helpers.ConstantHelpers.BROADCAST_MEDIUM.OTHER))
+                                                {
+                                                    <input asp-for="BroadcastMediumOther" class="form-control m-input" style="display: inline-block; width:150px" required />
+                                                }
+                                                else
+                                                {
+                                                    <input asp-for="BroadcastMediumOther" class="form-control m-input" style="display: inline-block; width:150px" disabled />
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            @if (Model.IsChannelsEnabled)
+                                            {
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    @{
+                                                        <label asp-for="ChannelId" class="form-control-label"></label>
+                                                    }
+                                                    <select asp-for="ChannelId" class="form-control m-input m-select2 select2-channels" required>
+                                                        @{
+                                                            <option value="@(Guid.Empty)" disabled selected>Seleccione un Canal</option>
+                                                        }
+                                                    </select>
+                                                    <span asp-validation-for="ChannelId" class="text-danger"></span>
+                                                </div>
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    @{
+                                                        <input type="hidden" id="careerid_select_placeholder" value="Seleccione una Escuela Profesional" />
+                                                        <label asp-for="CareerId" class="form-control-label"></label>
+                                                        <select asp-for="CareerId" class="form-control m-input m-select2 select2-channelcareers" required>
+                                                            <option value="@(Guid.Empty)" disabled selected>Seleccione una Escuela Profesional</option>
+                                                        </select>
+                                                    }
+                                                    <span asp-validation-for="CareerId" class="text-danger"></span>
+                                                </div>
+                                                @if (Model.RequireAcademicProgramId)
+                                                {
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="AcademicProgramId" class="form-control-label"></label>
+                                                        <select asp-for="AcademicProgramId" class="form-control m-input m-select2 select2-academicprograms" disabled required></select>
+                                                        <span asp-validation-for="AcademicProgramId" class="text-danger"></span>
+                                                    </div>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label asp-for="CareerId" class="form-control-label"></label>
+                                                    <select asp-for="CareerId" class="form-control m-input m-select2 select2-careers" disabled required></select>
+                                                    <span asp-validation-for="CareerId" class="text-danger"></span>
+                                                </div>
+
+                                                @if (Model.RequireAcademicProgramId)
+                                                {
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="AcademicProgramId" class="form-control-label"></label>
+                                                        <select asp-for="AcademicProgramId" class="form-control m-input m-select2 select2-academicprograms" disabled required></select>
+                                                        <span asp-validation-for="AcademicProgramId" class="text-danger"></span>
+                                                    </div>
+                                                }
+
+                                                <div class="col-md-4 m-form__group-sub">
+                                                    <label asp-for="CampusId" class="form-control-label"></label>
+                                                    <select asp-for="CampusId" class="form-control m-input m-select2 select2-campus" disabled required></select>
+                                                    <span asp-validation-for="CampusId" class="text-danger"></span>
+                                                </div>
+                                            }
+
+                                        </div>
+                                        <div class="form-group m-form__group row">
+                                            @if (sectionExamCampus != null && sectionExamCampus.IsVisible)
+                                            {
+                                                if (sectionExamCampus.IsRequired)
+                                                {
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="ExamCampusId" class="form-control-label"></label>
+                                                        <select asp-for="ExamCampusId" class="form-control m-input m-select2 select2-examCampus" required>
+                                                            <option value="@(Guid.Empty)" selected>Seleccione una Sede para Examen</option>
+                                                        </select>
+                                                        <span asp-validation-for="ExamCampusId" class="text-danger"></span>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="col-md-4 m-form__group-sub">
+                                                        <label asp-for="ExamCampusId" class="form-control-label"></label>
+                                                        <select asp-for="ExamCampusId" class="form-control m-input m-select2 select2-examCampus">
+                                                            <option value="@(Guid.Empty)" selected>Seleccione una Sede para Examen</option>
+                                                        </select>
+                                                        <span asp-validation-for="ExamCampusId" class="text-danger"></span>
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+
+                                    </div>
+                                    <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    @if (Model.HasVoucher)
+                                    {
+                                        @for (int i = 0; i < Model.Payments.Count; i++)
+                                        {
+                                            <input name="Payments[@i].Serie" hidden value="@Model.Payments[i].Serie">
+                                            <input name="Payments[@i].Receipt" hidden value="@Model.Payments[i].Receipt">
+                                            <input name="Payments[@i].Sequence" hidden value="@Model.Payments[i].Sequence">
+                                            <input name="Payments[@i].Amount" hidden value="@Model.Payments[i].Amount">
+                                            <input name="Payments[@i].PaymentDate" hidden value="@Model.Payments[i].PaymentDate">
+                                            <input name="Payments[@i].PaymentType" hidden value="@Model.Payments[i].PaymentType">
+                                        }
+                                    }
+
+                                    @if (Model.IsPostulantDocumentEnabled)
+                                    {
+                                        <div class="m-form__section">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    Lista de requisitos anexos
+                                                </h5>
+                                            </div>
+                                            <div class="row">
+                                                @for (int i = 0; i < Model.ModalityRequirements.Count; i++)
+                                                {
+                                                    @if (Model.ModalityRequirements[i].IsOptional)
+                                                    {
+                                                        <input name="ModalityRequirements[@i].Id" type="hidden" value="@Model.ModalityRequirements[i].Id" />
+                                                        <div class="m-form__group-sub col-lg-6" style="padding-top:6px; padding-bottom:6px">
+                                                            <label class="form-control-label">@Model.ModalityRequirements[i].Requirement</label>
+                                                            <div class="m-input-icon m-input-icon--right">
+                                                                <input id="@Model.ModalityRequirements[i].Id" name="ModalityRequirements[@i].Document" type="file" class="form-control m-input custom-file-input" accept="application/pdf"/>
+                                                                <label class="custom-file-label selected">
+                                                                    Seleccione un Documento
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <input name="ModalityRequirements[@i].Id" type="hidden" value="@Model.ModalityRequirements[i].Id" />
+                                                        <div class="m-form__group-sub col-lg-6" style="padding-top:6px; padding-bottom:6px">
+                                                            <label class="form-control-label">@Model.ModalityRequirements[i].Requirement - (obligatorio*)</label>
+                                                            <div class="m-input-icon m-input-icon--right">
+                                                                <input id="@Model.ModalityRequirements[i].Id" name="ModalityRequirements[@i].Document" type="file" class="form-control m-input custom-file-input" accept="application/pdf" required />
+                                                                <label class="custom-file-label selected">
+                                                                    Seleccione un Documento
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="m-form__seperator m-form__seperator--dashed"></div>
+                                    }
+
+                                    <div class="form-group m-form__group row">
+                                        <div class="col-md-12">
+                                            <div class="m-alert m-alert--icon alert alert-info" role="alert" style="margin: 0;">
+                                                <div class="m-alert__icon">
+                                                    <i class="flaticon-danger"></i>
+                                                </div>
+                                                <div class="m-alert__text">
+                                                    <strong>IMPORTANTE</strong> @Model.TermAndConditions
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group m-form__group">
+                                        <label class="m-checkbox m-checkbox--air m-checkbox--solid m-checkbox--state-brand ">
+                                            <input name="termAndConditionsCheck" id="termAndConditionsCheck" type="checkbox" required class="m-select2">
+                                            Acepto los Términos y Condiciones
+                                            <span></span>
+                                        </label>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(Model.MessageForYounger))
+                                    {
+                                        <div class="form-group m-form__group row d-none" id="message_for_younger_container">
+                                            <div class="col-md-12">
+                                                <div class="m-alert m-alert--icon alert alert-primary" role="alert">
+                                                    <div class="m-alert__icon">
+                                                        <i class="flaticon-exclamation-1"></i>
+                                                    </div>
+                                                    <div class="m-alert__text">
+                                                        <strong>COMUNICADO:</strong> @Model.MessageForYounger
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+                            <!--end: Form Wizard Step 1-->
+                            <!--begin: Form Wizard Step 2-->
+                            @if (Model.HasVocationalTest)
+                            {
+                                <div class="m-wizard__form-step" id="m_wizard_form_step_2">
+                                    <div class="col-xl-10 offset-xl-1">
+                                        <div class="m-form__section m-form__section--first">
+                                            <div class="m-form__heading">
+                                                <h5 class="m-form__heading-title">
+                                                    @(Model.VocationalTestRequired ? "" : "Test Vocacional (opcional*)")
+                                                </h5>
+                                            </div>
+
+                                            <div class="m-section__content">
+                                                <div class="m-demo">
+                                                    <div class="m-demo__preview">
+                                                        @if (Model.VocationalTestRequired)
+                                                        {
+
+                                                            @for (int i = 0; i < Model.VocationalTestQuestions.Count; i++)
+                                                            {
+                                                                <div class="form-group m-form__group">
+                                                                    <label class="form-control-label" for="@(Model.VocationalTestQuestions[i].Id)">@(i + 1). @Model.VocationalTestQuestions[i].Description</label>
+                                                                    <div class="m-radio-list">
+                                                                        @foreach (var item in Model.VocationalTestQuestions[i].vocationalTestAnswers)
+                                                                        {
+                                                                            <label class="m-radio">
+                                                                                <input type="radio" name="VocationalTestAnswerPostulants[@i].VocationalTestAnswerId" id="@(item.Id)" class="vocational-test-answer" value="@item.Id" required> @item.Description
+                                                                                <span></span>
+                                                                            </label>
+                                                                        }
+
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            @for (int i = 0; i < Model.VocationalTestQuestions.Count; i++)
+                                                            {
+                                                                <div class="m-form__group form-group">
+                                                                    <label for="">@(i + 1). @Model.VocationalTestQuestions[i].Description</label>
+                                                                    <div class="m-radio-list">
+                                                                        @foreach (var item in Model.VocationalTestQuestions[i].vocationalTestAnswers)
+                                                                        {
+                                                                            <label class="m-radio">
+                                                                                <input type="radio" name="VocationalTestAnswerPostulants[@i].VocationalTestAnswerId" id="@(item.Id)" class="vocational-test-answer" value="@item.Id"> @item.Description
+                                                                                <span></span>
+                                                                            </label>
+                                                                        }
+
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }
+
+                        </div><!--end: Form Body --><!--begin: Form Actions -->
+                        <div class="m-portlet__foot m-portlet__foot--fit m--margin-top-40">
+                            <div class="m-form__actions">
+                                <div class="row">
+                                    <div class="col-lg-2"></div>
+
+                                    <div class="col-lg-4 m--align-left">
+                                        @if (Model.HasVocationalTest)
+                                        {
+                                            <a href="#" class="btn btn-secondary m-btn m-btn--custom m-btn--icon" data-wizard-action="prev">
+                                                <span>
+                                                    <i class="la la-arrow-left"></i>&nbsp;&nbsp;
+                                                    <span>Atr&aacute;s</span>
+                                                </span>
+                                            </a>
+
+                                        }
+                                    </div>
+
+
+                                    <div class="col-lg-4 m--align-right">
+                                        <button type="submit" class="btn btn-primary m-btn m-btn--custom m-btn--icon" data-wizard-action="submit" id="btnSave">
+                                            <span>
+                                                <i class="la la-check"></i>&nbsp;&nbsp;
+                                                <span>Registrar Inscripción</span>
+                                            </span>
+                                        </button>
+
+                                        <a href="#" class="btn btn-warning m-btn m-btn--custom m-btn--icon" data-wizard-action="next">
+                                            <span>
+                                                <span>Continuar</span>&nbsp;&nbsp;
+                                                <i class="la la-arrow-right"></i>
+                                            </span>
+                                        </a>
+
+                                    </div>
+                                    <div class="col-lg-2"></div>
+                                </div>
+                            </div>
+                        </div><!--end: Form Actions -->
+                    </form>
+                </div><!--end: Form Wizard Form-->
+            </div><!--end: Form Wizard-->
+        </div><!--End::Main Portlet-->
+    </div>
+</div>
+<div class="modal fade" id="results-modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                    Resultados del test vocacional
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="m-section__content">
+                    <table class="table m-table m-table--head-bg-success" id="results-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Escuela</th>
+                                <th>Puntaje</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*<a id="btn-modal-payment-order" href="/inscripcion/orden-pago" target="_blank" class="btn btn-primary ">Descargar orden de pago</a>*@
+                <a id="btn-modal-ok" href="/resultados-admision" target="_blank" class="btn btn-info ">Descargar declaraci&oacute;n jurada</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" id="payment_modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Datos del pago</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add_payment_form" autocomplete="off" asp-controller="Inscription" asp-action="ValidatePayment" asp-area="Postulant">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="Headline">Pago por:</label>
+                            <select name="PaymentType" class="form-control m-input select-place-payment">
+                                @foreach (var item in ConstantHelpers.PLACE_OF_PAYMENT.VALUES)
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row cash-section" style="display:none">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="Serie">N° Serie</label>
+                            <input name="Serie" id="Serie" class="form-control m-input" placeholder="N° Serie" />
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="Receipt">N° Recibo</label>
+                            <input name="Receipt" id="Receipt" class="form-control m-input" placeholder="N° Recibo" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6 bank-section">
+                            <label for="Sequence">Secuencia</label>
+                            <input name="Sequence" id="Sequence" class="form-control m-input" required placeholder="Secuencia" />
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label for="Amount">Monto</label>
+                            <input name="Amount" class="form-control m-input" required placeholder="Monto" />
+                        </div>
+                    </div>
+                    <label for="PaymentDate">Fecha</label>
+                    <div class="input-group">
+                        <input name="PaymentDate" class="form-control m-input datepicker-paymentdate" placeholder="Fecha de pago" required oninput="this.onchange();" onkeyup="this.onchange();" onpaste="this.onchange();" />
+                        <div class="input-group-append">
+                            <span class="input-group-text"><i class="la la-calendar"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary btn-save-payment">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="image-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Fotograf&iacute;a formal en formato digital
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input asp-for="ImageHeight" hidden />
+                <input asp-for="ImageWidth" hidden />
+                <div class="form-group m-form__group row m-form__group--first align-items-center" style="margin:10px;">
+
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <div class="m-form__group-sub col-lg-12 upload-demo-wrap">
+                                <div id="upload-offi" style="padding-bottom:30px;text-align:center">
+                                    <p style="font-weight:bold; text-align:center">Resolución de la imagen recomendada: <span style="color:#8b0404;">aprox @($"{Model.ImageWidth}px x {Model.ImageHeight}px")</span></p>
+                                    <img id="img-offi" style="width: 300px; height:300px;max-width: 100%;" src="/images/demo/user.png" />
+                                </div>
+                            </div>
+                            <div class="m-form__group-sub col-lg-12">
+                                <label asp-for="Picture" class="required-form-label">Registra tu fotograf&iacute;a</label>
+                                <div class="m-input-icon m-input-icon--right">
+                                    <div class="custom-file">
+                                        <input id="Picture" asp-for="Picture" type="file" class="custom-file-input" accept="image/*" required />
+                                        <label class="custom-file-label" for="customFile">Adjuntar imagen</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 align-self-center">
+                        <div class="preview" style="overflow: hidden;"></div>
+                    </div>
+
+                </div>
+
+                <div class="m--margin-top-60"></div>
+
+                <div class="form-group m-form__group row text-center">
+                    <div class="m-form__group-sub col-md-12 col-lg-12 col-xs-12">
+                        <button id="btnCropSave" class="btn btn-lg btn-primary text-center" type="submit">Recortar y Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_message_for_younger" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div style="display:flex; justify-content:center;">
+                    <i style="font-size: 59px; color: #e3882e;" class="flaticon-exclamation-2"></i>
+                </div>
+
+                <div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 35px;">
+                    COMUNICADO PARA LOS POSTULANTES CON D.N.I. AMARILLO
+                </div>
+
+                <div style="display:flex; justify-content:space-between;">
+                    <div style="width:30%;display: flex;align-content: center;justify-content: space-evenly;flex-wrap: wrap;">
+                        <img src="~/images/demo/comunicado_paso1.png" alt="Paso 1" />
+                    </div>
+                    <div style="width:5%; position:relative;">
+                        <i style="position:absolute; top:50%; left:20%; font-size:30px; color:#e3882e; font-weight:bold;" class="la la-arrow-right"></i>
+                    </div>
+                    <div style="width:30%;display: flex;align-content: center;justify-content: space-evenly;flex-wrap: wrap;">
+                        <img src="~/images/demo/comunicado_paso2.png" alt="Paso 2" />
+                    </div>
+                    <div style="width:5%; position:relative;">
+                        <i style="position:absolute; top:50%; left:20%; font-size:30px; color:#e3882e; font-weight:bold;" class="la la-arrow-right"></i>
+                    </div>
+                    <div style="width:30%;display: flex;align-content: center;justify-content: space-evenly;flex-wrap: wrap;">
+                        <img src="~/images/demo/comunicado_paso3.png" alt="Paso 3" />
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between;">
+                    <div style="width:30%;display: flex;justify-content: space-evenly;flex-wrap: wrap; text-align:center;">
+                        <p class="mt-5">
+                            LOS POSTULANTES AL EXAMEN DE ADMISIÓN 2022-I MENORES DE EDAD CON D.N.I. AMARILLO
+                        </p>
+                    </div>
+                    <div style="width:30%;display: flex;justify-content: space-evenly;flex-wrap: wrap; text-align:center;">
+                        <p class="mt-5">
+                            DEBERÁN SUBIR UNA FOTO ACTUAL
+                        </p>
+                    </div>
+                    <div style="width:30%;display: flex;justify-content: space-evenly;flex-wrap: wrap; text-align:center;">
+                        <p class="mt-5">
+                            DESPUÉS DE SU PRE-INSCRIPCIÓN VIRTUAL ACERCARSE A LA OFICINA DE LA COMISIÓN EJECUTIVA CENTRAL DE ADMISIÓN (SITO CALLE LAS PALMERAS 187 URB. SAN JOSÉ) PARA CULMINAR SU INSCRIPCIÓN.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <div style="display:flex; justify-content:center;" class="mb-4">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" aria-label="Close">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/lib/moment.js/moment.min.js"></script>
+<script src="~/js/lib/cropper/cropper.js"></script>
+
+<script>
+    $.validator.setDefaults({
+        ignore: [],
+    });
+
+    var ValidateDownloadResultByAge = @("false");
+</script>
+<script src="~/js/areas/postulant/inscription/applicationForm.js" asp-append-version="true"></script>
+}

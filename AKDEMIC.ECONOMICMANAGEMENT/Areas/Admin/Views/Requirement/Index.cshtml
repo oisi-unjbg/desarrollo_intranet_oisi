@@ -1,0 +1,168 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.RequirementViewModel
+@model RequirementViewModel
+@{
+    ViewBag.Title = "Listado de requerimientos";
+    ViewBag.SubTitle = "Listado de requerimientos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (ViewBag.IsCostCenter)
+                    {
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button id="btn-add" data-toggle="modal" class="btn btn-primary btn-sm m-btn--icon">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nueva Solicitud</span>
+                                </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="datatable">
+                <thead>
+                    <tr>
+                        <th>C&oacute;digo</th>
+                        <th>Asunto</th>       
+                        <th>Folio</th>
+                        <th>Estado</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!--begin::Modal-->
+<div class="modal fade" id="edit_modal" tabindex="-1000" role="dialog" aria-labelledby="editLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                    Editar Requerimiento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="PurchaseOrder" asp-action="Edit">
+                <div class="modal-body">
+                    <input asp-for="Id" id="eId" hidden />
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Descripci&oacute;n:</label>
+                            <textarea asp-for="Description" id="eDescription" class="form-control m-input" required></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Necesidad:</label>
+                            <textarea asp-for="Need" id="eNeed" class="form-control m-input" required></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Asunto:</label>
+                            <textarea asp-for="Subject" id="eSubject" class="form-control m-input" required></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Folio:</label>
+                            <input asp-for="Folio" id="eFolio" type="number" class="form-control m-input" required />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">                    
+                    <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+
+<!--end::Modal-->
+<div class="modal fade" id="detail_modal" tabindex="-1000" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Detalle del Requerimiento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="detail-form">
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label>Descripci&oacute;n:</label>
+                            <textarea asp-for="Description" id="dDescription" class="form-control m-input" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label>Necesidad:</label>
+                            <textarea asp-for="Need" id="dNeed" class="form-control m-input" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label>Asunto:</label>
+                            <textarea asp-for="Subject" id="dSubject" class="form-control m-input" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label>Folio:</label>
+                            <input asp-for="Folio"  type="number" id="dFolio" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+
+                </div>        
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/requeriment/index.js"></script>
+}

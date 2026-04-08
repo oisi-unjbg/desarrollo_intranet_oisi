@@ -1,0 +1,45 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+    <style>
+       
+        #images-preview-drag[drop-active=true] {
+            background-color: darkgray;
+            box-shadow: 2px white initial;
+            opacity: 0.8;
+        }
+        .drop-DIE {
+            width: 50px;
+            height: 50px;
+            position: absolute;
+            /*background-color: white;*/
+            /*opacity: 0.5;*/
+        }
+    </style>
+<div ng-class="{result:!question.vistaprevia}">
+    <div style="background-color: #F1F2F2;padding-bottom: 0px;">
+        <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+        <div class="form-group" id="preview" on-size-changed="AutoSize()">
+            <div id="images-drop" ng-style="{width : question.w*constant + 'px',height : question.h*constant + 'px'}" style="position: relative;">
+                <img id="photo" ng-src="{{question.imageRoute}}" imageonload style="position:absolute;width:100%"  />
+                <div ng-repeat="si in question.subInputs" id="photo-{{$index+1}}-preview" class="drop-DIE">
+                    <input type="text" ng-blur="SaveProgress(question.questionId,Evaluation.examId)" ng-style="{width : si.w*constant + 'px',height : si.h*constant + 'px','position':'absolute','transform':'translate(' + si.x*constant + 'px,' + si.y*constant + 'px)'}" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.feedback)"></div>
+</div>
+<script>
+    $(window).resize(function () {
+        try {
+            var scope = angular.element(document.getElementById('preview')).scope();
+            var width = document.getElementById("preview").getBoundingClientRect().width;
+            if (width > 0)
+                scope.AutoSize(width);
+        }
+        catch (err) { }
+    });
+    
+</script>

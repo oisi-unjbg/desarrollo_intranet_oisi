@@ -1,0 +1,109 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.Intranet.Templates.EventRole.EventInscriptionTemplate;
+
+@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Eventos" , Area = "Student" , Controller = "Event" , Action = "Index" },
+new BreadcrumbViewData { Name = "Detalle", Area = null, Controller = null , Action = null}
+};
+}
+
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v12.0&appId=366981455132917&autoLogAppEvents=1" nonce="gkVdpFgd"></script>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;">
+                        Eventos
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center m--margin-bottom-10">
+                    <div class="col-md-12">
+                        <h2 style="font-size:1.3rem">@Model.EventName</h2>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 m--margin-bottom-30">
+                        <div class="m--margin-bottom-5">
+                            <span class="m-widget19__number m--font-brand m--margin-right-5 m--margin-left-5"><i class="flaticon-calendar-2"></i></span>
+                            <span class="m-widget19__comment m--margin-right-5 m--margin-left-5">Publicado @Model.EventDate</span>
+                        </div>
+                        <div class="m--margin-bottom-5 m--margin-left-5">
+                            @Model.Description
+                        </div>
+                        <div>
+                            @if (!Model.SignedUp)
+                            {
+                                <button id="btnInscription" title="Inscribirse" class="ml-1 btn btn-primary m-btn--icon">
+                                    <span>
+                                        <i class="la la-download"></i>
+                                        <span>Inscribirse</span>
+                                    </span>
+                                </button>
+                            }
+                            else
+                            {
+                                <div style="color:green">
+                                    <h5>@Model.UserSigned se encuentrá registrado en este evento</h5>
+                                </div>
+                            }
+                            <div class="fb-share-button" data-href="@(Model.CurrentEventUrl)" data-layout="button_count" data-size="large"><a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Compartir</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <img style=" display: flex; margin: auto; max-width: 100%; max-height: 100%;" src="@($"/imagenes/{Model.PathPicture}")">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="inscription_modal" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Inscribirse al Evento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <h5>Participar como usuario</h5>
+                        <form id="user_inscription" asp-controller="Event" asp-action="RegisterAsUser" method="post">
+                            <input name="EventId" type="hidden" value="@Model.Id">
+                            <div class=" row">
+                                <div class="form-group m-form__group col-lg-12">
+                                    <label>Usuario</label>
+                                    <input class="form-control m-input" value="@(User.GetFullName())" disabled />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group m-form__group col-lg-12">
+                                    <button id="btnRegisterAsUser" type="submit" class="btn btn-primary btn-block ladda-button" data-style="slide-down">
+                                        <span class="ladda-label">Inscribirse</span>
+                                        <span class="ladda-spinner"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="~/js/views/event/getevent.js" type="text/javascript" asp-append-version="true"></script>
+}

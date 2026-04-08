@@ -1,0 +1,393 @@
+﻿@model AKDEMIC.ENTITIES.Models.Generals.ApplicationUser
+@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Globalization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Forums";
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+@section angular {
+    <script src="~/app/Controllers/ForumController.js" asp-append-version="true"></script>
+}
+@section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/shared.js"></script>
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-es-ES.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-pt-BR.js"></script>
+    }
+    <script>
+        var lang = "";
+        switch ('@currentCultureName') {
+            case "es":
+                lang = "es-ES";
+                break;
+            case "pt":
+                lang = "pt-BR";
+                break;
+            case "en":
+                lang = "en-US";
+                break;
+            default:
+                lang = null;
+        }
+    </script>
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/forum/forum.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+    <style>
+        .popover-title {
+            margin: 0px;
+        }
+
+
+        .col-md-offset-2 {
+            margin-left: 16.666667% !important;
+        }
+
+        /*p {
+            margin-bottom: 0px;
+        }*/
+
+        .btn-reply {
+            margin-top: 0px !important;
+            padding: 0px 5px !important;
+            height: 23px;
+            margin-left: 4px !important;
+            float: right;
+            font-size: 12px;
+        }
+
+        .photo {
+            margin: 0px;
+            width: 40px;
+            height: 40px;
+            float: initial;
+            border-radius: 50%;
+            overflow: hidden;
+            content: url(../../../images/layout/icons/profile/default-profile.svg);
+        }
+
+        .item {
+            background-color: #F1F2F2;
+            padding: 10px 0px;
+            margin: 5px 0px;
+        }
+
+        /*.you {
+            background-color: #ffecf2 !important;
+        }*/
+
+        .popover {
+            display: block;
+        }
+
+        .answer-content {
+            overflow: auto;
+        }
+
+        /*.panel-heading.note-toolbar {
+            background-color: #f1f2f2;
+        }*/
+
+        /*.note-editor .note-dropzone {
+            color: #f5a666;
+        }*/
+
+        .modal-footer {
+            display: none;
+        }
+
+        .note-btn {
+            padding: 1px 5px !important;
+        }
+
+        .dropdown-toggle::after {
+            display: none;
+        }
+    </style>
+}
+<div ng-controller="ForumDetailController">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index", "Forum")?s={{SectionId}}">@SharedLocalizer["BreadCrumpsForums"]</a></li>
+            <li class="breadcrumb-active"><a href="#">{{Forum.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Forum" style="width:17px;" /></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" style="height:28px" />
+                <span class="title-header title-def">&nbsp;{{Forum.name}}</span>
+                <img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Forum" style="width:17px;" />
+                <div class="pull-right">
+                    <a class="btn btn-back btn-sm" href="@Url.Action("Index","Forum")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12 col-md-12">
+                <div class="col-lg-12" style="margin-bottom:10px;">
+                    <div class="row panel-bg padding-15">
+                        <div class="col-lg-12">
+                            <div class="col-md-3 col-xs-12" ng-if="!Forum || Forum.ownerTeacher">
+                                <p class="p-subtittle title-def">@SharedLocalizer["ForumDetailsCreated"]:</p>
+                            </div>
+                            <div class="col-md-9 col-xs-12" ng-if="!Forum || Forum.ownerTeacher">
+                                <p>
+                                    @SharedLocalizer["ForumDetailsTeacher"]. {{Forum.ownerTeacher}}
+                                    <img src="~/images/loadingText.svg" ng-if="!Forum" class="loader-text" style="width:17px" />
+                                </p>
+                            </div>
+                            <div class="col-md-3 col-xs-12" ng-if="!Forum || Forum.mensaje">
+                                <p class="p-subtittle title-def ">@SharedLocalizer["Description"]:</p>
+                            </div>
+                            <div class="col-md-9 col-xs-12" ng-if="Forum.mensaje">
+                                <p ng-bind-html="html(Forum.mensaje)"></p>
+                            </div>
+                            <div class="col-md-9 col-xs-12" ng-if="!Forum">
+                                <p><img src="~/images/loadingText.svg" class="loader-text" style="width:17px" /> </p>
+                            </div>
+                            <div class="col-md-3 col-xs-12" ng-if="!Forum || Forum.dateBegin">
+                                <p class="p-subtittle title-def">@SharedLocalizer["Fecha de inicio"]:</p>
+                            </div>
+                            <div class="col-md-9 col-xs-12">
+                                <p>{{Forum.dateBegin}} <img src="~/images/loadingText.svg" ng-if="!Forum" class="loader-text" style="width:17px" /></p>
+                            </div>
+                            <div class="col-md-9 col-xs-12" ng-if="!Forum">
+                                <p><img src="~/images/loadingText.svg" class="loader-text" style="width:17px" /> </p>
+                            </div>
+                            <div class="col-md-3 col-xs-12" ng-if="!Forum || Forum.dateEnd">
+                                <p class="p-subtittle title-def">@SharedLocalizer["DateofEnd"]:</p>
+                            </div>
+                            <div class="col-md-9 col-xs-12">
+                                <p>{{Forum.dateEnd}} <img src="~/images/loadingText.svg" ng-if="!Forum" class="loader-text" style="width:17px" /></p>
+                            </div>
+                            <div class="col-xs-12" ng-if="Forum.files.length > 0">
+                                <br />
+                                <div ng-repeat="file in Forum.files">
+                                    <span class="label-homework title-def"><a class="title-def" href="/web/forum/descarga/{{file.id}}" target="_blank" style="cursor:pointer">{{file.name}}&nbsp;<i style="font-size: 18px;" class="fa fa-download"></i></a></span>
+                                </div>
+                                <br ng-if="Forum.files.length > 1" />
+                                <b ng-if="Forum.files.length > 1" class="label-homework title-def"><a class="title-def" href="/web/forum/descarga-todo/{{Forum.forumId}}" target="_blank" style="cursor:pointer">@SharedLocalizer["DownloadAll"] (.zip)&nbsp;<i style="font -size: 18px;" class="fa fa-download"></i></a></b>
+                            </div>
+                            <div class="col-md-9 col-xs-12" ng-if="Forum.maxComments != null">
+                                <p><i class="fa fa-warning" style="margin-right:2px"></i> La cantidad de respuestas ha sido limitada a {{Forum.maxComments}}.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 box-answers" id="box-courses" style="display:flow-root;padding: 10px 0px 0px">
+                    <div ng-show="Forum.editable == true">
+                        <div>
+                            <div>
+                                <div class="col-md-12 item">
+                                    <div class="col-md-2" style="text-align:center;">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <img ng-if="User" class="photo" ng-class="{'no-content' : User.picture != null}" ng-src="{{'/archivos/' + User.picture}}" />
+                                        </div>
+                                        <span class="p-name title-def">{{User.name}}</span>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <textarea class="answerText form-control" style="width: 100%;"></textarea>
+                                        <input id="file" type="file" style="display:none;" multiple>
+                                        <div ng-repeat="file in files">
+                                            <small>{{file.name}}</small>
+                                            <a ng-click="deleteFile($index);" class="fa fa-times"></a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" style="margin-top: 5px;">
+                                        <button id="text" class="btn btn-custom btn-reply" ng-click="Submit();"><i class="fa fa-pencil" style="margin-right:2px"></i>@SharedLocalizer["Reply"]</button>
+                                        <button class="btn btn-custom btn-reply" ng-click="attach();"><i class="icmn-attachment" style="margin-right:2px"></i>@SharedLocalizer["AddFile"]</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div ng-repeat="child in listAnswers" ng-init="show=false">
+                        <div ng-if="child.userId != '@Model.Id'">
+                            <div class="col-md-12 item">
+                                <div class="col-md-2" style="text-align:center;">
+                                    <div class="col-md-12" style="text-align:center;">
+                                        <img class="photo" ng-class="{'no-content' : child.photo != null}" ng-src="{{'/archivos/' + child.photo}}" />
+                                    </div>
+                                    <span class="p-name title-def">{{child.userName}}</span>
+                                </div>
+                                <div class="col-md-10 answer-content">
+                                    <span ng-bind-html="child.mensaje"></span>
+
+                                    <div ng-if="child.files.length > 0">
+                                        <br />
+                                        <div ng-repeat="file in child.files">
+                                            <span class="label-homework title-def"><a class="title-def" href="/web/forum/child-file/descarga/{{file.id}}" target="_blank" style="cursor:pointer">{{file.name}}&nbsp;<i style="font-size: 18px;" class="fa fa-download"></i></a></span>
+                                        </div>
+                                    </div>
+                                    <p class="p-coment-date-TCH title-def" style="float:left;width:100%">{{child.dateView}}</p>
+                                </div>
+                                <div class="col-md-12" style="display:flow-root">
+                                    <button ng-if="child.answers.length>0" class="btn btn-custom btn-reply" ng-click="(child.show=!child.show);"><i class="fa fa-comments" style="margin-right:2px"></i>@SharedLocalizer["EvaluationsAddQuestionsLabelAnswer"] ({{child.answers.length}})</button>
+
+
+                                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                                    {
+                                        <button ng-if="child.reply==false && Forum.editable==true" class="btn btn-custom btn-reply" ng-click="open($index);"><i class="fa fa-pencil" style="margin-right:2px"></i>@SharedLocalizer["Reply"]</button>
+                                    }
+
+                                </div>
+                            </div>
+                            @*Replies*@
+                            <div ng-repeat="answer in child.answers" ng-show="child.show">
+                                <div ng-if="answer.userId != '@Model.Id'" class="row item col-md-offset-2 col-md-10">
+                                    <div class="col-md-2" style="text-align:center">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <img class="photo" ng-class="{'no-content' : answer.photo != null}" ng-src="{{answer.photo}}" />
+                                        </div>
+                                        <span class="p-name title-def">{{answer.userName}}</span>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <span ng-bind-html="answer.mensaje"></span>
+                                        <p class="p-coment-date-TCH title-def" style="float:left;width:100%">{{answer.dateView}}</p>
+                                    </div>
+                                </div>
+                                <div ng-show="answer.userId == '@Model.Id'" class="row item you col-md-offset-2 col-md-10" data-html="true" data-trigger="hover" data-toggle="child" data-content="@SharedLocalizer["Qualification"]: {{answer.score}}">
+                                    <div class="col-md-2" style="text-align:center">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <img class="photo" ng-class="{'no-content' : answer.photo != null}" ng-src="{{answer.photo}}" />
+                                        </div>
+                                        <span class="p-name title-def">{{answer.userName}}</span>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <span ng-bind-html="answer.mensaje"></span>
+                                        <p class="p-coment-date-TCH title-def" style="float:left;width:100%">{{answer.dateView}}</p>
+                                    </div>
+                                </div>
+                                <script>
+                                    $(function () {
+                                        $("[data-toggle=child]").popover();
+                                    });
+                                </script>
+                            </div>
+                            @*Replies*@
+                            <div ng-show="child.reply==true" class="row item you col-md-offset-2 col-md-10">
+                                <div class="col-md-2" style="text-align:center">
+                                    <div class="col-md-12" style="text-align:center;">
+                                        <img ng-if="User" class="photo" ng-class="{'no-content' : User.picture != null}" ng-src="{{User.picture == null ? null : '/archivos/' + User.picture}}" />
+                                    </div>
+                                    <span class="p-name title-def">{{User.name}}</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <textarea id="reply-{{$index}}" class="reply form-control" style="width: 100%;"></textarea>
+                                </div>
+                                <div class="col-md-12" style="margin-top: 5px;">
+                                    <button id="reply-button-cancel-{{$index}}" class="btn btn-custom btn-reply" ng-click="reply($index);"><i class="fa fa-pencil" style="margin-right:2px"></i>@SharedLocalizer["Send"]</button>
+                                    <button id="reply-button-send-{{$index}}" class="btn btn-custom btn-reply" ng-click="cancel($index);"><i class="fa fa-ban" style="margin-right:2px"></i>@SharedLocalizer["Cancel"]</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="child.userId == '@Model.Id'">
+                            <div class="col-md-12 item you" data-html="true" data-trigger="hover" data-toggle="score" data-content="@SharedLocalizer["Qualification"]: {{child.score}}">
+                                <div class="col-md-2" style="text-align:center;">
+                                    <div class="col-md-12" style="text-align:center;">
+                                        <img class="photo" ng-class="{'no-content' : child.photo != null}" ng-src="{{'/archivos/' + child.photo}}" />
+                                    </div>
+                                    <span class="p-name title-def">{{child.userName}}</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <span ng-bind-html="child.mensaje"></span>
+
+                                    <div ng-if="child.files.length > 0">
+                                        <br />
+                                        <div ng-repeat="file in child.files">
+                                            <span class="label-homework title-def"><a class="title-def" href="/web/forum/child-file/descarga/{{file.id}}" target="_blank" style="cursor:pointer">{{file.name}}&nbsp;<i style="font-size: 18px;" class="fa fa-download"></i></a></span>
+                                        </div>
+                                    </div>
+                                    <p class="p-coment-date-TCH title-def" style="float:left;width:100%">{{child.dateView}}</p>
+                                </div>
+                                <div class="col-md-12" style="display:flow-root">
+                                    <button ng-if="child.answers.length>0" class="btn btn-custom btn-reply" ng-click="(child.show=!child.show);"><i class="fa fa-comments" style="margin-right:  2px"></i>@SharedLocalizer["EvaluationsAddQuestionsLabelAnswer"] ({{child.answers.length}})</button>
+
+
+                                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                                    {
+                                        <button ng-if="child.reply==false && Forum.editable==true" class="btn btn-custom btn-reply" ng-click="open($index);"><i class="fa fa-pencil" style="margin-right:  2px"></i>@SharedLocalizer["Reply"]</button>
+                                    }
+                                </div>
+                            </div>
+                            <script>
+                                $(function () {
+                                    $("[data-toggle=score]").popover();
+                                });
+                            </script>
+                            @*Replies*@
+                            <div ng-repeat="answer in child.answers" ng-show="child.show">
+                                <div ng-if="answer.userId != '@Model.Id'" class="row item col-md-offset-2 col-md-10">
+                                    <div class="col-md-2" style="text-align:center">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <img class="photo" ng-class="{'no-content' : answer.photo != null}" ng-src="{{answer.photo}}" />
+                                        </div>
+                                        <span class="p-name title-def">{{answer.userName}}</span>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <span ng-bind-html="answer.mensaje"></span>
+                                        <p class="p-coment-date-TCH title-def" style="float:left;width:100%">{{answer.dateView}}</p>
+                                    </div>
+                                </div>
+                                <div ng-show="answer.userId == '@Model.Id'" class="row item you col-md-offset-2 col-md-10" data-html="true" data-trigger="hover" data-toggle="child" data-content="@SharedLocalizer["Qualification"]: {{answer.score}}">
+                                    <div class="col-md-2" style="text-align:center">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <img class="photo" ng-class="{'no-content' : answer.photo != null}" ng-src="{{answer.photo}}" />
+                                        </div>
+                                        <span class="p-name title-def">{{answer.userName}}</span>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <span ng-bind-html="answer.mensaje"></span>
+                                        <p class="p-coment-date-TCH title-def" style="float:left;width:100%">{{answer.dateView}}</p>
+                                    </div>
+                                </div>
+                                <script>
+                                    $(function () {
+                                        $("[data-toggle=child]").popover();
+                                    });
+                                </script>
+                            </div>
+                            @*Replies*@
+                            <div ng-show="child.reply==true" class="row item you col-md-offset-2 col-md-10">
+                                <div class="col-md-2" style="text-align:center">
+                                    <div class="col-md-12" style="text-align:center;">
+                                        <img ng-if="User" class="photo" ng-class="{'no-content' : User.picture != null}" ng-src="{{User.picture == null ? null : '/archivos/' + User.picture}}" />
+                                    </div>
+                                    <span class="p-name title-def">{{User.name}}</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <textarea id="reply-{{$index}}" class="reply form-control" style="width: 100%;"></textarea>
+                                </div>
+                                <div class="col-md-12" style="margin-top: 5px;">
+                                    <button id="reply-button-cancel-{{$index}}" class="btn btn-custom btn-reply" ng-click="reply($index);"><i class="fa fa-pencil" style="margin-right:2px"></i>@SharedLocalizer["Send"]</button>
+                                    <button id="reply-button-send-{{$index}}" class="btn btn-custom btn-reply" ng-click="cancel($index);"><i class="fa fa-ban" style="margin-right:2px"></i>@SharedLocalizer["Cancel"]</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" ng-if="!listAnswers"><img src="~/images/loadingball.svg" style="width:100px" /></div>
+                <div style="text-align:right">
+                    <button ng-repeat="page in Forum.pages" class="btn btn-sm" ng-class="{'btn-back':page == index + 1}" ng-click="load(page);" style="margin:0px 5px;border:1px groove !important">{{page}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>

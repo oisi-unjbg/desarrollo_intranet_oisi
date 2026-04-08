@@ -1,0 +1,173 @@
+﻿@using Microsoft.AspNetCore.Http
+@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.BankFileViewModels.GeneralReportViewModel
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte Ingresantes</title>
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+    </style>
+
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        h1 {
+            font-family: serif;
+            text-align: center;
+        }
+
+        .table {
+            border-spacing: 0px;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+            .table > thead {
+                font-size: 14px;
+            }
+
+            .table > tbody,
+            .table > tfoot {
+                font-size: 12px;
+            }
+
+                .table > tbody > tr {
+                    page-break-inside: avoid;
+                }
+
+                    .table > thead > tr > th,
+                    .table > tbody > tr > td {
+                        line-height: 1.6;
+                        vertical-align: middle;
+                        border-bottom: 1px solid black;
+                        padding: 2px 3px;
+                    }
+
+            .table > tfooter > tr > td.border {
+                line-height: 1.4;
+                vertical-align: middle;
+                border: 1px solid black;
+                padding: 2px 3px;
+            }
+
+            .table > thead > tr > th {
+                text-align: center;
+            }
+
+            .table > tbody > tr > td.td-name {
+                width: 33mm;
+                max-width: 33mm;
+                text-transform: uppercase;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                overflow: hidden;
+            }
+
+            .table > tbody > tr > td.td-cost {
+                width: 25mm;
+                text-align: right;
+            }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .title-container {
+                font-weight: bold;
+                text-align: center;
+            }
+
+                .report-header .title-container label {
+                    display: block;
+                    font-size: 18px;
+                }
+
+                .report-header .title-container .title {
+                    font-size: 24px;
+                }
+    </style>
+</head>
+
+<body class="A4">
+    <div class="sheet">
+        <header>
+            <div class="report-header">
+                <div class="title-container">
+                    <label class="title">@GeneralHelpers.GetInstitutionName().ToUpper()</label>
+                    <label>OFICINA DE TECNOLOGÍA INFORMÁTICA</label>
+                    <br />
+                    <label>PAGOS REALIZADOS EN EL BANCO DE LA NACIÓN (@Model.DateRange)</label>
+                </div>
+            </div>
+        </header>
+
+        <br />
+        <div style="font-size: 16px; font-weight:700; margin-bottom: 25px; border: 1px solid black; text-align: center; padding: 3px;">
+            <label>Cuenta Corriente @Model.CurrentAccount</label>
+        </div>
+
+        <div class="row table-container">
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th width="60px">CÓDIGO</th>
+                        <th width="600px" style="text-align: left;">DESCRIPCIÓN DEL CONCEPTO</th>
+                        <th colspan="2" style="text-align: right;">TRANSACCIONES</th>
+                        <th colspan="2" style="text-align: right;">MONTO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.Concepts)
+                    {
+                        <tr>
+                            <td> <span> @detail.Code </span> </td>
+                            <td> <span> @detail.Name.ToUpper() </span> </td>
+                            <td colspan="2" style="text-align: right;"> <span>@detail.Transactions</span> </td>
+                            <td colspan="2" style="text-align: right;"> <span>@detail.Amount</span> </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th width="60px"></th>
+                        <th width="600px"></th>
+                        <th style="text-align: right;">Transacciones:&nbsp;&nbsp;</th>
+                        <th width="60px" style="text-align: right; border: 1px solid;">@Model.TotalTransactions</th>
+                        <th width="50px" style="text-align: right;">Total:&nbsp;&nbsp;</th>
+                        <th width="80px" style="text-align: right; border: 1px solid;">@Model.TotalAmount</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+
+        </div>
+
+        <div style="text-align: center; font-weight: 700; font-size:13px;">
+            ====================================== FIN DE REPORTE ======================================
+        </div>
+    </div>
+</body>
+</html>

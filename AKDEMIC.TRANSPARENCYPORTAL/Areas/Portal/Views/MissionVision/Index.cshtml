@@ -1,0 +1,93 @@
+﻿@using Microsoft.AspNetCore.Html
+@model List<AKDEMIC.TRANSPARENCYPORTAL.Areas.Portal.Models.MissionVisionViewModels.MissionVisionViewModel>
+
+@{
+    Layout = "~/Views/Shared/Portal/_Layout.cshtml";
+    ViewData["Title"] = "Index";
+}
+
+@section Styles
+{
+    <link href="~/css/areas/portal/missionvision/index.css" rel="stylesheet" type="text/css" />
+}
+
+<div class="m-subheader ">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title ">Misión y Visión</h3>
+        </div>
+    </div>
+</div>
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet " id="m_portlet">
+                <div class="m-portlet__body" style="padding: 3.2rem 5.2rem;">
+                    @foreach (var item in Model)
+                    {
+                        if (item == Model.ElementAt(0))
+                        {
+                            <div class="row m--margin-top-50 m-section__content">
+                                <div class="col-lg-4">
+                                    @if (!string.IsNullOrEmpty(item.Url))
+                                    {
+                                        <img alt="" class="img-missionAndVision" src="/documentos/@item.Url" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" class="img-missionAndVision" />
+                                    }
+
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h1>@item.Title</h1>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <h4>@(new HtmlString(item.Content))</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr style="border-top: 2px solid #333333;" />
+                        }
+                        else
+                        {
+                            <div class="row m--margin-top-50 m-section__content">
+                                <div class="col-lg-8">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <h1>@item.Title</h1>
+                                            @*<span class="m-section__sub">
+                                                <h1>@item.Title</h1>
+                                            </span>*@
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <h4>@(new HtmlString(item.Content))</h4>
+                                            @*<span class="m-section__sub">
+                                                <h4>@(new HtmlString(item.Content))</h4>
+                                            </span>*@
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-lg-4">
+                                    @if (!string.IsNullOrEmpty(item.Url))
+                                    {
+                                        <img alt="" class="img-missionAndVision" src="/documentos/@item.Url" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" class="img-missionAndVision" />
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

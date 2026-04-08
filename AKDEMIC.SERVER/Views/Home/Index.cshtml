@@ -1,0 +1,132 @@
+﻿@using AKDEMIC.CORE.Options
+@using Microsoft.Extensions.Options
+
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment env
+@inject AKDEMIC.SERVICE.Services.Server.Interfaces.IGeneralLinkService _generalLinkService;
+@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+@inject IOptions<ReCaptchaCredentials> reCaptchaCredentials
+
+@{
+    ViewData["Title"] = "Home";
+    var iframeUrl = (string)ViewData["iframe"];
+    //var isDevelopment = env.EnvironmentName == Microsoft.Extensions.Hosting.Environments.Development;
+    var isDevelopment = false;
+
+
+    var images = await _generalLinkService.GetAll(ConstantHelpers.CAMPUS_GENERAL_LINK.TYPE.SLIDER);
+
+    var enabledCustomCampusSystem = Convert.ToBoolean(await _configurationService.GetValueByKey(ConstantHelpers.Configuration.Server.ENABLE_CUSTOM_SYSTEMS));
+    var enableSlider = Convert.ToBoolean(await _configurationService.GetValueByKey(ConstantHelpers.Configuration.Server.ENABLE_SLIDER));
+}
+@section Styles {
+    <style>
+
+        .grecaptcha-badge {
+            z-index: 1000;
+        }
+
+        .wrapper:after {
+            background-image: url("/images/themes/akdemic/login.jpg?v=cTNKqZE38hZ1wZmJu9TAmFfX2p05ZFe2ZXNxXMjWOx8");
+        }
+    </style>
+}
+
+<section class="panel panel-with-borders panel-with-sidebar sidebar-large" style="background-color:#fff !important;">
+    <div class="panel-sidebar">
+        <div class="row">
+            @if (ConstantHelpers.GENERAL.Authentication.SSO_ENABLED)
+            {
+                <div class="col-md-7 container-ak-brand d-none d-md-flex">
+                    @if (ConstantHelpers.GENERAL.Institution.Value == ConstantHelpers.Institution.UNJBG)
+                    {
+                        <img class="img-responsive logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-alt-2.png" style="height: 100px">
+                    }
+                    else
+                    {
+                        <img class="img-responsive logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png" style="max-height: 100px">
+                    }
+                </div>
+                <div class="col-md-5 login">
+                    <div class="login-form-container">
+                        <h4>Bienvenido al Campus Virtual</h4>
+                        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN))
+                        {
+                            <a href="/admin/sistemas" style="font-weight: bold;color: black;">Configurar Campus</a>
+                        }
+                        @await Html.PartialAsync("_LoginPartial")
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-12 container-ak-brand" style="height:400px;">
+                    @if (ConstantHelpers.GENERAL.Institution.Value == ConstantHelpers.Institution.UNJBG)
+                    {
+                        <img class="img-responsive logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-alt-2.png" style="height: 100px">
+                    }
+                    else
+                    {
+                        <img class="img-responsive logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png" style="height: 100px">
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-sm-12 pl-14 pt-0 pb-0 text-center mtb-25">
+                    <span class="campus-title">
+                        <strong style="font-size: 25px;">Campus Virtual </strong>
+                    </span>
+                </div>
+
+                @if (enabledCustomCampusSystem)
+                {
+                    var options = await _generalLinkService.GetAll(ConstantHelpers.CAMPUS_GENERAL_LINK.TYPE.SYSTEM);
+
+                    <div class="row">
+
+                        @foreach (var item in options)
+                        {
+                            <div class="col-md-20 col-sm-6 col-xs-6 text-center campus-item" onclick="window.open(@($"'{@item.Link}'"), '_blank')">
+                                <img class="img-responsive" src="/documentos/@item.ImageUrl" alt="@item.Description">
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+
+                    <div class="row">
+                        <div class="col-md-20 col-sm-6 col-xs-6 text-center campus-item" onclick="window.open(@($"'{GeneralHelpers.GetApplicationRoute(ConstantHelpers.Solution.Intranet, isDevelopment)}'"), '_blank')">
+                            <img class="img-responsive" src="~/images/applications/@ConstantHelpers.Applications.Images.INTRANET">
+                        </div>
+
+                        <div class="col-md-20 col-sm-6 col-xs-6 text-center campus-item" onclick="window.open(@($"'{GeneralHelpers.GetApplicationRoute(ConstantHelpers.Solution.Enrollment, isDevelopment)}'"), '_blank')">
+                            <img class="img-responsive" src="~/images/applications/@ConstantHelpers.Applications.Images.ENROLLMENT">
+                        </div>
+
+                        <div class="col-md-20 col-sm-6 col-xs-6 text-center campus-item" onclick="window.open(@($"'{GeneralHelpers.GetApplicationRoute(ConstantHelpers.Solution.TeachingManagement, isDevelopment)}'"), '_blank')">
+                            <img class="img-responsive" src="~/images/applications/@ConstantHelpers.Applications.Images.TEACHING_MANAGEMENT">
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (!string.IsNullOrEmpty(iframeUrl))
+{
+    <iframe width="0" height="0" class="signout" src="@iframeUrl"></iframe>
+}
+
+@section Scripts
+    {
+    <script src="~/lib/jquery/dist/jquery.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js" asp-append-version="true"></script>
+    <script src="~/js/views/home/index.js" asp-append-version="true"></script>
+}
+

@@ -1,0 +1,81 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels;
+@model SuperiorFifthConstancyViewModel
+@{
+    Layout = null;
+    String currentUrl = $"~/images/themes/{GeneralHelpers.GetTheme()}/logo-report.png";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body, html, div {
+            font-family: 'Times New Roman' !important;
+        }
+
+        .title-text-year {
+            font-size: 10pt;
+            font-style: italic;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .text-year {
+            text-align: center;
+            display: block;
+        }
+
+        table, th, td {
+            margin: 0 auto;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header1.cshtml", Model.Logo)
+    <br/>
+    <div style="margin:0px 50px; height:1120px;">
+        <div style="text-align:center;">
+            <div class="first-title">
+                <b>CONSTANCIA DE QUINTO SUPERIOR</b><br />
+                <b>PROMOCIÓN DE INGRESANTES @Model.AcademicYearParameter.ToUpper()</b>
+            </div>
+            <label class="cts-number">
+                <b>@Model.CTNumber.ToUpper()</b>
+            </label>
+        </div>
+        <br />
+        <br />
+        <label class="content-text uppercase">
+            LA DIRECCION DE ACTIVIDADES Y SERVICIOS ACADÉMICOS DE LA @GeneralHelpers.GetInstitutionName().ToUpper()
+            HACE CONSTAR QUE:
+        </label>
+        <br />
+        <br />
+        <div style="text-align:center;">
+            @await Html.PartialAsync("_impact.cshtml", Model.FullName)
+            <br />
+            <label class="code-student">
+                Con código N° @Model.UserName.ToUpper()
+            </label>
+        </div>
+        <br />
+        <br />
+        <label class="content-text">
+            Pertenece al Quinto Superior de la promoción de ingresantes @Model.AcademicYearParameter, en la Escuela Profesional de
+            @Model.Career.ToUpper(); ubicándose en el puesto @Model.CurrentOrder de @Model.TotalStudent estudiantes con la matrícula vigente al
+            Semestre @Model.AcademicYearCurrent, con un Promedio Ponderado de @Model.WeightedFinalGrade, según el ranking general de los estudiantes.
+            <br />
+            <br />
+            Se expide la presente a solicitud del interesado, para los fines que considere conveniente.
+        </label>
+        <br />
+        <br />
+        <label class="content-text" style="float:right;">
+            @GeneralHelpers.GetInstitutionLocation(), @AKDEMIC.CORE.Helpers.ConstantHelpers.WEEKDAY.VALUES[Model.DayWeekend] @DateTime.UtcNow.Day.ToString() de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[DateTime.UtcNow.Month] del @DateTime.UtcNow.Year.
+        </label>
+    </div>
+    @await Html.PartialAsync("_footer.cshtml", Model.AddressCampus)
+</body>
+</html>

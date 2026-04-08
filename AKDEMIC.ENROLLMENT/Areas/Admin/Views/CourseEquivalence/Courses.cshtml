@@ -1,0 +1,263 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.CourseEquivalence
+@model CoursesViewModel
+@{
+    ViewData["Title"] = "Gestión de Equivalencias";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Equivalencias", Controller = "CourseEquivalence", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Cursos" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "CourseEquivalence", new { area = "Admin" });
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @Model.Career - Malla Curricular @Model.NewCurriculumTerm
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @if (Model.NewCurriculumIsNew == true)
+                        {
+                            <form id="form_activatecurriculum" asp-action="ActivateCurriculum" asp-controller="CourseEquivalence" asp-area="Admin" asp-all-route-data="@(new Dictionary<string, string> { { "curriculumId", $"{Model.NewCurriculumTermId}"} })" method="post">
+                                <button id="submit_form_activatecurriculum" type="button" class="btn btn-sm btn-primary">ACTIVAR MALLA</button>
+                            </form>
+                        }
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <input type="hidden" id="NewCurriculumIsNew" value="@Model.NewCurriculumIsNew.ToString()" />
+            <input type="hidden" id="ActiveCurriculum" value="@Model.NewCurriculumIsActive.ToString()" />
+            @if (!Model.NewCurriculumIsNew)
+            {
+                <input id="cId2" asp-for="CurriculumId" hidden />
+            }
+            <div class="row m--margin-bottom-30">
+                <div class="col-md-3">
+                    <div><strong>Facultad</strong></div>
+                    <div><span>@Model.Faculty</span></div>
+                </div>
+                <div class="col-md-3">
+                    <div><strong>Escuela Profesional</strong></div>
+                    <div><span>@Model.Career</span></div>
+                </div>
+                <div class="col-md-3">
+                    <div><strong>Malla Curricular</strong></div>
+                    <div><span>@Model.NewCurriculumTerm</span></div>
+                </div>
+                <div class="col-md-3">
+                    <div><strong>Malla Curricular Anterior @(Model.OldCurriculumIsActive ? "(Activa)" : "")</strong></div>
+                    <div>
+                        <span>@Model.OldCurriculumTerm</span>
+
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                </div>*@
+
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="form-group m-form__group col-xl-4">
+                        <label>Programa Acad&eacute;mico</label>
+                        <select class="m-select2 select2-programs"></select>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered" id="course-datatable"></table>
+        </div>
+
+    </div>
+
+    @if (Model.NewCurriculumIsNew || Model.NewCurriculumIsActive)
+    {
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Procesar estudiantes - Malla Curricular @Model.OldCurriculumTerm @(Model.OldCurriculumIsActive ? "(Activa)" : "")
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <form id="studentsForm" class="m-form m-form--state" asp-action="ProcessStudents" asp-controller="CourseEquivalence" asp-area="Admin" enctype="multipart/form-data">
+                <div class="m-portlet__body">
+
+                    <div class="m-alert m-alert--icon alert alert-info" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="flaticon-exclamation"></i>
+                        </div>
+                        <div class="m-alert__text">
+                            El proceso actualizará el plan de estudios del estudiante seleccionado al plan de estudios activo, convalidando los cursos según la tabla de equivalencia.
+                            <br />Este proceso puede demorar varios minutos y una vez finalizado, el nuevo plan de estudios pasará a ser el plan activo de la escuela.
+                        </div>
+                    </div>
+
+                    <input asp-for="CurriculumId" id="cId" hidden />
+
+                    <div class="m-form--label-align-right m--margin-bottom-20">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-4">
+                                        <div class="m-input m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="students_table">
+                        <thead>
+                            <tr>
+                                <th>C&oacute;digo</th>
+                                <th>Estudiante</th>
+                                <th>Ciclo</th>
+                                <th>Plan</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </form>
+        </div>
+
+    }
+
+</div>
+
+<div class="modal fade" id="equivalence_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar equivalencia de curso
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-controller="CourseEquivalence" asp-action="CreateCourseEquivalence">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="@Model.CurriculumId" hidden="hidden" />
+
+                    <input id="AcademicYearCourseId" name="AcademicYearCourseId" value="" hidden="hidden" />
+
+                    <div class="form-group m-form__group">
+                        <label for="OldAcademicYearCourseId">Seleccione el curso equivalente</label>
+                        <select id="OldAcademicYearCourseId" name="OldAcademicYearCourseId" required>
+                            <option></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label class="m-checkbox">
+                                <input name="ReplaceGrade" id="ReplaceGrade" class="form-control" type="checkbox" value="true" />   <label for="ReplaceGrade">Reemplazar la nota con la obtenida en el curso anterior</label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group m-form__group">
+                        <div class="m-checkbox-list">
+                            <label class="m-checkbox">
+                                <input name="IsOptional" id="IsOptional" class="form-control" type="checkbox" value="true" />   <label for="IsOptional">Solo será necesario cumplir con uno de los cursos</label>
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="process_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleProcessModalLabel">
+                    Procesar estudiante
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-process-form" asp-controller="CourseEquivalence" asp-action="ProcessModalStudent" asp-area="Admin" asp-route-curriculumId="@Model.CurriculumId" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="proccess-msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="proccess-msg-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="studentId" name="StudentId" value="" />
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Resoluci&oacute;n</label>
+                        <div class="custom-file">
+                            <input type="file" name="File" class="custom-file-input" id="file" accept="application/msword, application/pdf">
+                            <label class="custom-file-label" for="file" id="fileLabel">Buscar archivo...</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label class="required-form-label">Observaci&oacute;n</label>
+                        <input id="observationStudent" type="text" placeholder="Observaci&oacute;n" name="ObservationStudent" value="" class="form-control m-input" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/courseequivalence/courses.js" asp-append-version="true"></script>
+}
+

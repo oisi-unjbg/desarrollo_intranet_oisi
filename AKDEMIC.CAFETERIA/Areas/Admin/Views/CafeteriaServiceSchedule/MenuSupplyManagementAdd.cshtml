@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Listado de semanas", Action= "Index", Controller= "CafeteriaServiceSchedule", Area="Admin" },
+new BreadcrumbViewData { Name = "Listado de días", Url = Url.Action("EditWeek","CafeteriaServiceSchedule", new { Area = "Admin", id = ViewData["weekId"] } ) },
+new BreadcrumbViewData { Name = "Gestión de turnos", Url = Url.Action("TurnManagement","CafeteriaServiceSchedule", new { Area = "Admin", weekId = ViewData["weekId"]  , cafeteriaweeklyscheduleId = ViewData["cafeteriaweeklyscheduleId"]  }) },
+new BreadcrumbViewData { Name = "Gestión de insumos para el menú" }
+
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Gestión de insumos para el menú
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="weekId" name="weekId" value="@(ViewData["weekId"])" />
+        <input type="hidden" id="cafeteriaweeklyscheduleId" name="cafeteriaweeklyscheduleId" , value="@(ViewData["cafeteriaweeklyscheduleId"])" />
+        
+        <input type="hidden" id="turnId" name="turnId" , value="@(ViewData["turnId"])" />
+        <div class="m-portlet__body">
+            <div class="m-form__section m-form__section--first">
+                <form id="menu_plate_form" method="post">
+                    <input type="hidden" id="turnDetailId" name="turnDetailId" , value="@(ViewData["turnDetailId"])" />
+                    <div class="m-form__heading">
+                        <h4 class="m-form__heading-title">1. Datos del menú:</h4>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label>Descripci&oacute;n del menú</label>
+                            <textarea id="menu_description" style="resize:none; height:70px;" name="Description" class="form-control" autocomplete="off" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-12" style="text-align:right;">
+                            <button class="btn btn-md btn-brand" type="submit">
+                                <span>
+                                    <i class="la la-save"></i>
+                                    Guardar
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="m-form__seperator m-form__seperator--dashed"></div>
+            @**@
+            <div class="m-form__section m-form__section--last" >
+                <div class="m-form__heading">
+                    <h4 class="m-form__heading-title">2. Insumos de preparación:</h4>
+                </div>
+                <form id="menu_plate_detail_form" method="post">
+                    <div class="form-group row">
+                        <input type="hidden" name="menuPlateAdded" />
+                        <input type="hidden" name="turnAdded" />
+                        <div class="col-5">
+                            <div class="form-group m-form__group">
+                                <label>Proveedor:</label>
+                                <select id="provider_select" class="m-select2">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <div class="form-group m-form__group">
+                                <label>Insumo:</label>
+                                <select id="supply_select" class=" form-control" disabled required>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-1">
+                            <div class="form-group m-form__group">
+                                <label>Cantidad</label>
+                                <input type="text" id="quantity" class=" form-control" name="quantity" required />
+                            </div>
+                        </div>
+                        <div class="col-1">
+                            <div class="form-group m-form__group">
+                                <label>&nbsp;</label>
+                                <button style="display: block;" type="submit" class="btn btn-success" disabled id="btn-add-menu-supply"><i class="flaticon-add-circular-button"></i></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </form>
+                <table class="table table-striped table-bordered" id="menu-plate-datatable"></table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/cafeteriaServiceSchedule/menusupplyadd.js"></script>
+}

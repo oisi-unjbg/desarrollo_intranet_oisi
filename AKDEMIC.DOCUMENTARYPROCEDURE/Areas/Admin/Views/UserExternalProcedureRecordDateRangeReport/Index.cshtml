@@ -1,0 +1,140 @@
+﻿
+@{
+    ViewData["Title"] = "Reportes de Expedientes de Trámites Externos por Rango de Fechas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes de Expedientes de Trámites Externos" }
+};
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reporte de Expedientes de Trámites Externos por Rango de Fechas
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span>
+                            <i class="la la-download"></i>
+                            <span>Descargar</span>
+                        </span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right stefanvdotherdown" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 40px, 0px);">
+                        <a class="dropdown-item" href="#" onclick="userExternalProcedureRecord.download.load.excel(this, event)">
+                            <i class="la la-file-excel-o"></i> Generar Excel
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="userExternalProcedureRecord.download.load.pdf(this, event)">
+                                <i class="la la-file-pdf-o"></i> Generar PDF
+                            </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-external-procedure-record-date-range-report-header-form">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-4">
+                                <label for="StartDate" class="required-form-label">Fecha de Inicio</label>
+                                <div class="input-group">
+                                    <input name="StartTime" type="text" class="form-control m-input start-date-datepicker" readonly required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                            <div class="form-group m-form__group col-md-4">
+                                <label name="EndDate">Fecha de Fin</label>
+                                <div class="input-group">
+                                    <input name="EndDate" type="text" class="form-control m-input end-date-datepicker" readonly required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-md-none m--margin-bottom-10"></div>
+                            </div>
+                            <div class="form-group m-form__group col-md-4">
+                                <label for="Total">Número de Expedientes de Trámites Externos Gestionados</label>
+                                <input name="Total" type="text" class="form-control m-input user-external-procedure-record-total" placeholder="Número de Expedientes de Trámites Externos Gestionados" disabled readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-row--no-padding m-row--col-separator-xl">
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Tipos de Expedientes Documentarios
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Tipos de Expedientes Documentarios de los expedientes de los trámites externos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="user-external-procedure-record-documentary-record-type-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Tipos de Documentos
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Tipos de Documentos de los expedientes de los trámites externos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="user-external-procedure-record-document-type-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="m-widget14">
+                        <div class="m-widget14__header">
+                            <h3 class="m-widget14__title">
+                                Tipos de Asuntos
+                            </h3>
+                            <span class="m-widget14__desc">
+                                Tipos de Asuntos de los expedientes de los trámites externos
+                            </span>
+                        </div>
+                        <div class="m-widget14__chart">
+                            <div class="chart-container">
+                                <canvas id="user-external-procedure-record-subject-type-chart-get"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <table id="user-external-procedure-record-datatable-get" class="table table-striped"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/userexternalprocedurerecorddaterangereport/index.js" asp-append-version="true"></script>
+}

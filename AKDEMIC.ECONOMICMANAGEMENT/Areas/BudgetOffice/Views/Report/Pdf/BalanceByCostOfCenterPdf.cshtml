@@ -1,0 +1,134 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.BudgetOffice.ViewModels.ReportViewModels.BalanceByCostOfCenterViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Logo" />
+        <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">OFICINA DE TESORERIA </P>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px;" class="negrita">
+            SALDO PRESUPUESTAL POR CENTRO DE COSTOS
+        </p>
+        <p style="margin:0px;text-transform: uppercase;font-size:10px;" class="negrita">OFICINA DE TESORERIA</p>
+        <p style="margin:0px;text-transform: uppercase;font-size:10px;" class="negrita">@Model.Day de @Model.Month del @Model.Year</p>
+        <br />
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">C&oacute;digo</th>
+                <th style="background-color:lightgray;text-align:left;" class="border">Centro de Costo</th>
+                <th style="background-color:lightgray" class="border">Saldo</th>
+                <th style="background-color:lightgray" class="border">Saldo disponible</th>
+
+            </tr>
+            @for (int i = 0; i < Model.Result.Count; i++)
+            {
+                <tr>
+                    <td class="border">@Model.Result[i].Code</td>
+                    <td class="border" style="text-align: left; font-size:10px;">@Model.Result[i].Dependency</td>
+                    <td class="border" style="font-size:10px;">@Model.Result[i].Balance</td>
+                    <td class="border" style="font-size:10px;">@Model.Result[i].Available</td>
+                </tr>
+            }
+            @if (Model.Result.Count == 0)
+            {
+                <tr>
+                    <td colspan="9" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

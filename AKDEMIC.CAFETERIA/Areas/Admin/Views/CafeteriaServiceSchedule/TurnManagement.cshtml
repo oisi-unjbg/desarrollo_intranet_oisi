@@ -1,0 +1,301 @@
+﻿@{
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Listado de semanas", Action= "Index", Controller= "CafeteriaServiceSchedule", Area="Admin" },
+new BreadcrumbViewData { Name = "Listado de días", Url = Url.Action("EditWeek","CafeteriaServiceSchedule", new { Area = "Admin", id = ViewData["weekId"] } ) },
+new BreadcrumbViewData { Name = "Gestión de turnos" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Gestión de turnos
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="weekId" name="weekId" value="@(ViewData["weekId"])" />
+        <input type="hidden" id="cafeteriaweeklyscheduleId" name="cafeteriaweeklyscheduleId" , value="@(ViewData["cafeteriaweeklyscheduleId"])" />
+        <div class="m-portlet__body">
+            <div class="m-form m-form--label-align-right m--margin-top-5 m--margin-bottom-30">
+                <form id="management_turn_form" method="post">
+                    <div class="modal-body">
+                        <div class="form-group row">
+                            <div class="col-4">
+                                <div class="form-group m-form__group">
+                                    <label for="Type">Turno</label>
+                                    <select id="Type" name="Type" class="form-control m-input" placeholder="Tipo" required>
+                                        @foreach (var item in ConstantHelpers.CAFETERIA_TURN_TYPE.VALUES)
+                                        {
+                                            <option value="@(item.Key)">@item.Value</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group m-form__group">
+                                    <label for="StartTime">Hora de inicio</label>
+                                    <input id="a_StartTime" name="StartTime" class="form-control m-input" placeholder="Hora de inicio">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group m-form__group">
+                                    <label for="EndTime">Hora de finalización</label>
+                                    <input id="a_EndTime" name="EndTime" class="form-control m-input" placeholder="Hora de finalización">
+                                </div>
+                            </div>
+
+                        </div>
+                        @*<div class="form-group row">
+                                <div class="col-12">
+                                    <label>Descripci&oacute;n del menú</label>
+                                    <textarea style="resize:none; height:70px;" name="Description" class="form-control" autocomplete="off"> </textarea>
+                                </div>
+                            </div>*@
+                        <div class="form-group row">
+                            <div class="col-12" style="text-align:right;">
+                                <button class="btn btn-md btn-brand" type="submit">
+                                    <span>
+                                        <i class="la la-save"></i>
+                                        Guardar
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <table class="table table-striped table-bordered" id="management-turn-datatable"></table>
+                    </div>
+                </form>
+            </div>
+            <table class="table table-striped table-bordered" id="turn-management-datatable"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="menuplate_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Gestión del menú</h5>
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="m-form__section m-form__section--first">
+                    <form id="menu_plate_form" method="post">
+                        <input type="hidden" name="TurnDetailId" />
+                        <div class="m-form__heading">
+                            <h4 class="m-form__heading-title">1. Datos del menú:</h4>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="m-form__group-sub col-lg-12">
+                                <label>Descripci&oacute;n del menú</label>
+                                <textarea id="menu_description" style="resize:none; height:70px;" name="Description" class="form-control" autocomplete="off" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-12" style="text-align:right;">
+                                <button class="btn btn-md btn-brand" type="submit">
+                                    <span>
+                                        <i class="la la-save"></i>
+                                        Guardar
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="m-form__seperator m-form__seperator--dashed"></div>
+                @**@
+                <div class="m-form__section m-form__section--last" id="Toogle">
+                    <div class="m-form__heading">
+                        <h4 class="m-form__heading-title">2. Insumos de preparación:</h4>
+                    </div>
+                    <form id="menu_plate_detail_form" method="post">
+                        <div class="form-group row">
+                            <input type="hidden" name="menuPlateAdded" />
+                            <input type="hidden" name="turnAdded" />
+                            <div class="col-5">
+                                <div class="form-group m-form__group">
+                                    <label>Proveedor:</label>
+                                    <select id="provider_select" class="m-select2">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="form-group m-form__group">
+                                    <label>Insumo:</label>
+                                    <select id="supply_select" class=" form-control" disabled required>
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-1">
+                                <div class="form-group m-form__group">
+                                    <label>Cantidad</label>
+                                    <input type="text" id="quantity" class=" form-control" name="quantity" required />
+                                </div>
+                            </div>
+                            <div class="col-1">
+                                <div class="form-group m-form__group">
+                                    <label>&nbsp;</label>
+                                    <button style="display: block;" type="submit" class="btn btn-success"><i class="flaticon-add-circular-button"></i></button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </form>
+                    <table class="table table-striped table-bordered" id="menu-plate-datatable"></table>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit_turn_management_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar turno</h5>
+            </div>
+
+            <form id="management_turn_form_edit" method="post">
+                <input type="hidden" name="Id" id="e_Id" value="" />
+
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="col-12">
+                            <div class="form-group m-form__group">
+                                <label for="e_Type">Turno</label>
+                                <select id="e_Type" name="Type" class="form-control m-input" placeholder="Tipo" required>
+                                    @foreach (var item in ConstantHelpers.CAFETERIA_TURN_TYPE.VALUES)
+                                    {
+                                        <option value="@(item.Key)">@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-12">
+                            <div class="form-group m-form__group">
+                                <label for="e_StartTime">Hora de inicio</label>
+                                <input id="e_StartTime" name="StartTime" class="form-control m-input" placeholder="Hora de inicio">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-12">
+                            <div class="form-group m-form__group">
+                                <label for="e_EndTime">Hora de finalización</label>
+                                <input id="e_EndTime" name="EndTime" class="form-control m-input" placeholder="Hora de finalización">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-12" style="text-align:right;">
+                            <button class="btn btn-md btn-brand" type="submit" autocomplete="off">
+                                <span>
+                                    <i class="la la-save"></i>
+                                    Guardar
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="menuplate_modal_edit" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edición del menú</h5>
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="m-form__section m-form__section--first">
+                    <form id="menu_plate_form_edit" method="post">
+                        <div class="m-form__heading">
+                            <h4 class="m-form__heading-title">1. Datos del menú:</h4>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="m-form__group-sub col-lg-12">
+                                <label>Descripci&oacute;n del menú</label>
+                                <textarea style="resize:none; height:70px;" name="Description_edit" class="form-control" autocomplete="off" required></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="m-form__seperator m-form__seperator--dashed"></div>
+                @**@
+                <div class="m-form__section m-form__section--last">
+                    <div class="m-form__heading">
+                        <h4 class="m-form__heading-title">2. Insumos de preparación:</h4>
+                    </div>
+                    <form id="menu_plate_detail_form_edit" method="post">
+                        <div class="form-group row">
+                            @*<input type="hidden" name="menuPlateAdded" />
+                                <input type="hidden" name="turnAdded" />*@
+                            <div class="col-5">
+                                <div class="form-group m-form__group">
+                                    <label>Proveedor:</label>
+                                    <select id="provider_select_edit" class="m-select2">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="form-group m-form__group">
+                                    <label>Insumo:</label>
+                                    <select id="supply_select_edit" class=" form-control" disabled>
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-1">
+                                <div class="form-group m-form__group">
+                                    <label>Cantidad</label>
+                                    <input type="text" id="quantity_edit" class=" form-control" name="quantity_edit" />
+                                </div>
+                            </div>
+                            <div class="col-1">
+                                <div class="form-group m-form__group">
+                                    <label>&nbsp;</label>
+                                    <button style="display: block;" type="submit" class="btn btn-success"><i class="flaticon-add-circular-button"></i></button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </form>
+                    <table class="table table-striped table-bordered" id="menu-plate-edit-datatable"></table>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @*<script src="//cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>*@
+    <script src="~/js/areas/admin/cafeteriaServiceSchedule/turn-management.js"></script>
+}

@@ -1,0 +1,342 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Index";
+    ViewBag.Section = "Tests";
+}
+@section angular {
+    <script src="~/js/duplicate.js"></script>
+    <script src="~/app/Controllers/EvaluationController.js" asp-append-version="true"></script>
+}
+@section scripts{
+    <script src="~/js/shared.js"></script>
+    <script src="~/lib/jquery.countdown-2.2.0/jquery.countdown.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script>
+        $("html").css("pointer-events", "none");
+        //window.onbeforeunload = function () {
+        //    return "¿Está seguro que desea salir de esta página?";
+        //};
+        //window.onunload = function () {
+            //$("#before").click();
+        //}
+                                    //$(window).unload(function () {
+                                    //    $("#before").click();
+                                    //});
+    </script>
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/upload/uploadbutton.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/upload/jquery.fileupload.css" />
+    <link asp-append-version="true" rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexEvaluations.css")">
+}
+<input id="resolutionId" value="@ViewBag.ResolutionId" hidden>
+<div ng-controller="ListAllQuestions">
+    <div class="row" style="padding: 5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{Evaluation.sectionId}}">{{Evaluation.section}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Evaluation" style="width: 17px;" /></li>
+            <li><a href="@Url.Action("ListAllTests", "Evaluations")?s={{Evaluation.sectionId}}">@SharedLocalizer["BreadCrumpsTests"]</a></li>
+            <li class="breadcrumb-active"><a href="#">{{Evaluation.nombre}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Evaluation" style="width: 17px;" /></li>
+        </ul>
+    </div>
+    <div class="row question-list">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" style="height:28px" />
+                <span class="title-header">&nbsp; {{Evaluation.nombre}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Evaluation" style="width: 17px;" />
+            </div>
+
+            <div class="col-lg-12" style="display:inline;">
+                <span class="active" id="clock" style="margin-top:5px;"></span>
+            </div>
+            <div class="col-lg-12" id="box-Announcement">
+                <progress class="progress progress-success progress-striped progress-animated" id="progressbar" value="0" max="100">0%</progress>
+                <div ng-if="!listquestions" class="row-Announcement row-eq-height">
+                    <div class="center-block" style="width:10%;margin-left: 5px;">
+                        <div class="row img-Announcement center-block" style="margin: 0 auto;">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-answers.svg" style="max-width: 50px;margin: auto;" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:10px;width:90%">
+                        <div class="timeline-wrapper" style="padding: 0px 16px;">
+                            <div class="timeline-item">
+                                <div class="animated-background" style="height:126px">
+                                    <div class="background-masker header-top"></div>
+                                    <div class="background-masker header-right" style="left:40%"></div>
+                                    <div class="background-masker header-bottom"></div>
+                                    <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                    <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                    <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                    <div class="background-masker content-second-line" style="top:46px"></div>
+                                    <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                    <div class="background-masker content-third-line" style="top:59px"></div>
+                                    <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                                    <div class="background-masker content-third-line" style="top:73px"></div>
+                                    <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                    <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                    <div class="background-masker content-third-end" style="top:104px;left:40%"></div>
+                                    <div class="background-masker content-third-line" style="top: 112px"></div>
+                                    <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="!listquestions" class="row-Announcement row-eq-height">
+                    <div class="center-block" style="width:10%;margin-left: 5px;">
+                        <div class="row img-Announcement center-block" style="margin: 0 auto;">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-answers.svg" style="max-width: 50px;margin: auto;" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:10px;width:90%">
+                        <div class="timeline-wrapper" style="padding: 0px 16px;">
+                            <div class="timeline-item">
+                                <div class="animated-background" style="height:126px">
+                                    <div class="background-masker header-top"></div>
+                                    <div class="background-masker header-right" style="left:40%"></div>
+                                    <div class="background-masker header-bottom"></div>
+                                    <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                    <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                    <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                    <div class="background-masker content-second-line" style="top:46px"></div>
+                                    <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                    <div class="background-masker content-third-line" style="top:59px"></div>
+                                    <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                                    <div class="background-masker content-third-line" style="top:73px"></div>
+                                    <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                    <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                    <div class="background-masker content-third-end" style="top:104px;left:40%"></div>
+                                    <div class="background-masker content-third-line" style="top: 112px"></div>
+                                    <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="!listquestions" class="row-Announcement row-eq-height">
+                    <div class="center-block" style="width:10%;margin-left: 5px;">
+                        <div class="row img-Announcement center-block" style="margin: 0 auto;">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-answers.svg" style="max-width: 50px;margin: auto;" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:10px;width:90%">
+                        <div class="timeline-wrapper" style="padding: 0px 16px;">
+                            <div class="timeline-item">
+                                <div class="animated-background" style="height:126px">
+                                    <div class="background-masker header-top"></div>
+                                    <div class="background-masker header-right" style="left:40%"></div>
+                                    <div class="background-masker header-bottom"></div>
+                                    <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                    <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                    <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                    <div class="background-masker content-second-line" style="top:46px"></div>
+                                    <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                    <div class="background-masker content-third-line" style="top:59px"></div>
+                                    <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                                    <div class="background-masker content-third-line" style="top:73px"></div>
+                                    <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                    <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                    <div class="background-masker content-third-end" style="top:104px;left:40%"></div>
+                                    <div class="background-masker content-third-line" style="top: 112px"></div>
+                                    <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="!listquestions" class="row-Announcement row-eq-height">
+                    <div class="center-block" style="width:10%;margin-left: 5px;">
+                        <div class="row img-Announcement center-block" style="margin: 0 auto;">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-answers.svg" style="max-width: 50px;margin: auto;" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:10px;width:90%">
+                        <div class="timeline-wrapper" style="padding: 0px 16px;">
+                            <div class="timeline-item">
+                                <div class="animated-background" style="height:126px">
+                                    <div class="background-masker header-top"></div>
+                                    <div class="background-masker header-right" style="left:40%"></div>
+                                    <div class="background-masker header-bottom"></div>
+                                    <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                    <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                    <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                    <div class="background-masker content-second-line" style="top:46px"></div>
+                                    <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                    <div class="background-masker content-third-line" style="top:59px"></div>
+                                    <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                                    <div class="background-masker content-third-line" style="top:73px"></div>
+                                    <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                    <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                    <div class="background-masker content-third-end" style="top:104px;left:40%"></div>
+                                    <div class="background-masker content-third-line" style="top: 112px"></div>
+                                    <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="!listquestions" class="row-Announcement row-eq-height">
+                    <div class="center-block" style="width:10%;margin-left: 5px;">
+                        <div class="row img-Announcement center-block" style="margin: 0 auto;">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-answers.svg" style="max-width: 50px;margin: auto;" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:10px;width:90%">
+                        <div class="timeline-wrapper" style="padding: 0px 16px;">
+                            <div class="timeline-item">
+                                <div class="animated-background" style="height:126px">
+                                    <div class="background-masker header-top"></div>
+                                    <div class="background-masker header-right" style="left:40%"></div>
+                                    <div class="background-masker header-bottom"></div>
+                                    <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                    <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                    <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                    <div class="background-masker content-second-line" style="top:46px"></div>
+                                    <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                    <div class="background-masker content-third-line" style="top:59px"></div>
+                                    <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                                    <div class="background-masker content-third-line" style="top:73px"></div>
+                                    <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                    <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                    <div class="background-masker content-third-end" style="top:104px;left:40%"></div>
+                                    <div class="background-masker content-third-line" style="top: 112px"></div>
+                                    <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row-Announcement row-eq-height">
+                    <div ng-bind-html="html(Evaluation.description);"></div>
+                </div>
+                <div ng-if="Evaluation.questionPaging == true" class="" style="background-color:transparent;display:flex;">
+                    <div ng-if="Evaluation.goBack == true">
+                        <button class="btn btn-sm" style="background-color:gray;" ng-click="prevQuestion();" ng-disabled="questionIndex <= 0">@SharedLocalizer["Previous"]</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm" style="background-color:gray;" ng-click="nextQuestion();" ng-disabled="questionIndex == listquestions.length - 1">@SharedLocalizer["Next"]</button>
+                    </div>
+                    <b style="margin: 7px 0px 0px 5px;">Pregunta {{questionIndex + 1}} de {{listquestions.length}}.</b>
+                </div>
+                <div class="" ng-repeat=" (questionindex, question) in listquestions" ng-show="($index == questionIndex) || Evaluation.questionPaging == false">
+                    
+                           
+                    <div class="row-Announcement row-eq-height" ng-if="activeQuestionIndex==$index || !Evaluation.showAll" style="display:flex;">
+                        <div class="center-block" style="text-align: center; width: 10%;">
+                            <div class="row img-Announcement center-block">
+                                <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-answers.svg" style="max-width: 50px;margin: auto;" />
+                            </div>
+                            <label style="text-align: center;">
+                                @SharedLocalizer["EvaluationsAddQuestionsLabelValue"] {{question.value.toFixed(2)}}
+                            </label>
+                        </div>
+                        <div class="item-Announcement" style="width:90%">
+                            <div class="form-group">
+                                <div class="">
+                                    <h3 class="title-def" style="margin-bottom: 10px;">
+                                        @SharedLocalizer["IndexEvaluationQuestion"] {{$index+1}} &emsp;
+                                    </h3>
+                                </div>
+                            </div>
+                            <div ng-if="(question.type=='TF')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_TF.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='LW')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_LW.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='PA')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_PA.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='DI')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_DI.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='DT')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_DT.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='EN')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_EN.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='MC')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_MC.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='SC')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_SC.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='CA')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_CA.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='NU')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_NU.cshtml")
+                            </div>
+                            <div ng-if="(question.type=='IE')">
+                                @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_IE.cshtml")
+                            </div>
+                            <div class="col-md-12 row">
+                                <div ng-if="question.type=='EN'" style="text-align: right;">
+                                    <br />
+                                    <span class="btn btn-success fileinput-button" style="margin:0 5px;">
+                                        <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                                        <span>@SharedLocalizer["AddFile"]</span>
+                                        <input type="hidden" class="list-position" value="{{$index}}" />
+                                        <input ng-model="question.fileVal" class="imgInp imgInp-{{$index}}" type="file" name="File" data-title="@SharedLocalizer["AlertUploadLargeFile"]" data-title2="@SharedLocalizer["ErrorMessageAlert"]" data-subtitle="@String.Format(SharedLocalizer["FileSizeMaximun"].Value,20)" data-subtitle2="@SharedLocalizer["EmptyFile"]" data-answer="@SharedLocalizer["ButtonOkMessageAlert"]" multiple>
+                                    </span>
+                                    <small class="blah small-{{$index}}" style="margin-right: 5px;float:left;white-space:break-spaces"></small>
+                                    <i style="cursor: pointer;" ng-show="question.fileVal != '' && question.fileVal != null" class="fa fa-trash" ng-click="clearFile($index);"></i>
+                                    <br />
+                                    <small style="margin:0 5px;">@string.Format(SharedLocalizer["FileSizeMaximun"].Value, AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="Evaluation.questionPaging == true" class="" style="background-color:transparent;display:flex;">
+                    <div ng-if="Evaluation.goBack == true">
+                        <button class="btn btn-sm" style="background-color:gray;" ng-click="prevQuestion();" ng-disabled="questionIndex <= 0">@SharedLocalizer["Previous"]</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm" style="background-color:gray;" ng-click="nextQuestion();" ng-disabled="questionIndex == listquestions.length - 1">@SharedLocalizer["Next"]</button>
+                    </div>
+                    <b style="margin: 7px 0px 0px 5px;">Pregunta {{questionIndex + 1}} de {{listquestions.length}}.</b>
+                </div>
+            </div>
+            <div class="col-lg-12" style="height: 70px;">
+                <a ng-show="Evaluation.questionPaging == false || questionIndex == listquestions.length - 1" ng-if="listquestions" ng-click="beforeEndEvaluationStd('@SharedLocalizer["ConfirmSendExamBodyMessage"]','@SharedLocalizer["SendEvaluationButton"]','@SharedLocalizer["ButtonOkMessageAlert"]','@SharedLocalizer["ButtonCancelMessageAlert"]');(end=true);" class="btn" style="background-color:#66a739" id="sendeva">@SharedLocalizer["SendEvaluationButton"]</a>
+                <a ng-if="listquestions" ng-click="EndEvaluationStd(EvaluationId, false);(end=true);" class="btn" style="background-color:#2244FF">@SharedLocalizer["Guardar examen"]</a>                
+            </div>
+            <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader" class="row row-body ps-container ps-theme-default">
+                <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+
+    <div id="qualification" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="col-xl-12">
+                            <div style="width:100%;position: relative;height:500px;">
+                                <iframe id="officeViewer" src="" style="overflow:auto;height: 100%;width: 100%;position: absolute;right: 0;top: 0;display:none;"></iframe>
+                                <iframe id="pdfViewer" src="" frameborder="0" width="100%" height="100%" marginheight="0" marginwidth="0" style="display:none;"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;border-radius: 5px;" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

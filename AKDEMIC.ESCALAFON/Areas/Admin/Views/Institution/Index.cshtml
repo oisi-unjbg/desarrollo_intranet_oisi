@@ -1,0 +1,212 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Admin.ViewModels.InstitutionViewModels.InstitutionViewModel
+
+@{
+    ViewData["Title"] = "Gestión de Instituciones";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData {Name="Gestión de Instituciones", Controller=null, Action=null},
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption" style="width:100%">
+                <div class="m-portlet__head-title" style="width:100%;display: block;">
+                    <h3 class="m-portlet__head-text" style="display:initial;">
+                        @ViewData["Title"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button id="download-template" type="button" class="btn btn-info m-btn m-btn--icon m--margin-right-10">
+                    <span>
+                        <i class="la la-download"></i>
+                        <span>Template</span>
+                    </span>
+                </button>
+                <button type="button" data-toggle="modal" data-target="#excelModal" class="btn btn-success m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-upload"></i>
+                        <span>Importar</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button type="button" data-toggle="modal" data-target="#addModal" class="btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva Institución</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+<!--Add Modal-->
+<div class="modal fade" id="addModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar Institución
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" class="m-form m-form--state m-form--fit" asp-controller="Institution" asp-action="Add" asp-area="Admin" method="post">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="required-form-label">Nombre:</label>
+                            <input asp-for="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tipo:</label>
+                            <select name="InstitutionType" class="form-control m-input m-select2">
+                                <option value="0" disabled selected>Seleccione un Tipo</option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label asp-for="IsTop1000" class="required-form-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="IsTop1000" class="switch_isTop1000" type="checkbox" value="true" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--Edit Modal-->
+<div class="modal fade" id="editModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar Institución
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" class="m-form m-form--state m-form--fit" asp-controller="Institution" asp-action="Update" asp-area="Admin" method="post">
+                <input asp-for="Id" hidden>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Nombre:</label>
+                            <input asp-for="Name" type="text" class="form-control m-input" placeholder="Nombre" required>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label class="form-control-label">Tipo:</label>
+                            <select name="InstitutionType" class="form-control m-input m-select2">
+                                <option value="-1" disabled selected>Seleccione un Tipo</option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-md-12">
+                            <label asp-for="IsTop1000" class="required-form-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="IsTop1000" class="switch_isTop1000" type="checkbox" value="true" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--UploadExcel Modal-->
+<div class="modal fade" id="excelModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Subir Excel
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="excel-form" class="m-form m-form--state m-form--fit" asp-controller="Institution" asp-action="UploadInstitutionExcel" asp-area="Admin" method="post" enctype="multipart/form-data">
+                <input asp-for="Id" hidden>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-md-12">
+                            <label>Usar el Archivo de Template</label>
+                            <div class="custom-file">
+                                <input type="file" name="format" class="custom-file-input" id="format" required>
+                                <label class="custom-file-label" for="customFile" id="fileLabel">Buscar archivo...</label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button id="btnUploadExcel" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/institution/index.js" asp-append-version="true"></script>
+}
+
+
+
+

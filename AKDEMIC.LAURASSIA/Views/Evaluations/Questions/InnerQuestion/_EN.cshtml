@@ -1,0 +1,12 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-class="{result:!question.vistaprevia}" class="col-md-12" style="background-color: #F1F2F2;width: 100%;margin: -8px;">
+    <label style="white-space: pre-wrap;"><text ng-bind-html="html(question.description)"></text></label>
+
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_Image_Preview.cshtml")
+
+    <textarea ng-model="listquestions[questionindex].essay" ng-blur="SaveProgress(question.questionId,Evaluation.examId)" style="margin-top: 0px; margin-bottom: 0px; height: 102px; width: 100%;"></textarea>
+</div>                                                               
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">         
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.feedback)"></div>
+</div>

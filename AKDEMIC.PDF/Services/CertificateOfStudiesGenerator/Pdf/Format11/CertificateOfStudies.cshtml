@@ -1,0 +1,767 @@
+﻿@*@using AKDEMIC.CORE.Extensions;
+@model AKDEMIC.PDF.Services.CertificateOfStudiesGenerator.Models.CertificateOfStudiesModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificado de Estudios</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .document-header div {
+            text-align: center;
+        }
+
+        .university-name {
+            font-family: Georgia;
+            font-size: 20px;
+            padding: 10px;
+        }
+
+        .company-name {
+            font-family: Georgia;
+            font-size: 30px;
+            padding: 10px;
+            font-style: oblique;
+            text-decoration: underline;
+        }
+
+        .area-name {
+            font-size: 16px;
+            padding: 5px;
+            font-weight: bold;
+        }
+
+        .office-name {
+            padding: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .address-text {
+            padding: 0 0 10px 0;
+            font-size: 12px;
+        }
+
+        .header-image.left {
+            float: left;
+            max-height: 200px;
+            max-width: 200px;
+        }
+
+        .header-image.right {
+            float: right;
+            max-height: 200px;
+            max-width: 200px;
+        }
+
+        table {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .minimalistBlack td, .minimalistBlack th {
+            border: 1px solid #000000;
+            padding: 3px !important;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .minimalistBlack thead {
+        }
+
+            .minimalistBlack thead th {
+                font-size: 15px;
+                font-weight: bold;
+                color: #000000;
+                text-align: center;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+        .minimalistBlack tfoot td {
+            font-size: 14px;
+        }
+
+        .minimalistBlack thead {
+            display: table-header-group
+        }
+
+        .minimalistBlack tfoot {
+            display: table-row-group
+        }
+
+        .minimalistBlack tr {
+            page-break-inside: avoid
+        }
+
+        .sign {
+            max-width: 95%;
+            text-align: center;
+            border: 1px solid #000000;
+            padding-top: 100px;
+        }
+
+            .sign.left {
+                margin-right: auto;
+            }
+
+            .sign.center {
+                margin: auto;
+            }
+
+            .sign.right {
+                margin-left: auto;
+            }
+
+            .sign span {
+                border-top: 1px solid #000000;
+                color: #000000;
+                width: 95%;
+                display: block;
+                margin: auto;
+                padding: 2px 0;
+            }
+
+        .FontCreated {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+
+        .footer {
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .container-document-detail {
+            width: 100%;
+        }
+
+        .document-detail {
+            margin-top: 10px !important;
+            font-size: 20px;
+            font-weight: 700;
+            width: 75%;
+        }
+
+            .document-detail p {
+                margin-bottom: 5px !important;
+            }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+
+        #th_rowspan_content {
+            page-break-inside: avoid;
+        }
+
+        table tr {
+            font-size: 13px;
+        }
+
+        #main_table_thead tr {
+            padding: 0px !important;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .no-signature {
+            width: 5%;
+            border: 4px solid white;
+        }
+
+        .signature {
+            /*color: red;*/
+            border-top: 1px solid;
+            font-size: 13px !important;
+            height: 30px !important;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+    <table>
+        <tr>
+            <th colspan="6">
+                <div class="document-header">
+                    <img class="header-image right" src="@Environment.CurrentDirectory/wwwroot/images/themes/@AKDEMIC.CORE.Helpers.GeneralHelpers.GetTheme()/logo-report.png" width="100" />
+                    <img class="header-image left" src="@Environment.CurrentDirectory/wwwroot/images/escudo.png" width="80" />
+                    <div>
+                        <div class="university-name" style="margin:0px; padding:0px;">
+                            <b> @AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</b>
+                        </div>
+                        <div class="university-name" style="margin:0px; padding:0px;">
+                            <b> DIRECCIÓN DE REGISTRO, MATRíCULAS Y ESTADÍSTICA</b>
+                        </div>
+                        <div class="company-name center" style="margin:0px; margin-top:8px !important; padding:0px;">
+                            <b>CERTIFICADO DE ESTUDIOS</b>
+                        </div>
+                    </div>
+                </div>
+
+
+                <table style="width:100%; font-size:16px !important; margin-top:20px !important; margin-bottom:30px !important; text-align:left !important; font-style:oblique !important;">
+                    <tr>
+                        <td class="bold">FACULTAD</td>
+                        <td width="5%">:</td>
+                        <td>@Model.Student.Faculty</td>
+                    </tr>
+                    <tr>
+                        <td class="bold">ESCUELA</td>
+                        <td>:</td>
+                        <td>@Model.Student.Career</td>
+                        <td style="text-align:right !important;">@(string.IsNullOrEmpty(Model.UserProcedureCode) ? "" : $"N° {Model.UserProcedureCode}")</td>
+                    </tr>
+                    <tr>
+                        <td class="bold">CERTIFICA QUE DON(ÑA)</td>
+                        <td>:</td>
+                        <td>@Model.Student.FullName</td>
+                    </tr>
+                    <tr>
+                        <td class="bold">N° DE MATRÍCULA</td>
+                        <td>:</td>
+                        <td>@Model.Student.UserName</td>
+                    </tr>
+                </table>
+
+                <table style="width:100%; font-size:16px !important; margin-bottom:15px !important; text-align:left !important; font-style:oblique !important; font-weight:normal !important;">
+                    <tr>
+                        <td>
+                            El Director de la Dirección General de Matrícula, Registro y Estadística que suscribe, certifica que el alumno ha cursado las siguientes asignaturas :
+                        </td>
+                </table>
+            </th>
+        </tr>
+    </table>
+    <table>
+        <thead>
+            <tr class="minimalistBlack">
+                <th>Código</th>
+                <th>Asignaturas</th>
+                <th>Créditos</th>
+                <th>Nota <br /> Evaluación <br> Final </th>
+                <th>Fecha <br> de Acta</th>
+            </tr>
+        </thead>
+        <tbody class="minimalistBlack">
+
+            @foreach (var ct in Model.CourseTerms)
+            {
+                <tr>
+                    <td style="border-right:0px !important;"></td>
+                    <td style="border-left:0px !important; font-size:15px; font-weight: bold; text-align:left;" colspan="4"> @ct.Term </td>
+                </tr>
+                @foreach (var item in ct.Courses)
+                {
+                    <tr>
+                        <td>@item.Code </td>
+                        <td style="text-align:left !important;">@item.Name</td>
+                        <td>@item.Credits</td>
+                        <td>@item.Grade.ToString("00.00")</td>
+                        <td>@item.DateByConfiguration.ToLocalDateFormat()</td>
+                    </tr>
+                }
+            }
+
+        </tbody>
+    </table>
+
+    <table style="text-align:left;">
+        <tr>
+            <td colspan="11">
+                Así constan en las Actas de Evaluación Final que obran en la Dirección General de Matrícula, Registro y Estadística de la Universidad, a la que me remito. <br />
+                Cualquier enmendadura o anotación hecha a continuación de término de relación de curso, invalida la presente documentación.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="11">
+                &emsp;
+            </td>
+        </tr>
+        <tr>
+            <td>Cód. de Matrícula</td>
+            <td>:</td>
+            <td>@Model.Student.UserName</td>
+
+            <td width="20%"></td>
+
+            <td>Año de Ingreso</td>
+            <td>:</td>
+            <td>@Model.Student.AdmissionTermName</td>
+
+            <td width="20%"></td>
+
+            <td>Último año de estudios</td>
+            <td>:</td>
+            <td>@Model.Student.GraduationTermName</td>
+        </tr>
+        <tr>
+            <td>Año de Estudios</td>
+            <td>:</td>
+            <td colspan="9">@Model.Student.CurrentAcademicYear</td>
+        </tr>
+        <tr>
+            <td colspan="11" style="text-align:right !important;">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionLocation() , @DateTime.UtcNow.ToLocalDateFormat()</td>
+        </tr>
+    </table>
+
+    <table width="100%" style="margin-top:80px !important;">
+        <tr>
+            <td style="border-top:1px solid; text-align:center !important; font-size:12px !important;" width="25%">
+                Director General de Matrícula, <br />
+                Registro y Estadística
+            </td>
+            <td width="13%">
+                &emsp;
+            </td>
+            <td style="border-top:1px solid; text-align:center !important; font-size:12px !important;" width="25%">
+                Decano de Facultad
+            </td>
+            <td width="13%">
+                &emsp;
+            </td>
+            <td style="border-top:1px solid; text-align:center !important; font-size:12px !important;" width="25%">
+                Director de Escuela
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+*@
+@using AKDEMIC.CORE.Extensions;
+@model AKDEMIC.PDF.Services.CertificateOfStudiesGenerator.Models.CertificateOfStudiesModel
+@{
+    Layout = null;
+    var counter = 1;
+    var rowspan = 1;
+    var maxTableHigth_1 = 2044;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificado de Estudios</title>
+    <style>
+        body {
+            /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
+            font-family: sans-serif;
+        }
+
+        .document-header {
+            border-bottom: 1px solid black;
+            height: 110px !important;
+        }
+
+            .document-header div {
+                text-align: center;
+            }
+
+        .university-name {
+            font-family: Georgia;
+            font-size: 23px;
+            padding: 10px;
+        }
+
+        .document-name {
+            text-align: center;
+            font-family: Georgia;
+            font-size: 30px;
+            padding: 10px;
+            font-style: oblique;
+            text-decoration: underline;
+        }
+
+        .company-name {
+            font-family: Georgia;
+            font-size: 18px;
+            padding: 10px;
+        }
+
+        .area-name {
+            font-size: 16px;
+            padding: 5px;
+            font-weight: bold;
+        }
+
+        .office-name {
+            padding: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .address-text {
+            padding: 0 0 10px 0;
+            font-size: 12px;
+        }
+
+        .header-image.left {
+            float: left;
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+        .header-image.right {
+            float: right;
+            max-height: 100px;
+            max-width: 100px;
+        }
+
+
+        table.minimalistBlack {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+            table.minimalistBlack td, table.minimalistBlack th {
+                border: 1px solid #000000;
+                padding: 1.5px 1.5px !important;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            table.minimalistBlack thead {
+            }
+
+                table.minimalistBlack thead th {
+                    font-size: 15px;
+                    font-weight: bold;
+                    color: #000000;
+                    text-align: center;
+                    font-family: Arial, Helvetica, sans-serif;
+                }
+
+            table.minimalistBlack tfoot td {
+                font-size: 14px;
+            }
+
+            table.minimalistBlack thead {
+                display: table-header-group
+            }
+
+            table.minimalistBlack tfoot {
+                display: table-row-group
+            }
+
+            table.minimalistBlack tr {
+                page-break-inside: avoid
+            }
+
+        .sign {
+            max-width: 95%;
+            text-align: center;
+            border: 1px solid #000000;
+            padding-top: 100px;
+        }
+
+            .sign.left {
+                margin-right: auto;
+            }
+
+            .sign.center {
+                margin: auto;
+            }
+
+            .sign.right {
+                margin-left: auto;
+            }
+
+            .sign span {
+                border-top: 1px solid #000000;
+                color: #000000;
+                width: 95%;
+                display: block;
+                margin: auto;
+                padding: 2px 0;
+            }
+
+        .FontCreated {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+
+        .footer {
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .container-document-detail {
+            width: 100%;
+        }
+
+        .document-detail {
+            margin-top: 10px !important;
+            font-size: 17px;
+            font-weight: 700;
+            width: 75%;
+        }
+
+            .document-detail p {
+                margin-bottom: 5px !important;
+            }
+
+        .rotate {
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            width: 1.5em;
+        }
+
+            .rotate div {
+                -moz-transform: rotate(-90.0deg);
+                -o-transform: rotate(-90.0deg);
+                -webkit-transform: rotate(-90.0deg);
+                filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=0.083);
+                -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=0.083)";
+                margin-left: -15em;
+                margin-right: -15em;
+            }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+
+        #th_rowspan_content {
+            page-break-inside: avoid;
+        }
+
+        table tr {
+            font-size: 13px;
+        }
+
+        #main_table_thead tr {
+            padding: 0px !important;
+        }
+
+        .bold {
+            font-weight: bold !important;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="document-header">
+        <img class="header-image left" src="@Environment.CurrentDirectory/wwwroot/images/themes/@AKDEMIC.CORE.Helpers.GeneralHelpers.GetTheme()/logo-report.png" />
+
+        <img class="header-image right" style="visibility:hidden;" src="@Environment.CurrentDirectory/wwwroot/images/escudo.png" width="75" height="75" />
+
+        <div>
+            <div class="university-name" style="margin:0px; padding:0px; margin-top:20px !important; ">
+                <b> @AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionName().ToUpper()</b>
+            </div>
+            <div class="company-name center" style="margin:0px; margin-top:8px !important; padding:0px;">
+                <b>DIRECCIÓN DE REGISTRO, MATRÍCULA Y ESTADÍSTICA </b>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="margin-top:20px !important;">
+        <div class="document-name" style="margin:0px; margin-top:8px !important; padding:0px;">
+            <b>CERTIFICADO DE ESTUDIOS</b>
+        </div>
+    </div>
+
+    <table style="width:100%; font-size:16px !important; margin-top:20px !important; margin-bottom:30px !important; text-align:left !important; font-style:oblique !important;">
+        <tr>
+            <td class="bold" width="20%">FACULTAD</td>
+            <td width="5%">:</td>
+            <td>@Model.Student.Faculty</td>
+        </tr>
+        <tr>
+            <td class="bold">ESCUELA</td>
+            <td>:</td>
+            <td>@Model.Student.Career</td>
+            <td style="text-align:right !important;">@(string.IsNullOrEmpty(Model.UserProcedureCode) ? "" : $"N° {Model.UserProcedureCode}")</td>
+        </tr>
+        <tr>
+            <td class="bold">CERTIFICA QUE DON(ÑA)</td>
+            <td>:</td>
+            <td>@Model.Student.FullName</td>
+        </tr>
+        <tr>
+            <td class="bold">N° DE MATRÍCULA</td>
+            <td>:</td>
+            <td>@Model.Student.UserName</td>
+        </tr>
+    </table>
+
+    <table style="width:100%; font-size:16px !important; margin-bottom:15px !important; text-align:left !important; font-style:oblique !important; font-weight:normal !important;">
+        <tr>
+            <td>
+                El Director de la Dirección General de Matrícula, Registro y Estadística que suscribe, certifica que el alumno ha cursado las siguientes asignaturas :
+            </td>
+    </table>
+    <table class="minimalistBlack" id="main_table" style="margin-bottom:10px;">
+        <thead id="main_table_thead">
+            <tr>
+                <th rowspan="2">&emsp;</th>
+                <th rowspan="2">ASIGNATURAS</th>
+                <th colspan="2">CALIFICACIONES</th>
+                <th rowspan="2">CRÉDITOS</th>
+                <th rowspan="2">PERIODO ACAD.</th>
+            </tr>
+            <tr>
+                <th colspan="1">LETRAS</th>
+                <th colspan="1">N°</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="th_rowspan" rowspan="0" style="font-size:10px;" class="rotate"><div id="th_rowspan_content">CERTIFICADO OFICAL DE ESTUDIOS UNIVERSITARIOS<br />La escala de calificación es de 0 a 10 desaprobado y de 11 a 20 aprobado</div></td>
+            </tr>
+            @foreach (var ayc in Model.AcademicYearCourses)
+            {
+                <tr>
+                    <td style="font-size:15px; font-family: Arial, Helvetica, sans-serif; font-weight: bold; text-align:left;" colspan="6"> SEMESTRE : @AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_YEAR.TEXT[ayc.AcademicYear].ToUpper() </td>
+
+                </tr>
+                @foreach (var item in ayc.Courses)
+                {
+                    <tr>
+                        <td style="text-align:left">@item.Code - @item.Name@(string.IsNullOrEmpty(item.Observation) ? "" : $"({item.Observation})") </td>
+                        <td style="text-align:left; letter-spacing:1.1px;">@item.GradeText.ToUpper()</td>
+                        <td><strong>@item.Grade</strong></td>
+                        <td>@item.Credits</td>
+                        <td>@item.Term</td>
+                    </tr>
+                    rowspan++;
+                }
+                counter++;
+                rowspan++;
+            }
+        </tbody>
+
+
+    </table>
+
+    <table width="100%">
+        @*        <tr>
+        <td colspan="11">
+        Así constan en las Actas de Evaluación Final que obran en la Dirección General de Matrícula, Registro y Estadística de la Universidad, a la que me remito. <br />
+        Cualquier enmendadura o anotación hecha a continuación de término de relación de curso, invalida la presente documentación.
+        </td>
+        </tr>*@
+        <tr>
+            <td colspan="11">
+                &emsp;
+            </td>
+        </tr>
+        <tr>
+            <td>Año de Estudios</td>
+            <td>:</td>
+            <td colspan="9">@Model.Student.CurrentAcademicYear</td>
+
+            <td width="20%"></td>
+
+            <td>Año de Ingreso</td>
+            <td>:</td>
+            <td>@Model.Student.AdmissionTermName</td>
+
+            <td width="20%"></td>
+
+            <td>Último año de estudios</td>
+            <td>:</td>
+            <td>@Model.Student.LastTermWithHistoryName</td>
+        </tr>
+        @*        <tr>
+        <td>Recibo de Pago</td>
+        <td>:</td>
+        <td colspan="9">@Model.Student.CurrentAcademicYear</td>
+        </tr>*@
+    </table>
+
+    <table width="100%" style="margin-top:100px !important;">
+        <tr>
+            <td style="border-top:1px solid; text-align:center !important; font-size:12px !important;" width="25%">
+                Director General de Matrícula, <br />
+                Registro y Estadística
+            </td>
+            <td width="13%">
+                &emsp;
+            </td>
+            <td style="border-top:1px solid; text-align:center !important; font-size:12px !important;" width="25%">
+                Decano de Facultad
+            </td>
+            <td width="13%">
+                &emsp;
+            </td>
+            <td style="border-top:1px solid; text-align:center !important; font-size:12px !important;" width="25%">
+                Director de Escuela
+            </td>
+        </tr>
+    </table>
+
+
+
+    <script>
+        var th = document.getElementById("th_rowspan");
+        var th_content = document.getElementById("th_rowspan_content");
+        var table = document.getElementById("main_table");
+
+        th.rowSpan = @rowspan;
+        if (@rowspan <12) {
+            th_content.style.fontSize = "8px";
+            th_content.textContent = "CERTIFICADO DE ESTUDIOS";
+        }
+
+        if (@rowspan == 3) {
+            th_content.style.fontSize = "8px";
+            th_content.textContent = "CERT.";
+        }
+
+        if (@rowspan == 1) {
+            th_content.textContent = "";
+        }
+
+        if (@rowspan > 29) {
+            th_content.textContent = "";
+        }
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

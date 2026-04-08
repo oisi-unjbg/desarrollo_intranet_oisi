@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Ingresos por distribución de costo";
+
+    if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+    {
+        ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Reportes de ingresos", Action = "IncomeReportMenu", Controller = "ReportMenu", Area = "Report" },
+            new BreadcrumbViewData { Name = "Ingresos por distribución de costo" },
+        };
+    }
+    else
+    {
+        ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Ingresos por distribución de costo" }
+        };
+    }
+
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Ingresos por distribución de costo
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/report/conceptdistribution/index.js"></script>
+}

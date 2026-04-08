@@ -1,0 +1,172 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.User.Models.PerformanceEvaluationTemplateViewModel.PerformanceEvaluationTemplateViewModel
+@{
+    ViewData["Title"] = "Previsualización de plantilla";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Plantillas de evaluación de desempeño", Area = "Admin", Controller = "PerformanceEvaluationTemplate", Action = "Index" },
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="form-group m-form__group col-lg-12">
+                    <b>Profesor(a): </b>&ensp;<label class="teacher-name">-</label>
+                </div>
+                <div class="form-group m-form__group col-lg-4">
+                    <b>Departamento Acad&eacute;mico: </b>&ensp;<label class="teacher-career">-</label>
+                </div>
+                <div class="form-group m-form__group col-lg-4">
+                    <b>Sexo: </b>&ensp;<label class="teacher-sex">-</label>
+                </div>
+                <div class="form-group m-form__group col-lg-4">
+                    <b>Fecha: </b>&ensp;<label class="teacher-date">-</label>
+                </div>
+            </div>
+            <div class="alert m-alert--default" role="alert">
+                <strong>
+                    Objetivo : 
+                </strong>
+                @(string.IsNullOrEmpty(Model.Target) ? "-" : Model.Target)
+            </div>
+            <div class="alert m-alert--default" role="alert">
+                <strong>
+                    Instrucciones : 
+                </strong>
+                @(string.IsNullOrEmpty(Model.Instructions) ? "-" : Model.Instructions)
+            </div>
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <div class="col-lg-12 m--align-center" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                    ESCALA VALORATIVA
+                </div>
+            </div>
+            <div class="m-stack m-stack--ver m-stack--desktop m-stack--demo">
+                @for (byte i = Model.Max; i > 0; i--)
+                {
+                    <div class="m-stack__item m-stack__item--center m-stack__item--middle">
+                        <div class="row">
+                            <span class="w-100 text-center">
+                                @ConstantHelpers.PERFORMANCE_EVALUATION.RATING_SCALE.GET_NAME(Model.Max, i)
+                            </span>
+                        </div>
+                        <strong>@i</strong>
+                    </div>
+
+                }
+            </div>
+            <div class="m-form__section m-form__section--first m--margin-15">
+                <div class="form-group m-form__group row margin">
+                    <div class="col-lg-5 m--align-center" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                        CRITERIOS DE EVALUACIÓN
+                    </div>
+                    <div class="col-lg-7 m--align-center" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                        ESCALA VALORATIVA
+                    </div>
+                </div>
+
+                @if (Model.Criterions != null && Model.Criterions.Any())
+                {
+                    var counter = 1;
+                    @foreach (var criterion in Model.Criterions.OrderBy(x=>x.CreatedAt).ToList())
+                    {
+                        <div class="form-group m-form__group row margin">
+                            <div class="col-lg-12 m--align-left" style="background-color: #e0e0e0;padding: 16px;font-weight: bold;">
+                                @criterion.Name.ToUpper()
+                            </div>
+                        </div>
+
+                        var questions = Model.Questions.Where(x => x.CriterionId == criterion.Id).OrderBy(x=>x.CreatedAt).ToList();
+
+                        @for (int i = 0; i < questions.Count; i++)
+                        {
+                            <div class="form-group m-form__group row">
+                                <label class="col-lg-5 col-form-label">
+                                    <b>@(counter). </b>
+                                    @questions[i].Description
+                                </label>
+                                <div class="col-lg-7">
+                                    <div class="row">
+                                        @for (byte j = Model.Max; j > 0; j--)
+                                        {
+                                            <div class="col">
+                                                <label class="m-option">
+                                                    <span class="m-option__control">
+                                                        <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                            <input type="radio" value="@j" disabled>
+                                                            <span></span>
+                                                        </span>
+                                                    </span>
+                                                    <span class="m-option__label">
+                                                        <span class="m-option__head">
+                                                            <span class="m-option__title">@j</span>
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            counter++;
+                        }
+                    }
+                }
+                else
+                {
+                    Model.Questions = Model.Questions.OrderBy(x => x.CreatedAt).ToList();
+
+                    @for (byte i = 0; i < Model.Questions.Count; i++)
+                    {
+                        <div class="form-group m-form__group row">
+                            <label class="col-lg-5 col-form-label">
+                                <b>@(i + 1). </b>
+                                @Model.Questions[i].Description
+                            </label>
+                            <div class="col-lg-7">
+                                <div class="row">
+                                    @for (byte j = Model.Max; j > 0; j--)
+                                    {
+                                        <div class="col">
+                                            <label class="m-option">
+                                                <span class="m-option__control">
+                                                    <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                        <input type="hidden" name="Questions[@i].QuestionId" value="@Model.Questions[i].QuestionId" />
+                                                        <input type="radio" name="Questions[@i].Value" value="@j" disabled>
+                                                        <span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="m-option__label">
+                                                    <span class="m-option__head">
+                                                        <span class="m-option__title">@j</span>
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.ScholarshipViewModels.ScholarshipViewModel
+@{
+    ViewData["Title"] = $"Editar Beca";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Listado de becas", Area ="Admin" ,Controller = "Scholarship",Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+    };
+}
+
+<div class="m-content">
+    <form id="edit_scholarship_form">
+        <input type="hidden" asp-for="Id"/>
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Name">Nombre</label>
+                        <input asp-for="Name" class="form-control" required />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ScholarshipTypeId">Tipo de Beca</label>
+                        <input type="hidden" id="ScholarshipTypeId_Value" value="@Model.ScholarshipTypeId"/>
+                        <select asp-for="ScholarshipTypeId" class="form-control m-select2" required></select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ApplicationStartDate">Fec. Inicio de solicitud</label>
+                        <input asp-for="ApplicationStartDate" class="form-control input-datepicker" required />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ApplicationEndDate">Fec. Fin de solicitud</label>
+                        <input asp-for="ApplicationEndDate" class="form-control input-datepicker" required />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Description">Descripción</label>
+                        <textarea rows="5" asp-for="Description" class="form-control" required></textarea>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="form-group mt-5">
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <h4 class="m--font-boldest2">Requisitos:</h4>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6 d-flex justify-content-end">
+                            <button type="button" class="btn btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#modal_requirement">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar Requisito</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="datatable_requirements"></table>
+
+                <hr />
+
+                <div class="form-group mt-5">
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <h4 class="m--font-boldest2">Formatos:</h4>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6 d-flex justify-content-end">
+                            <button type="button" class="btn btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#modal_format">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar Formato</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="datatable_formats"></table>
+            </div>
+            <div class="m-portlet__foot">
+                <div class="row col-12">
+                    <div class="col-6">
+                        <a asp-controller="Scholarship" asp-area="Admin" asp-action="Index" class="btn btn-secondary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-angle-left"></i>
+                                <span>Atrás</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class="pull-right btn btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-save"></i>
+                                <span>Guardar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@await Html.PartialAsync("Partials/_ModalRequirement")
+@await Html.PartialAsync("Partials/_ModalFormat")
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/scholarship/edit.js" asp-append-version="true"></script>
+}

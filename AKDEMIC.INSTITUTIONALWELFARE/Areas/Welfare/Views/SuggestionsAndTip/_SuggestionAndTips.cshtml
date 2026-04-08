@@ -1,0 +1,136 @@
+﻿@model List<AKDEMIC.REPOSITORY.Repositories.Intranet.Templates.SuggestionAndTip.SuggestionAndTipTemplate>
+@{ 
+
+    var SuggestionList = Model.Where(x => x.Type == ConstantHelpers.SUGGESTION_AND_TIP.SUGGESTION).ToList();
+    var TipList = Model.Where(x => x.Type == ConstantHelpers.SUGGESTION_AND_TIP.TIP).ToList();
+}
+
+<div class="tab-content">
+    <div class="tab-pane active" id="m_tabs_1_1" role="tabpanel">
+        @if (Model.Count == 0)
+        {
+            <div>
+                <span class="m-section__sub">
+                    No se encontraron resultados
+                </span>
+            </div>
+        }
+        else
+        {
+            if (SuggestionList.Count == 0)
+            {
+                <div>
+                    <span class="m-section__sub">
+                        No se encontraron resultados
+                    </span>
+                </div>
+            }
+            else
+            {
+
+                for (int i = 0; i < SuggestionList.Count; i++)
+                {
+                    if (i % 2 == 0)
+                    {
+
+                        <div class="row">
+                            <div class="col-6" style="text-align:center;">
+                                <div style="padding: 10px;border: 4px solid @SuggestionList[i].ColorRGB;cursor: pointer;" class="touchable" data-id="@SuggestionList[i].Id" >
+                                    <p>
+                                        <b>@SuggestionList[i].GeneralTitle</b>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            @{i++;}
+                            @if (i + 1 <= SuggestionList.Count)
+                            {
+                                <div class="col-6" style="text-align:center;">
+                                    <div style="padding: 10px;border: 4px solid @SuggestionList[i].ColorRGB;cursor: pointer;" class="touchable" data-id="@SuggestionList[i].Id">
+                                        <p>
+                                            <b>@SuggestionList[i].GeneralTitle</b>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            }
+                        </div>
+
+                        <br />
+                        <br />
+                    }
+                }
+
+
+
+            }
+
+        }
+
+
+
+    </div>
+    <div class="tab-pane" id="m_tabs_1_2" role="tabpanel">
+        @if (Model.Count == 0)
+        {
+            <div>
+                <span class="m-section__sub">
+                    No se encontraron resultados
+                </span>
+            </div>
+        }
+        else
+        {
+            if (TipList.Count == 0)
+            {
+                <div>
+                    <span class="m-section__sub">
+                        No se encontraron resultados
+                    </span>
+                </div>
+            }
+            else
+            {
+                for (int i = 0; i < TipList.Count; i++)
+                {
+                    if (i % 2 == 0)
+                    {
+
+                        <div class="row">
+                            <div class="col-6" style="text-align:center;">
+                                <div style="padding: 10px;border: 4px solid @TipList[i].ColorRGB;cursor: pointer;" class="touchable" data-id="@TipList[i].Id">
+                                    <p>
+                                        <b>@TipList[i].GeneralTitle</b>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            @{i++;}
+                            @if (i + 1 <= TipList.Count)
+                            {
+                                <div class="col-6" style="text-align:center;">
+                                    <div style="padding: 10px;border: 4px solid @TipList[i].ColorRGB;cursor: pointer;" class="touchable" data-id="@TipList[i].Id">
+                                        <p>
+                                            <b>@TipList[i].GeneralTitle</b>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            }
+                        </div>
+
+                        <br />
+                        <br />
+                    }
+                }
+            }
+
+        }
+    </div>
+</div>
+
+
+
+

@@ -1,0 +1,101 @@
+﻿@model List<AKDEMIC.JOBEXCHANGE.Areas.Report.ViewModels.StudentGraduatedSurveyViewModels.FacultyViewModel>
+
+@{
+    ViewData["Title"] = "Reportes general de encuesta de egresado";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+};
+}
+
+@section Styles {
+
+    <style>
+        .section-container {
+            padding: 25px;
+        }
+
+        .index-section {
+            width: 100%;
+            height: 200px;
+            border-bottom-right-radius: 20px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .index-section-type-container {
+            width: 100%;
+        }
+
+        .index-section-type {
+            font-weight: 500;
+            color: #c1c1c1;
+            margin: 0;
+        }
+
+        .index-section-title-container {
+            width: 100%;
+        }
+
+        .index-section-title {
+            font-size: 18px;
+            font-weight: 500;
+            /*margin: 0;*/
+        }
+
+        .index-section-description {
+            font-weight: 400;
+        }
+
+        .index-section-buttons-container {
+            width: 100%;
+        }
+
+        .index-section-arrowbutton-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+    </style>
+
+}
+
+<div class="m-content">
+    @foreach (var faculty in Model)
+    {
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            @faculty.Name
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="row">
+                    @foreach (var career in faculty.Careers)
+                    {
+                        <div class="col-xl-6 section-container">
+                            <div class="index-section bg-primary">
+                                <div class="index-section-type-container">
+                                    <p class="index-section-type">Reportes</p>
+                                </div>
+                                <div class="index-section-title-container">
+                                    <p class="index-section-title text-white">@career.Name</p>
+                                </div>
+                                <div class="index-section-arrowbutton-container">
+                                    <a asp-area="Report" asp-action="CareerReportDetail" asp-controller="StudentGraduatedSurvey" asp-route-careerId="@career.Id"  class="btn btn-secondary m-btn m-btn--icon btn-lg m-btn--icon-only m-btn--pill">
+                                        <i class="la la-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

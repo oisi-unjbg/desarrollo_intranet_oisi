@@ -1,0 +1,128 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.ViewModels.UserProcedureSearchViewModels
+@model UserProcedureSearchViewModel
+@{
+    Layout = "~/Views/Shared/Templates/Default/_CleanLayout.cshtml";
+    ViewData["Title"] = "Busqueda de Trámites de Usuario";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Busqueda de Trámites de Usuario" }
+};
+}
+
+@section Styles{
+<style>
+    #form_group_search .form-control-feedback {
+        position: relative !important;
+        width: 100% !important;
+        margin-left: .25rem !important;
+        text-align: left !important;
+    }
+</style>
+}
+
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-3">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Búsqueda de Trámites Externos de Usuario
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <form id="user-procedure-search-find-form" class="m-form m-form--label-align-right m-form--state">
+                        <div class="m-portlet__body m-portlet__body--no-padding">
+                            <div class="form-group m-form__group">
+                                <label style="font-weight:500">Opciones de Búsqueda</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="m-option">
+                                            <span class="m-option__control">
+                                                <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                    <input type="radio" id="Type1" name="type" value="1" checked />
+                                                    <span></span>
+                                                </span>
+                                            </span>
+                                            <span class="m-option__label">
+                                                <span class="m-option__head">
+                                                    <span class="m-option__title">
+                                                        Código
+                                                    </span>
+                                                    <span class="m-option__focus">
+
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="m-option">
+                                            <span class="m-option__control">
+                                                <span class="m-radio m-radio--brand m-radio--check-bold">
+                                                    <input type="radio" id="Type2" name="type" value="2" />
+                                                    <span></span>
+                                                </span>
+                                            </span>
+                                            <span class="m-option__label">
+                                                <span class="m-option__head">
+                                                    <span class="m-option__title">
+                                                        Documento
+                                                    </span>
+                                                    <span class="m-option__focus">
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <div class="input-group">
+                                    <input id="input-search" name="SearchValue" type="text" class="form-control" placeholder="Código del trámite..." required>
+                                    <div class="input-group-append">
+                                        <button name="Send" class="btn btn-primary" type="submit">Buscar</button>
+                                    </div>
+                                </div>
+                                <span id="span-search" class="m-form__help ml-1">Código del expediente del trámite</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-9">
+            <div class="m-portlet m-portlet--full-height">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Resultados
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div id="user-procedure-search-result-content">
+                        <div class="m-alert m-alert--outline m-alert--outline-2x alert alert-dismissible fade show" role="alert">
+                            <div class="m-alert__text">
+                                No hay datos disponibles
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var userProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserProcedureStatusValues)');
+        var userExternalProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserExternalProcedureStatusValues)');
+        var userInternalProcedureStatusValues = JSON.parse('@Json.Serialize(Model.UserInternalProcedureStatusValues)');
+    </script>
+    <script src="~/js/views/userproceduresearch/index.js" asp-append-version="true"></script>
+}

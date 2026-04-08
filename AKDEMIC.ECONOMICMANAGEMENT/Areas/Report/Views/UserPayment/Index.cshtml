@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Pagos";
+
+    if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+    {
+        ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Reportes de pagos y deudas", Action = "PaymentReportMenu", Controller = "ReportMenu", Area = "Report" },
+            new BreadcrumbViewData { Name = "Reporte de Pagos por Usuario" }
+        };
+    }
+    else
+    {
+        ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Reporte de Pagos por Usuario" }
+        };
+    }
+}
+<style>
+    table.table-striped.table-bordered {
+        margin: 0 auto;
+        width: 100%;
+        clear: both;
+        border-collapse: collapse;
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+</style>
+<div class="m-content">
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="m-portlet">
+                <div class="m-portlet__body">
+
+                    <div class="row justify-content-between">
+                        <div class="col-md col-12">
+                            <label class="pr-2">B&uacute;squeda de usuario</label>
+                        </div>
+                        <div class="col text-right">
+                            <div class="m-radio-inline" style="display: inline-block;">
+                                <label class="m-radio">
+                                    <input type="radio" name="type-radio" value="1" checked> Usuario
+                                    <span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" name="type-radio" value="2"> Externo
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <input id="code_user" type="text" class="form-control" placeholder="Buscar..." autocomplete="off">
+                        <div class="input-group-append">
+                            <button id="code_search" class="btn btn-primary" type="button"><i class="la la-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="m-portlet m--hide" id="info-portlet">
+                <div class="m-portlet__body m-form">
+                    <div class="form-group m-form__group m-form__group--first row">
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Código de usuario</label>
+                            <input id="code" class="form-control" disabled />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Nombre completo</label>
+                            <input id="fullname" class="form-control" disabled />
+                        </div>
+                        <div class="col-md-4 m-form__group-sub">
+                            <label>Documento</label>
+                            <input id="dni" class="form-control" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Pagos del usuario
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <h6 id="empty-message" class="m--align-center">Ingrese un c&oacute;digo de usuario</h6>
+            <div id="table-container" style="display: none;">
+                <table class="table table-bordered display nowrap" id="payments-table" style="width:100%"></table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/report/userpayment/index.js" asp-append-version="true"></script>
+}

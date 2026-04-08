@@ -1,0 +1,220 @@
+﻿@using AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.CompetitionViewModels
+@model CompetitionFileViewModel
+
+@{
+    ViewBag.Title = "Detalle de Concurso";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Concursos" ,Area = "Admin", Controller = "Competition", Action = "Index" },
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+    var competitionId = ViewBag.competitionId;
+    ViewBag.BackUrl = Url.Action("Index", "Competition");
+}
+
+@section Styles{
+    <link href="~/css/areas/admin/competition/index.css" rel="stylesheet" type="text/css" />
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Informaci&oacute;n del Concurso
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_1" role="tabpanel">
+                    <div class="m-form__content">
+                        <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="edit-dependency_msg">
+                            <div class="m-alert__text" id="edit-dependency_msg_txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="CompetitionId" value="@competitionId" />
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label>Título</label>
+                            <textarea id="Title" type="text" class="form-control m-input" required rows="6" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label>Tipo</label>
+                            <input id="Type" type="text" class="form-control m-input datepicker-input" required disabled />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label>Fecha de Publicaci&oacute;n</label>
+                            <input id="PublishDate" type="text" class="form-control m-input" required disabled />
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label>Estado</label>
+                            <input id="State" type="text" class="form-control m-input" required disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Lista de Archivos por Base - Acta
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        <button id="addFile" class="btn btn-primary btn-sm m-btn m-btn--icon btn-add">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo Documento</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<!--Add Modal-->
+<div class="modal fade" id="addModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar Tipo de Equipo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="add-form" asp-controller="Competition" asp-action="AddCompetitionFile" asp-area="Admin" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="CompetitionId" hidden value="@competitionId">
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="FileType"></label>
+                            <select id="Add_FileType" asp-for="FileType" class="form-control m-select2" required>
+                                <option value="0" disabled selected>Seleccione un Tipo de Concurso</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="CompetitionFile" class="form-control-label"></label>
+                            <div class="custom-file">
+                                <input asp-for="CompetitionFile" class="custom-file-input" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" lang="es" />
+                                <label id="Add_LabelCompetitionFile" class="custom-file-label" for="CompetitionFile">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--Edit Modal-->
+<div id="editModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Editar Tipo de Equipo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="Competition" asp-action="UpdateCompetitionFile" asp-area="Admin" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <input id="Edit_CompetitionFileId" asp-for="CompetitionFileId" hidden>
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="FileType"></label>
+                            <select id="Edit_FileType" asp-for="FileType" class="form-control m-select2" required>
+                                <option value="0" disabled selected>Seleccione un Tipo de Concurso</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="CompetitionFile" class="form-control-label"></label>
+                            <div class="custom-file">
+                                <input asp-for="CompetitionFile" class="custom-file-input" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" lang="es" />
+                                <label id="Edit_LabelCompetitionFile" class="custom-file-label" for="CompetitionFile">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button id="btnEdit" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/competition/competitiondetail.js"></script>
+}

@@ -1,0 +1,136 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserInternalProcedureDateRangeReportViewModels.PdfViewModels.PdfReportViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.Image" />
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;text-transform: uppercase" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px;" class="negrita">
+        Reporte de Expedientes Tramites Externos
+        </p>
+        <p style="margin:0px;" class="negrita">
+        </p>
+    </div>
+
+    <div style="padding-bottom:10px !important; font-size:14px !important;">
+        <strong>Fec. Inicio :</strong> @(string.IsNullOrEmpty(Model.StartDate) ? "Todos" : Model.StartDate) &emsp;&emsp;&emsp;&emsp; <strong>Fec Fin :</strong> @(string.IsNullOrEmpty(Model.EndDate) ? "Todos" : Model.EndDate)
+    </div>
+
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">Nª</th>
+                <th style="background-color:lightgray" class="border">FECHA RECIBIDO</th>
+                <th style="background-color:lightgray" class="border">DOCUMENTO</th>
+                <th style="background-color:lightgray" class="border">REMITENTE</th>
+                <th style="background-color:lightgray" class="border">FOLIO</th>
+                <th style="background-color:lightgray" class="border">ASUNTO</th>
+                <th style="background-color:lightgray" class="border">DERIVADO A</th>
+                <th style="background-color:lightgray" class="border">FECHA DE RECIBIDO - FIRMA</th>
+            </tr>
+
+            @for (int i = 0; i < Model.UserExternalProcedureRecords.Count; i++)
+            {
+                <tr>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].GeneratedId</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].DateReceived</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].Document</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].Sender</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].Fol</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].Matter</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].DerivedTo</td>
+                    <td class="border">@Model.UserExternalProcedureRecords[i].ReceivedDate</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

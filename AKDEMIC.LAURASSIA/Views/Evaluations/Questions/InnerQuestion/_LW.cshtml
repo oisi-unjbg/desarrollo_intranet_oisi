@@ -1,0 +1,20 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-class="{result:!question.vistaprevia}">
+    <div ng-repeat="(fragindex, frag) in question.frags" style="display:inline-block">
+        <div ng-if="frag.type == 'text'" style="margin-right: 2px;">{{frag.data}}</div>
+        <div ng-if="frag.type == 'group'">
+            <select style="margin: 5px;text-align-last: center;"
+                    id="choicesselect-{{fragindex}}"
+                    ng-model="frag.choiceId"
+                    ng-change="SaveProgress(question.questionId,Evaluation.examId)">
+                <option ng-selected="value.selected" ng-repeat="value in frag.data.choices" value="{{value.choiceId}}">{{value.description}}</option>
+            </select>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/InnerQuestion/_Image_Preview.cshtml")
+</div>
+<div ng-if="(!question.vistaprevia)&&question.feedback!=''">
+    <div style="display:inline-block;font-weight: bold;margin: 10px 0px;">@SharedLocalizer["Feedback"]: <text ng-bind-html="html(question.feedback)"></div>
+</div>

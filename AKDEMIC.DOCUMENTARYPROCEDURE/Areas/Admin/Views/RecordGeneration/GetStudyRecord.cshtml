@@ -1,0 +1,69 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.RecordGenerationViewModels;
+@model StudyRecord
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        .cuadrado-con-borde {
+            padding: 5px;
+            margin: 5px;
+            background-color: darkgrey;
+            color: black;
+            border-radius: 14px 14px 14px 14px;
+            -moz-border-radius: 14px 14px 14px 14px;
+            -webkit-border-radius: 14px 14px 14px 14px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    @await Html.PartialAsync("_header1.cshtml", Model.ImagePathLogo)
+    <div style="margin:0px 50px; height:1120px;">
+        <br>
+        <div class="cuadrado-con-borde">
+            <div style="text-align:center;">
+                <div class="first-title uppercase">
+                    <b>Constancia de Estudios</b>
+                </div>
+                <label class="cts-number">
+                    @Model.CTNumber.ToUpper()
+                </label>
+            </div>
+        </div>
+        <br />
+        <br />
+        <br />
+        <div style="text-align:justify;">
+            <span class="content-text">
+                LA DIRECCIÓN DE ACTIVIDADES Y SERVICIOS ACADÉMICOS DE LA @GeneralHelpers.GetInstitutionName().ToUpper()
+                HACE CONSTAR QUE:
+                <br />
+                <br />
+                Don(ña) <span class="uppercase">@Model.FullName,</span> con código de matrícula N° @Model.EnrollmentCode,
+                estudiante de la Carrera Profesional de <span class="uppercase">
+                    @Model.Career
+                </span>sede <span class="uppercase">
+                    @Model.Campus,
+                </span>ha concluido el
+                <span class="uppercase"> @Model.AcademicYearStudent CICLO</span>
+                en el semestre Académico @Model.CurrentAcademicYear.
+            </span>
+        </div>
+        <br />
+        <label class="content-text">
+            Se expide la presente a constancia para los fines que
+            estime conveniente.
+        </label>
+        <br />
+        <br />
+        <br />
+        <br />
+        <label class="content-text" style="float:right;">@Model.Date.</label>
+    </div>
+    @await Html.PartialAsync("_footer.cshtml", Model.AddressCampus)
+</body>
+</html>

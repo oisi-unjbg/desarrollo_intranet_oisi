@@ -1,0 +1,292 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Postulant.ViewModels.InscriptionViewModels.SwornDeclarationPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        table tr {
+            page-break-inside: avoid
+        }
+
+        #registration-table td {
+            padding: 2px
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tbody>
+            <tr style="height: 100px;margin: 10px;">
+                <th colspan="1" style="text-align: center;padding: 0px 20px;width:31%">
+                    <img style="top: 0;
+                                left: 0;
+                                height: 50px;
+                                width: 50px;
+                                float: left" src="@Model.image" />
+                    <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@GeneralHelpers.GetInstitutionName()</P>
+                </th>
+                <th style="width:38%">
+                    <p style="margin:0px;font-size:14px;line-height:25px" class="negrita">OFICINA CENTRAL DE ADMISI&Oacute;N</p>
+                    <p style="margin:0px;font-size:12px;line-height:25px" class="">PROCESO DE ADMISI&Oacute;N @Model?.Postulant?.ApplicationTerm?.Name</p>
+                    <p style="margin:0px;font-size:14px;line-height:25px" class="negrita">DECLARACI&Oacute;N JURADA DE INSCRIPCI&Oacute;N</p>
+                </th>
+                <th colspan="1" style="width: 31%">
+                    <div style="border:1px solid lightgray;height:130px;width:100px;float:right;color:lightgray;text-align:center;vertical-align:central">
+                        @if (string.IsNullOrEmpty(Model.PostulantPicture))
+                        {
+                            <div style="line-height:130px">FOTO</div>
+                        }
+                        else
+                        {
+                            <img style="max-height: 150px;max-width: 100px;" src="@Model.PostulantPicture" />
+                        }
+                    </div>
+                </th>
+            </tr>
+            <tr>
+                <td colspan="3" style="font-size:16px;text-align:center" class="negrita">
+                    EX&Aacute;MEN DE ADMISI&Oacute;N
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="font-size:14px;text-align:center" class="negrita">
+                    <p style="margin-top:10px;margin-bottom:0px">EL PRESENTE DOCUMENTO DEBER&Aacute; SER PRESENTADO EL D&Iacute;A DEL EX&Aacute;MEN</p>
+                    <p style="margin:0;font-size:18px;">C&Oacute;DIGO DE POSTULANTE @Model.Postulant.Code</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <br />
+    <div style="margin:10px;font-size:12px;line-height:15px;text-align:justify">
+        <p>Yo: <b>@Model.Postulant.Name @Model.Postulant.PaternalSurname @Model.Postulant.MaternalSurname</b></p>
+        <p>DECLARO BAJO JURAMENTO:</p>
+        <p>
+            Dejo expresa constancia, conocer en forma detallada todas las disposiciones y sanciones que establece el REGLAMENTO GENERAL DE LOS PROCESOS DE ADMISIÓN. En caso de alcanzar una vacante, asumo la responsabilidad,
+            que de no cumplir con la entrega de la documentacion original en el plazo establecido, mi vacante será; ANULADA.
+        </p>
+        <p>
+            Refrendo la presente DECLARACI&Oacute;N JURADA DE INSCRIPCI&Oacute;N que suscribo, registrando mi firma, huella digital y fecha,
+            en presencia del Profesor Jurado de Aula.
+        </p>
+    </div>
+    <br />
+
+    <table id="registration-table">
+        <thead>
+            <tr>
+                <th colspan="4" style="border-bottom:2px solid black">
+                    <b>Ficha de Inscripci&oacute;n</b>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="text-align:right;width:25%">
+                    <b>Proceso</b>
+                </td>
+                <td style="text-align:left;width:25%">@Model.Postulant.ApplicationTerm.Term.Name</td>
+                <td style="text-align:right;width:25%">
+                    <b>Fecha nacimiento</b>
+                </td>
+                <td style="text-align:left;width:25%">@Model.Postulant.BirthDate.ToLocalDateFormat()</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>C&oacute;digo de Postulante</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Code</td>
+                <td style="text-align:right">
+                    <b>Lugar de Nacimiento</b>
+                </td>
+                <td style="text-align:left">
+                    @Model?.Postulant?.BirthCountry?.Name
+                    @(Model?.Postulant?.BirthProvince!= null ? $"/ {Model?.Postulant?.BirthProvince?.Name}" : "")
+                    @(Model?.Postulant?.BirthDepartment!= null ? $"/ {Model?.Postulant?.BirthDepartment?.Name}" : "")
+                    @(Model?.Postulant?.BirthDistrict!= null ? $"/ {Model?.Postulant?.BirthDistrict?.Name}" : "")
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Nombres</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Name</td>
+                <td style="text-align:right">
+                    <b>Lugar Residencia</b>
+                </td>
+                <td style="text-align:left">
+                    @(Model?.Postulant?.Province!= null ? $"{Model?.Postulant?.Province?.Name}" : "")
+                    @(Model?.Postulant?.Department!= null ? $"/ {Model?.Postulant?.Department?.Name}" : "")
+                    @(Model?.Postulant?.District!= null ? $"/ {Model?.Postulant?.District?.Name}" : "")
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Apellido Paterno</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.PaternalSurname</td>
+                <td style="text-align:right">
+                    <b>Direcci&oacute;n</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Address</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Apellido Materno</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.MaternalSurname</td>
+                <td style="text-align:right">
+                    <b>Tel&eacute;fono</b>
+                </td>
+                <td style="text-align: left">@Model.Postulant.Phone1</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Nacionalidad</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.NationalityCountry.Name</td>
+                <td style="text-align:right">
+                    <b>Tel&eacute;fono 2</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Phone2</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Doc. de Identidad</b>
+                </td>
+                <td style="text-align:left">@ConstantHelpers.DOCUMENT_TYPES.VALUES[Model.Postulant.DocumentType]</td>
+                <td style="text-align:right">
+                    <b>Correo</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Email</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Nro. Doc. de Identidad</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Document</td>
+                <td style="text-align:right">
+                    <b></b>
+                </td>
+                <td style="text-align:left"></td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Sexo</b>
+                </td>
+                <td style="text-align:left">@ConstantHelpers.SEX.VALUES[Model.Postulant.Sex]</td>
+                <td style="text-align:right">
+                    <b>Procedencia</b>
+                </td>
+                <td style="text-align:left">@ConstantHelpers.SECONDARY_EDUCATION_TYPE.VALUES[Model.Postulant.SecondaryEducationType]</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Modalidad</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.AdmissionType.Name</td>
+                <td style="text-align:right">
+                    <b>Lugar</b>
+                </td>
+                <td style="text-align:left">
+                    @(Model?.Postulant?.SecondaryEducationProvince!= null ? $"{Model?.Postulant?.SecondaryEducationProvince?.Name}" : "")
+                    @(Model?.Postulant?.SecondaryEducationDepartment!= null ? $"/ {Model?.Postulant?.SecondaryEducationDepartment?.Name}" : "")
+                    @(Model?.Postulant?.SecondaryEducationDistrict!= null ? $"/ {Model?.Postulant?.SecondaryEducationDistrict?.Name}" : "")
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Facultad a la que postula</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Career.Faculty.Name</td>
+                <td style="text-align:right">
+                    <b>Año Egreso</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant?.SecondaryEducationEnds?.Year</td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Escuela a la que Postula</b>
+                </td>
+                <td style="text-align:left">@Model.Postulant.Career.Name</td>
+                <td style="text-align:right">
+                    <b></b>
+                </td>
+                <td style="text-align:left"></td>
+            </tr>
+            <tr>
+                <td style="text-align:right">
+                    <b>Nro. Carpeta</b>
+                </td>
+                <td style="text-align:left"></td>
+                <td style="text-align:right">
+                    <b></b>
+                </td>
+                <td style="text-align:left"></td>
+            </tr>
+            <tr>
+                <td>&emsp;</td>
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td colspan="2" style="text-align:center">@GeneralHelpers.GetInstitutionLocation(), @DateTime.Now.Day de @ConstantHelpers.MONTHS.VALUES[DateTime.Now.Month] del @DateTime.Now.Year</td>
+            </tr>
+        </tbody>
+    </table>
+    <table>
+        <tr>
+            <td style="width:39%;text-align:left">
+                <div style="border:1px solid lightgray;height:130px;width:100px;display:inline-block;margin:5px">
+                </div>
+                <div style="border:1px solid lightgray;height:130px;width:100px;display:inline-block;margin:5px">
+                </div>
+            </td>
+            <td style="width:55%">
+            </td>
+        </tr>
+        <tr>
+            <td style="width:39%">
+                <div style="height:130px;width:100px;display:inline-block;margin:5px;vertical-align:top;padding:2px;padding-top:0px">
+                    Huella <br />
+                    D&iacute;a del Ex&aacute;men
+                </div>
+                <div style="height:130px;width:100px;display:inline-block;margin:5px;vertical-align:top;padding:2px;padding-top:0px">
+                    Huella <br />
+                    Al Recoger Certificado de Ingreso
+                </div>
+            </td>
+            <td style="width:55%;padding-left:80px;padding-right:80px">
+                <div style="border-bottom:1px solid black">
+
+                </div>
+                <div style="text-align:center">
+                    <p>Firma del Postulante</p>
+                    <p>(Llenarlo s&oacute;lo el d&iacute;a del Ex&aacute;men)</p>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

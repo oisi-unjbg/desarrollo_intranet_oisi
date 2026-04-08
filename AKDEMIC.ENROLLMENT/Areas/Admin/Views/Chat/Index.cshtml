@@ -1,0 +1,106 @@
+﻿@{
+    ViewBag.Title = "Chat";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Chat" }
+};
+}
+@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.ChatViewModels.AddChatViewModel
+
+@section Styles {
+    <link href="~/css/areas/admin/chat/index.css" rel="stylesheet" type="text/css" />
+}
+<input type="hidden" id="ActualUserID" class="hidden" />
+<div class="m-content">
+    <div class="m-portlet chat-panel">
+        <div class="row no-gutters">
+            <div class="col-xl-3 col-lg-4 col-md-4 col-sm-6 order-2 order-sm-1 order-md-1 order-lg-1 order-xl-1" style="background-color: #cecece;border: 2px solid #cecece;;">
+                <div class="search-container">
+                    <div class="m-input-icon m-input-icon--left">
+                        <input type="text" class="form-control m-input" placeholder="Buscar..." id="search">
+                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                            <span><i class="la la-search"></i></span>
+                        </span>
+                    </div>
+                </div>
+                <div id="users-list" style="overflow-y: scroll;min-height: 450px;max-height:680px;height: 100%;overflow:auto;">
+                    <div class="card-message" data-id="{0004101C-AC15-469C-A8E7-1C12AB8B4A21}">
+                        <div style="float: right;"> <span class="m-badge m-badge--danger"></span> </div>
+                        <div class=""> <strong class="chat-user">ZUÑIGA MIRANDA, LUIS ALDO</strong> </div>
+                        <div>Envíale un mensaje</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-8 col-md-8 col-sm-6 order-1 order-sm-2 order-md-2 order-lg-2 order-xl-2" style="background-color: #fff;">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text">
+                                Bandeja de Entrada
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="m-portlet__head-tools">
+                        <ul class="m-portlet__nav">
+                            @*<li class="m-portlet__nav-item">
+                                <a href="#" id="go-to-view" title="Matricula de estudiante" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only m-btn--custom m-btn--pill">
+                                    <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>*@
+                            <li class="m-portlet__nav-item">
+                                <button title="Nuevo mensaje" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only m-btn--custom m-btn--pill" data-toggle="modal" data-target="#modal-add">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="chat-header">
+                    Seleccione un chat
+                </div>
+                <div class="m-portlet__body">
+                    <div class="m-messenger m-messenger--message-arrow m-messenger--skin-light" style="">
+                        <div id="messagesList" class="m-messenger__messages m-scrollable" data-scrollable="true" data-height="502px" data-scrollbar-shown="true">
+                        </div>
+                        <div class="m-messenger__form">
+                            <div class="m-messenger__form-controls">
+                                <textarea type="text" placeholder="Escribe aquí..." class="m-messenger__form-input" maxlength="500" autocomplete="off" rows="2"></textarea>
+                            </div>
+                            <div class="m-messenger__form-tools">
+                                <a href="#" class="m-messenger__form-attachment" id="sendButton">
+                                    <i class="la la-send"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-add" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold">Seleccionar Estudiante</h5>
+            </div>
+            <form asp-controller="Chat" asp-action="AddChat" id="form-add-chat">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label asp-for="UserId"></label>
+                        <select asp-for="UserId" class="form-control m-select2"></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Seleccionar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/paste.js" asp-append-version="true"></script>
+    <script src="~/js/areas/admin/chat/index.js" asp-append-version="true"></script>
+}

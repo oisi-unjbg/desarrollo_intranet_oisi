@@ -1,0 +1,203 @@
+﻿@using System.Globalization
+@model AKDEMIC.LAURASSIA.ViewModels.Homework.HomeworkViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewBag.Section = "Homeworks";
+}
+
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/HomeworkController.js"></script>
+}
+
+@section scripts {
+}
+
+@section styles{
+    <link asp-append-version="true" rel="stylesheet" type="text/css" href="~/css/views/homework/homework.css" />
+}
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpHomeworks"]</a></li>
+    </ul>
+</div>
+<div class="row" ng-controller="HomeworkController">
+    <div class="col-lg-9" style="padding:0px;">
+        <div class="col-lg-12" style="margin: 8px 0px;display:flow-root;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-tareas.svg" style="height:28px" />
+            <span class="title-header title-def">&nbsp;@SharedLocalizer["IndexHomeworks"]</span>
+            <div class="pull-right">
+                <a href="@Url.Action("Index", "Course")?s={{SectionId}}" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                {
+                    <a href="@Url.Action("AddHomework", "Homework")?s={{SectionId}}" class="btn btn-def btn-sm">@SharedLocalizer["Add"]</a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-12 margin-bottom-15">
+            <div class="row-annoucement row-eq-height" ng-repeat="item in listHomeworks" style="margin-bottom:16px;">
+                <div class="col-xs-12 col-sm-12 col-md-12 item-annoucement">
+                    <div class="col-md-1 center-block">
+                        <div class="row img-annoucement center-block" style="text-align:center;">
+                            <img class="img-homework-item" style="display:initial;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-tareas.svg" />
+                        </div>
+                    </div>
+                    <div class="col-sm-11 item-announcement" style="padding: 0px;">
+                        <div class="col-md-10">
+                            <h3 class="dots-1-lines title-def">{{item.title}}</h3>
+                        </div>
+                        <div class="col-md-2" ng-show="item.isGroup">
+                            <b style="float:right;"><i class="fa fa-users" title="Esta tarea es grupal"></i></b>
+                        </div>
+                        <div class="col-md-12 dots-1-lines">
+                            <span class="label-homework title-def">@SharedLocalizer["DateBegin"]:&nbsp;</span><span>{{item.dateBegin}}</span>
+                        </div>
+                        <div class="col-md-12 dots-1-lines">
+                            <span class="label-homework title-def">@SharedLocalizer["DateEnd"]:&nbsp;</span><span>{{item.dateEnd}}</span>
+                        </div>
+                        <div class="col-md-12 dots-3-lines margin-bottom-10" style="font-size:14px;">
+                            <span class="label-homework title-def"> @SharedLocalizer["HomeworkContent"]:&nbsp;</span><span ng-bind-html="item.description"></span>
+                        </div>
+                        <div class="col-md-12 dots-1-lines">
+                            <strong style="color:green" ng-if="item.state == 'ACT'">@SharedLocalizer["Enabled"]</strong>
+                            <strong style="color:red" ng-if="item.state == 'INA'">@SharedLocalizer["Disabled"]</strong>
+                        </div>
+                        <div ng-if="item.owner == true">
+                            <div class="col-md-12 margin-top-10">
+                                <h5 class="title-def">
+                                    <div class="dropdown pull-left" style="padding-right:10px;">
+                                        <button class="btn btn-sm btn-def btn-sm dropdown-toggle" data-toggle="dropdown">
+                                            @SharedLocalizer["Options"]
+                                            <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu" style="padding:10px;">
+                                            <li style="margin:5px;"><a href="@Url.Action("AddHomework", "Homework")?h={{item.id}}&s={{SectionId}}">@SharedLocalizer["HomeworkEditButton"]</a></li>
+                                            <li style="margin:5px;"><a href="#" ng-click="Remove(item,'@SharedLocalizer["DeleteTitle"]','@SharedLocalizer["DeleteSubtitle"]','@SharedLocalizer["DeleteAnswer"]')">@SharedLocalizer["Delete"]</a></li>
+                                            <li style="margin:5px;"><a href="@Url.Action("ListHomeworkUpload", "Homework")?h={{item.id}}&s={{SectionId}}">@SharedLocalizer["Calificar"]</a></li>
+                                        </ul>
+                                    </div>
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-annoucement row-eq-height" ng-if="!listHomeworks" style="margin-bottom:16px;">
+                <div class="col-xs-12 col-sm-12 col-md-12 item-annoucement" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-annoucement row-eq-height" ng-if="!listHomeworks" style="margin-bottom:16px;">
+                <div class="col-xs-12 col-sm-12 col-md-12 item-annoucement" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-annoucement row-eq-height" ng-if="!listHomeworks" style="margin-bottom:16px;">
+                <div class="col-xs-12 col-sm-12 col-md-12 item-annoucement" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+            {
+                <div ng-if="listHomeworks || listHomeworks.length == 0" class="col-xs-12 col-sm-12 col-md-12 item-annoucement" style="margin-bottom:16px;padding:0px;">
+                    <a style="cursor:pointer" href="@Url.Action("AddHomework", "Homework")?s={{SectionId}}">
+                        <div class="row-eq-height course-hover" style="display:block;">
+                            <div class="col-md-12">
+                                <div class="img-homework-add">
+                                    <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-add.svg" />
+                                </div>
+                                <div class="add-title-homework title-def">
+                                    <p>@SharedLocalizer["AddHomework"]</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12">
+        <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+            <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+        </div>
+        @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+    </div>
+</div>
+<script>
+    $('document').ready(function () {
+        $('.btn-add').click(function () {
+            $('#DateBegin').val('');
+            $('#CalendarId').val(0);
+            $('#Title').val('');
+            $("#example1").modal();
+        });
+        $('.delete-element').click(function () {
+            var url = $(this).data('url');
+            var title = $(this).data('title');
+            var subtitle = $(this).data('subtitle');
+            var answer = $(this).data('answer');
+            swal({
+                title: title,
+                text: subtitle,
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: answer,
+                closeOnConfirm: false,
+                showLoaderOnConfirm: true
+            },
+                function (isconfirm) {
+                    if (isconfirm) document.location.href = url;
+                });
+        });
+    });
+</script>

@@ -1,0 +1,102 @@
+﻿@{
+    ViewBag.Title = "Reportes";
+    ViewBag.SubTitle = "Asistencia de Docentes";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null },
+new BreadcrumbViewData { Name = ViewBag.SubTitle, Controller = null, Action = null }
+};
+}
+
+@section Styles{
+    <style>
+        .fa-custom {
+            font-size: 2rem;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reporte de Asistencia de Docentes
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="btn btn-primary download-excel-report"><i class="la la-file-pdf-o"></i>Excel</button>&emsp;
+                <button class="btn btn-primary download-report"><i class="la la-file-pdf-o"></i>PDF</button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-10">
+                        <div class="row">
+                            <div class="form-group m-form__group col-lg-4">
+                                <label>Fecha de Inicio</label>
+                                <div class="input-group">
+                                    <input id="startSearchDate" placeholder="Fecha de Inicio" class="form-control datepicker-input" />
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group col-lg-4">
+                                <label>Fecha de Fin</label>
+                                <div class="input-group">
+                                    <input id="endSearchDate" placeholder="Fecha de Fin" class="form-control datepicker-input" />
+                                    <div class="input-group-append">
+                                        <span class="input-group-text"><i class="la la-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Periodo</label>
+                                <select id="terms" class="form-control m-select2 select2-terms"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-xl-10">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Departamento Acad&eacute;mico</label>
+                                <select id="academic_department" class="form-control m-select2 select2-academic-departament">
+                                    <option value="@Guid.Empty">Todas</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Docentes</label>
+                                <select id="teachers" class="form-control m-select2 select2-teachers">
+                                    <option value="@Guid.Empty">Todos</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Curso</label>
+                                <select id="courses" class="form-control m-select2 select2-courses">
+                                    <option value="@Guid.Empty">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 text-right">
+                        <div class="form-group m-form__group col-xl-3">
+                            <label>&ensp;</label>
+                            <button class="btn btn-primary" id="button_search"><i class="la la-search"></i>Buscar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table id="data-table" class="table table-bordered table-striped table-hover"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/report/classassistance.js" asp-append-version="true"></script>
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+}

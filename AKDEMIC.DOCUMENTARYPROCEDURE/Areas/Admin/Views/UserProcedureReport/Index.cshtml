@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Reportes de Trámites Académicos Solicitados";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Reportes de Trámites Académicos" }
+    };
+}
+
+<div class="m-content">
+
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reportes de Trámites Académicos
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs m-tabs-line m-tabs-line--brand  m-tabs-line--right m-tabs-line-danger" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#m_portlet_tab_1" role="tab">
+                            <i class="flaticon-interface-8"></i>
+                            Detallado
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_portlet_tab_2" role="tab">
+                            <i class="flaticon-graphic-2"></i>
+                            Consolidado
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="m_portlet_tab_1">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-procedure-report-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-6">
+                                        <label name="ProcedureCategoryId">Categoría</label>
+                                        <select name="ProcedureCategoryId" class="form-control m-input m-select2 procedure-category-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-6">
+                                        <label name="ProcedureSubcategoryId">Subcategoría</label>
+                                        <select name="ProcedureSubcategoryId" class="form-control m-input m-select2 procedure-subcategory-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                 @*   <div class="form-group m-form__group col-md-4">
+                                        <label name="ProcedureSubcategoryId">Roles</label>
+                                        <select name="RolesId" class="form-control m-input m-select2 rolesid-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>*@
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>&emsp;</label>
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="user-procedure-report-datatable-get" class="table table-striped table-hover table-checkable dataTable no-footer dtr-inline"></table>
+                </div>
+                <div class="tab-pane " id="m_portlet_tab_2">
+                    <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30" id="user-procedure-report-header-form">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="ProcedureCategoryId">Año</label>
+                                        <select class="form-control m-input m-select2 year-select2">
+                                            <option value="@(DateTime.UtcNow.Year)">@(DateTime.UtcNow.Year)</option>
+                                            <option value="@(DateTime.UtcNow.Year-1)">@(DateTime.UtcNow.Year-1)</option>
+                                            <option value="@(DateTime.UtcNow.Year-2)">@(DateTime.UtcNow.Year-2)</option>
+                                            <option value="@(DateTime.UtcNow.Year-3)">@(DateTime.UtcNow.Year-3)</option>
+                                            <option value="@(DateTime.UtcNow.Year-4)">@(DateTime.UtcNow.Year-4)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label name="ProcedureCategoryId">Categoría</label>
+                                        <select class="form-control m-input m-select2 procedure-category-tab2-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                    <div class="form-group m-form__group col-md-4">
+                                        <label>Roles</label>
+                                        <select class="form-control m-input m-select2 rolesid-tab2-select2" required></select>
+                                        <div class="d-md-none m--margin-bottom-10"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table id="report-consolidated-datatable" class="table table-striped table-hover table-checkable dataTable no-footer dtr-inline"></table>
+                    <br />
+                    <br />
+                    <div id="chart"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/lib/highcharts/highcharts.js"></script>
+<script src="~/js/lib/highcharts/highcharts-more.js"></script>
+<script src="~/js/lib/highcharts/exporting.js"></script>
+<script src="~/js/lib/highcharts/export-data.js"></script>
+<script src="~/js/modules/form.js"></script>
+<script src="~/js/modules/select.js"></script>
+<script src="~/js/areas/admin/userprocedurereport/index.js" asp-append-version="true"></script>
+}

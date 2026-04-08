@@ -1,0 +1,174 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Tutoring.Models.TutoringStudentViewModels.TutoringStudentViewModel 
+
+<div class="responsive-table">
+    <div class="modal fade" id="detail-modal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold" id="detail-modal-label">
+                        Datos del Tutorado
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input hidden asp-for="Id" />
+                    <input hidden id="CareerIdDefault" value="@Model.CareerId" />
+
+                    <div class="m-card-profile">
+                        <div class="m-card-profile__title">
+                            Foto
+                        </div>
+                        <div class="m-card-profile__pic">
+                            <div class="m-card-profile__pic-wrapper">
+                                <img id="current-picture" src="@(string.IsNullOrEmpty(Model.PictureUrl) ? "/images/demo/user.png" : Model.PictureUrl)" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="Name" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="Name" class="form-control m-input" placeholder="Nombres" required pattern="^[\w]+[a-zA-ZñÑáéíóúÁÉÍÓÚ\s]+$" disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-info-circle"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="PaternalSurname" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="PaternalSurname" class="form-control m-input" placeholder="Apellido Paterno" required pattern="^([a-zA-ZÀ-ÿ\u00f1\u00d1]+(\s*[a-zA-ZÀ-ÿ\u00f1\u00d1]*)*[a-zA-ZÀ-ÿ\u00f1\u00d1]+)?$" disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-info-circle"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="PaternalSurname" class="text-danger"></span>
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="MaternalSurname" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="MaternalSurname" class="form-control m-input" placeholder="Apellido Materno" required pattern="^([a-zA-ZÀ-ÿ\u00f1\u00d1]+(\s*[a-zA-ZÀ-ÿ\u00f1\u00d1]*)*[a-zA-ZÀ-ÿ\u00f1\u00d1]+)?$" disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-info-circle"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="MaternalSurname" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="UserName" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="UserName" class="form-control m-input" placeholder="Usuario" type="text" pattern="^[\w\-\.\_]+$" required disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-user"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Dni" class="form-control-label">Dni</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="Dni" class="form-control m-input" placeholder="DNI" type="text" pattern="^[0-9]*$" required minlength="8" maxlength="8" disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-info-circle"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="Dni" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Email" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="Email" class="form-control m-input" placeholder="Correo electrónico" type="email" required disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="so socicon-mail"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="Sex" class="form-control-label"></label>
+                            <div class="m-radio-inline">
+                                @foreach (var g in ConstantHelpers.SEX.VALUES)
+                                {
+                                    <label class="m-radio m-radio--solid m-radio--brand">
+                                        <input asp-for="Sex" type="radio" required value="@g.Key" asp-route="@(Model.Sex.Equals(g.Key) ? "checked" : " " )" disabled />
+                                        @g.Value
+                                        <span></span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="PhoneNumber" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="PhoneNumber" class="form-control m-input" placeholder="Teléfono" required pattern="^[1-9][0-9]{6,9}$" minlength="7" maxlength="9" disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-phone"></i>
+                                    </span>
+                                </span>
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label asp-for="BirthDate" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="BirthDate" class="form-control m-input" placeholder="Fecha de Nacimiento" required readonly disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-calendar"></i>
+                                    </span>
+                                </span>
+                                <span asp-validation-for="BirthDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="Address" class="form-control-label"></label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input asp-for="Address" class="form-control m-input" placeholder="Dirección" required disabled />
+                                <span class="m-input-icon__icon m-input-icon__icon--right">
+                                    <span>
+                                        <i class="la la-home"></i>
+                                    </span>
+                                </span>
+                            </div>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label asp-for="CareerId"></label>
+                            <select asp-for="CareerId" class="form-control m-input m-select2 select2-careers" required disabled></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

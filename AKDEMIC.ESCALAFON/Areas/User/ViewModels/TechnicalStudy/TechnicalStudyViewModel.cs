@@ -1,0 +1,70 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using AKDEMIC.CORE.Overrides;
+using AKDEMIC.ESCALAFON.Helpers;
+using Microsoft.AspNetCore.Http;
+
+namespace AKDEMIC.ESCALAFON.Areas.User.ViewModels.TechnicalStudy
+{
+    public class TechnicalStudyViewModel
+    {
+        public Guid? StudyId { get; set; }
+
+        public string UserId { get; set; }
+
+        [Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [StringLength(maximumLength: 100, MinimumLength = 4, ErrorMessage = Helpers.ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.STRING_LENGTH)]
+        [Display(Name = "Specialty", Prompt = "Specialty")]
+        public string Specialty { get; set; }
+
+        [Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [Display(Name = "Institution")]
+        public Guid InstitutionId { get; set; }
+
+        [Display(Name = "Institution")]
+        public string InstitutionName { get; set; }
+
+        [Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [Range(0, 2, ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.RANGE)]
+        [Display(Name = "InstitutionType", Prompt = "InstitutionType")]
+        public byte InstitutionType { get; set; }
+
+        [Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [Display(Name = "ExpeditionDate", Prompt = "ExpeditionDate")]
+        public string ExpeditionDate { get; set; }
+
+        [Display(Name = "BeginDate", Prompt = "BeginDate")]
+        public string BeginDate { get; set; }
+
+        [Display(Name = "EndDate", Prompt = "EndDate")]
+        public string EndDate { get; set; }
+
+        [Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [Display(Name = "IsApprovedBySunedu", Prompt = "IsApprovedBySunedu")]
+        public bool IsApprovedBySunedu { get; set; }
+
+        //[Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [DataType(DataType.Upload, ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.FILE_EXTENSIONS)]
+        [Extensions(ConstantHelpers.DOCUMENTS.FILE_EXTENSION_GROUP.PDF, ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.FILE_EXTENSIONS)]
+        [Display(Name = "Document", Prompt = "Document")]
+        public IFormFile Document { get; set; }
+        public string DocumentUrl { get; set; }
+
+        [Required(ErrorMessage = ConstantHelpers.MESSAGES.VALIDATION_LANGUAGES.REQUIRED)]
+        [Display(Name = "StudyCountryCode", Prompt = "StudyCountryCode")]
+        public Guid StudyCountryCode { get; set; }
+        public string StudyCountryName { get; set; }
+
+        [Display(Name = "StudyDepartmentId", Prompt = "StudyDepartmentId")]
+        public Guid? StudyDepartmentId { get; set; }
+        public string StudyDepartmentName { get; set; }
+
+        [Display(Name = "StudyProvinceId", Prompt = "StudyProvinceId")]
+        public Guid? StudyProvinceId { get; set; }
+        public string StudyProvinceName { get; set; }
+
+        [Display(Name = "StudyDistrictId", Prompt = "StudyDistrictId")]
+        public Guid? StudyDistrictId { get; set; }
+        public string StudyDistrictName { get; set; }
+    }
+}

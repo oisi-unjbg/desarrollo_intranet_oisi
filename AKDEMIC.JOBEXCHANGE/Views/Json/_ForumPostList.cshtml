@@ -1,0 +1,206 @@
+﻿@using AKDEMIC.JOBEXCHANGE.ViewModels.ForumTopicViewModels
+@using AKDEMIC.JOBEXCHANGE.Models
+@*@model PaginatedList<MessagePostViewModel>*@
+@model MessagePostViewModel
+
+@{
+    var prevDisabled = !Model.LstForumPost.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.LstForumPost.HasNextPage ? "disabled" : "";
+}
+<style>
+    #forum-topic-list > div.m-widget4 :hover {
+        background: #dee1f8;
+    }
+</style>
+
+@if ( Model.LstForumPost == null ||  Model.LstForumPost.Count == 0)
+{
+    <div id="info-message" class="m-alert m-alert--icon alert alert-info" role="alert">
+        <div class="m-alert__icon">
+            <i class="la la-warning"></i>
+        </div>
+        <div id="error-text" class="m-alert__text">
+            No se encontró resultados
+        </div>
+    </div>
+}
+else
+{
+    <div class="m-widget4">
+        @foreach (var item2 in Model.LstForumPost)
+        {
+        <div class="col-md-12 post">
+            <div class="post-title">
+                <div class="post-user">
+                    <i class="fa fa-user"></i>
+                    <span>@item2.User.FullName</span>
+                    <span class="date">Fecha: @(String.Format("{0:d/M/yyyy}", item2.CreatedAt))</span>
+                </div>
+                <div class="post-options">
+                    <button class="btn btn-primary btn-cited" data-postid="@item2.Id" data-fullname="@item2.User.FullName">
+                        <span><i class="fa fa-plus"></i></span>
+                        Citar
+                    </button>
+                    @*@if (Model.IsCurrent)
+                    {
+                        <button class="btn btn-danger btn-delete-post" data-postid="@item2.Id">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    }*@
+                </div>
+            </div>
+
+
+            @if (item2.PostCited != null)
+            {
+                var result = FillPost(item2);
+                @Html.Raw(result);
+            }
+            <div class="post-message">
+                <text class="message">
+                    @item2.Message
+                </text>
+            </div>
+        </div>
+        }
+
+    </div>
+
+}
+
+<div class="text-center">
+    <a id="prev" data-url="@Url.Action("_ForumPostList", "Json")" data-id="@Model.LstForumPost.PageIndex" class="btn btn-default @prevDisabled btn">
+        Anterior
+    </a>
+    <a id="next" data-url="@Url.Action("_ForumPostList", "Json")" data-id="@Model.LstForumPost.PageIndex" class="btn btn-default @nextDisabled btn">
+        Siguiente
+    </a>
+</div>
+
+
+
+
+
+<script>
+
+
+    $("#prev").click(function () {
+        var _this = $(this);
+        var prevPage = _this.data('id') - 1;
+
+        mApp.block("#forum-topic-list");
+
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            data: {
+                page: prevPage,
+                ftid: $("#Id").val()
+            }
+        }).done(function (data) {
+            $("#forum-post-list").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#forum-post-list");
+        });
+    });
+
+    $("#next").click(function () {
+        var _this = $(this);
+        var nextPage = _this.data('id') + 1;
+
+        mApp.block("#forum-post-list");
+
+        $.ajax({
+            url: _this.data('url').proto().parseURL(),
+            data: {
+                page: nextPage,
+                ftid: $("#Id").val()
+            }
+        }).done(function (data) {
+            $("#forum-post-list").html(data);
+        }).fail(function () {
+            toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+        }).always(function () {
+            mApp.unblock("#forum-post-list");
+        });
+    });
+
+    $(".btn-delete-post").on('click', function (e) {
+        e.preventDefault();
+        var aid = $(this).data("postid");
+        swal({
+            title: "¿Está seguro?",
+            text: "El comentario será eliminado permanentemente",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Si, eliminarlo",
+            confirmButtonClass: "btn btn-danger m-btn m-btn--custom",
+            cancelButtonText: "Cancelar"
+        }).then(function (result) {
+            if (result.value) {
+                $.ajax({
+                    url: `/foro/eliminar-comentario`.proto().parseURL(),
+                    type: "POST",
+                    data: {
+                        id: aid
+                    },
+                    success: function () {
+                        ForumTopic.form();
+                        toastr.success(_app.constants.toastr.message.success.task, _app.constants.toastr.title.success);
+                    },
+                    error: function () {
+                        toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+                    }
+                });
+            }
+        });
+
+    });
+
+    $(".btn-cited").on('click', function (e) {
+        e.preventDefault();
+        if ($("#form-new-message").valid() === true) {
+            var fullName = $(this).data("fullname");
+            var postId = $(this).data("postid");
+            $("#citedText").html(`
+                Citando a ${fullName} <buttom id="deleteCited" type="buttom" class="m-portlet__nav-link btn btn-secondary m-btn m-btn--hover-danger m-btn--icon m-btn--icon-only m-btn--pill">
+								<i class="la la-trash"></i>
+							</buttom>
+            `);
+            $("#PostCitedId").val(postId);
+            $("#deleteCited").on('click', function (e) {
+                e.preventDefault();
+                $("#citedText").html(``);
+                $("#PostCitedId").val("");
+            });
+        }
+
+    });
+</script>
+
+
+@functions {
+public string FillPost(AKDEMIC.ENTITIES.Models.JobExchange.ForumPost post)
+{
+        string result = "";
+
+    while (post.PostCited != null)
+    {
+        
+        result += "<div class='post-cited'>";
+        result += "<div class='post-cited-name'>";
+        result += post.PostCited.User.FullName;
+        result += "<span class='post-cited-date'> | Fecha:" + (String.Format("{0:d/M/yyyy}", post.PostCited.CreatedAt)) + "</span>";
+        result += "</div>";
+
+        result += FillPost(post.PostCited);
+        result += "<div class='post-cited-message'>";
+        result += post.PostCited.Message;
+        result += "</div>";
+        result += "</div>";
+        return result;
+    }
+    return result;
+}
+}

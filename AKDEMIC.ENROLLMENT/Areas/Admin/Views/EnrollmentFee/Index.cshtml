@@ -1,0 +1,499 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.EnrollmentFeeViewModels
+@model EnrollmentFeeTermViewModel
+@{
+    var enable = (bool)ViewData["enableFee"];
+    var enableBatchGeneration = (bool)ViewData["enableBatch"];
+    ViewData["Title"] = "Pensiones por Escala";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Pensiones por Escala" }
+    };
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de pensiones por escala
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">            
+                <button class="btn btn-info btn-sm m-btn  m-btn m-btn--icon" data-toggle="modal" data-target="#import-modal">
+                    <span>
+                        <i class="la la-bar-chart"></i>
+                        <span>Importar</span>
+                    </span>
+                </button>&nbsp;
+                <a class="btn btn-info btn-sm m-btn  m-btn m-btn--icon" asp-action="Index" asp-controller="SpecialEnrollmentFeeDetail" asp-area="Admin">
+                    <span>
+                        <i class="la la-bar-chart"></i>
+                        <span>Cronograma Especial</span>
+                    </span>
+                </a>&nbsp;
+                <a class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon" asp-action="Index" asp-controller="EnrollmentFeeTemplate" asp-area="Admin">
+                    <span>
+                        <i class="la la-bar-chart"></i>
+                        <span>Gestión Plantillas</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form__group form-group row">
+                <label class="col-4 col-form-label">Habilitar el cobro de matrícula en cuotas para las escalas indicadas</label>
+                <div class="col-3">
+                    <span class="m-switch m-switch--icon m-switch--info">
+                        <label>
+                            @if (enable)
+                            {
+                                <input type="checkbox" id="enable-fee" checked="checked">
+                            }
+                            else
+                            {
+                                <input type="checkbox" id="enable-fee">
+                            }
+                            <span></span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+            <div class="m-form__group form-group row">
+                <label class="col-4 col-form-label">Habilitar la generación de deudas en bloque (se generaran todas las deudas)</label>
+                <div class="col-3">
+                    <span class="m-switch m-switch--icon m-switch--info">
+                        <label>
+                            @if (enableBatchGeneration)
+                            {
+                                <input type="checkbox" id="enable-batch-generation" checked="checked">
+                            }
+                            else
+                            {
+                                <input type="checkbox" id="enable-batch-generation">
+                            }
+                            <span></span>
+                        </label>
+                    </span>
+                </div>
+            </div>
+
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Sede:</label>
+                                <select id="campus-filter-select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Escuela Profesional:</label>
+                                <select id="career-filter-select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>Periodo:</label>
+                                <select id="term-filter-select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&nbsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar por escala.." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right @(enable ? "" : "m--hide")" id="enable-fee-module">
+
+                        <button id="btn-generate-fees-date" class="btn btn-sm btn-primary m-btn m-btn--icon @(enableBatchGeneration ? "m--hide" : "")">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Generar Deudas a la Fecha</span>
+                            </span>
+                        </button>
+
+                        <button id="btn-generate-all-fees" class="btn btn-sm btn-primary m-btn m-btn--icon @(enableBatchGeneration ? "" : "m--hide")">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Generar Bloque Deudas</span>
+                            </span>
+                        </button>
+
+                        <button id="btn-new" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva configuración</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div id="create-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nueva configuración de pensión
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="create-form" asp-action="Insert" asp-area="Admin" asp-controller="EnrollmentFee">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-alert-text">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="CampusId" class="required-form-label"></label>
+                        <select asp-for="CampusId" id="campus-select" class="form-control m-select2 campus-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="CareerId" class="required-form-label"></label>
+                        <select asp-for="CareerId" id="career-select" class="form-control m-select2 career-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="TermId" class="required-form-label"></label>
+                        <select asp-for="TermId" id="term-select" class="form-control m-select2 term-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ConceptId" class="required-form-label"></label>
+                        <select asp-for="ConceptId" id="concept-select" class="form-control m-select2 concept-select" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="StudentScaleId" class="required-form-label"></label>
+                            <select asp-for="StudentScaleId" id="scale-select" class="form-control m-select2 scale-select" required></select>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Total" class="required-form-label"></label>
+                            <input asp-for="Total" id="create-total" class="form-control" type="number" min="0" step="0.01" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="CreditCostConceptId" class="required-form-label"></label>
+                        <select asp-for="CreditCostConceptId" id="create-credit-concept-select" class="form-control m-select2 concept-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="CreditCost" class="required-form-label"></label>
+                            <input asp-for="CreditCost" id="create-credit-total" class="form-control" type="number" min="0" step="0.01" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar configuración de pensión
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-action="Update" asp-area="Admin" asp-controller="EnrollmentFee">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-alert-text">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input hidden id="edit-id" name="Id" />
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label asp-for="CampusId" class="required-form-label"></label>
+                        <select asp-for="CampusId" id="edit-campus-select" class="form-control m-select2 campus-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="CareerId" class="required-form-label"></label>
+                        <select asp-for="CareerId" id="edit-career-select" class="form-control m-select2 career-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="TermId" class="required-form-label"></label>
+                        <input asp-for="TermId" hidden id="edit-term-id" />
+                        <select id="edit-term-select" class="form-control m-select2 term-select" disabled></select>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label asp-for="ConceptId" class="required-form-label"></label>
+                        <select asp-for="ConceptId" id="edit-concept-select" class="form-control m-select2 concept-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="StudentScaleId" class="required-form-label"></label>
+                            <select asp-for="StudentScaleId" id="edit-scale-select" class="form-control m-select2 scale-select" required></select>
+                        </div>
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="Total" class="required-form-label"></label>
+                            <input asp-for="Total" id="edit-total" class="form-control" type="number" min="0" step="0.01" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="CreditCostConceptId" class="required-form-label"></label>
+                        <select asp-for="CreditCostConceptId" id="edit-credit-concept-select" class="form-control m-select2 concept-select" required></select>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="CreditCost" class="required-form-label"></label>
+                            <input asp-for="CreditCost" id="edit-credit-total" class="form-control" type="number" min="0" step="0.01" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="schedule-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header p-4" style="align-items: center;">
+                <h5 class="modal-title">
+                    Gestión de cuotas
+                </h5>
+                @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+                *@
+
+                <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+                    <div class="btn-group" role="group">
+                        <button id="btnGroupDrop1" type="button" class="btn btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" autocomplete="off">
+                            Nro. de cuotas
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="btnGroupDrop1" x-placement="bottom-start" style="position: absolute; transform: translate3d(0px, 45px, 0px); top: 0px; left: 0px; will-change: transform;">
+                            <button class="btn dropdown-item btn-fee-count" data-count="1">1 cuota</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="2">2 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="3">3 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="4">4 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="5">5 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="6">6 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="7">7 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="8">8 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="9">9 cuotas</button>
+                            <button class="btn dropdown-item btn-fee-count" data-count="10">10 cuotas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <input id="fee-term-id" hidden />
+
+            <div id="schedule-modal-message">
+                <div class="modal-body">
+                    <span>Seleccione un número de cuotas</span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+
+            <div id="enable-schedule" class="m--hide">
+                <div class="modal-body">
+                    @*                    <h5>Habilitar cronograma de cuotas para: 1 cuota</h5>
+                    <button class="btn btn-primary">Habilitar</button>*@
+
+                    <input id="fee-count" hidden />
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 m--valign-middle">
+                            <h6>Habilitar cronograma de <span class="schedule-fee-count"></span></h6>
+                        </div>
+                        <div class="col-lg-6 m--align-right">
+                            <button id="enable-fee-schedule" type="button" class="btn btn-primary">Habilitar</button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+
+            <form asp-action="UpdateEnrollmentFee" id="schedule-form" class="m--hide">
+                <div class="modal-body">
+                    <h6>Cronograma de <span class="schedule-fee-count"></span></h6>
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="schedule-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="schedule-alert-text">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input id="fee-id" name="Id" hidden />
+                    <div class="form-group m-form__group row">
+                        <label class="col-4 col-form-label">Monto total de las cuotas</label>
+                        <div class="col-3">
+                            <input id="fee-total" name="Total" class="form-control m-input" type="number" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <table class="table table-striped table-bordered" id="schedule-table"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+
+
+
+
+            @*            <div class="modal-body p-0">
+            <form>
+
+            <div class="m-portlet m-portlet--tabs  m-0">
+            <div class="m-portlet__body">
+            <h5>Cronograma de cuotas para: 1 cuota</h5>
+
+            <div class="form-group m-form__group row">
+            <label class="col-4 col-form-label">Monto total de las cuotas</label>
+            <div class="col-3">
+            <input class="form-control m-input" type="number" min="0" step="0.01">
+            </div>
+            </div>
+
+            <table class="table table-striped table-bordered" id="data-table">
+            <thead>
+            <tr>
+            <th>N°</th>
+            <th>F. emisión</th>
+            <th>F. vencimiento</th>
+            <th>Monto</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            </tr>
+            </tbody>
+            </table>
+
+            </div>
+
+            <div class="m-portlet__foot">
+            <div class="row align-items-center">
+            <div class="col-lg-6 m--valign-middle">
+            </div>
+            <div class="col-lg-6 m--align-right">
+            <button type="submit" class="btn btn-brand">Guardar</button>
+            <span class="m--margin-left-10">or <a href="#" class="m-link m--font-bold">Cancelar</a></span>
+            </div>
+            </div>
+            </div>
+            </div>
+            </form>
+            </div>*@
+
+        </div>
+    </div>
+</div>
+
+<div id="import-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Importar configuración de pensión
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="import-form" asp-action="Import" asp-area="Admin" asp-controller="EnrollmentFee">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="import-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="import-alert-text">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label class="required-form-label">Periodo a importar</label>
+                        <select id="import-fee-select" class="form-control m-select2 fee-select" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/enrollmentfee/index.js" asp-append-version="true"></script>
+}
+

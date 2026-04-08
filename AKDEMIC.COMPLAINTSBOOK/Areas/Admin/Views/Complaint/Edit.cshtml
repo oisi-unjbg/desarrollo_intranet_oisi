@@ -1,0 +1,200 @@
+﻿@model AKDEMIC.COMPLAINTSBOOK.Areas.Admin.ViewModels.Complaint.ComplaintViewModel
+@{
+    ViewData["Title"] = "Editar Reclamo";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Reclamos", Area ="Admin" ,Controller = "Complaint",Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet" id="new__portlet">
+        <form id="form_edit_complaint">
+            <input type="hidden" asp-for="Id" />
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <a href="/admin/reclamos/pdf?id=@Model.Id" target="_blank" class="btn btn-primary btn-sm m-btn  m-btn m-btn--icon">
+                        <span>
+                            <i class="la la-download"></i>
+                            <span>Descargar PDF</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <h5>Datos Generales</h5><br />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Code">Código</label>
+                        <input asp-for="Code" class="form-control m-input letters" disabled />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="DependencyId">Dependencia</label>
+                        @if (User.IsInRole(ConstantHelpers.ROLES.DEPENDENCY))
+                        {
+                            <select asp-for="DependencyId" class="form-control" disabled></select>
+                        }
+                        else
+                        {
+                            <select asp-for="DependencyId" class="form-control"></select>
+                        }
+                        <input id="input_dependencyId" type="hidden" value="@Model.DependencyId" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="HiredType">Tipo</label>
+                        <input asp-for="HiredType" class="form-control m-input letters" autocomplete="off" disabled />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="ReclaimedAmount">Monto Reclamado</label>
+                        <input asp-for="ReclaimedAmount" class="form-control m-input letters" autocomplete="off" disabled />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="UnitName">Nombre de la Unidad, programa o curso</label>
+                        <input asp-for="UnitName" class="form-control m-input letters" autocomplete="off" disabled />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="Campus">Campus</label>
+                        <input asp-for="Campus" class="form-control m-input letters" autocomplete="off" disabled />
+                    </div>
+                    <div class="form-group m-form__group col-lg-6">
+                        <label asp-for="ComplaintTypeName">Tipo de reclamo o queja</label>
+                        <input asp-for="ComplaintTypeName" class="form-control m-input letters" autocomplete="off" disabled />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Description">Descripción</label>
+                        <textarea class="form-control" asp-for="Description" rows="5" disabled></textarea>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Detail">Detalle</label>
+                        <textarea class="form-control" asp-for="Detail" rows="5" disabled></textarea>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Request">Pedido</label>
+                        <textarea class="form-control" asp-for="Request" rows="5" disabled></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Status">Estado</label>
+                        <select asp-for="Status" class="form-control m-select2">
+                            @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.COMPLAINT_BOOK.STATUS.VALUES)
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="UserResponse">Respuesta</label>
+                        <textarea class="form-control" asp-for="UserResponse" rows="8" required></textarea>
+                    </div>
+                </div>
+
+                <div id="div_members">
+                    <div class="form-group">
+                        <h5>Archivos</h5><br />
+                        <div class="form-group row">
+                            <div class="form-group m-form__group col-lg-2 d-flex align-items-end">
+                                @if (Model.Status == ConstantHelpers.COMPLAINT_BOOK.STATUS.PENDING)
+                                {
+                                    <a href="javascript:;" id="btn_add_file" class="btn btn-primary m-btn m-btn--icon">
+                                        <span>
+                                            <i class="la la-plus"></i>
+                                            <span>Agregar</span>
+                                        </span>
+                                    </a>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="table_files"></table>
+                </div>
+
+
+            </div>
+            <div class="m-portlet__foot">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a href="/admin/reclamos" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            @if (Model.Status == ConstantHelpers.COMPLAINT_BOOK.STATUS.PENDING
+                            )
+                            {
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Actualizar</span>
+                                    </span>
+                                </button>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_file" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Archivo</h5>
+            </div>
+            <form id="form_add_file">
+                <input type="hidden" name="ComplaintId" />
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label for="Name">Nombre</label>
+                        <input name="Name" class="form-control m-input" placeholder="Nombre" maxlength="50" required>
+                    </div>
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12 m-form">
+                            <label for="EvidenceFile">Archivo</label>
+                            <div class="custom-file col-lg-12">
+                                <input name="File" class="custom-file-input" type="file" autocomplete="off" accept="application/pdf , image/png , image/jpeg, application/pdf, application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" placeholder="Seleccionar archivo" required />
+                                <label class="custom-file-label" for="File">Seleccionar Archivo</label>
+                            </div>
+                            @*<span class="m-form__help">Tamaño maximo permitido 5MB</span>*@
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-add" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/complaint/edit.js" asp-append-version="true"></script>
+}

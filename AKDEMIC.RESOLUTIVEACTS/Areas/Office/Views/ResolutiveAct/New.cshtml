@@ -1,0 +1,98 @@
+﻿@model AKDEMIC.RESOLUTIVEACTS.Areas.Office.ViewModels.ResolutiveAct.NewDocumentViewModel
+@{
+    ViewData["Title"] = "Nueva Acta";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Actos Resolutivos", Area ="Office" ,Controller = "ResolutiveAct",Action ="Index"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString()}
+
+};
+}
+<div class="m-content">
+    <div class="m-portlet" id="new__portlet">
+        <form id="new-act" asp-controller="ResolutiveAct" asp-action="New">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <h5>Datos Generales</h5><br />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="Number"></label>
+                        <input asp-for="Number" class="form-control m-input letters" autocomplete="off" required spellcheck="false"/>
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="ResolutionDate"></label>
+                        <input asp-for="ResolutionDate" class="form-control m-input letters" autocomplete="off" required />
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="DependencyId"></label>
+                        <select asp-for="DependencyId" class="form-control m-select2" required>
+                            <option value="">-- Seleccionar Dependencia --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="SorterId"></label>
+                        <select asp-for="SorterId" class="form-control m-select2" required>
+                            <option value="">-- Seleccionar Clasificador --</option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="ResolutionCategoryId"></label>
+                        <select asp-for="ResolutionCategoryId" class="form-control m-select2" required>
+                            <option value="">-- Seleccionar Categoria de Resolución --</option>
+                        </select>
+                    </div>
+                    <div class="form-group m-form__group col-lg-4">
+                        <label asp-for="ShippingDate"></label>
+                        <input asp-for="ShippingDate" class="form-control m-input letters" autocomplete="off" required />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Matter"></label>
+                        <input asp-for="Matter" class="form-control m-input letters" autocomplete="off" required maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Description"></label>
+                        <textarea asp-for="Description" class="form-control" rows="6" maxlength="800"></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <h5>Archivo del Proyecto</h5><br />
+
+                    <div class="text-left">
+                        <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#modal-add-file">Agregar Archivos</button>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="table_Files">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Fecha de Subida</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="m-portlet__foot">
+                <button type="submit" class="btn btn-primary">Agregar Acta</button>
+                <button type="button" id="btn-back" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_PartialAddFile")
+
+@section Scripts {
+    <script src="~/js/areas/office/resolutiveAct/new.js"></script>
+}

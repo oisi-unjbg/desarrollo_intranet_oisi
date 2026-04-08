@@ -1,0 +1,147 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Mail";
+}
+
+@section angular {
+    <script src="~/app/Controllers/HomeController.js"></script>
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/views/home/mail.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/jquery-steps/demo/css/jquery.steps.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/juqery-steps.css" />
+    <link rel="stylesheet" type="text/css" hreg="~/assets/common/css/source/forms/selectboxes.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/select2/dist/css/select2.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/css/source/vendors/select2.css" />
+}
+
+@section scripts{
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    <script src="~/assets/vendors/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/assets/vendors/html5-form-validation/dist/jquery.validation.min.js"></script>
+    <script src="~/lib/jquery.steps-1.1.0/jquery.steps.js"></script>
+    <script src="~/js/views/home/mail.js"></script>
+}
+
+<div id="MailView" ng-controller="ListDataMail" style="overflow: hidden;position: relative;">
+    <div class="row">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpMail"]</a></li>
+        </ul>
+    </div>
+    <div class="col-lg-12" style="background-color:white">
+        <div class="col-lg-12">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-email.svg" />
+            <span class="title-header title-def">&nbsp;@SharedLocalizer["IndexMailTittle"]</span>
+        </div>
+        <div class="col-lg-12" id="box-Announcement">
+            <div class="margin-bottom-50">
+                <form name="FormCourse" id="example-form" method="post" action="@Url.Action("SendMail","Home")" novalidate>
+                    <div id="example-numbers" class="cui-wizard cui-wizard__numbers">
+                        <input type="hidden" value="@SharedLocalizer["NextView"]" id="NextText" />
+                        <input type="hidden" value="@SharedLocalizer["Cancel"]" id="CancelText" />
+                        <input type="hidden" value="@SharedLocalizer["Finish"]" id="FinishText" />
+                        <input type="hidden" value="@SharedLocalizer["PreviousView"]" id="PreviousText" />
+                        <input type="hidden" value="@SharedLocalizer["TitleMail"]" id="title" />
+                        <input type="hidden" value="@SharedLocalizer["SubtitleMail"]" id="subtitle" />
+                        <input type="hidden" value="@SharedLocalizer["AnswerMail"]" id="answer" />
+                        <input type="hidden" value="@SharedLocalizer["TitleUserMail"]" id="titleuser" />
+                        <input type="hidden" value="@SharedLocalizer["SubtitleUserMail"]" id="subtitleuser" />
+                        <input type="hidden" value="@SharedLocalizer["TitleCancelMail"]" id="titlecancel" />
+                        <input type="hidden" value="@SharedLocalizer["SubtitleCancelMail"]" id="subtitlecancel" />
+                        <!--<h3>-->
+                            @*<span class="cui-wizard--steps--title">@SharedLocalizer["MailWizardFirstTitle"]</span>*@
+                        <!--</h3>-->
+                        <section class="text-center" style="padding: 10px 100px">
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Course"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <select ng-class="{'input-validation-error' : !FormCourse.$valid && submitedFormCourse}" name="OptionSelectedId" id="select-course" ng-options="item as (item.codeCourse + ' ' + item.name + ' ' + item.codeSection) for item in ListCourse track by item.sectionId" ng-model="OptionSelected" ng-change="GetStudets(OptionSelected.sectionId)" class="form-control" required>
+                                        <option value="">-- @SharedLocalizer["IndexMailSelectCoursePlaceholder"] --</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-9" ng-if="!FormCourse.$valid && submitedFormCourse" style="color:red; display: inline-block;">
+                                    @SharedLocalizer["FieldRequiredNumberErroMessage"]
+                                </div>
+                            </div>
+                        </section>
+                        <!--<h3>-->
+                            @*<span class="cui-wizard--steps--title">@SharedLocalizer["MailWizardSecondTitle"]</span>*@
+                        <!--</h3>-->
+                        <section class="text-center" style="padding: 10px 100px">
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Users"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <select id="select-student" name="to" class="select2" multiple required>
+                                        <option value="{{item2.email}}" ng-repeat="item2 in ListStudets">{{item2.text}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <a href="" class="btn-sm btn-def" ng-click="selectAll();">@SharedLocalizer["SelectAll"]</a>
+                                </div>
+                            </div>
+                        </section>
+                        <!--<h3>-->
+                            @*<span class="cui-wizard--steps--title">@SharedLocalizer["Message"]</span>*@
+                        <!--</h3>-->
+                        <section class="text-center" style="padding: 10px 100px">
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Subject"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <input name="subject" id="subject-box" type="text" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Message"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <textarea name="body" id="content-box" class="form-control" required></textarea>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="text-center" style="padding: 10px 100px">
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <button type="submit" class="btn-sm btn-def">@SharedLocalizer["Finish"]</button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function setfinishnotenable() {
+            var finish = document.getElementById('#finish');
+            if (finish != null) {
+                document.getElementById('#finish').hidden = false;
+                var ssdt = $('#select-student').val();
+                if (ssdt == null) {
+                    document.getElementById('#finish').hidden = true;
+                }
+            }
+            setTimeout(setfinishnotenable, 0);
+        }
+        setfinishnotenable();
+    </script>
+    @*<ul id="tlyPageGuide" data-tourtitle="@SharedLocalizer["GuideSubtitle"]">
+            <li class="tlypageguide_left" data-tourtarget=".thousand_element_to_target">
+                @SharedLocalizer["TourMailIndex"]
+            </li>
+        </ul>*@
+</div>

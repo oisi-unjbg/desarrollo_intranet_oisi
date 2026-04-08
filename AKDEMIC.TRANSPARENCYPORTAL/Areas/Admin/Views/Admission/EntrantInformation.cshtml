@@ -1,0 +1,222 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.AdmissionViewModels.MissionVisionViewModel
+@{
+    ViewBag.Title = "Admisión";
+    ViewBag.SubTitle = "Información de ingresantes";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <form class="m-form" id="general-form" asp-area="Admin" asp-controller="Admission" asp-action="UpdateEntrantInformation" method="post" enctype="multipart/form-data">
+
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            @ViewData["SubTitle"]
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                    <button type="submit" class="btn btn-sm btn-primary m-btn m-btn--icon btn-submit">
+                        <span>
+                            <i class="la la-save"></i>
+                            <span>Guardar</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <input id="id" type="hidden" asp-for="Id" />
+                <div class="form-group m-form__group m-form__group--first">
+                    <label asp-for="Title" class="form-control-label"></label>
+                    <input type="text" class="form-control m-input" asp-for="Title" />
+                </div>
+
+                <div class="form-group m-form__group">
+                    <label asp-for="@Model.Content" class="form-control-label"></label>
+                    <textarea asp-for="@Model.Content" class="summernote mv_summernote"></textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="m-portlet m-portlet--responsive-mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Archivos adjuntos
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button data-toggle="modal" data-target="#add-file-modal" class="m-portlet__nav-link btn btn-sm btn-primary m-btn">
+                    Nuevo archivo
+                </button>
+            </div>
+        </div>
+
+        <div class="m-portlet__body">
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="add-file-modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nueva archivo adjunto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="add-file-form" asp-controller="Admission" asp-action="AddGeneralFile" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-file-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-file-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label for="c-name">Nombre</label>
+                        <input name="Name" id="c-name" type="text" class="form-control " required />
+                    </div>
+
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input id="c-is-file" type="radio" name="IsLink" value="false" checked> Archivo adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input id="c-is-link" type="radio" name="IsLink" value="true"> Enlace externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--last m--hide" id="c-link-container">
+                        <label for="c-link">Enlace externo</label>
+                        <input name="Link" id="c-link" type="text" class="form-control" />
+                        <span class="m-form__help">Incluir link completo (https://www...)</span>
+
+                    </div>
+                    <div class="form-group m-form__group m-form__group--last" id="c-file-container">
+                        <label for="c-file" class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input type="file" name="File" id="c-file" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label id="c-file-text" class="custom-file-label" for="c-file">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-file-modal" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar archivo adjunto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-file-form" asp-controller="Admission" asp-action="UpdateGeneralFile" asp-route-generalId="@Model.Id" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-file-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-file-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="e-id" name="Id" hidden />
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label for="e-name">Nombre</label>
+                        <input name="Name" id="e-name" type="text" class="form-control " required />
+                    </div>
+
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input id="e-is-file" type="radio" name="IsLink" value="false" checked> Archivo adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input id="e-is-link" type="radio" name="IsLink" value="true"> Enlace externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--last m--hide" id="e-link-container">
+                        <label for="e-link">Enlace externo</label>
+                        <input name="Link" id="e-link" type="text" class="form-control" />
+                        <span class="m-form__help">Incluir link completo (https://www...)</span>
+
+                    </div>
+                    <div class="form-group m-form__group m-form__group--last" id="e-file-container">
+                        <label for="e-file" class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input type="file" name="File" id="e-file" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label id="e-file-text" class="custom-file-label" for="e-directive-file">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="e-current-file-container" class="m--hide">
+                        <label>Puede descargar el archivo actual <a id="e-current-file" target="_blank">aqu&iacute;</a></label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script src="~/js/areas/admin/admission/entrantinformation.js" asp-append-version="true"></script>
+}

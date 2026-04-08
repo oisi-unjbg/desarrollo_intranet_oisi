@@ -1,0 +1,130 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Forums";
+}
+@section angular {
+    <script src="~/app/Controllers/ForumController.js"></script>
+}
+@section scripts {
+}
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/forum/forum.css" />
+}
+<div class="row" style="padding:5px 0px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="~/images/loadingText.svg" ng-if="!Section" style="width:17px;" /></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpsForums"]</a></li>
+    </ul>
+</div>
+<div class="row" ng-controller="ForumController">
+    <div class="col-lg-9" style="padding:0px;">
+        <div class="col-lg-12" style="margin: 8px 0px;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" style="height:28px" />
+            <span class="title-header">&nbsp; @SharedLocalizer["ForumsTitle"]</span>
+            <div class="pull-right">
+                <a href="@Url.Action("Index","Course")?s={{SectionId}}" style="float: none;" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+            </div>
+        </div>
+        <div class="col-xl-4 col-lg-6 col-md-6" ng-repeat="forum in listForums">
+            <div class="item-forum item-hover animate-repeat">
+                <a href="@Url.Action("ForumDetails", "Forum")?f={{forum.forumId}}&s={{SectionId}}">
+                    <div>
+                        <div style="text-align:center;">
+                            <img ng-if="forum.isEnded!=true" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" style="margin-top: 25px;" />
+                            <img ng-if="forum.isEnded==true" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-no-foro.svg" style="margin-top: 25px;" />
+                        </div>
+                        <h1 class="dots-2-lines-forum title-def">{{forum.name}}</h1>
+                        <p class="p-unit title-def">{{forum.unidadName}}</p>
+                        <p class="p-topic title-def">{{forum.topic}}</p>
+                        <p ng-if="forum.isEnded" class="p-type" style="font-weight: 900;">@SharedLocalizer["FinishClass"]</p>
+                        <p ng-if="!forum.isEnded" class="p-type" style="font-weight: 900;">@SharedLocalizer["Disponible"]</p>
+                        <p class="p-answers title-def">{{forum.answers}} @SharedLocalizer["ForumIndexAnswersLabel"].</p>
+                        <p class="p-date title-def">@SharedLocalizer["ForumIndexDateStartLabel"]: {{forum.dateStartView}}</p>
+                        <p class="p-date title-def">@SharedLocalizer["ForumIndexDateEndLabel"]: {{forum.dateEndView}}</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div ng-if="!listForums" class="col-xl-4 col-lg-6 col-md-6">
+            <div class="item-forum" style="text-align:center;">
+                <img style="margin-top: 25px;max-height: 100px;margin-bottom: 61px;padding: 12px 0px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" />
+                <div class="timeline-wrapper" style="padding: 0px 16px;margin-bottom: 70px;">
+                    <div class="timeline-item">
+                        <div class="animated-background" style="height:87px">
+                            <div class="background-masker header-top"></div>
+                            <div class="background-masker header-right" style="left:40%"></div>
+                            <div class="background-masker header-bottom"></div>
+                            <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                            <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                            <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                            <div class="background-masker content-second-line" style="top:46px"></div>
+                            <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                            <div class="background-masker content-third-line" style="top:59px"></div>
+                            <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                            <div class="background-masker content-third-line" style="top:73px"></div>
+                            <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="!listForums" class="col-xl-4 col-lg-6 col-md-6">
+            <div class="item-forum" style="text-align:center;">
+                <img style="margin-top: 25px;max-height: 100px;margin-bottom: 61px;padding: 12px 0px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" />
+                <div class="timeline-wrapper" style="padding: 0px 16px;margin-bottom: 70px;">
+                    <div class="timeline-item">
+                        <div class="animated-background" style="height:87px">
+                            <div class="background-masker header-top"></div>
+                            <div class="background-masker header-right" style="left:40%"></div>
+                            <div class="background-masker header-bottom"></div>
+                            <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                            <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                            <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                            <div class="background-masker content-second-line" style="top:46px"></div>
+                            <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                            <div class="background-masker content-third-line" style="top:59px"></div>
+                            <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                            <div class="background-masker content-third-line" style="top:73px"></div>
+                            <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="!listForums" class="col-xl-4 col-lg-6 col-md-6">
+            <div class="item-forum" style="text-align:center;">
+                <img style="margin-top: 25px;max-height: 100px;margin-bottom: 61px;padding: 12px 0px;" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-foro.svg" />
+                <div class="timeline-wrapper" style="padding: 0px 16px;margin-bottom: 70px;">
+                    <div class="timeline-item">
+                        <div class="animated-background" style="height:87px">
+                            <div class="background-masker header-top"></div>
+                            <div class="background-masker header-right" style="left:40%"></div>
+                            <div class="background-masker header-bottom"></div>
+                            <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                            <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                            <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                            <div class="background-masker content-second-line" style="top:46px"></div>
+                            <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                            <div class="background-masker content-third-line" style="top:59px"></div>
+                            <div class="background-masker content-third-end" style="top:64px;left:88%;height:9px"></div>
+                            <div class="background-masker content-third-line" style="top:73px"></div>
+                            <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row row-header col-lg-12 text-center" ng-if="listForums.length == 0">
+            <p class="no-data-message">@SharedLocalizer["NoForum"]</p>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12">
+        <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+            <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+        </div>
+        @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+    </div>
+</div>

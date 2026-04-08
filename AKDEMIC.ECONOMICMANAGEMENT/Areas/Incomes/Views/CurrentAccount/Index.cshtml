@@ -1,0 +1,76 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Incomes.ViewModels.CurrentAccountViewModels.IndexViewModel
+
+@{
+    ViewData["Title"] = "Cuentas corrientes";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+    };
+}
+
+<div class="m-content">
+
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Configuración de cuentas corrientes
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <form id="configForm" class="m-form m-form--state" asp-action="UpdateInformation" asp-controller="CurrentAccount" asp-area="Incomes">
+            <div class="m-portlet__body">
+                <div class="m-form__section m-form__section--first">
+                    @*<div class="m-form__heading">
+            <h3 class="m-form__heading-title">1. Configuraci&oacute;n general:</h3>
+        </div>*@
+
+                    <input type="hidden" id="incomesAccountId" value="@Model.IncomesCurrentAccount" />
+                    <input type="hidden" id="expensesAccountId" value="@Model.ExpensesCurrentAccount" />
+                    <input type="hidden" id="cutDependencyId" value="@Model.CutDependency" />
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-3 m-form__group-sub">
+                            <label asp-for="IncomesCurrentAccount"></label>
+                            <select asp-for="IncomesCurrentAccount" class="form-control" id="incomesAccountSelect"></select>
+                        </div>
+                        <div class="col-md-3 m-form__group-sub">
+                            <label asp-for="ExpensesCurrentAccount"></label>
+                            <select asp-for="ExpensesCurrentAccount" class="form-control" id="expensesAccountSelect"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-6 m-form__group-sub">
+                            <label asp-for="CutDependency"></label>
+                            <select asp-for="CutDependency" class="form-control dependency-select" id="cutdependencySelect"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-md-6 offset-md-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon btn-submit">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar cambios</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/incomes/currentaccount/index.js"></script>
+}

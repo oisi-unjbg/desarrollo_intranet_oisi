@@ -1,0 +1,452 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.ViewModels.TemplateViewModels.Format.Invoice2ViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--begin::Web font -->
+    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
+    <title>Boleta</title>
+
+    <!-- Set page size here: A5, A4 or A3 -->
+    <!-- Set also "landscape" if you need -->
+    <style>
+        @@page {
+            size: A5;
+            margin: 0;
+        }
+    </style>
+    <!-- Custom styles for this document -->
+
+    <style>
+        /*body.A5.landscape .sheet {
+            width: 210mm;
+            height: 114mm;
+        }*/
+
+        .watermark {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .watermark .watermark-text {
+                position: absolute;
+                top: 90px;
+                left: 230px;
+                z-index: 1;
+                opacity: 0.5;
+                color: #ccc;
+                font-size: 45px;
+                pointer-events: none;
+                -webkit-transform: rotate(-25deg);
+                -moz-transform: rotate(-25deg);
+            }
+
+        .watermark-off .watermark-text {
+            display: none;
+        }
+
+        body {
+            font-family: serif
+        }
+
+        h1 {
+            font-family: 'Tangerine', cursive;
+            font-size: 40pt;
+            line-height: 18mm
+        }
+
+        h2, h3 {
+            font-family: 'Tangerine', cursive;
+            font-size: 24pt;
+            line-height: 7mm
+        }
+
+        h4 {
+            font-size: 32pt;
+            line-height: 14mm
+        }
+
+        h2 + p {
+            font-size: 18pt;
+            line-height: 7mm
+        }
+
+        h3 + p {
+            font-size: 14pt;
+            line-height: 7mm
+        }
+
+        li {
+            font-size: 11pt;
+            line-height: 5mm
+        }
+
+        h1 {
+            margin: 0
+        }
+
+            h1 + ul {
+                margin: 2mm 0 5mm
+            }
+
+        h2, h3 {
+            margin: 0 3mm 3mm 0;
+            float: left
+        }
+
+            h2 + p,
+            h3 + p {
+                margin: 0 0 3mm 50mm
+            }
+
+        h4 {
+            margin: 2mm 0 0 50mm;
+            border-bottom: 2px solid black
+        }
+
+            h4 + ul {
+                margin: 5mm 0 0 50mm
+            }
+
+        article {
+            border: 4px double black;
+            padding: 5mm 10mm;
+            border-radius: 3mm
+        }
+
+        body.A5 .sheet {
+            width: 210mm;
+            height: 98mm;
+        }
+
+        .invoice {
+            padding: 3mm 5mm 1mm 3mm;
+            font-size: 14px;
+        }
+
+            .invoice .invoice-number {
+                font-size: 20px;
+                display: block;
+                text-align: right;
+            }
+
+            .invoice .invoice-text {
+                display: block;
+                /*padding-left: 17mm;*/
+            }
+
+            .invoice .invoice-text2 {
+                display: block;
+                /*padding-left: 17mm;*/
+            }
+
+                .invoice .invoice-text2.norm {
+                    width: 60mm;
+                    display: inline-block;
+                }
+
+                .invoice .invoice-text2.secondnorm {
+                    width: 60mm;
+                    display: inline-block;
+                    padding-left: 2mm;
+                }
+
+            .invoice .invoice-text.number {
+                /*width: 40mm;*/
+                display: inline-block;
+                font-size: 20px
+            }
+
+            .invoice .invoice-text.date {
+                /*width: 32mm;*/
+                display: inline-block;
+                padding-left: 6mm;
+                font-size: 20px
+            }
+
+            .invoice .invoice-text.ctacte {
+                /*width: 50mm;*/
+                display: inline-block;
+                padding-left: 6mm;
+                font-size: 20px
+            }
+
+            .invoice .table-container {
+                height: 51mm;
+                padding: 7mm 0 1mm 0;
+            }
+
+            .invoice table {
+                table-layout: fixed;
+                width: 100%;
+            }
+
+        .table > tbody {
+            font-size: 14px;
+        }
+
+            .table > tbody > tr > th,
+            .table > tbody > tr > td {
+                line-height: 1.4;
+                vertical-align: top;
+            }
+
+                .table > tbody > tr > td.td-qty {
+                    width: 20mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-qty span {
+                        padding: 1mm 6mm 0 0;
+                    }
+
+                .table > tbody > tr > td.td-name {
+                    width: 72mm;
+                    text-transform: uppercase;
+                }
+
+                .table > tbody > tr > td.td-cost {
+                    width: 27mm;
+                    text-align: right;
+                }
+
+                    .table > tbody > tr > td.td-cost span {
+                        padding: 0 5mm 0 0;
+                    }
+
+        .invoice .invoice-total {
+            display: block;
+            text-align: right;
+            padding-right: 5mm;
+        }
+
+        .italic {
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body class="A5">
+    <section class="sheet invoice @(Model.IsAnulled ? "watermark" : "watermark-off")">
+        <p class="watermark-text">Recibo Anulado</p>
+        <div class="invoice-header">
+            <div class="row">
+                <img class="invoice-text" src="@Model.Logo" style=" height: 50px;" />
+            </div>
+
+            <div class="row">
+                <span class="invoice-text" style="font-weight:bold; font-size:20px; text-align:center">RECIBO DE INGRESO</span>
+            </div>
+        </div>
+        <div class="row">
+            <span class="invoice-text" style="text-align:end; font-weight:bold; font-size:28px; padding-right:70px">@Model.TotalAmount</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text number" style="font-weight:bold"> Nº: @Model.SerieNumber </span>
+            <span class="invoice-text date" style="font-weight:bold"> Fecha: @Model.Date </span>
+            <span class="invoice-text ctacte" style="font-weight:bold"> Cta.Cte. @Model.CtaCte </span>
+            @*<span class="invoice-text ctacte" style="font-weight:bold"> Cta.Cont. @Model.AccountingPlan </span>*@
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px"> @Model.ClassName</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px"> Hemos recibido de .......:  @Model.ClientName  @*SECRETARIA GENERAL - UNA*@</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px">La suma de .......:  @Model.TotaAmountWrite</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text italic" style="font-size:18px">Por concepto de .......:  @Model.PayDescription </span>
+        </div>
+
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text italic" style="padding-top:5mm;font-size:18px">@Model.DateTimeWrite</span>
+        </div>
+        <div class="row">
+            <span class="invoice-text italic" style="text-align:center; padding-left:5mm;font-size:18px"> Recibi conforme,</span>
+        </div>
+        <div class="row">
+            <div class="" style="width:60%;margin:0 0 0 auto;">
+                @if (string.IsNullOrEmpty(Model.SignatureFile))
+                {
+                    <div class="row" style="text-align: center">
+                        <span class="invoice-text" style="padding-top:7mm;"> _____________________________</span>
+                    </div>
+                    <div class="row" style="text-align: center">
+                        <span class="invoice-text" style="font-size:12px;"> @Model.UserNameAndLastName</span>
+                    </div>
+                }
+                else
+                {
+                    <div style="text-align: center">
+                        <div style="margin: auto; height: 59px; width: 200px;">
+                            <img src="@Model.SignatureFile" style="max-height: 59px;">
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row" style="display: flex; ">
+            <span class="invoice-text" style="width: 100%;text-align:left;padding-left:5mm">@DateTime.UtcNow.ToDefaultTimeZone().ToString("yyyy-MM-dd HH:mm:ss")</span>
+            <span class="invoice-text" style="width: 100%;text-align:right; font-size: 14px;"> Usuario</span>
+        </div>
+
+        <div class="row">
+            <span class="invoice-text" style="">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </span>
+        </div>
+    </section>
+
+    @*<br />*@
+
+    <section class="sheet invoice @(Model.IsAnulled ? "watermark" : "watermark-off")">
+        <p class="watermark-text">Recibo Anulado</p>
+        <div class="invoice-header">
+            <div class="row">
+                <img class="invoice-text" src="@Model.Logo" style=" height: 50px;" />
+            </div>
+
+            <div class="row">
+                <span class="invoice-text" style="font-weight:bold; font-size:20px; text-align:center">RECIBO DE INGRESO</span>
+            </div>
+        </div>
+        <div class="row" style="">
+            <span class="invoice-text" style="text-align:end; font-weight:bold; font-size:28px; padding-right:70px">@Model.TotalAmount</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text number" style="font-weight:bold"> Nº: @Model.SerieNumber </span>
+            <span class="invoice-text date" style="font-weight:bold"> Fecha: @Model.Date </span>
+            <span class="invoice-text ctacte" style="font-weight:bold"> Cta.Cte. @Model.CtaCte </span>
+            @*<span class="invoice-text ctacte" style="font-weight:bold"> Cta.Cont. @Model.AccountingPlan </span>*@
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px"> @Model.ClassName</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px"> Hemos recibido de .......:  @Model.ClientName  @*SECRETARIA GENERAL - UNA*@</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px">La suma de .......:  @Model.TotaAmountWrite</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text italic" style="font-size:18px">Por concepto de .......:  @Model.PayDescription </span>
+        </div>
+
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text italic" style="padding-top:5mm;font-size:18px">@Model.DateTimeWrite</span>
+        </div>
+        <div class="row">
+            <span class="invoice-text italic" style="text-align:center; padding-left:5mm;font-size:18px"> Recibi conforme,</span>
+        </div>
+        <div class="row">
+            <div class="" style="width:60%;margin:0 0 0 auto;">
+                @if (string.IsNullOrEmpty(Model.SignatureFile))
+                {
+                    <div class="row" style="text-align: center">
+                        <span class="invoice-text" style="padding-top:7mm;"> _____________________________</span>
+                    </div>
+                    <div class="row" style="text-align: center">
+                        <span class="invoice-text" style="font-size:12px;"> @Model.UserNameAndLastName</span>
+                    </div>
+                }
+                else
+                {
+                    <div style="text-align: center">
+                        <div style="margin: auto; height: 59px; width: 200px;">
+                            <img src="@Model.SignatureFile" style="max-height: 59px;">
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row" style="display: flex;">
+            <span class="invoice-text" style="width: 100%;text-align:left;padding-left:5mm">@DateTime.UtcNow.ToDefaultTimeZone().ToString("yyyy-MM-dd HH:mm:ss")</span>
+            <span class="invoice-text" style="width: 100%;text-align:right; font-size: 14px;">Tesorería</span>
+        </div>
+
+        <div class="row">
+            <span class="invoice-text" style="">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </span>
+        </div>
+    </section>
+
+    @*<br />*@
+    <section class="sheet invoice @(Model.IsAnulled ? "watermark" : "watermark-off")">
+        <p class="watermark-text">Recibo Anulado</p>
+        <div class="invoice-header">
+            <div class="row">
+                <img class="invoice-text" src="@Model.Logo" style=" height: 50px;" />
+            </div>
+
+            <div class="row">
+                <span class="invoice-text" style="font-weight:bold; font-size:20px; text-align:center">RECIBO DE INGRESO</span>
+            </div>
+        </div>
+        <div class="row" style="">
+            <span class="invoice-text" style="text-align:end; font-weight:bold; font-size:28px; padding-right:70px">@Model.TotalAmount</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text number" style="font-weight:bold"> Nº: @Model.SerieNumber </span>
+            <span class="invoice-text date" style="font-weight:bold"> Fecha: @Model.Date </span>
+            <span class="invoice-text ctacte" style="font-weight:bold"> Cta.Cte. @Model.CtaCte </span>
+            @*<span class="invoice-text ctacte" style="font-weight:bold"> Cta.Cont. @Model.AccountingPlan </span>*@
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px"> @Model.ClassName</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px"> Hemos recibido de .......:  @Model.ClientName  @*SECRETARIA GENERAL - UNA*@</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text" style="font-size:18px">La suma de .......:  @Model.TotaAmountWrite</span>
+        </div>
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text italic" style="font-size:18px">Por concepto de .......:  @Model.PayDescription </span>
+        </div>
+
+        <div class="row" style="padding-left:5mm">
+            <span class="invoice-text italic" style="padding-top:5mm;font-size:18px">@Model.DateTimeWrite</span>
+        </div>
+        <div class="row">
+            <span class="invoice-text italic" style="text-align:center; padding-left:5mm;font-size:18px"> Recibi conforme,</span>
+        </div>
+        <div class="row">
+            <div class="" style="width:60%;margin:0 0 0 auto;">
+                @if (string.IsNullOrEmpty(Model.SignatureFile))
+                {
+                    <div class="row" style="text-align: center">
+                        <span class="invoice-text" style="padding-top:7mm;"> _____________________________</span>
+                    </div>
+                    <div class="row" style="text-align: center">
+                        <span class="invoice-text" style="font-size:12px;"> @Model.UserNameAndLastName</span>
+                    </div>
+                }
+                else
+                {
+                    <div style="text-align: center">
+                        <div style="margin: auto; height: 59px; width: 200px;">
+                            <img src="@Model.SignatureFile" style="max-height: 59px;">
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row" style="display: flex;">
+            <span class="invoice-text" style="width: 100%;text-align:left;padding-left:5mm">@DateTime.UtcNow.ToDefaultTimeZone().ToString("yyyy-MM-dd HH:mm:ss")</span>
+            <span class="invoice-text" style="width: 100%;text-align:right; font-size: 14px;"> Contabilidad</span>
+        </div>
+
+        @*<div class="row">
+                <span class="invoice-text" style="padding-top:6mm;">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </span>
+            </div>*@
+    </section>
+
+</body>
+</html>

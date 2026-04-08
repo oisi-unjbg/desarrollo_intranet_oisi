@@ -1,0 +1,111 @@
+﻿
+var resolutionTypes = function () {
+
+    var userId = $("#UserId").val();
+    var baseUrl = `/user/resolucion/usuarios`;
+
+    var private = {
+        objects: {}
+    };
+
+    var events = {
+        init: function() {
+            private.objects["tbl-resolutions"].on("click",
+                ".btn-detail",
+                function() {
+                    var id = $(this).data("id");
+                    location.href = `${baseUrl}/desplazamientos/tipos/${id}/detalle`.proto().parseURL();
+                });
+        }
+    };
+
+    var datatable2 = {
+        record: {
+            object: null,
+            options: {
+                serverSide: true,
+                filter: false,
+                lengthChange: false,
+                ajax: {
+                    url: `/user/resolucion/usuarios/desplazamientos/datatable/get`.proto().parseURL(),
+                    type: "GET",
+                    dataType: "JSON",
+                    data: function (data) {
+                        delete data.columns;
+                        data.searchValue = $("#search").val();
+                    }
+                },
+                pageLength: 50,
+                orderable: [],
+                columns: [
+                    {
+                        title: "Número de Resolución",
+                        data: "resolutionNumber"
+                    },
+                    {
+                        title: "Tipo de Resolución",
+                        data: "scaleResolutionType"
+                    },
+                    {
+                        title: "Desde",
+                        data: "beginDate"
+                    },
+                    {
+                        title: "Hasta",
+                        data: "endDate"
+                    },
+                    {
+                        title: "Posición Laboral",
+                        data: "laborPosition"
+                    },
+                    {
+                        title: "Observaciones",
+                        data: "observations"
+                    }
+                ],
+            },
+            reload: function () {
+                this.object.ajax.reload();
+            },
+            init: function () {
+                this.object = $("#data-table").DataTable(this.options);
+                this.events();
+            },
+            events: function () {
+                $("#data-table").on('click', '.btn-edit', function () {
+                    var id = $(this).data("id");
+                    modal.edit.show(id);
+                });
+
+                $("#data-table").on('click', '.btn-delete', function () {
+                    var id = $(this).data("id");
+                    modal.delete(id);
+                });
+            }
+        },
+        init: function () {
+            this.record.init();
+        }
+    };
+
+    var datatable = {
+        init: function() {
+            private.objects["tbl-resolutions"] = $("#tbl-resolutions").DataTable(getStaticDataTableConfiguration({
+                orderable: [2]
+            }));
+            events.init();
+        }
+    };
+
+    return {
+        init: function () {
+            datatable2.init();
+            datatable.init();
+        }
+    };
+
+}();
+
+$(function () {
+    resolutionTypes.init();
+});

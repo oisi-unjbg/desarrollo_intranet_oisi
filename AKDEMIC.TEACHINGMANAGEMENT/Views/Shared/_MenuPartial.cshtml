@@ -1,0 +1,1632 @@
+﻿@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+@{
+    var curriculumCompetencie = Boolean.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.TeacherManagement.ENABLED_CURRICULUM_COMPETENCIE));
+    var enableTeacherUploadNonteachingLoad = Boolean.Parse(await _configurationService.GetValueByKey(AKDEMIC.CORE.Helpers.ConstantHelpers.Configuration.TeacherManagement.ENABLE_TEACHER_UPLOAD_NON_TEACHING_LOAD));
+}
+
+<ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow ">
+    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Home" asp-action="Index">
+        <a asp-controller="Home" asp-action="Index" asp-route-area="" class="m-menu__link ">
+            <i class="m-menu__link-icon la la-home"></i>
+            <span class="m-menu__link-text">
+                Inicio
+            </span>
+        </a>
+    </li>
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SYLLABUS_MANAGER))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseSyllabus">
+            <a asp-route-area="Admin" asp-controller="CourseSyllabus" asp-action="ReportCompliance" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-4"></i>
+                <span class="m-menu__link-text">
+                    Reporte de Cumplimiento de Silabo
+                </span>
+            </a>
+        </li>
+    }
+
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN) || User.IsInRole(ConstantHelpers.ROLES.OTI_SUPPORT))
+    {
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN))
+        {
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                    <span class="m-menu__link-text">
+                        Administración
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Teacher" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="Teacher" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Docentes
+                                </span>
+                            </a>
+                        </li>
+
+                        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AcademicSecretary" asp-area="Admin" asp-action="Index">
+                <a asp-action="Index" asp-controller="AcademicSecretary" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Secretarios Académicos
+                </span>
+                </a>
+                </li>*@
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AcademicDepartment" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="AcademicDepartment" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Departamentos Acad&eacute;micos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Career" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="Career" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Escuelas
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Career" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="CareerAccreditation" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Acreditaciones
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AcademicProgram" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="AcademicProgram" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Programas Académicos
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CourseComponent" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="CourseComponent" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Componentes por Curso
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="CourseEquivalence" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="CourseEquivalence" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Equivalencia de Cursos
+                                </span>
+                            </a>
+                        </li>
+
+                        @if (ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG && curriculumCompetencie)
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Competencie" asp-area="Admin" asp-action="Index">
+                                <a asp-action="Index" asp-controller="Competencie" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Gesti&oacute;n de Competencias
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
+                        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherDedication" asp-area="Admin" asp-action="Index">
+                <a asp-action="Index" asp-controller="TeacherDedication" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Horas por Dedicación
+                </span>
+                </a>
+                </li>*@
+                    </ul>
+                </div>
+            </li>
+        }
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                <span class="m-menu__link-text">
+                    Gesti&oacute;n Docente
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherCourse">
+                            <a asp-route-area="Admin" asp-controller="TeacherCourse" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Asignar Carga
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherSchedule" asp-action="Index" asp-area="Admin">
+                            <a asp-controller="TeacherSchedule" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Horario de Docentes
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+                        <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Carga Académica
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Syllabus">
+                        <a asp-route-area="Admin" asp-controller="Syllabus" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Solicitud de Sílabos
+                            </span>
+                        </a>
+                    </li>
+                    @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN))
+                    {
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TermInform">
+                            <a asp-route-area="Admin" asp-controller="TermInform" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Solicitud de Informes
+                                </span>
+                            </a>
+                        </li>
+                    }
+
+
+                </ul>
+            </div>
+        </li>
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherAssistance" asp-action="Index" asp-area="Admin">
+                <a asp-controller="TeacherAssistance" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-time-1"></i>
+                    <span class="m-menu__link-text">
+                        Asistencia de Docentes
+                    </span>
+                </a>
+            </li>
+
+
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-interface-6"></i>
+                    <span class="m-menu__link-text">
+                        Gesti&oacute;n de Encuestas
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        @*<li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="SurveyManagement" asp-area="Admin">
+                <a asp-action="GeneralSurvey" asp-controller="SurveyManagement" asp-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                <span class="m-menu__link-text">
+                Encuesta General
+                </span>
+                </a>
+                </li>*@
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluationRatingScale" asp-area="Admin">
+                            <a asp-action="Index" asp-controller="PerformanceEvaluationRatingScale" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Escala de Evaluación de Desempeño
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluationTemplate" asp-area="Admin">
+                            <a asp-action="Index" asp-controller="PerformanceEvaluationTemplate" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Plantillas de Evaluación de Desempeño
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluation" asp-area="Admin">
+                            <a asp-action="Index" asp-controller="PerformanceEvaluation" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Evaluación de Desempeño
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluation" asp-area="Admin">
+                            <a asp-action="ComplianceReport" asp-controller="PerformanceEvaluation" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de Cumplimiento
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                    <span class="m-menu__link-text">
+                        Gesti&oacute;n de Carga
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Group">
+                            <a asp-route-area="Admin" asp-controller="Group" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Apertura de Grupos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherSection">
+                            <a asp-route-area="Admin" asp-controller="TeacherSection" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gesti&oacute;n por Grupos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SectionGroup">
+                            <a asp-route-area="Admin" asp-controller="SectionGroup" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gesti&oacute;n de Grupos de Secciones
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TransferTeachingLoad">
+                            <a asp-route-area="Admin" asp-controller="TransferTeachingLoad" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Transferir Carga
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DisableTeachingLoad">
+                            <a asp-route-area="Admin" asp-controller="DisableTeachingLoad" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Inhabilitar Carga
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Course">
+            <a asp-route-area="Admin" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-6"></i>
+                <span class="m-menu__link-text">
+                    Curso
+                </span>
+            </a>
+        </li>
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) || User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DirectedCourse">
+                <a asp-route-area="Admin" asp-controller="DirectedCourse" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-6"></i>
+                    <span class="m-menu__link-text">
+                        Cursos dirigidos
+                    </span>
+                </a>
+            </li>
+
+            @if (ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG)
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ScoreInputSchedule">
+                    <a asp-route-area="Admin" asp-controller="ScoreInputSchedule" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Cronograma de Ingreso de Notas
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Curriculum">
+                <a asp-route-area="Admin" asp-controller="Curriculum" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-tabs"></i>
+                    <span class="m-menu__link-text">
+                        Plan de Estudios
+                    </span>
+                </a>
+            </li>
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DigitalDocument">
+                <a asp-route-area="Admin" asp-controller="DigitalDocument" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-file"></i>
+                    <span class="m-menu__link-text">
+                        Directivas y Reglamentos
+                    </span>
+                </a>
+            </li>
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DigitalResource">
+                <a asp-route-area="Admin" asp-controller="DigitalResource" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-file"></i>
+                    <span class="m-menu__link-text">
+                        Recursos Digitales
+                    </span>
+                </a>
+            </li>
+
+
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-controller="TeachingManagementReport" asp-area="Admin">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-list"></i>
+                    <span class="m-menu__link-text">
+                        Reportes
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingManagementReport" asp-area="Report">
+                            <a asp-action="TeachingAssistance" asp-controller="TeachingManagementReport" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Asistencia Docente
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingManagementReport" asp-area="Report">
+                            <a asp-action="ClassAttendance" asp-controller="TeachingManagementReport" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Asistencia a clases
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingManagementReport" asp-area="Report">
+                            <a asp-action="AcademicCharge" asp-controller="TeachingManagementReport" asp-area="Report" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Carga Académica
+                                </span>
+                            </a>
+                        </li>
+
+
+
+                    </ul>
+                </div>
+            </li>
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-list"></i>
+                    <span class="m-menu__link-text">
+                        Carga No Lectiva
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingLoadType" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="TeachingLoadType" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Tipo de Carga N.L.
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingLoadSubType" asp-area="Admin" asp-action="Index">
+                            <a asp-action="Index" asp-controller="TeachingLoadSubType" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Subtipo de Carga N.L.
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+
+    }
+
+
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY) || User.IsInRole(ConstantHelpers.ROLES.TEACHERS) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_SECRETARY))
+    {
+        if (User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY) || User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ||
+        User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) ||
+        User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_COORDINATOR) ||
+        User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_SECRETARY)
+        )
+        {
+
+            @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Teacher" asp-area="Admin" asp-action="Index">
+                    <a asp-action="Index" asp-controller="Teacher" asp-area="Admin" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-tabs"></i>
+                        <span class="m-menu__link-text">
+                            Docentes
+                        </span>
+                    </a>
+                </li>
+            }
+
+            @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Career" asp-area="Admin" asp-action="Index">
+                    <a asp-action="Index" asp-controller="CareerAccreditation" asp-area="Admin" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-tabs"></i>
+                        <span class="m-menu__link-text">
+                            Acreditaciones
+                        </span>
+                    </a>
+                </li>
+            }
+
+
+            @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherSchedule" asp-action="Index" asp-area="CareerDirector">
+                    <a asp-controller="TeacherSchedule" asp-action="Index" asp-route-area="CareerDirector" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-event-calendar-symbol"></i>
+                        <span class="m-menu__link-text">
+                            Horario de Docentes
+                        </span>
+                    </a>
+                </li>
+            }
+
+            @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_COORDINATOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_SECRETARY))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherAssistance" asp-action="Index" asp-area="Admin">
+                    <a asp-controller="TeacherAssistance" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-time-1"></i>
+                        <span class="m-menu__link-text">
+                            Asistencia de Docentes
+                        </span>
+                    </a>
+                </li>
+
+                <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                    <a href="#" class="m-menu__link m-menu__toggle">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Gesti&oacute;n de Encuestas
+                        </span>
+                        <i class="m-menu__ver-arrow la la-angle-right"></i>
+                    </a>
+                    <div class="m-menu__submenu ">
+                        <span class="m-menu__arrow"></span>
+                        <ul class="m-menu__subnav">
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluation" asp-area="Admin">
+                                <a asp-action="Index" asp-controller="PerformanceEvaluation" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Evaluación de Desempeño
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+
+                <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-area="Admin">
+                    <a href="#" class="m-menu__link m-menu__toggle">
+                        <i class="m-menu__link-icon flaticon-list"></i>
+                        <span class="m-menu__link-text">
+                            Reportes
+                        </span>
+                        <i class="m-menu__ver-arrow la la-angle-right"></i>
+                    </a>
+                    <div class="m-menu__submenu ">
+                        <span class="m-menu__arrow"></span>
+                        <ul class="m-menu__subnav">
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="DailyAssistance2" asp-controller="Report" asp-area="Admin">
+                                <a asp-action="DailyAssistance2" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Asistencia de Docentes por Día
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="ClassAssistance" asp-controller="Report" asp-area="Admin">
+                                <a asp-action="ClassAssistance" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Asistencia de Clases Docentes
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="TeacherAssistance" asp-controller="Report" asp-area="Admin">
+                                <a asp-action="DailyAssistance" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Asistencia de Clases
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR))
+                {
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="NonTeachingLoad">
+                        <a asp-route-area="Admin" asp-controller="NonTeachingLoad" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon flaticon-tabs"></i>
+                            <span class="m-menu__link-text">
+                                Carga no lectiva
+                            </span>
+                        </a>
+                    </li>
+                }
+            }
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseSyllabus">
+                <a asp-route-area="Admin" asp-controller="CourseSyllabus" asp-action="ReportCompliance" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-4"></i>
+                    <span class="m-menu__link-text">
+                        Reporte de Cumplimiento de Silabo
+                    </span>
+                </a>
+            </li>
+            @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+            {
+                <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+                    <a href="#" class="m-menu__link m-menu__toggle">
+                        <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                        <span class="m-menu__link-text">
+                            Gesti&oacute;n de Carga
+                        </span>
+                        <i class="m-menu__ver-arrow la la-angle-right"></i>
+                    </a>
+                    <div class="m-menu__submenu ">
+                        <span class="m-menu__arrow"></span>
+                        <ul class="m-menu__subnav">
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherSection">
+                                <a asp-route-area="Admin" asp-controller="TeacherSection" asp-action="Index" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Gesti&oacute;n por Grupos
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Group">
+                                <a asp-route-area="Admin" asp-controller="Group" asp-action="Index" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Apertura de Grupos
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SectionGroup">
+                                <a asp-route-area="Admin" asp-controller="SectionGroup" asp-action="Index" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Gesti&oacute;n de Grupos de Secciones
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            }
+
+            @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_COORDINATOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_SECRETARY))
+            {
+
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherCourse">
+                    <a asp-route-area="Admin" asp-controller="TeacherCourse" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-tabs"></i>
+                        <span class="m-menu__link-text">
+                            Asignar Carga
+                        </span>
+                    </a>
+                </li>
+
+                @if (ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG)
+                {
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ScoreInputSchedule">
+                        <a asp-route-area="Admin" asp-controller="ScoreInputSchedule" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon flaticon-interface-6"></i>
+                            <span class="m-menu__link-text">
+                                Cronograma de Ingreso de Notas
+                            </span>
+                        </a>
+                    </li>
+                }
+
+            }
+
+            @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_COORDINATOR))
+            {
+
+                @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY))
+                {
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Curriculum">
+                        <a asp-route-area="Admin" asp-controller="Curriculum" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon flaticon-tabs"></i>
+                            <span class="m-menu__link-text">
+                                Plan de Estudios
+                            </span>
+                        </a>
+                    </li>
+                }
+
+            }
+            @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Course">
+                    <a asp-route-area="Admin" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Curso
+                        </span>
+                    </a>
+                </li>
+            }
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+                <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-tabs"></i>
+                    <span class="m-menu__link-text">
+                        Carga Académica
+                    </span>
+                </a>
+            </li>
+
+            @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="CareerDirector" asp-controller="DigitalDocument">
+                    <a asp-route-area="CareerDirector" asp-controller="DigitalDocument" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-file"></i>
+                        <span class="m-menu__link-text">
+                            Directivas y Reglamentos
+                        </span>
+                    </a>
+                </li>
+                @if (!User.IsInRole(ConstantHelpers.ROLES.DEAN) && !User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY))
+                {
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DirectedCourse">
+                        <a asp-route-area="Admin" asp-controller="DirectedCourse" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-icon flaticon-interface-6"></i>
+                            <span class="m-menu__link-text">
+                                Cursos dirigidos
+                            </span>
+                        </a>
+                    </li>
+                }
+            }
+
+            @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY))
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DigitalResource">
+                    <a asp-route-area="Admin" asp-controller="DigitalResource" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-file"></i>
+                        <span class="m-menu__link-text">
+                            Recursos Digitales
+                        </span>
+                    </a>
+                </li>
+            }
+
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="AcademicAdvance" asp-area="Admin">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-list"></i>
+                    <span class="m-menu__link-text">
+                        Avance Académico
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) || User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY))
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AcademicAdvance" asp-area="CareerDirector" asp-action="Course">
+                                <a asp-action="Course" asp-controller="AcademicAdvance" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Curso
+                                    </span>
+                                </a>
+                            </li>
+
+                        }
+
+                        @if (!User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+                        {
+                            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AcademicAdvance" asp-area="CareerDirector" asp-action="Teacher">
+                                <a asp-action="Teacher" asp-controller="AcademicAdvance" asp-area="Admin" class="m-menu__link ">
+                                    <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                    <span class="m-menu__link-text">
+                                        Docentes
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
+
+                    </ul>
+                </div>
+            </li>
+            @if ((User.IsInRole(ConstantHelpers.ROLES.DEAN) || User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY)) && ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG)
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ScoreInputSchedule">
+                    <a asp-route-area="Admin" asp-controller="ScoreInputSchedule" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Cronograma de Ingreso de Notas
+                        </span>
+                    </a>
+                </li>
+            }
+        }
+        else if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_ASSISTANT))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Course">
+                <a asp-route-area="Admin" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-6"></i>
+                    <span class="m-menu__link-text">
+                        Curso
+                    </span>
+                </a>
+            </li>
+
+            @if (ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG)
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseComponent">
+                    <a asp-route-area="Admin" asp-controller="CourseComponent" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Componentes por Curso
+                        </span>
+                    </a>
+                </li>
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ScoreInputSchedule">
+                    <a asp-route-area="Admin" asp-controller="ScoreInputSchedule" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Cronograma de Ingreso de Notas
+                        </span>
+                    </a>
+                </li>
+            }
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherSchedule" asp-action="Index" asp-area="Admin">
+                <a asp-controller="TeacherSchedule" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-event-calendar-symbol"></i>
+                    <span class="m-menu__link-text">
+                        Horario de Docentes
+                    </span>
+                </a>
+            </li>
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+                <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-tabs"></i>
+                    <span class="m-menu__link-text">
+                        Carga Académica
+                    </span>
+                </a>
+            </li>
+        }
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR))
+        {
+
+            @if (ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG)
+            {
+
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ScoreInputSchedule">
+                    <a asp-route-area="Admin" asp-controller="ScoreInputSchedule" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Cronograma de Ingreso de Notas
+                        </span>
+                    </a>
+                </li>
+            }
+
+        }
+
+    }
+
+    else if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR) || User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_SECRETARY))
+    {
+        if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_SECRETARY))
+        {
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-area="Admin">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-list"></i>
+                    <span class="m-menu__link-text">
+                        Gestión de Grupos
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SectionGroup">
+                            <a asp-route-area="Admin" asp-controller="SectionGroup" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gesti&oacute;n de Grupos de Secciones
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherSection">
+                            <a asp-route-area="Admin" asp-controller="TeacherSection" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Gesti&oacute;n por Grupos
+                                </span>
+                            </a>
+                        </li>
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Group">
+                            <a asp-route-area="Admin" asp-controller="Group" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Apertura de Grupos
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+
+        if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Group">
+                <a asp-route-area="Admin" asp-controller="Group" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-4"></i>
+                    <span class="m-menu__link-text">
+                        Apertura de Grupos
+                    </span>
+                </a>
+            </li>
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DirectedCourse">
+                <a asp-route-area="Admin" asp-controller="DirectedCourse" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-6"></i>
+                    <span class="m-menu__link-text">
+                        Cursos dirigidos
+                    </span>
+                </a>
+            </li>
+        }
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseSyllabus">
+            <a asp-route-area="Admin" asp-controller="CourseSyllabus" asp-action="ReportCompliance" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-4"></i>
+                <span class="m-menu__link-text">
+                    Reporte de Cumplimiento de Silabo
+                </span>
+            </a>
+        </li>
+
+
+        if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_SECRETARY))
+        {
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DirectedCourse">
+                <a asp-route-area="Admin" asp-controller="DirectedCourse" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-6"></i>
+                    <span class="m-menu__link-text">
+                        Cursos dirigidos
+                    </span>
+                </a>
+            </li>
+            @if (ConstantHelpers.GENERAL.Institution.Value != ConstantHelpers.Institution.UNJBG)
+            {
+                <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="ScoreInputSchedule">
+                    <a asp-route-area="Admin" asp-controller="ScoreInputSchedule" asp-action="Index" class="m-menu__link ">
+                        <i class="m-menu__link-icon flaticon-interface-6"></i>
+                        <span class="m-menu__link-text">
+                            Cronograma de Ingreso de Notas
+                        </span>
+                    </a>
+                </li>
+            }
+        }
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Teacher" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-users"></i>
+                <span class="m-menu__link-text">
+                    Sobre Docentes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Teacher" asp-area="Admin" asp-action="Index">
+                        <a asp-action="Index" asp-controller="Teacher" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Docentes
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherSchedule" asp-action="Index" asp-area="CareerDirector">
+                        <a asp-controller="TeacherSchedule" asp-action="Index" asp-route-area="CareerDirector" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Horario de Docentes
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+                        <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Carga Académica
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+
+        @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR))
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseSyllabus">
+                <a asp-route-area="Admin" asp-controller="CourseSyllabus" asp-action="ReportCompliance" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-4"></i>
+                    <span class="m-menu__link-text">
+                        Reporte de Cumplimiento de Silabo
+                    </span>
+                </a>
+            </li>
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherSection">
+                <a asp-route-area="Admin" asp-controller="TeacherSection" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-4"></i>
+                    <span class="m-menu__link-text">
+                        Gesti&oacute;n por Grupos
+                    </span>
+                </a>
+            </li>
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SectionGroup">
+                <a asp-route-area="ADmin" asp-controller="SectionGroup" asp-action="Index" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-4"></i>
+                    <span class="m-menu__link-text">
+                        Gesti&oacute;n de Grupos de Secciones
+                    </span>
+                </a>
+            </li>
+        }
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Curriculum">
+            <a asp-route-area="Admin" asp-controller="Curriculum" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Plan de Estudios
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Course">
+            <a asp-route-area="Admin" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-6"></i>
+                <span class="m-menu__link-text">
+                    Curso
+                </span>
+            </a>
+        </li>
+
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="CareerDirector" asp-controller="DigitalDocument">
+            <a asp-route-area="CareerDirector" asp-controller="DigitalDocument" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-file"></i>
+                <span class="m-menu__link-text">
+                    Directivas y Reglamentos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="AcademicAdvance" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list"></i>
+                <span class="m-menu__link-text">
+                    Avance Académico
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="AcademicAdvance" asp-area="CareerDirector" asp-action="Course">
+                        <a asp-action="Course" asp-controller="AcademicAdvance" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Curso
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_SECRETARY))
+        {
+            <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-area="Admin">
+                <a href="#" class="m-menu__link m-menu__toggle">
+                    <i class="m-menu__link-icon flaticon-list"></i>
+                    <span class="m-menu__link-text">
+                        Reportes
+                    </span>
+                    <i class="m-menu__ver-arrow la la-angle-right"></i>
+                </a>
+                <div class="m-menu__submenu ">
+                    <span class="m-menu__arrow"></span>
+                    <ul class="m-menu__subnav">
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="TeacherAssistance" asp-controller="Report" asp-area="Admin">
+                            <a asp-action="DailyAssistance" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Asistencia de Clases
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="CareerDirector" asp-controller="EnrolledStudent">
+                            <a asp-route-area="CareerDirector" asp-controller="EnrolledStudent" asp-action="Index" class="m-menu__link ">
+                                <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                                <span class="m-menu__link-text">
+                                    Reporte de estudiantes segun condición
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+    }
+    @if (User.IsInRole(ConstantHelpers.ROLES.REPORT_QUERIES))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="Admin">
+                        <a asp-action="PerformanceEvaluationTeacher" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Satisfacci&oacute;n Docente por Secci&oacute;n
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="DailyAssistance2" asp-controller="Report" asp-area="Admin">
+                        <a asp-action="DailyAssistance2" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Asistencia de Docentes por Día
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="MonthlyAssistance" asp-controller="Report" asp-area="Admin">
+                        <a asp-action="MonthlyAssistance" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Asistencia de Docentes Mensual
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="ClassAssistance" asp-controller="Report" asp-area="Admin">
+                        <a asp-action="ClassAssistance" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Asistencia de Clases Docentes
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-action="DailyAssistance" asp-controller="Report" asp-area="Admin">
+                        <a asp-action="DailyAssistance" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Avances
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseSyllabus">
+            <a asp-route-area="Admin" asp-controller="CourseSyllabus" asp-action="ReportCompliance" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-4"></i>
+                <span class="m-menu__link-text">
+                    Reporte de Cumplimiento de Silabo
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="CareerDirector" asp-controller="EnrolledStudent">
+            <a asp-route-area="CareerDirector" asp-controller="EnrolledStudent" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-file"></i>
+                <span class="m-menu__link-text">
+                    Reporte de estudiantes segun condición
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (ConstantHelpers.Laurassia.VirtualClass.Integration.HasIntegration())
+    {
+        @if ((User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ||
+       User.IsInRole(ConstantHelpers.ROLES.DEAN) ||
+       User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY) ||
+       User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN) ||
+       User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_COORDINATOR) ||
+       User.IsInRole(ConstantHelpers.ROLES.TEACHING_MANAGEMENT_ADMIN) ||
+       User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) ||
+       User.IsInRole(ConstantHelpers.ROLES.OTI_SUPPORT) ||
+       User.IsInRole(ConstantHelpers.ROLES.REPORT_QUERIES)))
+        {
+
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingManagementReport" asp-area="Report" asp-action="LaurassiaReport">
+                <a asp-action="LaurassiaReport" asp-controller="TeachingManagementReport" asp-area="Report" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-interface-6"></i>
+                    <span class="m-menu__link-text">
+                        Reportes de Aula Virtual
+                    </span>
+                </a>
+            </li>
+        }
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHING_QUALITY))
+    {
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-interface-6"></i>
+                <span class="m-menu__link-text">
+                    Gesti&oacute;n de Encuestas
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluationRatingScale" asp-area="Admin">
+                        <a asp-action="Index" asp-controller="PerformanceEvaluationRatingScale" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Escala de Evaluación de Desempeño
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluationTemplate" asp-area="Admin">
+                        <a asp-action="Index" asp-controller="PerformanceEvaluationTemplate" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Plantillas de Evaluación de Desempeño
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluation" asp-area="Admin">
+                        <a asp-action="Index" asp-controller="PerformanceEvaluation" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Evaluación de Desempeño
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="PerformanceEvaluation" asp-area="Admin">
+                        <a asp-action="ComplianceReport" asp-controller="PerformanceEvaluation" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Reporte de Cumplimiento
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="Report" asp-area="Admin">
+                        <a asp-action="PerformanceEvaluationTeacher" asp-controller="Report" asp-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Satisfacci&oacute;n Docente por Secci&oacute;n
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+
+    @if (
+    User.IsInRole(ConstantHelpers.ROLES.DEAN) ||
+    User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY) ||
+    User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR) ||
+    User.IsInRole(ConstantHelpers.ROLES.TUTORING_COORDINATOR) ||
+    User.IsInRole(ConstantHelpers.ROLES.RESEARCH_COORDINATOR) ||
+    User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_DIRECTOR) ||
+    User.IsInRole(ConstantHelpers.ROLES.SOCIAL_RESPONSABILITY_COORDINATOR))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="User" asp-controller="PerformanceEvaluation">
+            <a asp-route-area="User" asp-controller="PerformanceEvaluation" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Evaluación de desempeño
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_DEPARTMENT_GENERAL))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                <span class="m-menu__link-text">
+                    Gesti&oacute;n Docente
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherCourse">
+                        <a asp-route-area="Admin" asp-controller="TeacherCourse" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Asignar Carga
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+                        <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Carga Académica
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Course">
+            <a asp-route-area="Admin" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-6"></i>
+                <span class="m-menu__link-text">
+                    Curso
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.CAREER_DIRECTOR_GENERAL))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Course">
+            <a asp-route-area="Admin" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-6"></i>
+                <span class="m-menu__link-text">
+                    Curso
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="CourseSyllabus">
+            <a asp-route-area="Admin" asp-controller="CourseSyllabus" asp-action="ReportCompliance" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-4"></i>
+                <span class="m-menu__link-text">
+                    Reporte de Cumplimiento de Silabo
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Group">
+            <a asp-route-area="Admin" asp-controller="Group" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-4"></i>
+                <span class="m-menu__link-text">
+                    Apertura de Grupos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Curriculum">
+            <a asp-route-area="Admin" asp-controller="Curriculum" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Plan de Estudios
+                </span>
+            </a>
+        </li>
+
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DigitalDocument">
+            <a asp-route-area="Admin" asp-controller="DigitalDocument" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-file"></i>
+                <span class="m-menu__link-text">
+                    Directivas y Reglamentos
+                </span>
+            </a>
+        </li>
+
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.ACADEMIC_RECORD))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+            <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Carga Académica
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.QUERY_LIBRARY))
+    {
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Curriculum">
+            <a asp-route-area="Admin" asp-controller="Curriculum" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Plan de Estudios
+                </span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole(ConstantHelpers.ROLES.MANAGEMENT_SUPPORT))
+    {
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                <span class="m-menu__link-text">
+                    Gesti&oacute;n Docente
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherCourse">
+                        <a asp-route-area="Admin" asp-controller="TeacherCourse" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Asignar Carga
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherSchedule" asp-action="Index" asp-area="Admin">
+                        <a asp-controller="TeacherSchedule" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Horario de Docentes
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="AcademicCharge">
+                        <a asp-route-area="Admin" asp-controller="AcademicCharge" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Carga Académica
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-cogwheel-2"></i>
+                <span class="m-menu__link-text">
+                    Gesti&oacute;n de Carga
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="TeacherSection">
+                        <a asp-route-area="Admin" asp-controller="TeacherSection" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Gesti&oacute;n por Grupos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="SectionGroup">
+                        <a asp-route-area="Admin" asp-controller="SectionGroup" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Gesti&oacute;n de Grupos de Secciones
+                            </span>
+                        </a>
+                    </li>
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="DisableTeachingLoad">
+                        <a asp-route-area="Admin" asp-controller="DisableTeachingLoad" asp-action="Index" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Inhabilitar Carga
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="m-menu__item  m-menu__item--submenu" aria-haspopup="true" m-menu-submenu-toggle="hover" is-active-menu is-active-route asp-controller="Report" asp-controller="TeachingManagementReport" asp-area="Admin">
+            <a href="#" class="m-menu__link m-menu__toggle">
+                <i class="m-menu__link-icon flaticon-list"></i>
+                <span class="m-menu__link-text">
+                    Reportes
+                </span>
+                <i class="m-menu__ver-arrow la la-angle-right"></i>
+            </a>
+            <div class="m-menu__submenu ">
+                <span class="m-menu__arrow"></span>
+                <ul class="m-menu__subnav">
+                    <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeachingManagementReport" asp-area="Report">
+                        <a asp-action="AcademicCharge" asp-controller="TeachingManagementReport" asp-area="Report" class="m-menu__link ">
+                            <i class="m-menu__link-bullet m-menu__link-bullet--dot"><span></span></i>
+                            <span class="m-menu__link-text">
+                                Carga Académica
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    }
+
+
+    @*Opciones solo de docentes*@
+    @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+    {
+        <li class="m-menu__section ">
+            <h4 class="m-menu__section-text" style="color:white;">Opciones de Docente</h4>
+            <i class="m-menu__section-icon flaticon-more-v2"></i>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-controller="TeacherSchedule" asp-action="Index" asp-area="Admin">
+            <a asp-controller="TeacherSchedule" asp-action="Index" asp-route-area="Admin" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-event-calendar-symbol"></i>
+                <span class="m-menu__link-text">
+                    Horario de Clases
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Teacher" asp-controller="Course">
+            <a asp-route-area="Teacher" asp-controller="Course" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-interface-6"></i>
+                <span class="m-menu__link-text">
+                    Curso
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Teacher" asp-controller="DigitalDocument">
+            <a asp-route-area="Teacher" asp-controller="DigitalDocument" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-file"></i>
+                <span class="m-menu__link-text">
+                    Directivas y Reglamentos
+                </span>
+            </a>
+        </li>
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Teacher" asp-controller="DigitalResource">
+            <a asp-route-area="Teacher" asp-controller="DigitalResource" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-file"></i>
+                <span class="m-menu__link-text">
+                    Recursos Digitales
+                </span>
+            </a>
+        </li>
+
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Admin" asp-controller="Syllabus">
+            <a asp-route-area="Admin" asp-controller="Syllabus" asp-action="IndexTeacher" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Solicitud de Sílabos
+                </span>
+            </a>
+        </li>
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Teacher" asp-controller="TermInform">
+            <a asp-route-area="Teacher" asp-controller="TermInform" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Solicitud de Informes
+                </span>
+            </a>
+        </li>
+
+
+
+        <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Teacher" asp-controller="Survey">
+            <a asp-route-area="Teacher" asp-controller="Survey" asp-action="Index" class="m-menu__link ">
+                <i class="m-menu__link-icon flaticon-tabs"></i>
+                <span class="m-menu__link-text">
+                    Encuestas
+                </span>
+            </a>
+        </li>
+
+        @if (enableTeacherUploadNonteachingLoad)
+        {
+            <li class="m-menu__item " aria-haspopup="true" is-active-route asp-area="Teacher" asp-controller="NonTeachingLoad">
+                <a asp-route-area="Teacher" asp-controller="NonTeachingLoad" asp-action="Activities" class="m-menu__link ">
+                    <i class="m-menu__link-icon flaticon-refresh"></i>
+                    <span class="m-menu__link-text">
+                        Carga No Lectiva
+                    </span>
+                </a>
+            </li>
+        }
+    }
+</ul>   

@@ -1,0 +1,70 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.LanguageStudy.LanguageStudyViewModel
+
+<input type="hidden" asp-for="StudyId" />
+<input type="hidden" asp-for="UserId" />
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-12">
+        <div class="m-form__custom-heading-subtitle">
+            Usuario: <span class="grey-color">@Model.FullName</span>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Institución</label>
+        <input asp-for="InstitutionName" class="form-control m-input" required />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Idioma</label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="LanguageId" class="form-control m-input m-select2" required>
+                <option value="0" disabled selected>Selecciona un Idioma</option>
+            </select>
+        </div>
+        <input type="hidden" id="LanguageIdDefault" value="@Model.LanguageId" />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Nivel</label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="Level" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.WORKERLANGUAGESTUDY.LEVEL.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value="-1" disabled selected>Selecciona un Nivel</option>
+            </select>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Modalidad de Estudio</label>
+        <div class="m-input-icon m-input-icon--right">
+            <select asp-for="WorkerStudyModality" asp-items="@(new SelectList(AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.SCALE_WORKER_STUDY_MODALITY.VALUES, "Key", "Value"))" class="form-control m-input m-select2" required>
+                <option value="-1" disabled selected>Selecciona un Modalidad de Estudio</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Documento</label>
+        <div class="m-input-icon m-input-icon--right">
+            @if (Model.StudyId.HasValue)
+            {
+                <input asp-for="Document" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+                <div class="form-control-feedback">*Seleccionar en caso sea necesario reemplazar el documento vigente.</div>
+            }
+            else
+            {
+                <input asp-for="Document" accept="@ConstantHelpers.DOCUMENTS.MIME_TYPE.APPLICATION.PDF" type="file" class="form-control m-input custom-file-input" />
+                <label class="custom-file-label selected">
+                    Seleccione un Documento
+                </label>
+            }
+        </div>
+    </div>
+</div>

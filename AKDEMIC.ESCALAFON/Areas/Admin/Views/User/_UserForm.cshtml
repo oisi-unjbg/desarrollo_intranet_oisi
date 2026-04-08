@@ -1,0 +1,176 @@
+﻿@model AKDEMIC.ESCALAFON.Areas.Admin.ViewModels.UserViewModels.UserViewModel
+
+@{
+    bool requiredField = Model != null ? (String.IsNullOrEmpty(Model.Id) ? true : false) : true;
+}
+
+<input hidden asp-for="Id" />
+<input hidden asp-for="PictureBase64Pide">
+
+<div class="m-card-profile">
+    <div class="m-card-profile__pic">
+        <div class="m-card-profile__pic-wrapper">
+            <img id="current-picture" src="@(Model != null ? (String.IsNullOrEmpty(Model.PictureUrl) ? AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PROFILE_PICTURE : $"/documentos/{Model.PictureUrl}") : AKDEMIC.ESCALAFON.Helpers.ConstantHelpers.DEFAULT_PATH.PROFILE_PICTURE)" />
+        </div>
+    </div>
+    <div class="m-card-profile__details">
+        <div class="form-group m-form__group row">
+            <div class="m-form__group-sub col-lg-6 mx-auto">
+                <div class="custom-file">
+                    <input asp-for="Picture" accept="image/png,image/jpeg" type="file" class="form-control m-input custom-file-input" />
+                    <label class="custom-file-label selected" for="PhotoUrl">
+                        @(Model != null ? (String.IsNullOrWhiteSpace(Model.PictureUrl) ? "Selecciona una imagen" : "Reemplace la imagen") : "Selecciona una imagen")
+                    </label>
+                </div>
+                <span asp-validation-for="Picture" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="required-form-label">Estado</label>
+        <select id="State" name="State" class="form-control m-input m-select2 select2-state" required>
+            <option value="0" disabled selected>Seleccione un Estado</option>
+        </select>
+        <input id="StateDefault" value="@(Model == null ? 0:Model.State)" hidden />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-label">Usuario</label>
+        <input id="userName" value="@(Model !=null ? Model.UserName: "")" class="form-control m-input" disabled />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Dni" class="required-form-label"></label>
+        <input asp-for="Dni" class="form-control m-input" type="text" pattern="[0-9]+" onkeypress="if(this.value.length==8) return false;" required/>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Name" class="required-form-label"></label>
+        <input asp-for="Name" class="form-control m-input" required pattern="^([a-zA-ZÀ-ÿ\u00f1\u00d1]+(\s*[a-zA-ZÀ-ÿ\u00f1\u00d1]*)*[a-zA-ZÀ-ÿ\u00f1\u00d1]+)?$" />
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="PaternalSurname" class="required-form-label"></label>
+        <input asp-for="PaternalSurname" class="form-control m-input" required pattern="^([a-zA-ZÀ-ÿ\u00f1\u00d1]+(\s*[a-zA-ZÀ-ÿ\u00f1\u00d1]*)*[a-zA-ZÀ-ÿ\u00f1\u00d1]+)?$" />
+    </div>
+</div>
+
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="MaternalSurname" class="required-form-label"></label>
+        <input asp-for="MaternalSurname" class="form-control m-input" required pattern="^([a-zA-ZÀ-ÿ\u00f1\u00d1]+(\s*[a-zA-ZÀ-ÿ\u00f1\u00d1]*)*[a-zA-ZÀ-ÿ\u00f1\u00d1]+)?$" />
+    </div>
+
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Sex" class="required-form-label"></label>
+        <div class="m-radio-inline">
+            @foreach (var g in ConstantHelpers.SEX.VALUES)
+            {
+            <label class="m-radio m-radio--solid m-radio--brand">
+                @if (Model != null && Model.Sex.Equals(g.Key)) 
+                {
+                    <input asp-for="Sex" type="radio" required value="@g.Key" checked />
+                    @g.Value
+                    <span></span>
+                }
+                else
+                {
+                    <input asp-for="Sex" type="radio" required value="@g.Key" />
+                    @g.Value
+                    <span></span>
+                }
+
+            </label>
+            }
+        </div>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="PhoneNumber" class="required-form-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="PhoneNumber" class="form-control m-input" placeholder="Teléfono" required pattern="^[1-9][0-9]{4,9}$" minlength="5" maxlength="9" />
+            <span class="m-input-icon__icon m-input-icon__icon--right">
+                <span>
+                    <i class="la la-phone"></i>
+                </span>
+            </span>
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="PhoneNumber2" class="form-control-label"></label>
+        <div class="m-input-icon m-input-icon--right">
+            <input asp-for="PhoneNumber2" class="form-control m-input" placeholder="Teléfono" pattern="^[1-9][0-9]{4,9}$" minlength="5" maxlength="9" />
+            <span class="m-input-icon__icon m-input-icon__icon--right">
+                <span>
+                    <i class="la la-phone"></i>
+                </span>
+            </span>
+            <span asp-validation-for="PhoneNumber2" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="SelectedRoles" class="required-form-label"></label>
+        <select asp-for="SelectedRoles" class="form-control m-input m-select2 select2-roles" multiple required></select>
+        <span asp-validation-for="SelectedRoles" class="text-danger"></span>
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label asp-for="Email" class="required-form-label"></label>
+        <input asp-for="Email" class="form-control m-input" type="email" required />
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Régimen Laboral</label>
+        <select asp-for="LaborRegime" class="form-control m-input m-select2 select2-regimen">
+            <option value="0" selected disabled>Seleccione un Régimen Laboral</option>
+        </select>
+        <input id="LaborRegimeDefault" value="@(Model == null ? Guid.Empty:Model.LaborRegime)" hidden/>
+    </div>
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Condición Laboral</label>
+        <select asp-for="LaborCondition" class="form-control m-input m-select2 select2-condition">
+            <option value="0" selected disabled>Seleccione una Condición Laboral</option>
+        </select>
+        <input id="LaborConditionDefault" value="@(Model == null ? Guid.Empty:Model.LaborCondition)" hidden />
+    </div>
+</div>
+<div class="form-group m-form__group row">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Categoría Laboral</label>
+        <select asp-for="LaborCategory" class="form-control m-input m-select2 select2-category">
+            <option value="0" selected disabled>Seleccione un Categoría Laboral</option>
+        </select>
+        <input id="LaborCategoryDefault" value="@(Model == null ? Guid.Empty:Model.LaborCategory)" hidden />
+    </div>
+    <div id="dedicationContainer" class="m-form__group-sub col-lg-6" style="display:none">
+        <label class="form-control-label">Dedicación</label>
+        <select asp-for="Dedication" class="form-control m-input m-select2 select2-dedication">
+            <option value="0" selected disabled>Seleccione una Dedicación</option>
+        </select>
+        <input id="DedicationDefault" value="@(Model == null ? Guid.Empty:Model.Dedication)" hidden />
+    </div>
+</div>
+<div id="teacherAcademicDepartmentContainer" class="form-group m-form__group row" style="display:none">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Departamento Académico</label>
+        <select asp-for="AcademicDepartmentId" class="form-control m-input m-select2 select2-academicDepartment">
+            <option value="0" selected disabled>Seleccione un Departamento Académico</option>
+        </select>
+        <input id="AcademicDepartmentIdDefault" value="@(Model == null ? Guid.Empty:Model.AcademicDepartmentId)" hidden />
+    </div>
+</div>
+<div id="administrativeContainer" class="form-group m-form__group row" style="display:none">
+    <div class="m-form__group-sub col-lg-6">
+        <label class="form-control-label">Dependencia(s)</label>
+        <select asp-for="Dependencies" class="form-control m-input m-select2 select2-dependencies" multiple></select>
+    </div>
+</div>
+

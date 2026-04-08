@@ -1,0 +1,83 @@
+﻿@using AKDEMIC.ACADEMICEXCHANGE.Areas.Admin.Models.Postulation
+@model RespondQuestionnaireViewModel
+@{
+    ViewData["Title"] = "Respuestas";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Convocatorias", Area="Admin",Controller="AcademicAgreement",Action="Index", },
+    new BreadcrumbViewData { Name = "Postulantes",Url=Url.Action("Index","Postulant",new { Area="Admin",id= Model.AcademicAgreementId}) },
+    new BreadcrumbViewData { Name = (string)ViewBag.Title, },
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Respuestas &emsp;
+                    </h3>
+                </div>
+            </div>
+            @if (Model.ApplicantStatus == AKDEMIC.CORE.Helpers.ConstantHelpers.SCHOLARSHIP.POSTULATION.States.PENDING)
+            {
+                <div class="m-portlet__head-tools">
+                    <button id="reject" class="btn btn-danger btn-sm m-btn m-btn--icon" style="color:white">
+                        <span>
+                            <i class="la la-times"></i>
+                            <span>Rechazar Postulaci&oacute;n</span>
+                        </span>
+                    </button>&emsp;
+                    <button id="accept" class="btn btn-primary btn-sm m-btn m-btn--icon" style="color:white">
+                        <span>
+                            <i class="la la-check"></i>
+                            <span>Aceptar Postulaci&oacute;n</span>
+                        </span>
+                    </button>
+                </div>
+            }
+        </div>
+        <div class="m-portlet__body">
+            @if (Model.ApplicantStatus == AKDEMIC.CORE.Helpers.ConstantHelpers.SCHOLARSHIP.POSTULATION.States.APPROVED)
+            {
+                <div class="col-12 mb-5">
+                    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-success alert-dismissible fade show" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="fa fa-check"></i>
+                            <span></span>
+                        </div>
+                        <div class="m-alert__text">
+                            <strong>Información!</strong> El alumno ha sido aceptado.
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (Model.ApplicantStatus == AKDEMIC.CORE.Helpers.ConstantHelpers.SCHOLARSHIP.POSTULATION.States.REJECTED)
+            {
+                <div class="col-12 mb-5">
+                    <div class="m-alert m-alert--icon m-alert--icon-solid m-alert--outline alert alert-danger alert-dismissible fade show" role="alert">
+                        <div class="m-alert__icon">
+                            <i class="flaticon-close"></i>
+                            <span></span>
+                        </div>
+                        <div class="m-alert__text">
+                            <strong>Información!</strong> El alumno ha sido rechazado.
+                        </div>
+                    </div>
+                </div>
+            }
+            <form id="send-form" asp-controller="Publication" asp-action="SendAnswers">
+                <input type="hidden" id="QuestionnaireByUserId" name="QuestionnaireId" value="@Model.QuestionnaireByUserId">
+                <div id="questions"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/views/publication/respondQuestionaire.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/postulation/respondQuestionaire.js"></script>
+}

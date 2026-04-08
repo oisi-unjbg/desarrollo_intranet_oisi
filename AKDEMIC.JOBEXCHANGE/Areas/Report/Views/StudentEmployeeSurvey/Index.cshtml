@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Reporte de seguimiento al Alumno por Evaluación";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Reportes de Alumnos", Area = "Report", Controller = "ReportMenu" , Action = "Student" },
+        new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+    var CareerId = ViewBag.CareerId;
+    var FacultyId = ViewBag.FacultyId;
+}
+<input type="hidden" value="@CareerId" id="CareerId" />.
+<input type="hidden" value="@FacultyId" id="FacultyId" />
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Reporte de Evaluaciones de Alumnos por Carrera</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>Facultad:</label>
+                            <select id="faculties" class="form-control m-select2 select2-faculties">
+                                <option value="0" disabled selected>Seleccione facultad</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Carrera:</label>
+                            <select id="careers" class="form-control m-select2 select2-careers">
+                                <option value="0" disabled selected>Seleccione carrera</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Encuesta:</label>
+                            <select id="surveys" class="form-control m-select2 select2-surveys">
+                                <option value="0" disabled selected>Seleccione encuesta</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label style="display:block">&emsp;</label>
+                            <button id="apply" class="btn btn-primary ladda-button" data-style="slide-down" autocomplete="off">
+                                <span class="ladda-label">Aplicar</span>
+                                <span class="ladda-spinner"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-12">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption" style="width:100%">
+                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                            <h3 class="m-portlet__head-text" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>Lista de alumnos</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="data-table"></table>
+                </div>
+            </div>
+        </div>
+        @*<div id="questionsLoader" class="m-loader m-loader--brand" style="width: 100%;margin-bottom: 17px;"></div>*@
+        <div id="questions" style="width:100%;"></div>
+    </div>
+</div>
+
+@section Styles{
+    <link href="~/css/areas/admin/report/charts.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/lib/highcharts/highcharts.js"></script>
+    <script src="~/js/lib/highcharts/highcharts-more.js"></script>
+    <script src="~/js/lib/highcharts/exporting.js"></script>
+    <script src="~/js/lib/highcharts/export-data.js"></script>
+    <script src="~/js/areas/report/studentemployeesurvey/index.js" ></script>
+}

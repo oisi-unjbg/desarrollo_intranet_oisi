@@ -1,0 +1,286 @@
+﻿@model AKDEMIC.TUTORING.Areas.Coordinator.ViewModels.TutoringStudentViewModels.ExportPdfTutoringStudentSchoolViewModel
+@{
+    Layout = null;
+}
+
+<style type="text/css">
+
+    body {
+        font-family: Arial;
+    }
+
+    .document-header {
+        text-align: center;
+        height: auto;
+        width: 100%;
+    }
+
+    * {
+        font-family: Arial;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: Calibri;
+        margin-bottom: 0 !important;
+        margin-top: 0 !important;
+        margin-block-start: 0 !important;
+        margin-block-end: 0 !important;
+    }
+
+    .institution-title {
+        font-weight: bold;
+        font-size: xx-large;
+        text-transform: uppercase;
+    }
+
+    h3.area-title1 {
+        font-weight: 600;
+        font-size: medium;
+        margin-top: 3px !important;
+    }
+
+    h3.area-title2 {
+        font-weight: 600;
+        font-size: medium;
+    }
+
+    .logo-container {
+        float: left;
+        width: 100px;
+        margin-left: 20px;
+        position: absolute;
+        top: 5px;
+        left: 5px;
+    }
+
+    .logo {
+        width: 100%;
+        height: auto;
+    }
+
+    .barcode {
+        width: 100%;
+    }
+
+    .barcode-object {
+        width: 50%;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    td, th {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+
+    .wrap {
+        width: 5%;
+        white-space: nowrap;
+    }
+
+    .student-info {
+        margin-top: 5px;
+    }
+
+    .student-info-title {
+        text-transform: uppercase;
+        font-size: large;
+        margin-left: 5px;
+        font-weight: normal;
+        margin-block-start: 0;
+        margin-block-end: 0;
+    }
+
+    .student-info-table {
+        border-collapse: collapse;
+        border: 1px solid black;
+        width: 100%;
+    }
+
+        .student-info-table td {
+            border: 1px solid black;
+        }
+
+        .student-info-table .label {
+            background-color: lightgray;
+            font-size: medium;
+        }
+
+        .student-info-table td {
+            font-size: small;
+        }
+
+    .academic-history {
+        margin-top: 5px;
+    }
+
+    .academic-history-title {
+        font-size: large;
+        text-transform: uppercase;
+        margin-left: 5px;
+        font-weight: normal;
+        margin-block-start: 0;
+        margin-block-end: 0;
+    }
+
+    .academic-history-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+        .academic-history-table th {
+            background-color: lightgray;
+            font-weight: lighter;
+        }
+
+        .academic-history-table td, .academic-history-table th {
+            border: 1px solid black;
+        }
+
+        .academic-history-table td {
+            font-size: small;
+        }
+
+        .academic-history-table tr {
+            page-break-inside: avoid;
+        }
+
+        .academic-history-table tfoot {
+            display: table-row-group; /* fix: footer repeat each page */
+        }
+
+    .director-signature {
+        margin-top: 10px;
+    }
+
+    td.center {
+        text-align: center;
+    }
+
+    .academic-history-footer {
+        font-size: small;
+        text-transform: uppercase;
+    }
+
+        .academic-history-footer td {
+            border: 0;
+            padding-left: 5px;
+        }
+
+    .director-signature {
+        margin-top: 200px;
+        border-top: 2px solid black;
+        text-align: center;
+        width: 30%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .signature-text {
+        text-align: center;
+        width: 40%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        .signature-text p {
+            font-size: x-small;
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+
+    .document-footer {
+        font-style: italic;
+        font-size: medium;
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+</style>
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    @if (string.IsNullOrEmpty(Model.JsPath))
+    {
+        <script src="~/js/lib/jsbarcode/JsBarcode.all.min.js"></script>
+    }
+    else
+    {
+        <script src="@Model.JsPath"></script>
+    }
+</head>
+
+<body>
+    <header class="document-header">
+        <div class="document-title">
+            <h1 class="institution-title">@GeneralHelpers.GetInstitutionName()</h1>
+            <h3 class="area-title1">OFICINA DE TUTORÍA Y SERVICIO PSICOPEDAGÓGICO</h3>
+            <h3 class="area-title2">@Model.Day de @Model.Month del @Model.Year</h3>
+        </div>
+        <div class="logo-container" style="margin-top:40px;">
+            @if (string.IsNullOrEmpty(Model.Logo))
+            {
+                <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+            }
+            else
+            {
+                <img class="logo" src="@Model.Logo" />
+            }
+        </div>
+    </header>
+
+    <div class="academic-history" style="margin-top:100px;">
+        <h3 class="academic-history-title" style="font-weight:bold">REPORTE DE TUTORADOS DE LA ESCUELA PROFESIONAL @Model.Career (PERIODO @Model.TermName)</h3>
+
+        <table class="academic-history-table">
+            <col width="200">
+            <col width="200">
+            <col width="30">
+            <col width="30">
+            <col width="100">
+            <col width="30">
+            <thead>
+                <tr>
+                    <th style="font-size:11px;">TUTOR</th>
+                    <th style="font-size:11px;">TUTORADO</th>
+                    <th style="font-size:11px;">DNI</th>
+                    <th style="font-size:11px;">USUARIO</th>
+                    <th style="font-size:11px;">ESCUELA PROFESIONAL</th>
+                    <th style="font-size:11px;">CICLO</th>
+                    <th style="font-size:11px;">PERIODO DE INGRESO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Result)
+                {
+                <tr>
+                    <td>@item.Tutor</td>
+                    <td>@item.Name</td>
+                    <td>@item.Dni</td>
+                    <td>@item.Username</td>
+                    <td>@item.Career</td>
+                    <td>@item.CurrentAcademicYear</td>
+                    <td>@item.AdmissionTerm</td>
+                </tr>
+                }
+            </tbody>
+            @*<tfoot class="academic-history-footer">
+                    <tr>
+                        <td colspan="@(headNumber + 4)">
+                            CREDITOS APROBADOS: @Model.AcademicYears.Sum(ay => ay.Courses.Where(c => c.AcademicHistories.Any(ah => ah.Approved)).Sum(c => c.Credits))
+                        </td>
+                    </tr>
+                </tfoot>*@
+        </table>
+    </div>
+
+    <footer class="document-footer">
+        @Model.Day de @Model.Month del @Model.Year
+    </footer>
+</body>
+</html>

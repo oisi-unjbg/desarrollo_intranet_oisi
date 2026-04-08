@@ -1,0 +1,41 @@
+﻿@model List<AKDEMIC.ENTITIES.Models.AcademicExchange.AcademicExchangeNews>
+@for (var i = 0; i < Model.Count; i++)
+{
+    <div class="row item">
+        <div class="col-12">
+            <h5>@Model[i].Title.ToUpper()</h5>
+        </div>
+
+        <div class="text col-lg-12 text">
+            <p><b><i class="la la-calendar"></i> Fec. Publicación:&emsp;</b> @Model[i].ParsedCreatedAt </p>
+            <p><b><i class="la la-file-text"></i> Inicio:&emsp;</b> @Model[i].Description</p>
+            <br />
+            <a href="@Model[i].Url" target="_blank" class="btn btn-sm btn-primary">
+                Ir al Enlace >>
+            </a>
+        </div>
+    </div>
+}
+@if (Model.Count == 0)
+{
+    <div style="text-align:center;">
+        <h4>No hay noticias disponibles por el momento.</h4>
+    </div>
+}
+
+@if (Model.Count != 0)
+{
+    <div style="text-align:center;">
+        @for (var i = 0; i < (ViewBag.Total - 1) / 5 + 1; i++)
+        {
+            if (ViewBag.Page == i)
+            {
+                <span class="page active" data-page="@i">@(i + 1)</span>
+            }
+            else
+            {
+                <span class="page" data-page="@i">@(i + 1)</span>
+            }
+        }
+    </div>
+}

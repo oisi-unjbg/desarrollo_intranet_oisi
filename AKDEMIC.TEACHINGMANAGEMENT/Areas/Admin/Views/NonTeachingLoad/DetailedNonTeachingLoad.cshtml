@@ -1,0 +1,101 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.NonTeachingLoadViewModels.NonTeachingLoadViewModel
+
+@{
+    ViewBag.Title = "Detalle";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Carga No Lectiva", Area = "Admin" , Controller = "NonTeachingLoad" , Action ="Index" },
+    new BreadcrumbViewData { Name = ViewBag.Title }
+    };
+}
+
+<input type="hidden" asp-for="TermId"/>
+<input type="hidden" asp-for="TeacherId"/>
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Carga no lectiva del docente
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row mb-5">
+                <div class="col-6">
+                    <strong>Usuario : </strong> @Model.UserName <br />
+                    <strong>Nombre Completo : </strong> @Model.Teacher<br />
+                </div>
+                <div class="col-6">
+                    <strong>Periodo Académico : </strong> @Model.Term<br />
+                    <strong>Departamento Académico : </strong> @Model.AcademicDepartment<br />
+                </div>
+            </div>
+            <table class="table table-hover table-striped table-bordered" id="nonteachingload_datatable"></table>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="modal_detailed">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Carga Detallada</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modal_detailed_content">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="modal_activities">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Actividades</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-hover table-striped table-bordered" id="datatable_teacher_activities"></table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="modal_deliverables">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Entregables</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modal_deliverables_content">
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/non-teaching-load/detailed.js" asp-append-version="true"></script>
+}
+

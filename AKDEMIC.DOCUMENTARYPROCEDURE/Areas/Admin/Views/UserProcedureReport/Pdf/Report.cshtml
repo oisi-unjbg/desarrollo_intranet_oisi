@@ -1,0 +1,69 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.UserProcedureReportViewModels.PdfViewModels 
+@model ReportViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html> 
+<html>
+<head> 
+</head>
+<body>
+    <table class="mainTable">
+        <tr>
+            <td colspan="3">
+                <div class="title">REPORTE DE TR&Aacute;MITE TUPA</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p> <span class="boldWord">TR&Aacute;MITE: </span> @Model.ProcedureViewModel.Name</p>
+            </td>
+            <td>
+                <p><span class="boldWord">CATEGOR&Iacute;A: </span> @Model.ProcedureViewModel.ProcedureCategoryViewModel?.Name</p>
+            </td>
+            <td>
+                <p><span class="boldWord">SUBCATEGOR&Iacute;A: </span> @Model.ProcedureViewModel.ProcedureSubcategoryViewModel?.Name</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span class="boldWord">DURACIÓN: </span> @Model.ProcedureViewModel.Duration</p>
+            </td>
+            <td>
+                <p><span class="boldWord">CALIFICACIÓN: </span> @ConstantHelpers.PROCEDURES.SCORE.VALUES[Model.ProcedureViewModel.Score]</p>
+            </td> 
+        </tr> 
+        <tr>
+            <td colspan="3">
+                <table class="firstChildTable">
+                    <tr>
+                        <td>NOMBRE DEL SOLICITANTE</td>
+                        <td>DEPENDENCIA ACTUAL</td>
+                        <td>ESTADO</td>
+                        <td>PERIODO ACADÉMICO</td>
+                        <td>ESTADO DEL PAGO</td>
+                        <td>TOTAL</td>
+                        <td>FECHA DE SOLICITUD</td>
+                    </tr>
+                    @foreach (var userProcedureViewModel in Model.UserProcedureViewModels)
+                    {
+                        <tr>
+                            <td>@userProcedureViewModel.UserViewModel.FullName</td>
+                            <td>@userProcedureViewModel.DependencyViewModel?.Name</td>
+                            <td>@ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[userProcedureViewModel.Status]</td>
+                            <td>@userProcedureViewModel.TermViewModel?.Name</td>
+                            <td>@(userProcedureViewModel.PaymentViewModel?.Status != null ? ConstantHelpers.PAYMENT.STATUS.VALUES[(int)userProcedureViewModel.PaymentViewModel?.Status] : null)</td>
+                            <td>@userProcedureViewModel.PaymentViewModel?.Total</td>
+                            <td>@userProcedureViewModel.ParsedCreatedAt</td>
+                        </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"></td>
+        </tr>
+    </table>
+</body>
+</html>

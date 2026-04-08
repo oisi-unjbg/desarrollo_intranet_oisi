@@ -1,0 +1,192 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.JobExchange.Templates.ProfileDetailTemplate.TemplateDataCV
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CV</title>
+    <meta charset="utf-8">
+</head>
+<body style=" font-family: 'Roboto', sans-serif; color: #545E6C; font-size: 14px;  -webkit-font-smoothing: antialiased;  -moz-osx-font-smoothing: grayscale; font-size:16px;">
+    <div style="text-align:center;padding-top:50px;margin-left:30px; margin-right:30px;">
+        <img style="-webkit-border-radius:100%;" src='@(Model.Image)' width="200" height="200" />
+    </div>
+    <section class="section summary-section">
+        <h1 class="name" style="color: #0070BB; border-left: 3px solid #CACACA; padding-left: 5px;"><b>@Model.FullName.ToUpper()</b> </h1>
+        <h5 style="padding-left: 0px; color: #818080">@Model.Career</h5>
+    </section>
+
+    <div class="timeline" style="margin-top:10px;">
+
+        <div class="exp-holder " style="padding-top: 0px;">
+            <div class="timeline calendar">
+                <p style="padding-left: 50px; padding-top: 3px;"> @(String.IsNullOrEmpty(Model.Birthday) ? "--" : Model.Birthday)</p>
+            </div>
+        </div>
+        <div class="exp-holder " style="padding-top: 5px;">
+            <div class="timeline address">
+                <p style="padding-left: 50px; padding-top: 3px;"> @(String.IsNullOrEmpty(Model.Address) ? "--" : Model.Address)</p>
+            </div>
+        </div>
+        <div class="exp-holder " style="padding-top: 5px;">
+            <div class="timeline phone">
+                <p style="padding-left: 50px; padding-top: 3px;"> @(String.IsNullOrEmpty(Model.Phone) ? "--" : Model.Phone)</p>
+            </div>
+        </div>
+        <div class="exp-holder " style="padding-top: 5px;">
+            <div class="timeline email">
+                <p style="padding-left: 50px; padding-top: 3px;"> @(String.IsNullOrEmpty(Model.Email) ? "--" : Model.Email)</p>
+            </div>
+        </div>
+        @if (!String.IsNullOrEmpty(Model.LinkedIn) && !String.IsNullOrWhiteSpace(Model.LinkedIn))
+        {
+            <div class="exp-holder " style="padding-top: 5px;">
+                <div class="timeline linkedin">
+                    <p style="padding-left: 50px; padding-top: 3px;"> @(String.IsNullOrEmpty(Model.LinkedIn) ? "--" : Model.LinkedIn)</p>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    @if (Model.LstAcademicFormationDates.Count > 0)
+    {
+        <div style="margin-top:40px;page-break-inside: avoid;">
+            <h4 style="border-bottom: 2px solid #409630; color: #409630;">FORMACIÓN ACADÉMICA </h4>
+            @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.PRIMARY).Count() > 0)
+            {
+                <div class="timeline">
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline formation">
+                            <p style="padding-left: 50px; padding-top: 3px;"> Primaria</p>
+                            @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.PRIMARY))
+                            {
+                                <p style="padding-left: 50px; padding-top: 3px;"> @item.Description <br /><i style="color: #409630;margin-top:5px;" class="fa fa-calendar-alt"></i> @item.RangeDate</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SECONDARY).Count() > 0)
+            {
+                <div class="timeline">
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline formation">
+                            <p style="padding-left: 50px; padding-top: 3px;"> Secundaria</p>
+                            @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SECONDARY))
+                            {
+                                <p style="padding-left: 50px; padding-top: 3px;"> @item.Description <br /><i style="color: #409630;margin-top:5px;" class="fa fa-calendar-alt"></i> @item.RangeDate</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SUPERIOR).Count() > 0)
+            {
+                <div class="timeline">
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline formation">
+                            <p style="padding-left: 50px; padding-top: 3px;"> Superior</p>
+                            @foreach (var item in Model.LstAcademicFormationDates.Where(x => x.AcademicLevel == AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_LEVEL.SUPERIOR))
+                            {
+                                <p style="padding-left: 50px; padding-top: 3px;"> @item.Description <br /><i style="color: #409630;margin-top:5px;" class="fa fa-calendar-alt"></i> @item.RangeDate</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    }
+
+    @if (Model.LstCertificateDates.Count > 0 || Model.LstDegreeDates.Count > 0)
+    {
+        <div style="margin-top:40px;page-break-inside: avoid;">
+            <h4 style="border-bottom: 2px solid #cacc17; color: #cacc17;">GRADOS Y TÍTULOS </h4>
+            <div class="timeline">
+                @for (int i = 0; i < Model.LstDegreeDates.Count; i++)
+                {
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline degree">
+                            <p style="padding-left: 50px; padding-top: 3px;"> @(Model.LstDegreeDates[i].Institution) <br /> @(Model.LstDegreeDates[i].Description)</p>
+                        </div>
+                    </div>
+
+                }
+                @for (int i = 0; i < Model.LstCertificateDates.Count; i++)
+                {
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline degree">
+                            <p style="padding-left: 50px; padding-top: 3px;"> @(Model.LstCertificateDates[i].Institution) <br /> @(Model.LstCertificateDates[i].Description)</p>
+                        </div>
+                    </div>
+
+                }
+
+
+
+            </div>
+        </div>
+    }
+
+
+    @if (Model.LstExperienceDates.Count > 0)
+    {
+        <div style="margin-top:40px;page-break-inside: avoid;">
+            <h4 style="border-bottom: 2px solid #0070BB; color: #0070BB;">EXPERIENCIA LABORAL </h4>
+            <div class="timeline">
+                @for (int i = 0; i < Model.LstExperienceDates.Count; i++)
+                {
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline experience">
+                            <p style="padding-left: 50px; padding-top: 3px;"> @(Model.LstExperienceDates[i].Description) <br /> @(Model.LstExperienceDates[i].RangeDate.ToLower())</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+
+
+    @if (Model.LstAbilityDates.Count > 0)
+    {
+        <div style="margin-top:40px;page-break-inside: avoid;">
+            <h4 style="border-bottom: 2px solid #ff6a00; color: #ff6a00;">HABILIDADES Y CONOCIMIENTOS </h4>
+            <div class="timeline">
+                @for (int i = 0; i < Model.LstAbilityDates.Count; i++)
+                {
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline ability">
+                            <p style="padding-left: 50px; padding-top: 3px;"> @(Model.LstAbilityDates[i].Ability) <br /> Nivel @(Model.LstAbilityDates[i].StringLevel.ToLower())</p>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+
+
+    @if (Model.LstLanguageDates.Count > 0)
+    {
+        <div style="margin-top:40px;page-break-inside: avoid;">
+            <h4 style="border-bottom: 2px solid #c40a0a; color: #c40a0a;">IDIOMAS</h4>
+            <div class="timeline">
+                @for (int i = 0; i < Model.LstLanguageDates.Count; i++)
+                {
+                    <div class="exp-holder " style="padding-top: 0px;">
+                        <div class="timeline language">
+                            <p style="padding-left: 50px; padding-top: 3px;"> @(Model.LstLanguageDates[i].Language) <br /> Nivel @(Model.LstLanguageDates[i].StringLevel.ToLower())</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+
+</body>
+</html>

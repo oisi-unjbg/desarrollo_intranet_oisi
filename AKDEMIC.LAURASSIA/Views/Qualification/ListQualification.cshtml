@@ -1,0 +1,137 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewBag.Title = "ListQualification";
+    ViewBag.Section = "Qualifications";
+}
+
+<script asp-append-version="true" src="~/app/Controllers/CourseController.js"></script>
+<div ng-controller="ListQualificationDetails">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li><a href="@Url.Action("Index", "Qualification")?s={{SectionId}}">@SharedLocalizer["BreadCrumpQualification"]</a></li>
+            <li class="breadcrumb-active"><a href="#" ng-if="Evaluation">{{Evaluation.nombre}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Evaluation" style="width:17px;" /></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calificaciones.svg" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["IndexQualificationTitle"]</span>
+                <a style="float: right;" class="btn btn-back btn-sm" href="@Url.Action("Index", "Qualification")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+            </div>
+            <div class="col-lg-12">
+                <table class="table table-hover" style="background: white;">
+                    <thead>
+                        <tr class="title-def" style="font-size: 15px;">
+                            <th>#</th>
+                            <th>@SharedLocalizer["QualificationCode"]</th>
+                            <th>@SharedLocalizer["QualificationName"]</th>
+                            <th>@SharedLocalizer["State"]</th>
+                            <th>@SharedLocalizer["QualificationScore"]</th>
+                            <th>@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in StudentQualification">
+                            <td>{{$index+1}}</td>
+                            <td>{{item.code}}</td>
+                            <td>{{item.fullname}}</td>
+                            <td>
+                                <div ng-if="item.state == '@SharedLocalizer["Rated"]'" class="color-success">{{item.state}}</div>
+                                <div ng-if="item.state == '@SharedLocalizer["NotTaken"]'" class="color-danger">{{item.state}}</div>
+                                <div ng-if="item.state == '@SharedLocalizer["NotRated"]'" class="color-warning">{{item.state}}</div>                                
+                                <div ng-if="item.state == 'No enviado'" class="color-info">{{item.state}}</div>
+                                <div ng-if="item.state == 'Eliminado'" class="color-danger">{{item.state}}</div>
+                            </td>
+                            <td>
+                                <div ng-if="item.type==1">{{item.qualification}}</div>
+                                <div ng-if="item.type==2">
+                                    <input ng-model="item.qualification" class="form-control" style="height: 28px;margin-top: -3px;max-width: 100px;display: inline;text-align: center;" ng-blur="validate($index);" ng-disabled="item.edit!=1" />
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-if="item.type==1">
+                                    <div ng-if="item.state == '@SharedLocalizer["NotTaken"]'">-</div>
+                                    <div ng-if="item.state != '@SharedLocalizer["NotTaken"]'">
+                                        <i ng-if="item.clicked==false" class="fa fa-eye icon-def" ng-click="(item.clicked=true);loadScores(item.fullname,$index,item.examId,item.userId);"></i>
+                                        <img ng-if="item.clicked==true" src="@Url.Content("~/images/loadingText.svg")" style="max-width: 18px;" />
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="!StudentQualification" colspan="6"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            <td class="text-center" ng-if="StudentQualification.length == 0" colspan="6">@SharedLocalizer["NoQualification"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-12">
+            <div class="row row-header-qualification col-lg-12 dots-1-lines">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" />
+                <span class="title-header" ng-if="Section">{{Section.name}}</span><img src="~/images/loadingText.svg" ng-if="!Section" style="width:20px;margin-left:10px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+    <div id="scores" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document" style="width: 60%;">
+            <div class="modal-content br-3">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">{{user}}</h4>
+                </div>
+                <div id="modal-body" class="modal-body" style="margin-left: 15px;">
+                    <table class="table table-hover">
+                        <thead style="background-color:white">
+                            <tr class="title-def">
+                                <th class="text-center">@SharedLocalizer["Intent"]</th>
+                                <th class="text-center">@SharedLocalizer["ScheduleIndexDateTime"]</th>
+                                <th class="text-center">@SharedLocalizer["State"]</th>
+                                <th class="text-center">@SharedLocalizer["ScoreLabel"]</th>
+                                <th class="text-center">@SharedLocalizer["Duration"]</th>
+                                <th class="text-center">@SharedLocalizer["Options"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="ex in ExamsDetail">
+                                <td class="text-center">{{$index+1}}</td>
+                                <td class="text-center">{{ex.date}}</td>
+                                <td class="text-center">{{ex.state}}</td>
+                                <td class="text-center">{{ex.score}}</td>
+                                <td class="text-center">{{ex.duration}}</td>
+                                <td class="text-center">
+                                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                                    {
+                                        <a ng-if="ex.hasProductQuestions" href="@Url.Action("RateExam","Qualification")?e={{Evaluation.examId}}&r={{ex.examResolutionId}}&s={{SectionId}}"><i class="fa fa-edit genericitem"></i></a>
+                                    }
+                                    <a href="@Url.Action("ListExamAnswers","Evaluations")?st={{ex.studentId}}&e={{Evaluation.examId}}&r={{ex.examResolutionId}}&s={{SectionId}}"><i class="fa fa-eye genericitem"></i></a>
+                                    @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR) && !User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+                                    {
+                                        <a ng-click="DeleteConfirmationMessage(ex.examResolutionId,'@SharedLocalizer["DeleteTryTitleMessageAlert"]','@SharedLocalizer["DeleteQuestionMsgMessageAlert"]','@SharedLocalizer["ButtonOkMessageAlert"]','@SharedLocalizer["ButtonCancelMessageAlert"]');"><i class="fa fa-trash genericitem"></i></a>
+                                    }
+                                    <a ng-if="ex.state == 'Eliminado'" ng-click="Recover(ex.examResolutionId);"><i class="fa fa-save genericitem"></i></a>
+                                </td>
+                            <tr ng-if="!ExamsDetail">
+                                <td class="text-center" colspan="6"><div class="text-center" style="margin:3%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:-16px;margin-bottom:0px" /></div></td>
+                            </tr>
+                            <tr ng-if="ExamsDetail.length == 0">
+                                <td class="text-center" colspan="6">@SharedLocalizer["NoExam"]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">@SharedLocalizer["ButtonCancelMessageAlert"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section styles{
+    <link asp-append-version="true" rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexQualificationDetails.css")">
+}

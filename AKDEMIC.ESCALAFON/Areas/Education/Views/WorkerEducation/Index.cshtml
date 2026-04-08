@@ -1,0 +1,502 @@
+﻿
+@inject IViewLocalizer Localizer
+
+@model AKDEMIC.ESCALAFON.Areas.Education.ViewModels.WorkerEducation.IndexViewModel
+
+@{
+    ViewBag.Title = Localizer["PageTitle"].Value;
+    ViewBag.SubTitle = Localizer["PageSubtitle"].Value;
+
+    ViewBag.BackUrl = Url.Action("Detail", "User", new { Area = "Admin" });
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = Localizer["Breadcrumb01"].Value, Area = "Admin", Controller = "User", Action = "Index"},
+new BreadcrumbViewData { Name = Localizer["Breadcrumb02"].Value, Url =$"/admin/usuarios/{Model.Id}/detalle"},
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+<input type="hidden" asp-for="Id" id="UserId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageData")
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                <div class="form-group m-form__group col-xl-12">
+                    <div class="m-form__custom-heading-subtitle">
+                        Usuario: <span class="grey-color">@Model.UserName</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="school-container" class="m--margin-top-10">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Primaria y Secundaria
+                                        <a asp-area="Education" asp-controller="SchoolDegree" asp-action="AddSchoolDegree" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-school">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="technical-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios Técnicos
+                                        <a asp-area="Education" asp-controller="TechnicalStudy" asp-action="AddTechnicalStudy" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-technical">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="bachelor-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Bachillerato
+                                        <a asp-area="Education" asp-controller="BachelorDegree" asp-action="AddBachelorDegree" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-bachelor">
+                    <thead>
+                        <tr>
+                            <th>Bachiller</th>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="professional-title-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Títulos Profesionales
+                                        <a asp-area="Education" asp-controller="ProfessionalTitle" asp-action="AddProfessionalTitle" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-professional-title">
+                    <thead>
+                        <tr>
+                            <th>Título Profesional</th>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="professional-school-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Colegiaturas
+                                        <a asp-area="Education" asp-controller="ProfessionalSchool" asp-action="AddProfessionalSchool" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-professional-school">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Vigencia Hasta</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="master-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Maestría
+                                        <a asp-area="Education" asp-controller="MasterDegree" asp-action="AddMasterDegree" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-master">
+                    <thead>
+                        <tr>
+                            <th>Maestría</th>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="doctoral-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Doctorado
+                                        <a asp-area="Education" asp-controller="DoctoralDegree" asp-action="AddDoctoralDegree" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-doctoral">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="specialty-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de 2da Especialidad
+                                        <a asp-area="Education" asp-controller="SecondSpecialty" asp-action="AddSecondSpecialty" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-specialty">
+                    <thead>
+                        <tr>
+                            <th>2da Especialidad</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="diplomate-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Estudios de Diplomado
+                                        <a asp-area="Education" asp-controller="Diplomate" asp-action="AddDiplomate" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-diplomate">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="other-study-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Otros Estudios
+                                        <a asp-area="Education" asp-controller="OtherStudy" asp-action="AddOtherStudy" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-other-study">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Specialty"]</th>
+                            <th>@Localizer["Institution"]</th>
+                            <th>@Localizer["ExpeditionDate"]</th>
+                            <th>Modalidad</th>
+                            <th>@Localizer["Document"]</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="training-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Capacitaciones
+                                        <a asp-area="Education" asp-controller="WorkerTraining" asp-action="AddWorkerTraining" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-trainings">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Institution"]</th>
+                            <th>Fec. Inicio</th>
+                            <th>Fec. Fin</th>
+                            <th>Tipo</th>
+                            <th>Total Horas</th>
+                            <th>Modalidad</th>
+                            <th>Documento PDF</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="m-separator m-separator--dashed"></div>
+
+            <div id="languageStudy-container">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-xl-12">
+                                    <div class="m-form__custom-heading-subtitle">
+                                        Idiomas
+                                        <a asp-area="Education" asp-controller="LanguageStudy" asp-action="AddWorkerLanguageStudy" asp-route-id="@Model.Id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                            <i class="la la-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered" id="tbl-languageStudies">
+                    <thead>
+                        <tr>
+                            <th>Institución</th>
+                            <th>Idioma</th>
+                            <th>Nivel</th>
+                            <th>Modalidad</th>
+                            <th>Documento PDF</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="pdfViewerModal" tabindex="-1000" role="dialog" aria-labelledby="detailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal-text-title">
+                    Documento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="file-container">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="text-align:right;">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script type="text/javascript">
+
+        _app.localizer = {
+            deleteMessage: {
+                deleteConfirmMessage: '@Localizer["DeleteConfirmMessage"]'
+            }
+        };
+
+    </script>
+
+    <script src="~/js/areas/education/worker-education/school.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/bachelor.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/diplomate.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/doctoral.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/master.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/other-study.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/professional-school.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/professional-title.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/second-specialty.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/technical-study.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/training.js" asp-append-version="true"></script>
+    <script src="~/js/areas/education/worker-education/language-study.js" asp-append-version="true"></script>
+}

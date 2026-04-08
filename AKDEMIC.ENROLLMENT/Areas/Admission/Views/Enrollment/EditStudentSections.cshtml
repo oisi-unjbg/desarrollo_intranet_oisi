@@ -1,0 +1,109 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admission.Models.EnrollmentViewModels.EditStudentViewModel
+@{
+    ViewData["Title"] = "Matrícula de admisión";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Admisión", Controller = "Enrollment", Action = "Index", Area = "Admission" },
+        new BreadcrumbViewData { Name = "Estudiantes", Url = Url.Action("Students", "Enrollment", new { area = "Admission", id = Model.CareerId }) },
+        new BreadcrumbViewData { Name = "Editar Secciones" }
+    };
+    ViewData["BackUrl"] = Url.Action("Students", "Enrollment", new { area = "Admission", id = Model.CareerId });
+}
+
+@section Styles {
+    <link href="~/assets/plugins/fullcalendar/fullcalendar.bundle.css" rel="stylesheet" type="text/css" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Estudiantes Ingresantes de @Model.Career
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <input id="studentId" value="@Model.StudentId" hidden />
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div><strong>Facultad</strong></div>
+                        <div><span>@Model.Faculty</span></div>
+                </div>
+                <div class="col-md-3">
+                    <div><strong>Escuela Profesional</strong></div>
+                    <div><span>@Model.Career</span></div>
+                </div>
+                <div class="col-md-6">
+                    <div><strong>Estudiante</strong></div>
+                        <div><span>@Model.StudentName</span></div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-sm-12 col-md-8 offset-md-2">
+                    <div class="m-datatable__container m--margin-top-20 m--margin-bottom-30">
+                        <div class="m-datatable" id="ajax_data"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-10 offset-md-1">
+                    <div class="m-calendar__container m--margin-top-20 m--margin-bottom-30">
+                        <div id="m_calendar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="schedules_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Seleccione un horario
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-controller="Enrollment" asp-action="CreateStudentSection" asp-area="Admission" data-ajax="true" data-ajax-method="POST"
+                  data-ajax-begin="beginAjaxCall" data-ajax-complete="endAjaxCall" data-ajax-success="createSuccess" data-ajax-failure="createFailure">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="@Model.StudentId" id="studentId" hidden />
+
+                    <div class="m-course-schedules" id="data_schedules"></div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Agregar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/plugins/fullcalendar/fullcalendar.bundle.js"></script>
+    <script src="~/js/jquery-ajax-unobtrusive.min.js"></script>
+
+    <script src="~/js/areas/admission/enrollment/editstudentsections.js" asp-append-version="true"></script>
+}
+

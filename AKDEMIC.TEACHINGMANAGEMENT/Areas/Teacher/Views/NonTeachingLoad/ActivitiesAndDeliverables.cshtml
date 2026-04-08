@@ -1,0 +1,173 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Teacher.Models.NonTeachingLoadViewModels.NonTeachingLoadViewModel
+@{
+    ViewBag.Title = "Gestión de Actividades y Entregables";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = "Carga no Lectiva" , Url = "/profesor/carga-no-lectiva/actividades"},
+        new BreadcrumbViewData { Name = ViewBag.Title },
+    };
+}
+
+<input type="hidden" asp-for="Id" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Detalles de la Carga Académica
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-6">
+                    <strong>Nombre : </strong> @Model.Name <br />
+                    <strong>Ubicación : </strong> @Model.Location<br />
+                    <strong>Minutos : </strong> @Model.Minutes<br />
+                </div>
+                <div class="col-6">
+                    <strong>Resolución : </strong> @Model.Resolution <br />
+                    <strong>Tipo de Carga : </strong> @Model.TeachingLoadType<br />
+                    <strong>Fecha : </strong> @Model.StartDate - @Model.EndDate<br />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--primary m-tabs-line--2x" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active show" data-toggle="tab" href="#m_tab_activities" role="tab" aria-selected="true">
+                            <i class="la la-list"></i> Actividades
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tab_delivarables" role="tab" aria-selected="false">
+                            <i class="la la-chain"></i> Entregables
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active show" id="m_tab_activities" role="tabpanel">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="col-xl-4">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button id="btn_add_activity" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar Actividad</span>
+                                </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="activities_datatable"></table>
+                </div>
+                <div class="tab-pane" id="m_tab_delivarables" role="tabpanel">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="row">
+                                <div class="col-xl-4">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                            <button id="btn_add_deliverable" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Agregar Entregable</span>
+                                </span>
+                            </button>
+                            <div class="m-separator m-separator--dashed d-xl-none"></div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="deliverable_datatable"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_activity" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Actividad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form_activity">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Nombre</label>
+                            <input class="form-control" name="Name" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_deliverable" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Actividad</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form_deliverable">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Nombre</label>
+                            <input class="form-control" name="Name" required />
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Archivo</label>
+                            <div class="custom-file">
+                                <input type="file" name="File" class="custom-file-input" required />
+                                <label class="custom-file-label">
+                                    Seleccione un archivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+<script src="~/js/areas/teacher/non-teaching-load/antivities-deliverables.js" asp-append-version="true"></script>
+    }
+

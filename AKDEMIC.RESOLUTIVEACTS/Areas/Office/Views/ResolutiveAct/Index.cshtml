@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Actos Resolutivos";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">@ViewData["Title"]</h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button onclick="location.href = '@Url.Action("New","ResolutiveAct")'" class="btn btn-primary m-btn m-btn--air m-btn--icon btn-chart btn-add">
+                    <span>
+                        <i class="fa fa-plus"></i>
+                        <span>Nuevo Acta</span>
+                    </span>
+                </button>
+            </div>
+
+        </div>
+        <div class="m-portlet__body main_acts_portlet">
+            <div class="">
+                <form id="form_search">
+                    <input type="hidden" id="documentId" />
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-3 col- col-md-6">
+                            <label>Número</label>
+                            <div class="m-input m-input-icon m-input-icon--left">
+                                <input id="number" name="number" type="text" class="form-control m-input m-input--pill m-input--solid" autocomplete="off" />
+                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                    <span><i class="la la-search"></i></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group col-lg-3 col-md-6">
+                            <label>Asunto</label>
+                            <div class="m-input m-input-icon m-input-icon--left">
+                                <input id="matter" name="matter" class="form-control m-input m-input--pill m-input--solid" autocomplete="off" />
+                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                    <span><i class="la la-search"></i></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group col-lg-3 col-md-6">
+                            <label>Dependencia</label>
+                            <select name="dependencyId" id="dependencyId" class="form-control m-select2 m-input--solid">
+                                <option value="">-- Seleccionar Dependencia --</option>
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group col-lg-3 col-md-6">
+                            <label>Fecha</label>
+                            <input name="date" id="date" class="form-control m-input m-input--pill m-input--solid" autocomplete="off" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <table class="table table-striped table-bordered" id="documents-datatable"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_PartialFiles")
+
+@section Styles{
+    <link rel="stylesheet" href="~/css/areas/office/resolutiveact/index.css" type="text/css"/>
+}
+
+@section Scripts {
+    <script src="~/js/areas/office/resolutiveAct/index.js"></script>
+}
+

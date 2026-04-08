@@ -1,0 +1,46 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div ng-if="question.type=='DT' && !SavingExam" class="col-lg-12 add-test-block title-def">
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/Preview/_DT_Preview.cshtml")
+    <h3 class="title-def">
+        @SharedLocalizer["DragDropOverText"]
+        <input type="button" class="btn btn-sm btn-def" ng-click="alertOnPreview('div-modal-DDT-Preview','@SharedLocalizer["PreviewQuestion"]','@SharedLocalizer["PreviewInfo"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" value="@SharedLocalizer["PreviewQuestion"]" style="float: right;">
+    </h3><br />
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/_QUESTION.cshtml")
+    <div class="form-group">
+        <div ng-repeat="gc in question.GroupChoices" class="form-group row">
+            <div class="col-md-4">
+                <div class="col-md-12 row">
+                    <label class="form-control-label">@SharedLocalizer["DraggableElement"] {{$index+1}}</label>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div ng-repeat="c in gc.choices" class="row" style="padding:5px 0px;">
+                    <div class="col-md-12">
+                        <input type="text" maxlength="30" ng-model="c.description" class="form-control" ng-class="{'input-validation-error':c.description==''}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-if="question.GroupChoices.length==0" class="form-group row">
+        <div style="color:red; display: inline-block;" class="col-md-8 col-md-offset-4">
+            @SharedLocalizer["BusinnesLogicDDT2"]
+        </div>
+    </div>
+    @await Html.PartialAsync("~/Views/Evaluations/Questions/FeedBack/FeedBack.cshtml")
+    <div class="form-group row">
+        <div class="col-md-8 col-md-offset-4">
+            @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR)&&!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_MANAGER))
+            {
+                <button ng-if="Examen.canEdit" ng-click="SaveQuestion('@SharedLocalizer["TextRequiredMessageAlert"]','@SharedLocalizer["Ok"]','@SharedLocalizer["Cancel"]');" type="button" class="btn btn-def">
+                    @SharedLocalizer["EvaluationsAddEvaluationSaveQuestionButton"]
+                </button>
+            }
+            <button ng-click="Clear();" type="button" class="btn btn-back">
+                @SharedLocalizer["Cancel"]
+            </button>
+        </div>
+    </div>
+</div>

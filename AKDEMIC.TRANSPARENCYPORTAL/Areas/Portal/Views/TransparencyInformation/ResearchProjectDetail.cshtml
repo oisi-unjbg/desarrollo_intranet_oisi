@@ -1,0 +1,82 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Portal.Models.TransparencyInformationViewModels.TransparencyInformationViewModel
+@using Microsoft.AspNetCore.Html
+@{
+    ViewData["Title"] = "Proyectos de Investigación";
+}
+
+@section Styles
+    {
+    <link href="~/css/areas/admission/index.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/areas/portal/sidebar.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+
+<div class="m-subheader mb-3">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title ">@ViewBag.Title</h3>
+        </div>
+    </div>
+</div>
+<div class="m-content">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="m-portlet " id="m_portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption mx-auto">
+                        <div class="m-portlet__head-title">
+                            <h3>
+                                @Model.Title
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body" style="padding: 2.2rem 11rem">
+
+                    @if (!string.IsNullOrEmpty(Model.Content))
+                    {
+                        @(new HtmlString(Model.Content))
+                    }
+
+                    @if (Model.WithHyperlink)
+                    {
+                        <div class="col-12 text-center">
+                            <a href="@Model.Hyperlink" target="_blank" class="h4 m--font-primary m-link m--font-boldest">Ir al enlace</a>
+                        </div>
+                    }
+
+                    @if (Model.Files.Any())
+                    {
+                        <div class="row">
+                            <div class="col-md-8 offset-md-2">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Archivo adjunto</th>
+                                            <th>Descargar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.Files)
+                                        {
+                                            <tr>
+                                                <td>@item.FileName</td>
+                                                @if (item.IsLink)
+                                                {
+                                                    <td><a href="@item.Url" class="btn btn-info m-btn btn-sm m-btn--icon m-btn--icon-only"><i class="la la-file-pdf-o"></i></a></td>
+                                                }
+                                                else
+                                                {
+                                                    <td><a href="/documentos/@item.Url" class="btn btn-info m-btn btn-sm m-btn--icon m-btn--icon-only"><i class="la la-download"></i></a></td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

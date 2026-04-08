@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Reporte de Pagos de Postulantes";
+
+    if (User.IsInRole(ConstantHelpers.ROLES.SUPERADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.ECONOMIC_MANAGEMENT_ADMIN)
+        || User.IsInRole(ConstantHelpers.ROLES.TREASURY))
+    {
+        ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Reportes de pagos y deudas", Action = "PaymentReportMenu", Controller = "ReportMenu", Area = "Report" },
+            new BreadcrumbViewData { Name = "Reporte de Pagos de Postulantes" }
+        };
+    }
+    else
+    {
+        ViewData["Breadcrumbs"] = new[] {
+            new BreadcrumbViewData { Name = "Reporte de Pagos de Postulantes" }
+        };
+    }
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Reporte de pagos de postulantes
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="form-group m-form__group row">
+                <div class="form-group m-form__group col-xl-2">
+                    <label>Proceso de Admisión:</label>
+                    <select id="applicationterm-select" class="m-select2"></select>
+                </div>
+                <div class="form-group m-form__group col-xl-2">
+                    <label>Escuela Profesional:</label>
+                    <select id="career-select" class="m-select2"></select>
+                </div>
+                <div class="form-group m-form__group col-xl-2">
+                    <label>Tipo de Admisión:</label>
+                    <select id="type-select" class="m-select2"></select>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-12">
+                    <label class="form-control-label">&emsp;</label>
+                    <button class="btn btn-primary m-btn btn-block" id="btn-show"> Filtrar </button>
+                </div>
+            </div>
+
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/report/postulantpayment/index.js" asp-append-version="true"></script>
+}

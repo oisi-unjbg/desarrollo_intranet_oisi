@@ -1,0 +1,203 @@
+﻿@using AKDEMIC.INSTITUTIONALAGENDA.Areas.Admin.ViewModels
+@model AKDEMIC.INSTITUTIONALAGENDA.Areas.Admin.ViewModels.MenuManagmentViewModels.EditEventViewModel
+@{
+    ViewData["Title"] = "Gestion de Menu";
+    ViewData["Breadcrumbs"] = new[] {
+        new BreadcrumbViewData { Name = ViewData["Title"].ToString(), Area = "Admin", Controller = "MenuManagment", Action = "Index" },
+        new BreadcrumbViewData { Name = ViewData["MenuName"].ToString(), Url = Url.Action("Index","MenuManagment", new{ menu = ViewData["MenuUrl"].ToString()}) },
+        new BreadcrumbViewData { Name = "Editar" }
+    };
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <form id="edit-event" autocomplete="off">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" id="target" value="@ViewData["MenuUrl"]" />
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">@ViewData["MenuName"]</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <h5>Tipo de Evento</h5><br />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Type"></label>
+                        <div class="m-radio-list">
+                            @if (Model.Type == ConstantHelpers.Agenda.AgendaEvent.Type.Informative)
+                            {
+                                <label class="m-radio">
+                                    <input type="radio" name="Type" value="0" checked>Informativa<span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" name="Type" value="1">Evento<span></span>
+                                </label>
+                            }
+                            else
+                            {
+                                <label class="m-radio">
+                                    <input type="radio" name="Type" value="0">Informativa<span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" name="Type" value="1" checked>Evento<span></span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <h5>Datos Generales</h5><br />
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control m-input letters" autocomplete="off" required maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Description"></label>
+                        <textarea asp-for="Description" class="form-control m-input letters" autocomplete="off" maxlength="500" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Pic"></label>
+                        <div class="custom-file">
+                            <input class="form-control m-input custom-file-input" placeholder="Usuario" type="file" asp-for="Pic" accept="image/jpeg, image/png">
+                            <label class="custom-file-label selected" for="PhotoUrl">
+                                C:\fakepath\@Model.PicUrl
+                            </label>
+                        </div>
+                        <span class="text-danger field-validation-valid" data-valmsg-for="Pathfile" data-valmsg-replace="true"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="form-group m-form__group col-lg-3">
+                        <label asp-for="StartDate"></label>
+                        <input asp-for="StartDate" type="text" class="form-control m-input datepicker" autocomplete="off" required maxlength="100" />
+                    </div>
+                    <div class="form-group m-form__group col-3">
+                        <label asp-for="StartTime"></label>
+
+                        <div class="input-group-append">
+                            <input asp-for="StartTime" type="text" class="form-control m-input timepicker" autocomplete="off" required maxlength="100" />
+                            <span class="input-group-text"><i class="la la-clock-o"></i></span>
+                        </div>
+
+                    </div>
+                    <div class="form-group m-form__group col-lg-3">
+                        <label asp-for="EndDate"></label>
+                        <input asp-for="EndDate" type="text" class="form-control m-input datepicker" autocomplete="off" required maxlength="100" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-3">
+                        <label asp-for="EndTime"></label>
+                        <div class="input-group-append">
+                            <input asp-for="EndTime" type="text" class="form-control m-input timepicker" autocomplete="off" required maxlength="100" />
+                            <span class="input-group-text"><i class="la la-clock-o"></i></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group col-lg-3 event" style="display:none;">
+                        <label asp-for="InscriptionStartDate"></label>
+                        <input asp-for="InscriptionStartDate" type="text" class="form-control m-input datepicker" autocomplete="off" maxlength="100" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-3 event" style="display:none;">
+                        <label asp-for="InscriptionStartTime"></label>
+                        <div class="input-group-append">
+                            <input asp-for="InscriptionStartTime" type="text" class="form-control m-input timepicker" autocomplete="off" required maxlength="100" />
+                            <span class="input-group-text"><i class="la la-clock-o"></i></span>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group col-lg-3 event" style="display:none;">
+                        <label asp-for="InscriptionEndDate"></label>
+                        <input asp-for="InscriptionEndDate" type="text" class="form-control m-input datepicker" autocomplete="off" maxlength="100" />
+                    </div>
+                    <div class="form-group m-form__group col-lg-3 event" style="display:none;">
+                        <label asp-for="InscriptionEndTime"></label>
+                        <div class="input-group-append">
+                            <input asp-for="InscriptionEndTime" type="text" class="form-control m-input timepicker" autocomplete="off" required maxlength="100" />
+                            <span class="input-group-text"><i class="la la-clock-o"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Place"></label>
+                        <input asp-for="Place" class="form-control m-input letters" autocomplete="off" maxlength="500" />
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="DirectedTo"></label>
+                        <input asp-for="DirectedTo" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Exhibitor"></label>
+                        <input asp-for="Exhibitor" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Requiremetes"></label>
+                        <textarea asp-for="Requiremetes" class="form-control m-input letters" autocomplete="off" maxlength="500" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="Organizer"></label>
+                        <input asp-for="Organizer" class="form-control m-input" autocomplete="off" maxlength="100" />
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-1">
+                        <label asp-for="IsFree"></label><br />
+                        <label class="m-checkbox m-checkbox--primary">
+                            <input asp-for="IsFree" /><span></span>
+                        </label>
+                    </div>
+                    <div class="form-group m-form__group col-lg-11 not-free">
+                        <label asp-for="Cost"></label>
+                        <input asp-for="Cost" class="form-control m-input numbers" autocomplete="off" maxlength="100" type="number" />
+                    </div>
+                </div>
+                <div class="form-group row event" style="display:none;">
+                    <div class="form-group m-form__group col-lg-12">
+                        <label asp-for="InfoContact"></label>
+                        <input asp-for="InfoContact" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__foot">
+                <button type="submit" class="btn btn-primary">Actualizar Evento</button>
+                <button type="button" id="btn-back" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/areas/admin/menu_managment/edit-event.js"></script>
+    @if (Model.Type == ConstantHelpers.Agenda.AgendaEvent.Type.Event)
+    {
+        <script>
+            $(".event").show();
+            $("#Place").attr("required", true);
+            $("#Cost").attr("required", true);
+            $("#Exhibitor").attr("required", true);
+            $("#Organizer").attr("required", true);
+            $("#DirectedTo").attr("required", true);
+            $("#InfoContact").attr("required", true);
+            $("#Requiremetes").attr("required", true);
+            $("#InscriptionEndDate").attr("required", true);
+            $("#InscriptionStartDate").attr("required", true);
+        </script>
+    }
+    @if (Model.IsFree)
+    {
+        <script>
+            $(".not-free").hide();
+            $("#Cost").attr("required", false);
+        </script>
+    }
+}

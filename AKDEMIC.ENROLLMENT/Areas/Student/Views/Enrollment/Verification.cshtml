@@ -1,0 +1,166 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Student.Models
+@model EnrollmentViewModel
+@{
+    ViewData["Title"] = "Matrícula";
+}
+@section Styles {
+    <link href="~/css/areas/student/enrollment/index.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        ul {
+            margin-left: 0;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+    </style>
+}
+@{
+    TempData.Keep("Address");
+}
+<!-- BEGIN: Left Aside -->
+<button class="m-aside-left-close  m-aside-left-close--skin-dark " id="m_aside_left_close_btn">
+    <i class="la la-close"></i>
+</button>
+<div id="m_aside_left" class="m-grid__item	m-aside-left  m-aside-left--skin-dark ">
+    <!-- BEGIN: Aside Menu -->
+    <div id="m_ver_menu" class="m-aside-menu  m-aside-menu--skin-dark m-aside-menu--submenu-skin-dark " data-menu-vertical="true" data-menu-scrollable="false" data-menu-dropdown-timeout="500">
+        <div class="m-menu__title">
+        </div>
+        <ul class="m-menu__nav  m-menu__nav--dropdown-submenu-arrow"></ul>
+    </div>
+    <!-- END: Aside Menu -->
+</div>
+<!-- END: Left Aside -->
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-grid__item m-topbar-desktop">
+        <div class="m-container m-container--fluid m-container--full-height">
+            <div class="m-stack m-stack--ver m-stack--desktop">
+                <!-- BEGIN: Brand -->
+                <!-- END: Brand -->
+                <div class="m-stack__item m-stack__item--fluid m-header-head" id="m_header_nav">
+                    <!-- BEGIN: Horizontal Menu -->
+                    <div class="m-header-menu ">
+                    </div>
+                    <!-- END: Horizontal Menu -->
+                    <!-- BEGIN: Topbar -->
+                    <div id="m_header_topbar" class="m-topbar  m-stack m-stack--ver m-stack--general">
+                        <div class="m-stack__item m-topbar__nav-wrapper">
+                            @await Html.PartialAsync("Templates/Default/Partials/_TopBarPartial")
+                        </div>
+                    </div>
+                    <!-- END: Topbar -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="m-content">
+        <input id="user" hidden value="@User.Identity.Name" />
+
+
+        <div class="m-portlet m-portlet--mobile m-portlet__information">
+            <div class="m-portlet__body" style="position: relative; min-height: 130px;">
+                <div class="row">
+                    <div>
+                        <img src="data:image/png;base64, @Model.Base64Img" alt="Foto" style="height: 130px; position: absolute; top: 0; left: 0; bottom: 0;" />
+
+                    </div>
+                    <div class="col-12" style="padding-left: 100px;">
+                        <div class="row pb-2">
+                            <div class="col-md-6">
+                                Estudiante&emsp;: @Model.FullName.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Escuela Profesional&emsp;: @Model.Career.ToUpper()
+                            </div>
+                        </div>
+                        <div class="row pb-2">
+                            <div class="col-md-6">
+                                Código&emsp;: @Model.StudentCode.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Ciclo&emsp;&emsp;: @Model.AcademicYear
+                            </div>
+                        </div>
+
+                        <div class="row pb-2">
+                            <div class="col-md-6">
+                                Periodo&emsp;: @Model.Term.ToUpper()
+                            </div>
+                            <div class="col-md-6">
+                                Cr&eacute;ditos&emsp;: @Model.MaxCredits oblig.
+                            </div>
+                        </div>
+                        @*<div class="row">
+                                <div class="col-md-6">
+                                    Promedio Ponderado&emsp;: 15.6
+                                </div>
+                                <div class="col-md-6">
+                                    Max. Cr&eacute;ditos&emsp;: 18
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <h4 class="m-enrollment-title">Matr&iacute;cula en l&iacute;nea</h4>
+
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Verificaci&oacute;n de autenticidad
+                        </h3>
+                    </div>
+                </div>
+                <div class="m-portlet__head-tools">
+                </div>
+            </div>
+
+            <form class="m-form m-form--state" asp-action="Verificate" asp-controller="Enrollment">
+                <div class="m-portlet__body">
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="m-form__content">
+                            <div class="m-alert alert-dismissible alert alert-danger" role="alert" id="termAlert">
+                                <div class="m-alert__text" id="termAlertText">
+                                    <div asp-validation-summary="All"></div>
+                                </div>
+                                <div class="m-alert__close">
+                                    <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Complete el campo con la direcci&oacute;n que aparece al reverso de su Documento de Identidad:</label>
+                        <input class="form-control m-input" name="text" placeholder="Dirección" required value="@Model.Address">
+                    </div>
+
+                </div>
+                <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                    <div class="m-form__actions m-form__actions--solid">
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6 m--align-right">
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Validar</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

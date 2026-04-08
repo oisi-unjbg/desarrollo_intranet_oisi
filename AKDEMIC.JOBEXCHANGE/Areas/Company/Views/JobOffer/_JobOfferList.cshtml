@@ -1,0 +1,185 @@
+﻿@using AKDEMIC.JOBEXCHANGE.Areas.Company.ViewModels.JobOfferViewModels
+@using AKDEMIC.JOBEXCHANGE.Models
+
+@model PaginatedList<IndexViewModel>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+@if (Model.Count == 0)
+{
+    <div id="info-message" class="m-alert m-alert--icon alert alert-info" role="alert">
+        <div class="m-alert__icon">
+            <i class="la la-warning"></i>
+        </div>
+        <div id="error-text" class="m-alert__text">
+            No cuenta con ofertas laborales
+        </div>
+    </div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <div class="joboffer-container">
+            <div class="remaining-days text-center @( item.TimeLeft > 5 ? "bg-success" : item.TimeLeft >= 0 ? "bg-warning" : "bg-danger" )">
+                @if (item.TimeLeft < 0)
+                {
+                    <span>VENCIDO</span>
+                }
+                else
+                {
+                    <span>
+                        @(item.TimeLeft == 0  ? "" : item.TimeLeft.ToString())  @(item.TimeLeft == 0 ? "HOY" : item.TimeLeft == 1 ? "DÍA" : "DÍAS")
+                    </span>
+                }
+            </div>
+            <div class="row">
+                <div class="col-12 col-sm-auto text-center">
+                    <img src="@(item.CompanyImage)" />
+                </div>
+                <div class="col">
+                    <div class="row">
+
+                        <div class="col-6">
+                            <h4>@item.Position</h4>
+                            <hr />
+                            <h5 style="font-weight:400">@item.Company</h5>
+
+                            <div class="publish-date"><i class="la la-calendar mr-1"></i>@item.PublishDate</div>
+
+                            <p class="joboffer-functions">@item.Functions</p>
+                        </div>
+
+                        @if (item.Status != 0)
+                        {
+                            <div class="col-6" style="text-align:right;">
+                                <label class="col-3 col-form-label">¿Está habilitado?</label>
+                                <div>
+                                    <span class="m-switch">
+                                        <label>
+                                            @if (item.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.JobOffer.Status.ACTIVE)
+                                            {
+                                                <input type="checkbox" checked="checked" class="checkbox-status" data-id="@item.Id" name="Status">
+                                            }
+                                            @if (item.Status == AKDEMIC.CORE.Helpers.ConstantHelpers.JobOffer.Status.CANCELED)
+                                            {
+                                                <input type="checkbox" class="checkbox-status" data-id="@item.Id" name="Status">
+                                            }
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                        }
+
+
+
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            @if (item.Salary > 0)
+                            {
+                                <div class="detalle-oferta mb-2"><i class="la la-money mr-1"></i> S/. @item.Salary</div>
+                            }
+                            else
+                            {
+                                <div class="detalle-oferta mb-2"><i class="la la-money mr-1"></i> Sueldo a tratar</div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <div class="text-right">
+                                @*(string)ViewData["type"] != "history"*@
+                                @if (ViewData["type"] == null)
+                                {
+                                    <a asp-action="Applications" asp-controller="JobOffer" asp-route-id="@item.Id" class="btn btn-brand btn-sm"><i class="fa fa-users mr-1"></i> Postulantes</a>
+                                    <a asp-action="Edit" asp-controller="JobOffer" asp-route-id="@item.Id" class="btn btn-primary btn-sm"><i class="fa fa-pen mr-1"></i> Editar Oferta</a>
+
+                                    @if (item.TimeLeft > -1)
+                                    {
+                                        <button type="button" id="btn-delete-joboffer" data-id="@item.Id" class="btn btn-danger btn-sm btn-delete-joboffer-action"><i class="fa fa-trash mr-1"></i> Eliminar Oferta</button>
+                                    }
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+    }
+
+    @if (ViewData["type"] != null && (string)ViewData["type"] == "history")
+    {
+        <div class="text-center">
+            <a id="prev" data-url="@Url.Action("_HistoryList", "JobOffer")" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+                Anterior
+            </a>
+            <a id="next" data-url="@Url.Action("_HistoryList", "JobOffer")" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+                Siguiente
+            </a>
+        </div>
+    }
+    else
+    {
+
+        <div class="text-center">
+            <a id="prev" data-url="@Url.Action("_JobOfferList", "JobOffer")" data-id="@Model.PageIndex" class="btn btn-default @prevDisabled btn">
+                Anterior
+            </a>
+            <a id="next" data-url="@Url.Action("_JobOfferList", "JobOffer")" data-id="@Model.PageIndex" class="btn btn-default @nextDisabled btn">
+                Siguiente
+            </a>
+        </div>
+    }
+
+
+    <script>
+        $("#prev").click(function () {
+            var _this = $(this);
+            var prevPage = _this.data('id') - 1;
+
+            mApp.block("#joboffer-list");
+
+            $.ajax({
+                url: _this.data('url').proto().parseURL(),
+                data: {
+                    page: prevPage
+                }
+            }).done(function (data) {
+                $("#joboffer-list").html(data);
+            }).fail(function () {
+                toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+            }).always(function () {
+                mApp.unblock("#joboffer-list");
+            });
+        });
+
+        $("#next").click(function () {
+            var _this = $(this);
+            var nextPage = _this.data('id') + 1;
+
+            mApp.block("#joboffer-list");
+
+            $.ajax({
+                url: _this.data('url').proto().parseURL(),
+                data: {
+                    page: nextPage
+                }
+            }).done(function (data) {
+                $("#joboffer-list").html(data);
+            }).fail(function () {
+                toastr.error(_app.constants.toastr.message.error.task, _app.constants.toastr.title.error);
+            }).always(function () {
+                mApp.unblock("#joboffer-list");
+            });
+        });
+    </script>
+
+}
+

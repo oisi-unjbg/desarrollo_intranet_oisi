@@ -1,0 +1,141 @@
+﻿@{
+    ViewBag.Title = "Reporte de Unidades";
+    ViewBag.SubTitle = "Cantidad Atenciones por Oficina";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reporte de Unidades" }
+};
+}
+
+@section Styles {
+    <style>
+        @@keyframes bounce {
+            0%, 100%, 20%, 50%, 80% {
+                -webkit-transform: translateY(0);
+                -ms-transform: translateY(0);
+                transform: translateY(0)
+            }
+
+            40% {
+                -webkit-transform: translateY(-5px);
+                -ms-transform: translateY(-5px);
+                transform: translateY(-5px)
+            }
+
+            60% {
+                -webkit-transform: translateY(-10px);
+                -ms-transform: translateY(-10px);
+                transform: translateY(-10px)
+            }
+        }
+
+        .buttons-container {
+            display: flex;
+            -webkit-justify-content: space-between;
+            justify-content: space-between;
+        }
+
+            .buttons-container > div {
+                padding: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                vertical-align: baseline;
+                cursor: pointer;
+            }
+
+            .buttons-container > div {
+                padding: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                vertical-align: baseline;
+                color: white;
+                background-color: var(--primary);
+            }
+
+                .buttons-container > div:hover {
+                    background-color: var(--primary-hover);
+                    box-shadow: 5px 5px 5px gray;
+                    transition: all ease 0.5s;
+                }
+
+                    .buttons-container > div:hover > i {
+                        transform: translateZ(0);
+                        transition: all ease 0.3s;
+                        animation-name: bounce;
+                    }
+
+            .buttons-container i {
+                font-size: 3rem !important;
+                -webkit-animation-duration: 1s;
+                animation-duration: 1s;
+                -webkit-animation-fill-mode: both;
+                animation-fill-mode: both;
+                -webkit-animation-timing-function: ease-in-out;
+                animation-timing-function: ease-in-out;
+                animation-iteration-count: infinite;
+                -webkit-animation-iteration-count: infinite;
+            }
+
+            .buttons-container h3 {
+                flex: 0 0 100%;
+                margin-bottom: 0;
+                margin-top: 25px;
+                text-align: right;
+            }
+
+        #new-teacher-container {
+            margin-right: 5px;
+        }
+
+        #existing-teacher-container {
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-3">
+                                <label>Unidad</label>
+                                <select id="unit-filter" class="m-select2 select2-unit">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped table-bordered unit-datatable"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/unit-report/index.js" asp-append-version="true"></script>
+}
+

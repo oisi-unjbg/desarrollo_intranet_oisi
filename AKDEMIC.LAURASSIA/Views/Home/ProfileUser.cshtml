@@ -1,0 +1,343 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.Home.ProfileViewModel
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewBag.Title = "ProfileUser";
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/css/views/home/profile.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/common/js/dropify/css/dropify.min.css" />
+    <style>
+        .block {
+            display: none;
+            opacity: 0;
+            transition: all 1s ease-out;
+        }
+    </style>
+}
+@section scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script src="~/assets/common/js/dropify/js/dropify.js"></script>
+}
+
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    if (currentCultureName == "es")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-es.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "en")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-en.png');
+            }
+        </style>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <style>
+            .dropify-wrapper {
+                background-image: url('../../images/layout/icons/dropzones/dropzone-image-pt.png');
+            }
+        </style>
+    }
+}
+
+<div class="row">
+    <div class="row">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpProfile"] </a></li>
+        </ul>
+    </div>
+
+    <div class="col-lg-12 col-sm-12">
+        <div class="row row-header">
+            <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-courses.svg" />
+            <span class="title-header title-def">&nbsp;@SharedLocalizer["ProfileTitle"]</span>
+        </div>
+        <div class="row">
+            <div class="col-lg-5 col-md-12">
+                <div class="row content-data">
+                    <h5 class="title-profile title-def">@SharedLocalizer["ProfileMainInformation"]</h5>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label label-style">@SharedLocalizer["ProfileNames"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">@Model.Name</label>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label label-style">@SharedLocalizer["ProfileLastName"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">@Model.PaternalSurname</label>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label label-style">@SharedLocalizer["ProfileMLastName"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">@Model.MaternalSurname</label>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label label-style">@SharedLocalizer["ProfileCode"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">@Model.UserName</label>
+                        </div>
+                    </div>
+                    @*<div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label label-style">@SharedLocalizer["ProfileEmail"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-control-label">@Model.Email</label>
+                            </div>
+                        </div>*@
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label label-style">@SharedLocalizer["ProfileUserName"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">@Model.UserName</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 col-md-12 margin-bottom-50">
+                <form method="post" action="@Url.Action("ProfileUser","Home")" enctype="multipart/form-data" id="SubmittingForm">
+                    <div class="row content-data">
+                        <h5 class="title-profile title-def text-left">@SharedLocalizer["ProfileAddicionalInformation"]</h5>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label label-style">@SharedLocalizer["ProfilePicture"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input name="Picture" type="file" id="input-file-now" class="dropify" accept=".jpg,.png,.jpeg" />
+                                <p style="color:#9a9696;margin-top:0px;margin-bottom: 0px;">- @SharedLocalizer["TypeFile"]: .jpg, .png, .jpeg </p>
+                                <p style="color:#9a9696;margin-top:0px;margin-bottom: 5px;"><small>@String.Format(SharedLocalizer["SizeFileMaximun"].Value.ToString(), AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small></p>
+                                <script>
+                                    $('.dropify').dropify();
+                                </script>
+                                <style>
+                                    .dropify-wrapper {
+                                        min-height: 100px;
+                                    }
+                                </style>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                            </div>
+                            <div class="col-md-9">
+                                <strong id="go" class="text-right" style="color: #8c9df2;text-decoration: underline;cursor: pointer;font-size: 14px;">@SharedLocalizer["ChangePassword"]</strong>
+                            </div>
+                        </div>
+                        <div id="block" class="block">
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["CurrentPassword"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="form-group input-append input-group">
+                                        @Html.TextBoxFor(x => x.CurrentPassword, new { @class = "form-control", @autocomplete = "off", @type = "password" })
+                                        <span class="add-on input-group-addon" id="toggle-current-password" toggle="#CurrentPassword" style="cursor: pointer;"><i class="icon-eye-open icmn-eye"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["PlaceHolderPassword"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="form-group input-append input-group">
+                                        @Html.TextBoxFor(x => x.Password, new { @class = "form-control", @autocomplete = "off", @type = "password" })
+                                        <span class="add-on input-group-addon" id="toggle-password" toggle="#Password" style="cursor: pointer;"><i class="icon-eye-open icmn-eye"></i></span>
+                                    </div>
+                                    @Html.ValidationMessageFor(x => x.Password, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ConfirmPassword"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="form-group input-append input-group">
+                                        @Html.TextBoxFor(x => x.ConfirmPassword, new { @class = "form-control", @autocomplete = "off", @type = "password" })
+                                        <span class="add-on input-group-addon" id="toggle-password-confirm" toggle="#ConfirmPassword" style="cursor: pointer;"><i class="icon-eye-open icmn-eye"></i></span>
+                                    </div>
+                                    @Html.ValidationMessageFor(x => x.ConfirmPassword, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        @*<div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileLevel"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.Level, new { @class = "form-control", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileEnterprise"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.Enterprise, new { @class = "form-control", @autocomplete = "organization", @placeholder = $"{@SharedLocalizer["Sample"].Value} : Enchufate SAC" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileCharge"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.Charge, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileWorkAddress"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.WorkAddress, new { @class = "form-control", @autocomplete = "address-line1", @placeholder = $"{@SharedLocalizer["Sample"].Value} : Av. Manuel Olguin 335" })
+                                </div>
+                            </div>*@
+                        @*<div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label label-style">@SharedLocalizer["ProfileEmail"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(x => x.Email, new { @class = "form-control", @autocomplete = "off", @placeholder = $"Ingrese su dirección" })
+                            </div>
+                        </div>*@
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label label-style">@SharedLocalizer["ProfileAddress"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(x => x.Address, new { @class = "form-control", @autocomplete = "address-line1", @placeholder = $"Ingrese su dirección" })
+                            </div>
+                        </div>
+                        @*<div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfilePostalCode"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.PostalCode, new { @class = "form-control", @autocomplete = "postal-code", @placeholder = $"{@SharedLocalizer["Sample"].Value} : LIMA01" })
+                                </div>
+                            </div>*@
+                        @*<div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfilePersonalEmail"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.PersonalEmail, new { @class = "form-control", @autocomplete = "email", @placeholder = $"{@SharedLocalizer["Sample"].Value} : abc@correo.com" })
+                                    @Html.ValidationMessageFor(x => x.PersonalEmail, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileWorkEmail"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.WorkEmail, new { @class = "form-control", @autocomplete = "email", @placeholder = $"{@SharedLocalizer["Sample"].Value} : abc@correo.com" })
+                                    @Html.ValidationMessageFor(x => x.WorkEmail, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileHousePhone"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.HousePhone, new { @class = "form-control", type = "number", @autocomplete = "tel", @placeholder = $"{@SharedLocalizer["Sample"].Value} : 331-5438" })
+                                    @Html.ValidationMessageFor(x => x.HousePhone, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label label-style">@SharedLocalizer["ProfileWorkPhone"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(x => x.WorkPhone, new { @class = "form-control", type = "number", @autocomplete = "tel-national", @placeholder = $"{@SharedLocalizer["Sample"].Value} : 331-5438" })
+                                    @Html.ValidationMessageFor(x => x.WorkPhone, "", new { @class = "text-danger" })
+                                </div>
+                            </div>*@
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label label-style">@SharedLocalizer["ProfilePhone"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(x => x.PhoneNumber, new { @class = "form-control", type = "number", @autocomplete = "tel-national", @placeholder = $"{@SharedLocalizer["Sample"].Value} : 928-121-148" })
+                                @Html.ValidationMessageFor(x => x.PhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="form-group col-md-offset-3 col-md-9">
+                                <input type="submit" id="SubmittingButton" value="@SharedLocalizer["ProfileSave"]" class="btn btn-sm btn-def" />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $("#go").click(function () {
+
+        $("#block").css({
+            display: "block",
+            opacity: 1
+        });
+
+        $("#go").css({
+            display: "none"
+        })
+    });
+
+    $("#toggle-current-password").click(function () {
+
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") == "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+
+    $("#toggle-password").click(function () {
+
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") == "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+
+    $("#toggle-password-confirm").click(function () {
+
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") == "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+</script>

@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Gestión de Becas o convocatorias";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Gestión de Becas o convocatorias" }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Gestión de Becas o convocatorias
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a asp-controller="Scholarship" asp-area="Admin" asp-action="Add" class="btn btn-primary btn-sm m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-plus"></i>
+                        <span>Nueva Convocatoria</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row m--margin-top-20 m--margin-bottom-30">
+                <div class="form-group m-form__group col-xl-3 col-md-6">
+                    <label>Tipo</label>
+                    <select class="form-control m-select2" id="selectPrograms">
+                        <option>Todos</option>
+                        @foreach (var item in AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.PROGRAMS.VALUES)
+                        {
+                            <option value="@item.Key">@item.Value</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group m-form__group col-xl-3 col-md-6">
+                    <label>Fecha</label>
+                    <input class="form-control m-select2" id="date" />
+                </div>
+                <div class="form-group m-form__group col-xl-3 col-md-6">
+                    <label>Estado</label>
+                    <select class="form-control m-select2" id="selectStatus">
+                        <option>Todos</option>
+                        @foreach (var item in AKDEMIC.ACADEMICEXCHANGE.Helpers.ConstantHelpers.Status.VALUES)
+                        {
+                            <option value="@item.Key">@item.Value</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group m-form__group col-xl-3 col-md-6">
+                    <label>&emsp;</label>
+                    <div class="m-input-icon m-input-icon--left">
+                        <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search">
+                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                            <span><i class="la la-search"></i></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="scholarships-datatable"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/admin/scholarship/index.js" asp-append-version="true"></script>
+}

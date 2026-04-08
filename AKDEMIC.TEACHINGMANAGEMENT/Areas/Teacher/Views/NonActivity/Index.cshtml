@@ -1,0 +1,175 @@
+﻿
+@{
+    ViewData["Title"] = "Registro de Actividades No Lectivas";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Registro de Actividades No Lectivas" }
+};
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Actividades No Lectivas
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button id="btnAddNonActivity" data-toggle="modal" data-target="#addNonActivity" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Agregar Actividad</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-datatable" id="ajax_data"></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="addNonActivity" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Agregar Actividad No Lectiva
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="createForm" asp-controller="NonActivity" asp-action="NewNonActivity" asp-area="Teacher" class="m-form m-form--state" enctype="multipart/form-data">
+                <div class="modal-body">
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="NonActivityId">Actividad</label>
+                            <select name="NonActivityId" id="cNonActivityId" class="form-control"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="Commentary">Comentario</label>
+                            <textarea name="Commentary" id="cCommentary" class="form-control" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="TotalHours">Total de Horas</label>
+                            <input name="TotalHours" id="cTotalHours" class="form-control" required maxlength="10"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="File" class="form-control-label">Archivo de Resoluci&oacute;n *</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <div class="custom-file">
+                                    <input name="File" id="cFile" type="file" class="custom-file-input" required accept="application/pdf">
+                                    <label class="custom-file-label" for="customFile">
+                                        Seleccione un archivo pdf
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editNonActivity" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Agregar Actividad No Lectiva
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="editForm" asp-controller="NonActivity" asp-action="EditNonActivity" asp-area="Teacher" class="m-form m-form--state" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="text" hidden id="eId" name="Id"/>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="NonActivityId">Actividad</label>
+                            <select name="NonActivityId" id="eNonActivityId"  class="form-control"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="Commentary">Comentario</label>
+                            <textarea name="Commentary" id="eCommentary" class="form-control" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="TotalHours">Total de Horas</label>
+                            <input name="TotalHours" id="eTotalHours" class="form-control" required maxlength="10"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-12 m-form__group-sub">
+                            <label for="File" class="form-control-label">Archivo de Resoluci&oacute;n *</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <div class="custom-file">
+                                    <input name="File" id="eFile" type="file" class="custom-file-input" accept="application/pdf">
+                                    <label class="custom-file-label" for="customFile">
+                                        Seleccione un archivo pdf
+                                    </label>
+                                    <label>Archivo actual &nbsp;</label><a id="eFilePath">aqui</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnEdit"  type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/teacher/nonactivity/index.js" type="text/javascript"></script>
+}

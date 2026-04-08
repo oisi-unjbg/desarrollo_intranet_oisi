@@ -1,0 +1,334 @@
+﻿@section Styles
+{
+    <style>
+        #drag-1{
+            width: 60%;
+            min-height: 6.5em;
+            margin: 1rem 0 0 1rem;
+            background-color: #29e;
+            color: white;
+            border-radius: 0.75em;
+            padding: 4%;
+            touch-action: none;
+            user-select: none;
+            transform: translate(0px, 0px);
+        }
+    </style>
+} 
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tab">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon m--hide">
+                        <i class="la la-gear"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        PDF-VIEWER
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="row">
+                <div class="col-md-12" style="padding:10px">
+                    <button class="btn btn-primary btn-block" onClick="showCoordinates()">Ver Coordenadas</button>
+                </div>
+            </div>
+            <input type="hidden" id="pdfBase64" value="@ViewBag.PDF" />
+            <div class="row">
+                <div class="col-md-12 d-none" id="pdfManager">
+                    <div class="row" id="selectorContainer">
+                        <div class="col-fixed-240" id="parametriContainer">
+                            <div id="drag-1" class="drag-drop">
+                                <p> Alejandro Rengar Yupanqui</p>
+                            </div>
+                        </div>
+                        <div class="col-fixed-605">
+                            <div id="pageContainer" class="pdfViewer singlePageView dropzone nopadding" style="background-color:transparent">
+                                <canvas id="the-canvas" style="border:1px  solid black"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="m-portlet m-portlet--tab">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon m--hide">
+                        <i class="la la-gear"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        Text‑to‑Speech
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <!--begin::Form-->
+        <form class="m-form m-form--fit m-form--label-align-right">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <textarea class="form-control m-input" id="text" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit">
+                <div class="m-form__actions">
+                    <button type="button" id="btn_send" class="btn btn-primary">Reproducir</button>
+                </div>
+            </div>
+        </form>
+
+        <!--end::Form-->
+    </div>
+
+    <div class="m-portlet m-portlet--tab zoomTarget" data-targetsize="1" data-duration="600">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <span class="m-portlet__head-icon m--hide">
+                        <i class="la la-gear"></i>
+                    </span>
+                    <h3 class="m-portlet__head-text">
+                        Pruebas ZOOM
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <!--begin::Form-->
+        <form class="m-form m-form--fit m-form--label-align-right">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <textarea class="form-control m-input" rows="3"></textarea>
+                </div>
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <input type="text" class="form-control m-input" />
+                </div>
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <input type="text" class="form-control m-input" />
+                </div>
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <input type="text" class="form-control m-input" />
+                </div>
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <input type="text" class="form-control m-input" />
+                </div>
+                <div class="form-group m-form__group">
+                    <label for="exampleTextarea">Texto Prueba</label>
+                    <input type="text" class="form-control m-input" />
+                </div>
+            </div>
+            <div class="m-portlet__foot m-portlet__foot--fit">
+                <div class="m-form__actions">
+                    <button type="button" class="btn btn-primary">Enviar</button>
+                </div>
+            </div>
+        </form>
+
+        <!--end::Form-->
+    </div>
+</div>
+
+
+@section Scripts{
+    <script src="~/lib/zoomooz/jquery.zoomooz.min.js" asp-append-version="true"></script>
+
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.943/pdf.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/interact.js/1.2.9/interact.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.0.943/pdf.worker.min.js'></script>
+
+    @*<script>
+            $("#btn_send").on("click", function () {
+                var $btn = $(this);
+                var text = $("#text").val();
+
+                if (text === null || text === "") {
+                    toastr.info("El campo texto no puede estar vacio.", "Información!");
+                    return;
+                }
+
+                $btn.attr("disabled", true);
+                $.ajax({
+                    url: `/pruebas/obtener-audio`,
+                    type: "POST",
+                    data: {
+                        Text: text
+                    }
+                })
+                    .done(function (e) {
+                        var audio = new Audio('data:audio/wav;base64,' + e);
+                        audio.play();
+                        $btn.attr("disabled", false);
+                    });
+            });
+        </script>*@
+    <script>
+
+        var pdfData = atob($('#pdfBase64').val());
+
+        var maxPDFx;
+        var maxPDFy;
+
+        var loadingTask = pdfjsLib.getDocument({ data: pdfData });
+
+        loadingTask.promise.then(function (pdf) {
+            //
+            // Fetch the first page
+            //
+            pdf.getPage(1).then(function (page) {
+                var scale = 1.0;
+                var viewport = page.getViewport(scale);
+                //
+                // Prepare canvas using PDF page dimensions
+                //
+                var canvas = document.getElementById('the-canvas');
+                var context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                maxPDFx = canvas.width;
+                maxPDFy = canvas.height;
+
+                console.log(canvas.height, canvas.width);
+                //
+                // Render PDF page into canvas context
+                //
+                var renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                };
+
+                page.render(renderContext).then(function () {
+                    $(document).trigger("pagerendered");
+                }, function () {
+                    console.log("ERROR");
+                });
+
+            });
+        });
+
+        $(document).bind('pagerendered', function (e) {
+            $('#pdfManager').removeClass("d-none");
+        });
+
+
+        //
+
+
+        /* The dragging code for '.draggable' from the demo above
+        * applies to this demo as well so it doesn't have to be repeated. */
+
+        // enable draggables to be dropped into this
+        interact('.dropzone').dropzone({
+            // only accept elements matching this CSS selector
+            accept: '.drag-drop',
+            // Require a 100% element overlap for a drop to be possible
+            overlap: 1,
+
+            // listen for drop related events:
+
+            ondropactivate: function (event) {
+                // add active dropzone feedback
+                event.target.classList.add('drop-active');
+            },
+            ondragenter: function (event) {
+                var draggableElement = event.relatedTarget,
+                    dropzoneElement = event.target;
+
+                // feedback the possibility of a drop
+                dropzoneElement.classList.add('drop-target');
+                draggableElement.classList.add('can-drop');
+                draggableElement.classList.remove('dropped-out');
+                //draggableElement.textContent = 'Dragged in';
+            },
+            ondragleave: function (event) {
+                // remove the drop feedback style
+                event.target.classList.remove('drop-target');
+                event.relatedTarget.classList.remove('can-drop');
+                event.relatedTarget.classList.add('dropped-out');
+                //event.relatedTarget.textContent = 'Dragged out';
+            },
+            ondrop: function (event) {
+                //event.relatedTarget.textContent = 'Dropped';
+            },
+            ondropdeactivate: function (event) {
+                // remove active dropzone feedback
+                event.target.classList.remove('drop-active');
+                event.target.classList.remove('drop-target');
+            }
+        });
+
+        interact('.drag-drop')
+            .draggable({
+                inertia: true,
+                restrict: {
+                    restriction: "#selectorContainer",
+                    endOnly: true,
+                    elementRect: { top: 0, left: 0, bottom: 1, right: 1 }
+                },
+                autoScroll: true,
+                // dragMoveListener from the dragging demo above
+                onmove: dragMoveListener,
+            });
+
+        function dragMoveListener(event) {
+            var target = event.target,
+                // keep the dragged position in the data-x/data-y attributes
+                x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx,
+                y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy;
+
+            // translate the element
+            target.style.webkitTransform =
+                target.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+
+            // update the posiion attributes
+            target.setAttribute('data-x', x);
+            target.setAttribute('data-y', y);
+        }
+
+        // this function is used later in the resizing and gesture demos
+        window.dragMoveListener = dragMoveListener
+
+
+        function showCoordinates() {
+            var validi = [];
+            var nonValidi = [];
+
+            var maxHTMLx = $('#the-canvas').width();
+            var maxHTMLy = $('#the-canvas').height();
+
+            $('.drag-drop.can-drop').each(function (index) {
+                var x = parseFloat($(this).data("x"));
+                var y = parseFloat($(this).data("y"));
+                var valore = $(this).data("valore");
+                var descrizione = $(this).find(".descrizione").text();
+
+                var pdfY = y * maxPDFy / maxHTMLy;
+                var posizioneY = maxPDFy - offsetY - pdfY;
+                var posizioneX = (x * maxPDFx / maxHTMLx) - paramContainerWidth;
+
+                var val = { "descrizione": descrizione, "posizioneX": posizioneX, "posizioneY": posizioneY, "valore": valore };
+                validi.push(val);
+
+            });
+
+            if (validi.length == 0) {
+                alert('No placeholder dragged into document');
+            }
+            else {
+                alert(JSON.stringify(validi));
+            }
+        }
+    </script>
+} 

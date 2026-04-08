@@ -1,0 +1,152 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.CareerDirector.Models.CurriculumViewModels.CurriculumStudentReport
+
+@{
+    var institutionName = GeneralHelpers.GetInstitutionName().ToUpper();
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <style>
+        body {
+    max-width: 900px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.title {
+    /*color: #0D72B6;*/
+    font-size: 18px;
+    text-align: center;
+    display: inline-block;
+    padding-left: 120px;
+} 
+.subtitle {
+    margin-top: 20px;
+    /*color: #0D72B6;*/
+} 
+
+table {
+    width: 100%;
+    line-height: inherit;
+    text-align: left;
+}
+
+    table.list {
+        border-collapse: collapse;
+    }
+
+        table.list,
+        table.list th,
+        table.list td {
+            border: 1px solid #0D72B6;
+    page-break-inside: avoid !important;
+        }
+
+            table.list th {
+                font-size: 12px;
+                color: #0D72B6;
+                text-align: center;
+            }
+
+
+            .logo-legenda-container {
+                width: 100%;
+                height: 170px;
+            }
+            .logo-legenda-container > div {
+                display: inline-block;
+                float: left;
+            }
+            .logo-container { 
+                text-align: center;
+                /*background-color:blue;*/
+                width: 19%;
+                height: 100%;
+            }
+            .legenda-container {
+                box-sizing: border-box;
+                padding-top: 35px;
+                /*background-color:red;*/
+                width: 81%;
+                height: 100%;
+                /*line-height: 170px;*/
+                text-align: center;
+            }
+
+            .legenda { 
+                text-align: center;
+                font-size: 20px;
+                font-weight: bold;
+            }
+            .sub-legenda { 
+                text-align: center;
+                font-size: 20px;
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-legenda-container">
+            <div class="logo-container">
+                <img class="img-logo" src="@Model.Logo" />
+            </div>
+            <div class="legenda-container">
+                <p class="legenda">@institutionName</p>
+                <p class="sub-legenda">PLAN DE ESTUDIOS</p>
+            </div>
+        </div>
+    </div>
+    <div class="subtitle">
+        <div class="curriculum-year">
+            <b>Facultad : </b> @Model.Faculty   
+        </div>
+        <div class="career-name">
+            <b>Carrera : </b> @Model.Title
+        </div>
+    </div>
+
+    @foreach (var cycle in Model.Cicles)
+    {
+        @if (Model.CurriculumList.Count(x => x.Cycle == cycle) > 0)
+        {
+            <div class="academic-year">
+                <div class="academic-year-title">
+                    <h4>CICLO @cycle</h4>
+                </div>
+                <div class="academic-year-body">
+                    <table class="list">
+                        <thead>
+                            <tr>
+                                <th>CODIGO</th>
+                                <th>CURSO</th>
+                                <th>ESP</th>
+                                <th>HT</th>
+                                <th>HP</th>
+                                <th>TH</th>
+                                <th>CRD</th>
+                                <th>REQUE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.CurriculumList.Where(x => x.Cycle == cycle).ToList())
+                            {
+                            <tr>
+                                <td style="text-align: center">@item.Code</td>
+                                <td style="text-align: center">@item.Name</td>
+                                <td style="text-align: center">@item.Speciality</td>
+                                <td style="text-align: center">@item.PlannedHours</td>
+                                <td style="text-align: center">@item.PracticalHours</td>
+                                <td style="text-align: center">@item.TotalHours</td>
+                                <td style="text-align: center">@item.Credit</td>
+                                <td style="text-align: center">@item.Requirement</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+</body>
+</html>

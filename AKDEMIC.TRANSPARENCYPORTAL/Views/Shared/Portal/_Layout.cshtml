@@ -1,0 +1,530 @@
+﻿@inject AKDEMIC.TRANSPARENCYPORTAL.Services.IActivityMenuService activities
+@inject AKDEMIC.TRANSPARENCYPORTAL.Services.ITransparencyInformationMenuService transparencyInformation
+@inject AKDEMIC.SERVICE.Services.TransparencyPortal.Interfaces.ITransparencyPortalInterestLinkService transparencyPortalInterestLinkService
+@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService configurationService
+@inject IViewLocalizer Localizer
+
+@{
+    var institutionName = GeneralHelpers.GetInstitutionAbbreviation();
+    var projectName = AKDEMIC.TRANSPARENCYPORTAL.Helpers.ConstantHelpers.Project.NAME;
+    var interestLinks = await transparencyPortalInterestLinkService.GetAll();
+}
+
+<!DOCTYPE html>
+<html>
+<!-- begin::Head -->
+<head>
+    <meta charset="utf-8" />
+    <title>@projectName | @institutionName</title>
+    <meta name="description" content="@projectName - @institutionName">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @*<link rel="shortcut icon" href="assets/demo/default/media/img/logo/favicon.ico" />*@
+    <!--begin::Web font -->
+    <link rel="shortcut icon" href="~/images/themes/@GeneralHelpers.GetTheme()/favicon.ico" />
+    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
+    <script>
+        WebFont.load({
+            google: { "families": ["Poppins:300,400,500,600,700", "Roboto:300,400,500,600,700"] },
+            active: function () {
+                sessionStorage.fonts = true;
+            }
+        });
+    </script>
+
+    <link href="~/assets/css/portal/vendors.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/portal/style.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/plugins/datatables/datatables.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/themes/@GeneralHelpers.GetTheme()/default.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/themes/@GeneralHelpers.GetTheme()/portal.css" rel="stylesheet" type="text/css" />
+    <style>
+        .custom-header-rw-btn {
+            float: right;
+            margin-right: 10px;
+        }
+
+        @@media(min-width: 900px) {
+            .hack-menu {
+                padding-top: 0 !important;
+            }
+        }
+
+        @@media(max-width: 900px) {
+            .hack-menu .m-menu__content {
+                display: none !important;
+            }
+        }
+
+        @@media(max-width: 1024px) {
+            .custom-header-rw-btn {
+                float: left;
+            }
+        }
+    </style>
+    <!--end::Web font -->
+    <!--begin::Base Styles -->
+    @*<environment include="Development">*@
+
+
+    @*<link href="~/assets/css/custom.css" rel="stylesheet" type="text/css" />*@
+
+
+    @RenderSection("Styles", required: false)
+    <!--end::Base Styles -->
+</head>
+
+
+<body class="m-page--wide m-header--fixed m-header--fixed-mobile m-footer--push m-aside--offcanvas-default m--skin- m-page--loading-enabled m-page--loading m-content--skin-light2 ">
+    <div class="m-page-loader m-page-loader--base">
+        <div class="m-spinner m-spinner--brand"></div>
+    </div>
+    <!-- begin:: Page -->
+    <div class="m-grid m-grid--hor m-grid--root m-page">
+
+
+        <!-- begin::Header -->
+        <header id="m_header" class="m-grid__item m-header " m-minimize="minimize" m-minimize-offset="200" m-minimize-mobile-offset="200">
+            <div class="m-header__top">
+                <div class="m-container m-container--responsive m-container--xxl m-container--full-height m-page__container">
+                    <div class="m-stack m-stack--ver m-stack--desktop">
+                        <!-- begin::Brand -->
+                        <div class="m-stack__item m-brand">
+                            <div class="m-stack m-stack--ver m-stack--general m-stack--inline">
+                                <div class="m-stack__item m-stack__item--middle m-brand__logo">
+                                    <a is-active-route asp-controller="Home" asp-action="Index" asp-route-area="" class="m-brand__logo-wrapper">
+                                        <img alt="" class="logo-portal-transparencia" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-transparencia.png" style="max-height: 65px;" />
+                                    </a>
+                                </div>
+
+                                <div class="m-stack__item m-stack__item--middle m-brand__tools">
+
+                                    @if (interestLinks.Any())
+                                    {
+                                        @foreach (var item in interestLinks.Where(y=>y.Type == ConstantHelpers.TRANSPARENCY_PORTAL_INTEREST_LINK.TYPE.HEADER).ToList())
+                                        {
+                                            <div class="m-stack__item m-stack__item--middle custom-header-rw-btn">
+                                                <a href="@item.Url" class="btn btn-primary">@item.Text</a>
+                                            </div>
+                                            @Html.Raw("&emsp;")
+                                        }
+                                    }
+
+                                    <a id="m_aside_header_menu_mobile_toggle" href="javascript:;" class="m-brand__icon m-brand__toggler m--visible-tablet-and-mobile-inline-block">
+                                        <span></span>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- end::Brand -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="m-header__bottom">
+                <div class="m-container m-container--responsive m-container--xxl m-container--full-height m-page__container">
+                    <div class="m-stack m-stack--ver m-stack--desktop">
+
+                        <!-- begin::Horizontal Menu -->
+                        <div class="m-stack__item m-stack__item--middle m-stack__item--fluid">
+
+                            <button class="m-aside-header-menu-mobile-close  m-aside-header-menu-mobile-close--skin-light " id="m_aside_header_menu_mobile_close_btn"><i class="la la-close"></i></button>
+
+                            <div id="m_header_menu" class="m-header-menu m-aside-header-menu-mobile m-aside-header-menu-mobile--offcanvas  m-header-menu--skin-dark m-header-menu--submenu-skin-light m-aside-header-menu-mobile--skin-light m-aside-header-menu-mobile--submenu-skin-light ">
+                                <ul class="m-menu__nav  m-menu__nav--submenu-arrow ">
+                                    <li class="m-menu__item  m-menu__item" is-active-route asp-controller="MissionVision" asp-area="Portal" aria-haspopup="true">
+                                        <a asp-controller="MissionVision" asp-route-area="Portal" asp-action="Index" class="m-menu__link ">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">
+                                                @Localizer["MissionVision"]
+                                            </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="m-menu__item  m-menu__item--submenu m-menu__item--rel" is-active-route asp-controller="Admission" asp-area="Portal" m-menu-submenu-toggle="click" m-menu-link-redirect="1" aria-haspopup="true">
+                                        <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["Admission"]</span>
+                                            <i class="m-menu__hor-arrow la la-angle-down"></i>
+                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                        </a>
+                                        <div class="m-menu__submenu  m-menu__submenu--fixed m-menu__submenu--left" style="width: 300px">
+                                            <span class="m-menu__arrow m-menu__arrow--adjust"></span>
+                                            <div class="m-menu__subnav">
+                                                <ul class="m-menu__content">
+                                                    <li class="m-menu__item">
+                                                        <h3 class="m-menu__heading m-menu__toggle">
+                                                            <span class="m-menu__link-text">@Localizer["Admission"]</span>
+                                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                                        </h3>
+                                                        <ul class="m-menu__inner">
+                                                            <li class="m-menu__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="Regulation" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Admission" asp-route-area="Portal" asp-action="Regulation" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Admission_Regulations"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="Calendar" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Admission" asp-route-area="Portal" asp-action="Calendar" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Admission_Calendar"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="Temary" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Admission" asp-route-area="Portal" asp-action="Temary" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Admission_Test"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Admission" asp-area="Portal" asp-action="EntrantInformation" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Admission" asp-route-area="Portal" asp-action="EntrantInformation" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Admission_Postulants"]</span>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                        <li class="m-menu__item  m-menu__item" is-active-route asp-controller="AdmissionIncomeResults" asp-area="Portal" asp-action="Index" aria-haspopup="true">
+                                            <a asp-controller="AdmissionIncomeResults" asp-route-area="Portal" asp-action="Index" class="m-menu__link ">
+                                                <span class="m-menu__item-here"></span>
+                                                <span class="m-menu__link-text">@Localizer["AdmissionResults"]</span>
+                                            </a>
+                                        </li>
+                                    <li class="m-menu__item  m-menu__item--submenu m-menu__item--rel" is-active-route asp-controller="Faculties" asp-area="Portal" m-menu-submenu-toggle="click" m-menu-link-redirect="1" aria-haspopup="true">
+                                        <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["Faculties"]</span>
+                                            <i class="m-menu__hor-arrow la la-angle-down"></i>
+                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                        </a>
+                                        <div class="m-menu__submenu  m-menu__submenu--fixed m-menu__submenu--left" style="width: 300px">
+                                            <span class="m-menu__arrow m-menu__arrow--adjust"></span>
+                                            <div class="m-menu__subnav">
+                                                <ul class="m-menu__content">
+                                                    <li class="m-menu__item">
+                                                        <h3 class="m-menu__heading m-menu__toggle">
+                                                            <span class="m-menu__link-text">@Localizer["Faculties"]</span>
+                                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                                        </h3>
+                                                        <ul class="m-menu__inner">
+                                                            <li class="m-menu__item" is-active-route asp-controller="Faculties" asp-area="Portal" asp-action="Faculties" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Faculties" asp-route-area="Portal" asp-action="Faculties" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Faculties_Students"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Faculties" asp-area="Portal" asp-action="Curriculum" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Faculties" asp-route-area="Portal" asp-action="Curriculum" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">Plan de Estudios</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Faculties" asp-area="Portal" asp-action="CurricularDesign" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Faculties" asp-route-area="Portal" asp-action="CurricularDesign" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Faculties_Curriculum"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Faculties" asp-area="Portal" asp-action="Postgraduate" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="Faculties" asp-route-area="Portal" asp-action="Postgraduate" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Faculties_Postgraduate"]</span>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="m-menu__item  m-menu__item" is-active-route asp-controller="AcademicRegulation" asp-area="Portal" asp-action="Index" aria-haspopup="true">
+                                        <a is-active-route asp-controller="AcademicRegulation" asp-area="Portal" asp-action="Index" class="m-menu__link ">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["Regulation"]</span>
+                                        </a>
+                                    </li>
+                                    <li class="m-menu__item  m-menu__item--submenu m-menu__item--rel" is-active-route asp-controller="InstitutionalActivity" asp-area="Portal" m-menu-submenu-toggle="click" m-menu-link-redirect="1" aria-haspopup="true">
+                                        <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["Infrastructure"]</span>
+                                            <i class="m-menu__hor-arrow la la-angle-down"></i>
+                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                        </a>
+                                        <div class="m-menu__submenu  m-menu__submenu--fixed m-menu__submenu--left" style="width: 300px">
+                                            <span class="m-menu__arrow m-menu__arrow--adjust"></span>
+                                            <div class="m-menu__subnav">
+                                                <ul class="m-menu__content">
+                                                    <li class="m-menu__item">
+                                                        <h3 class="m-menu__heading m-menu__toggle">
+                                                            <span class="m-menu__link-text">@Localizer["Infrastructure"]</span>
+                                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                                        </h3>
+                                                        <ul class="m-menu__inner">
+                                                            <li class="m-menu__item" is-active-route asp-controller="FinancialExecution" asp-area="Portal" asp-action="General" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="FinancialExecution" asp-route-area="Portal" asp-action="General" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Infrastructure_DetailedFinancialExecution"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="FinancialExecution" asp-area="Portal" asp-action="Projects" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="FinancialExecution" asp-route-area="Portal" asp-action="Projects" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Infrastructure_FinancialExecutionProjects"]</span>
+                                                                </a>
+                                                            </li>
+
+                                                            <li class="m-menu__item" is-active-route asp-controller="FinancialExecution" asp-area="Portal" asp-action="BalanceScoreCards" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a asp-controller="FinancialExecution" asp-route-area="Portal" asp-action="BalanceScoreCards" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Infrastructure_ScoreCards"]</span>
+                                                                </a>
+                                                            </li>
+
+                                                            @foreach (var item in await activities.GetActivityMenu())
+                                                            {
+                                                                <li class="m-menu__item" is-active-route asp-controller="InstitutionalActivity" asp-area="Portal" asp-action="Activity" asp-route-slug="@item.Slug" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                    <a asp-controller="InstitutionalActivity" asp-route-area="Portal" asp-action="Activity" asp-route-slug="@item.Slug" class="m-menu__link ">
+                                                                        <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                        <span class="m-menu__link-text">@item.Title</span>
+                                                                    </a>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                    @{
+
+                                        var financialStateItems = await activities.GetFinancialStatementMenu();
+
+                                    }
+                                    @{
+
+                                        var sessionRecordItems = await activities.GetSessionRecordMenu();
+
+                                    }
+                                    @{
+
+                                        var publicInfoItems = await transparencyInformation.GetPublicInformationMenu();
+
+                                    }
+                                    @{
+
+                                        var researchProjects = await transparencyInformation.GetResearchProjectsMenu();
+
+                                    }
+
+                                    @if (financialStateItems.Any() || sessionRecordItems.Any() || publicInfoItems.Any() || researchProjects.Any())
+                                    {
+
+
+                                        <li class="m-menu__item  m-menu__item--submenu m-menu__item--rel" is-active-route asp-controller="FinancialStatement" asp-area="Portal" m-menu-submenu-toggle="click" m-menu-link-redirect="1" aria-haspopup="true">
+                                            <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                                                <span class="m-menu__item-here"></span>
+                                                <span class="m-menu__link-text">@Localizer["Transparency"]</span>
+                                                <i class="m-menu__hor-arrow la la-angle-down"></i>
+                                                <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                            </a>
+                                            <div class="m-menu__submenu  m-menu__submenu--fixed m-menu__submenu--left" style="width: 300px">
+                                                <span class="m-menu__arrow m-menu__arrow--adjust"></span>
+                                                <div class="m-menu__subnav">
+                                                    <ul class="m-menu__content">
+                                                        <li class="m-menu__item">
+                                                            <h3 class="m-menu__heading m-menu__toggle">
+                                                                <span class="m-menu__link-text"></span>
+                                                                <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                                            </h3>
+                                                            <ul class="m-menu__inner">
+                                                                @if (financialStateItems.Any())
+                                                                {
+                                                                    <li class="m-menu__item" is-active-route asp-controller="FinancialStatement" asp-area="Portal" asp-action="Statement" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                        <a asp-controller="FinancialStatement" asp-route-area="Portal" asp-action="Statement" asp-route-slug="@(financialStateItems.Select(x=>x.Slug).FirstOrDefault())" class="m-menu__link ">
+                                                                            <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                            <span class="m-menu__link-text">@Localizer["Transparency_FinancialStatements"]</span>
+                                                                        </a>
+                                                                    </li>
+                                                                }
+
+                                                                @if (sessionRecordItems.Any())
+                                                                {
+                                                                    <li class="m-menu__item" is-active-route asp-controller="SessionRecord" asp-area="Portal" asp-action="Record" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                        <a asp-controller="SessionRecord" asp-route-area="Portal" asp-action="Record" class="m-menu__link" asp-route-slug="@(sessionRecordItems.Select(x=>x.Slug).FirstOrDefault())">
+                                                                            <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                            <span class="m-menu__link-text">@Localizer["Transparency_SessionsActs"]</span>
+                                                                        </a>
+                                                                    </li>
+                                                                }
+
+
+                                                                @if (publicInfoItems.Any())
+                                                                {
+                                                                    <li class="m-menu__item" is-active-route asp-controller="TransparencyInformation" asp-area="Portal" asp-action="PublicInformation" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                        <a asp-controller="TransparencyInformation" asp-route-area="Portal" asp-action="PublicInformation" asp-route-slug="@(publicInfoItems.Select(x=>x.Slug).FirstOrDefault())" class="m-menu__link ">
+                                                                            <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                            <span class="m-menu__link-text">@Localizer["Transparency_PublicInformation"]</span>
+                                                                        </a>
+                                                                    </li>
+                                                                }
+
+                                                                @if (researchProjects.Any())
+                                                                {
+                                                                    <li class="m-menu__item" is-active-route asp-controller="TransparencyInformation" asp-area="Portal" asp-action="ResearchProjects" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                        <a asp-controller="TransparencyInformation" asp-route-area="Portal" asp-action="ResearchProjects" class="m-menu__link ">
+                                                                            <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                            <span class="m-menu__link-text">@Localizer["Transparency_ResearchProjects"]</span>
+                                                                        </a>
+                                                                    </li>
+                                                                }
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    }
+
+                                    <li class="m-menu__item  m-menu__item" is-active-route asp-controller="TransparencyScholarship" asp-area="Portal" asp-action="Index" aria-haspopup="true">
+                                        <a is-active-route asp-controller="TransparencyScholarship" asp-area="Portal" asp-action="Index" class="m-menu__link ">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["Scholarships"]</span>
+                                        </a>
+                                    </li>
+                                    <li class="m-menu__item  m-menu__item" is-active-route asp-controller="TransparencyManagementDocument" asp-area="Portal" asp-action="Index" aria-haspopup="true">
+                                        <a is-active-route asp-controller="TransparencyManagementDocument" asp-area="Portal" asp-action="Index" class="m-menu__link ">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["ManagementDocuments"]</span>
+                                        </a>
+                                    </li>
+                                    <li class="m-menu__item  m-menu__item--submenu m-menu__item--rel" is-active-route asp-controller="TeachingPlan" asp-area="Portal" m-menu-submenu-toggle="click" m-menu-link-redirect="1" aria-haspopup="true">
+                                        <a href="javascript:;" class="m-menu__link m-menu__toggle">
+                                            <span class="m-menu__item-here"></span>
+                                            <span class="m-menu__link-text">@Localizer["Teachers"]</span>
+                                            <i class="m-menu__hor-arrow la la-angle-down"></i>
+                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                        </a>
+                                        <div class="m-menu__submenu  m-menu__submenu--fixed m-menu__submenu--left" style="width: 300px">
+                                            <span class="m-menu__arrow m-menu__arrow--adjust"></span>
+                                            <div class="m-menu__subnav">
+                                                <ul class="m-menu__content">
+                                                    <li class="m-menu__item">
+                                                        <h3 class="m-menu__heading m-menu__toggle">
+                                                            <span class="m-menu__link-text">@Localizer["Teachers"]</span>
+                                                            <i class="m-menu__ver-arrow la la-angle-right"></i>
+                                                        </h3>
+                                                        <ul class="m-menu__inner">
+                                                            <li class="m-menu__item" is-active-route asp-controller="TeachingPlan" asp-area="Portal" asp-action="GetTeachingPlan" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a is-active-route asp-controller="TeachingPlan" asp-area="Portal" asp-action="GetTeachingPlan" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Teachers"]</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="m-menu__item" is-active-route asp-controller="Competition" asp-area="Portal" asp-action="Index" m-menu-link-redirect="1" aria-haspopup="true">
+                                                                <a is-active-route asp-controller="Competition" asp-area="Portal" asp-action="Index" class="m-menu__link ">
+                                                                    <i class="m-menu__link-icon fab fa-creative-commons-sampling"></i>
+                                                                    <span class="m-menu__link-text">@Localizer["Teachers_SelectionContest"]</span>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- end::Horizontal Menu -->
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- end::Header -->
+        <!-- begin::Body -->
+
+        <div class="m-grid__item m-grid__item--fluid  m-grid m-grid--ver-desktop m-grid--desktop 	m-container m-container--responsive m-container--xxl m-page__container m-body">
+            <div class="m-grid__item m-grid__item--fluid m-wrapper">
+                @RenderBody()
+            </div>
+        </div>
+        <!-- end::Body -->
+        <!-- begin::Footer -->
+        @{
+            var contactInformation = await configurationService.GetByKey(ConstantHelpers.Configuration.TransparencyPortalManagement.CONTACT_INFORMATION);
+        }
+
+        @if (interestLinks.Any() || contactInformation != null)
+        {
+            <footer class="m-grid__item m-footer" style="height:auto !important;">
+                <div class="m-container m-container--responsive m-container--xxl m-container--full-height m-page__container">
+                    <div class="m-footer__wrapper row p-4">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                            <div class="m-list-search">
+                                <div class="m-list-search__results">
+                                    <span class="m-list-search__result-category m-list-search__result-category--first m--font-primary">
+                                        Información de Contacto
+                                    </span>
+                                    @if (contactInformation != null)
+                                    {
+                                        @Html.Raw(contactInformation.Value)
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                            <div class="m-list-search">
+                                <div class="m-list-search__results">
+                                    <span class="m-list-search__result-category m-list-search__result-category--first m--font-primary">
+                                        Enlaces de Interés
+                                    </span>
+                                    @foreach (var item in interestLinks.Where(y=>y.Type == ConstantHelpers.TRANSPARENCY_PORTAL_INTEREST_LINK.TYPE.FOOTER).ToList())
+                                    {
+                                        <a href="@item.Url" class="m-list-search__result-item">
+                                            <span class="m-list-search__result-item-icon"><i class="fa @item.Icon"></i></span>
+                                            <span class="m-list-search__result-item-text">@item.Text</span>
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        }
+
+        <!-- end::Footer -->
+
+
+    </div>
+    <!-- end:: Page -->
+
+    <div id="m_scroll_top" class="m-scroll-top">
+        <i class="la la-arrow-up"></i>
+    </div>
+    <script src="~/assets/js/portal/vendors.bundle.js" type="text/javascript"></script>
+    <script src="~/assets/js/portal/scripts.bundle.js" type="text/javascript"></script>
+    <script src="~/assets/plugins/datatables/datatables.bundle.js" type="text/javascript"></script>
+    <script src="~/js/custom.mdatatable.js" type="text/javascript"></script>
+    <script src="~/js/custom.mportlet.js" type="text/javascript"></script>
+    <script src="~/js/custom.js" type="text/javascript"></script>
+    <script src="~/js/helpers.js"></script>
+    <script>
+        $(window).on('load', function () {
+            setTimeout(() => {
+                $('body').removeClass('m-page--loading');
+            }, 400);
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+    @Html.Raw(TempData["Toastr"])
+</body>
+
+</html>

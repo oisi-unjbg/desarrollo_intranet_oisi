@@ -1,0 +1,31 @@
+﻿@model List<AKDEMIC.ENROLLMENT.Areas.Report.ViewModels.EnrollmentDirectedCourseViewModels.EnrollmentDirectedCourseDataViewModel>
+
+<table class="table table table-hover mb-2" id="data-table">
+    @foreach (var iitems in Model.OrderBy(x => x.Curriculum).ToList())
+    {
+        <thead>
+            <tr>
+                <th style="background-color:lightgray" class="border">CÓD</th>
+                <th style="background-color:lightgray" class="border">NIVEL-SEMESTRE</th>
+                <th style="background-color:lightgray" class="border">NOMBRE CURSO</th>
+                <th style="background-color:lightgray" class="border">MATRICULADOS</th>
+            </tr>
+            <tr style="text-align:left">
+                <th class="border" colspan="4" style="padding-left:30px;">
+                    PLAN DE ESTUDIOS: @iitems.Curriculum - SISTEMA: FLEXIBLE
+                </th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center;">
+            @foreach (var row in iitems.StudentEnrollmentDirectedCourse)
+            {
+                <tr>
+                    <td class="">@row.CourseCode</td>
+                    <td class="">@row.strAcademicYear</td>
+                    <td class="" style="text-align:left">@row.CourseName</td>
+                    <td class="">@row.StudentDirectedCount</td>
+                </tr>
+            }
+        </tbody>
+    }
+</table>

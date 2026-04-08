@@ -1,0 +1,132 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstittutionalRecordReportViewModels;
+@model InstitutionalRecordReportViewModel.InstitutionalWelfareReport
+@{ var sumTotal = 0;}
+<div style="border-bottom: 1px solid black;">
+    <img style="float: left; max-height: 100px; max-width: 100px;" src="@Environment.CurrentDirectory/wwwroot/images/escudo.png" />
+    <img style=" float: right; max-height: 100px; max-width: 100px;" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+
+    <div class="cleared" style="text-align: center;">
+        <div style="margin:0px; padding:0px;   font-family: Georgia;   font-size: 20px;   padding: 3px;font-family: Arial;">
+            <b style="text-decoration: underline;"> @GeneralHelpers.GetInstitutionName().ToUpper()</b>
+        </div>
+        <div class="center" style="margin:0px; padding:0px;  font-family: Georgia;  font-size: 20px;  padding: 3px;font-family: Arial;">
+            <b>UNIDAD BIENESTAR UNIVERSITARIO</b>
+        </div>
+        <div class="center" style="margin:0px; padding:0px;  font-family: Georgia;  font-size: 20px;  padding: 3px;font-family: Arial;">
+            <b> SERVICIO SOCIAL</b>
+        </div>
+    </div>
+
+</div>
+<br />
+
+<table style="width: 100%; border-collapse: collapse; border-color: #93a1a1; border-spacing: 0" class="tg">
+    <thead>
+        <tr>
+            <th style="text-align: center; background-color: black; border-color: #93a1a1; border-style: solid; border-width: 1px; color: #fdf6e3; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal; overflow: hidden; padding: 10px 5px; vertical-align: top; word-break: normal" colspan="2">
+                <b>INFORMACIÓN DE LA FICHA</b>
+            </th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:40%" >
+                <b>ESTUDIANTE</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:60%" >
+                @Model.FullName
+            </td>
+        </tr>
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal;width:40%" >
+                <b>CÓDIGO MATRICULA N°</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:60%">
+                @Model.User.ToUpper()
+            </td>
+        </tr>
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:40%" >
+                <b>FACULTAD</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:60%" >
+                @Model.Faculty.ToUpper()
+            </td>
+        </tr>
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal;width:40%">
+                <b>ESCUELA PROFESIONAL</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:60% ">
+                @Model.ProfessionalSchool.ToUpper()
+            </td>
+        </tr>
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:40%">
+                <b>SEMESTRE</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal; width:60%">
+                @Model.TermName.ToUpper()
+            </td>
+        </tr>
+
+    </tbody>
+</table>
+<br />
+<br />
+
+@foreach (var section in Model.Sections)
+{
+
+    <table style="width: 100%; border-collapse: collapse; border-color: #93a1a1; border-spacing: 0" class="tg">
+        <thead>
+            <tr>
+                <th style="text-align: center; background-color: black; border-color: #93a1a1; border-style: solid; border-width: 1px; color: #fdf6e3; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal; overflow: hidden; padding: 10px 5px; vertical-align: top; word-break: normal" colspan="2">
+                    <b>@(section.Title.ToUpper())</b>
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var question in section.Reportes)
+            {
+                <tr>
+                    <td style="border-color: #93a1a1; border-style: solid; border-width: 1px; color: #002b36; font-family: Arial, sans-serif; font-size: 14px; overflow: hidden; padding: 10px 5px; text-align: left; vertical-align: top; word-break: normal;width:40%">
+                        <b> @(question.Name)</b> <span style='color:red; display:inline-block'> <b>@(question.QuestionScore > 0 ?  $"({question.QuestionScore.ToString()} pts)": "")</b> </span>
+                    </td>
+                    <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal;width:60%">
+                        @(question.AnswerDirectly) <span style='color:red; display:inline-block'><b>@(question.Score > 0 ?  $"({question.Score.ToString()} pts)": "") </b></span>
+                    </td>
+                </tr>
+                sumTotal += question.Score;
+            }
+
+        </tbody>
+    </table>
+    <br />
+    <br />
+}
+<table style="width: 100%; border-collapse: collapse; border-color: #93a1a1; border-spacing: 0" class="tg">
+    <tbody>
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:center;vertical-align:top;word-break:normal; width: 40%">
+                <b> PUNTAJE FINAL</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:red;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal;width:60%">
+                <b>@($"{sumTotal} pts")</b>
+            </td>
+        </tr>
+        <tr>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:center;vertical-align:top;word-break:normal; width: 40%">
+                <b> CATEGORIZACIÓN</b>
+            </td>
+            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:red;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal;width:60%">
+                <b>@(Model.RecategorizationName)</b>
+            </td>
+        </tr>
+        
+    </tbody>
+</table>

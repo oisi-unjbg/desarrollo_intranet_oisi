@@ -1,0 +1,163 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Cafobe.ViewModels.ReportCafobeRequestViewModels.ReportPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+        </div>
+    </div>
+
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;" class="negrita">
+            REGISTROS DE RENDICIÓN DE CUENTA DE CAFOBE
+        </p>
+        <br />
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+
+                <th style="background-color:lightgray" class="border">Código de alumno</th>
+                <th style="background-color:lightgray" class="border">Nombre de alumno</th>
+                <th style="background-color:lightgray" class="border">Periodo de Ingreso</th>
+                <th style="background-color:lightgray" class="border">Sexo</th>
+                <th style="background-color:lightgray" class="border">Facultad</th>
+                <th style="background-color:lightgray" class="border">Tipo</th>
+                <th style="background-color:lightgray" class="border">Estado</th>
+            </tr>
+            @if (Model.CafobeRequestDetails.Count != 0)
+            {
+                @foreach (var c in Model.CafobeRequestDetails)
+                {
+                    <tr>
+                        <td class="border">@c.UserName</td>
+                        <td class="border">@c.FullName</td>
+                        <td class="border">@c.TermName</td>
+                        <td class="border">@c.SexText</td>
+                        <td class="border">@c.FacultyName</td>
+                        <td class="border">@c.TypeText</td>
+                        <td class="border">@c.StatusText</td>
+                        
+                    </tr>
+                }
+            }
+            else
+            {
+            <tr>
+                <td colspan="7" class="border">No hay resultados</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

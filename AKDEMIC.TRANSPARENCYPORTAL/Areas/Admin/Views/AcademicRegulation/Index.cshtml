@@ -1,0 +1,443 @@
+﻿@model AKDEMIC.TRANSPARENCYPORTAL.Areas.Admin.Models.AcademicRegulationViewModels.AcademicRegulationViewModel
+@using AKDEMIC.TRANSPARENCYPORTAL.ViewModels
+@{
+    ViewData["Title"] = "Portal de Transparencia";
+    ViewData["SubTitle"] = "Listado de reglamentos";
+    ViewData["Breadcrumbs"] = new[]
+    {
+new BreadcrumbViewData { Name = (string)ViewBag.Title}
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewData["SubTitle"]
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="btn btn-primary btn-sm m-btn m-btn m-btn--icon" id="edit_title_btn">
+                    <span>
+                        <i class="la la-edit"></i>
+                        <span>Editar</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary m-btn btn-sm m-btn--icon btn-addRegulation">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo Reglamento</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de directivas
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <button class="btn btn-primary btn-sm m-btn m-btn m-btn--icon" data-target="#edit-directive-title-modal" data-toggle="modal">
+                    <span>
+                        <i class="la la-edit"></i>
+                        <span>Editar</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary btn-sm m-btn m-btn--icon" data-toggle="modal" data-target="#add-directive-modal">
+                            <span>
+                                <i class="la la-external-link"></i>
+                                <span>Nueva directiva</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="directive-table"></table>
+        </div>
+    </div>
+</div>
+
+<!-- #region Regulation Modals -->
+<!--begin::Modal-->
+<div class="modal fade" id="add_regulation_modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Nuevo Reglamento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="add-form" asp-controller="AcademicRegulation" asp-action="AddRegulation" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label asp-for="Title">Titulo</label>
+                        <input asp-for="Title" type="text" class="form-control " required />
+                    </div>
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="IsLink" value="false" checked> Archivo adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" name="IsLink" value="true"> Enlace externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group d-none" id="div_url">
+                        <label asp-for="Url">Enlace Externo</label>
+                        <input asp-for="Url" type="text" class="form-control" />
+                    </div>
+                    <div class="form-group m-form__group" id="div_file">
+                        <label asp-for="Pdf" class="form-control-label"></label>
+                        <div></div>
+                        <div class="custom-file">
+                            <input asp-for="Pdf" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label id="forFile" class="custom-file-label" for="InformationFile">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--begin::Modal-->
+<div class="modal fade" id="edit_regulation_modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Editar Reglamento
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-form" asp-controller="AcademicRegulation" asp-action="UpdateRegulation" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit_form_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group">
+                        <label asp-for="Title"></label>
+                        <input asp-for="Title" class="form-control m-input" required />
+                    </div>
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="IsLink" value="false" checked> Archivo adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" name="IsLink" value="true"> Enlace externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group d-none" id="div_url_edit">
+                        <label asp-for="Url">Enlace Externo</label>
+                        <input asp-for="Url" type="text" class="form-control" />
+                    </div>
+                    <div class="form-group m-form__group" id="div_file_edit">
+                        <label asp-for="Pdf" class="form-control-label"></label>
+                        <div></div>
+                        <div class="custom-file">
+                            <input asp-for="Pdf" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label id="forFile" class="custom-file-label" for="InformationFile">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<div class="modal fade" id="edit_title" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="add-label">
+                    Editar Título
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-title-form" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label>Titulo</label>
+                            <input class="form-control m-input" name="Title" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- #endregion -->
+<!-- #region Directive Modals -->
+
+<div class="modal fade" id="add-directive-modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Nueva directiva
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="add-directive-form" asp-controller="AcademicRegulation" asp-action="AddDirective" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-directive-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create-directive-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label for="c-directive-title">Titulo</label>
+                        <input name="Title" id="c-directive-title" type="text" class="form-control " required />
+                    </div>
+
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input id="c-directive-is-file" type="radio" name="IsLink" value="false" checked> Archivo adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input id="c-directive-is-link" type="radio" name="IsLink" value="true"> Enlace externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--last m--hide" id="c-link-container">
+                        <label for="c-directive-link">Enlace externo</label>
+                        <input name="Link" id="c-directive-link" type="text" class="form-control" />
+                        <span class="m-form__help">Incluir link completo (https://www...)</span>
+
+                    </div>
+                    <div class="form-group m-form__group m-form__group--last" id="c-file-container">
+                        <label for="c-directive-file" class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input type="file" name="File" id="c-directive-file" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label id="c-directive-file-text" class="custom-file-label" for="c-directive-file">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-directive-modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar directiva
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-directive-form" asp-controller="AcademicRegulation" asp-action="UpdateDirective" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-directive-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-directive-alert-txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input id="e-directive-id" name="Id" hidden />
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label for="e-directive-title">Titulo</label>
+                        <input name="Title" id="e-directive-title" type="text" class="form-control " required />
+                    </div>
+
+                    <div class="m-form__group form-group">
+                        <label for="">Tipo de documento adjunto</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input id="e-directive-is-file" type="radio" name="IsLink" value="false" checked> Archivo adjunto
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input id="e-directive-is-link" type="radio" name="IsLink" value="true"> Enlace externo
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group m-form__group--last m--hide" id="e-link-container">
+                        <label for="e-directive-link">Enlace externo</label>
+                        <input name="Link" id="e-directive-link" type="text" class="form-control" />
+                        <span class="m-form__help">Incluir link completo (https://www...)</span>
+
+                    </div>
+                    <div class="form-group m-form__group m-form__group--last" id="e-file-container">
+                        <label for="e-directive-file" class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input type="file" name="File" id="e-directive-file" class="custom-file-input" accept="application/pdf" lang="es" />
+                            <label id="e-directive-file-text" class="custom-file-label" for="e-directive-file">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="e-current-directive-link-container" class="m--hide">
+                        <label>Puede descargar el archivo actual <a id="e-directive-current-link" target="_blank">aqu&iacute;</a></label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-directive-title-modal" tabindex="-1" role="dialog" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Editar título del portal
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form class="m-form" id="edit-directive-title-form" asp-controller="AcademicRegulation" asp-action="EditDirectiveTitle">
+                <div class="modal-body">
+                    <div class="form-group m-form__group">
+                        <label>Título de las directivas</label>
+                        <input id="directive-portal-title" class="form-control m-input" name="Title" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- #endregion -->
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/regulation/index.js" asp-append-version="true"></script>
+}

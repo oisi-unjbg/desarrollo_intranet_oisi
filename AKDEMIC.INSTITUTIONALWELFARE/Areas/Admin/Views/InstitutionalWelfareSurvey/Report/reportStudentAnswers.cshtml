@@ -1,0 +1,267 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstittutionalRecordReportViewModels;
+@model InstitutionalRecordReportViewModel.InstitutionalWelfareReport
+    <div style="border-bottom: 1px solid black;">
+        <img style="float: left; max-height: 100px; max-width: 100px;" src="@Environment.CurrentDirectory/wwwroot/images/escudo.png" />
+        <img style=" float: right; max-height: 100px; max-width: 100px;" src="@Environment.CurrentDirectory/wwwroot/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+
+        <div class="cleared" style="text-align: center;">
+            <div style="margin:0px; padding:0px;   font-family: Georgia;   font-size: 20px;   padding: 3px;font-family: Arial;">
+                <b style="text-decoration: underline;"> @GeneralHelpers.GetInstitutionName().ToUpper()</b>
+            </div>
+            <div class="center" style="margin:0px; padding:0px;  font-family: Georgia;  font-size: 20px;  padding: 3px;font-family: Arial;">
+                <b>UNIDAD BIENESTAR UNIVERSITARIO</b>
+            </div>
+            <div class="center" style="margin:0px; padding:0px;  font-family: Georgia;  font-size: 20px;  padding: 3px;font-family: Arial;">
+                <b> SERVICIO SOCIAL</b>
+            </div>      
+        </div>
+
+    </div>
+    <br />
+  
+    <table style="width: 100%; border-collapse: collapse; border-color: #93a1a1; border-spacing: 0" class="tg">
+        <thead>
+            <tr>
+                <th style="text-align: center; background-color: black; border-color: #93a1a1; border-style: solid; border-width: 1px; color: #fdf6e3; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal; overflow: hidden; padding: 10px 5px; vertical-align: top; word-break: normal" colspan="2">
+                    <b>INFORMACIÓN DE LA FICHA</b>
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    ESTUDIANTE
+                </td>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    @Model.FullName
+                </td>
+            </tr>
+            <tr>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    CODIGO MATRICULA N°
+                </td>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    @Model.User.ToUpper()
+                </td>
+            </tr>
+            <tr>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    FACULTAD
+                </td>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    @Model.Faculty.ToUpper()
+                </td>
+            </tr>
+            <tr>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    ESCUELA PROFESIONAL
+                </td>
+                <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                    @Model.ProfessionalSchool.ToUpper()
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <br />
+    <br />
+
+    @foreach (var section in Model.Sections)
+    {
+        <table style="width: 100%; border-collapse: collapse; border-color: #93a1a1; border-spacing: 0" class="tg">
+            <thead>
+                <tr>
+                    <th style="text-align: center; background-color: black; border-color: #93a1a1; border-style: solid; border-width: 1px; color: #fdf6e3; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal; overflow: hidden; padding: 10px 5px; vertical-align: top; word-break: normal" colspan="2">
+                        <b>@(section.Title.ToUpper())</b>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var questionType in section.Reportes.GroupBy(x => x.Type))
+                {
+                    <tr>
+                        <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal" colspan="2">
+                            <b> @AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.VALUES[questionType.Key].ToUpper()</b>
+                        </td>
+                    </tr>
+                    @foreach (var question in section.Reportes.Where(x => x.Type == questionType.Key))
+                    {
+                        <tr>
+                            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                                @question.Name
+                            </td>
+                            <td style="border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                                @question.AnswerDirectly
+                            </td>
+                        </tr>
+
+                    }
+                }
+              
+
+
+            </tbody>
+        </table>
+        <br />
+        <br />
+    }
+
+    @*@for (int n = 0; n < Model.Count; n++)
+        {*@
+    @*@for (int i = 0; i < Model[n].Reportes.Count; i++)
+        {
+            if (Model[n].Reportes[i].Alternatives.Count != 0)
+            {
+                for (int j = 0; j < Model[n].Reportes[i].Alternatives.Count; j++)
+                {
+                    <h3 id="alternativeDescription-@n-@i-@j" style="display:none">@Model[n].Reportes[i].Alternatives[j].Description</h3>
+
+                    for (int k = 0; k < Model[n].Reportes[i].Answers.Count; k++)
+                    {
+                        if (Model[n].Reportes[i].Alternatives[j].Description == Model[n].Reportes[i].Answers[k])
+                        {
+                            Model[n].Reportes[i].Alternatives[j].Count++;
+                        }
+                    }
+                }
+            }
+        }*@
+
+    @*<table style="width:100%;border: 1px solid black;">
+            <tr>
+                <td colspan="2">
+                    @(n + 1) . @Model[n].Title
+                </td>
+            </tr>
+            <tr>
+                <td>January</td>
+                <td>$100</td>
+            </tr>
+            <tr>
+                <td>February</td>
+                <td>$80</td>
+            </tr>
+            <tr>
+                <td colspan="2">Sum: $180</td>
+            </tr>
+        </table>*@
+    @*<table style="width: 100%; border-collapse: collapse; border-color: #93a1a1; border-spacing: 0" class="tg">
+        <thead>
+            <tr>
+                <th style="text-align:center; background-color:#657b83;border-color:#93a1a1;border-style:solid;border-width:1px;color:#fdf6e3;font-family:Arial, sans-serif;font-size:14px;font-weight:normal;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal" colspan="2">
+                    @Model[n].Title.ToUpper()
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+
+            @for (int i = 0; i < Model[n].Reportes.GroupBy(x => x.Type).ToList().Count; i++)
+            {
+                <tr>
+                    <td style="background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal" colspan="2">
+                        @AKDEMIC.INSTITUTIONALWELFARE.Helpers.ConstantHelpers.QUESTIONNAIRE.VALUES[Model[n].Reportes.GroupBy(x => x.Type).FirstOrDefault().Key]
+                    </td>
+                </tr>
+                @for (int z = 0; z < Model[n].Reportes.Count; z++)
+                {
+                    <tr>
+                        <td style="background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+                            @(z + 1) . @Model[n].Reportes[z].Name
+                        </td>*@
+    @*<td style="background-color:#fdf6e3;border-color:#93a1a1;border-style:solid;border-width:1px;color:#002b36;font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;text-align:left;vertical-align:top;word-break:normal">
+            @if (Model[n].Reportes[i].Type == 1)
+            {
+                <div class="highcharts-data-table">
+                    <table>
+                        <caption class="highcharts-table-caption"> @Model[n].Reportes[i].Name</caption>
+                        <tbody>
+                            @if (Model[n].Reportes[i].Answers.Count == 0)
+                            {
+                                <tr>
+                                    <th scope="row" class="text">No se encontraron registros</th>
+                                </tr>
+                            }
+                            @for (int j = 0; j < Model[n].Reportes[i].Answers.Count; j++)
+                            {
+                                <tr>
+                                    <th scope="row" class="text"> @Model[n].Reportes[i].Answers[j]</th>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @if (Model[n].Reportes[i].Type != AKDEMIC.CORE.Helpers.ConstantHelpers.SURVEY.TEXT_QUESTION)
+            {
+                <br /><div id="table-@n-@i" class="chart"></div>
+            }
+        </td>*@
+    @*</tr>
+                    }
+                }
+
+
+
+            </tbody>
+        </table>*@
+    @*<div class="col-xl-12">
+            <div class="m-portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption">
+                        <div class="m-portlet__head-title">
+                            <h3 class="m-portlet__head-text"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>@(n + 1) . @Model[n].Title </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body">
+                    @for (int i = 0; i < Model[n].Reportes.Count; i++)
+                    {
+                        <div class="col-xl-12">
+                            <div class="m-portlet">
+                                <div class="m-portlet__head" style="background-color: lightgrey;">
+                                    <div class="m-portlet__head-caption" style="width:100%">
+                                        <div class="m-portlet__head-title" style="width:100%;display: block;">
+                                            <h3 class="m-portlet__head-text" id="reportName-@n-@i" style="display:initial;"><i class="m-menu__link-icon flaticon-statistics">&ensp;</i>@(i + 1) . @Model[n].Reportes[i].Name</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="m-portlet__body">
+                                    @if (Model[n].Reportes[i].Type == 1)
+                                    {
+                                        <div class="highcharts-data-table">
+                                            <table>
+                                                <caption class="highcharts-table-caption"> @Model[n].Reportes[i].Name</caption>
+                                                <tbody>
+                                                    @if (Model[n].Reportes[i].Answers.Count == 0)
+                                                    {
+                                                        <tr>
+                                                            <th scope="row" class="text">No se encontraron registros</th>
+                                                        </tr>
+                                                    }
+                                                    @for (int j = 0; j < Model[n].Reportes[i].Answers.Count; j++)
+                                                    {
+                                                        <tr>
+                                                            <th scope="row" class="text"> @Model[n].Reportes[i].Answers[j]</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    }
+                                    @if (Model[n].Reportes[i].Type != AKDEMIC.CORE.Helpers.ConstantHelpers.SURVEY.TEXT_QUESTION)
+                                    {
+                                        <br /><div id="table-@n-@i" class="chart"></div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>*@

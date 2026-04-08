@@ -1,0 +1,96 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["EvaluationsAddQuestionsLabelValue"]</label>
+        <a style="float:right;padding-top: 7px;" data-html="true" data-trigger="hover" data-toggle="DescriptionValue" data-content="<div>@SharedLocalizer["DesciptionValue"]</div>">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <script>
+            $(function () {
+                $("[data-toggle=DescriptionValue]").popover();
+            });
+        </script>
+    </div>
+    <div class="col-md-4">
+        <input ng-model="question.value" class="form-control" type="text" ng-blur="RefreshScore();verifyRubrics();" id="value"
+               ng-class="{'input-validation-error' : question.value==undefined||question.value<=0||question.value>100}" />
+    </div>
+    <div class="col-md-4">
+        <label style="color:#000" class="form-control-label">@SharedLocalizer["IndexEvaluationPoints"]</label>
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["FeedbackGood"]</label>
+        <a style="float: right;padding-top: 7px;" data-html="true" data-toggle="FeedbackGood" data-trigger="hover" data-content="<div>@SharedLocalizer["DesciptionFeedbackGood"]</div>">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+    </div>
+    <div class="col-md-8">
+        <textarea ng-model="question.feedbackHigh" name="Feedback2" rows="3" class="form-control"></textarea>
+    </div>
+</div>
+<div class="form-group row" ng-show="question.type!='SC'&&question.type!='TF'&&question.type!='NU'">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["FeedbackPartialGood"]</label>
+        <a style="float: right;padding-top: 7px;" data-html="true" data-toggle="FeedbackPartialGood" data-trigger="hover" data-content="<div>@SharedLocalizer["DesciptionFeedbackPartialGood"]</div>">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+    </div>
+    <div class="col-md-8">
+        <textarea ng-model="question.feedbackMedium" name="Feedback1" rows="3" class="form-control"></textarea>
+    </div>
+    <script>
+        $(function () {
+            $("[data-toggle=FeedbackPartialGood]").popover();
+        });
+    </script>
+</div>
+<div class="form-group row">
+    <div class="col-md-4">
+        <label class="form-control-label">@SharedLocalizer["FeedbackBad"]</label>
+        <a style="float:right;padding-top: 7px;" data-html="true" data-toggle="FeedbackBad" data-trigger="hover" data-content="<div>@SharedLocalizer["DesciptionFeedbackBad"]</div>">
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+    </div>
+    <div class="col-md-8">
+        <textarea ng-model="question.feedbackLow" name="Feedback0" rows="3" class="form-control"></textarea>
+    </div>
+</div>
+<script>
+    $(function () {
+        $("[data-toggle=FeedbackGood]").popover();
+        $("[data-toggle=FeedbackBad]").popover();
+        $("[data-toggle=DesciptionValue]").popover();
+
+        $("textarea[name*='Feedback']").summernote({
+            popover: {
+                image: [],
+                link: [],
+                air: []
+            },
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear']],
+                ['font', ['strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['view', ['fullscreen', 'codeview']],
+            ],
+            height: 150
+        });
+
+        $("textarea[name*='Feedback']").on("summernote.change", function (e) {
+             var scope = angular.element(document.getElementById('Description')).scope();
+             if(e.target.name == "Feedback2"){
+                scope.question.feedbackHigh = e.target.value;
+             } else if(e.target.name == "Feedback1"){
+                scope.question.feedbackMedium = e.target.value;
+             } else{
+                scope.question.feedbackLow = e.target.value;
+             }
+             scope.$apply();
+        });
+    });
+</script>

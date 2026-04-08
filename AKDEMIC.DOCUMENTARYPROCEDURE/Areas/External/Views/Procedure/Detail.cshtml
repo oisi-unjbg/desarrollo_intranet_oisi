@@ -1,0 +1,82 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.Areas.External.ViewModels.ProcedureViewModels.ProcedureViewModel
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Listado de Trámites", Controller = "Procedure", Action = "Index", Area = "External"},
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head d-flex justify-content-center align-items-center">
+            <strong class="h4 m--font-primary" style="font-weight:bold !important;">
+                @Model.Name.ToUpper()
+            </strong>
+        </div>
+        <div class="m-portlet__body">
+            <strong>
+                Detalles :
+            </strong>
+
+            <ul class="mt-3 mb-4">
+                <li>Duración : @Model.Duration @(Model.Duration > 1 ? "días" : "día")</li>
+                @if (Model.ConceptAmount.HasValue)
+                {
+                    <li>Costo : S/. @Model.ConceptAmount</li>
+                }
+                <li>Dependencia de Inicio : @Model.StartDependency</li>
+                <li>Dependencia : @Model.Dependency</li>
+            </ul>
+
+            @if (Model.Requirements.Any())
+            {
+                <strong>
+                    Requisitos :
+                </strong>
+
+                <ul class="mt-3 mb-4">
+                    @foreach (var requirement in Model.Requirements)
+                    {
+                        @if (requirement.Type == AKDEMIC.CORE.Helpers.ConstantHelpers.PROCEDURE_REQUIREMENTS.TYPE.COST)
+                        {
+                            <li>@requirement.Name - Costo : S/. @requirement.Cost</li>
+                        }
+                        else
+                        {
+                            <li>@requirement.Name</li>
+                        }
+                    }
+                </ul>
+            }
+
+            <div class="row">
+                <div class="col-6">
+                    <strong>
+                        Descripción :
+                    </strong>
+
+                    @Html.Raw(Model.Description)
+                </div>
+                <div class="col-6">
+                    <strong>
+                        Base Legal :
+                    </strong>
+
+                    @Html.Raw(Model.LegalBase)
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="/externo/tramites/@Model.Id/solicitar" class="btn btn-outline-primary m-btn m-btn--icon m-btn--outline-2x btn-md">
+                        <span>
+                            <i class="la la-plus"></i>
+                            <span>Solicitar</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

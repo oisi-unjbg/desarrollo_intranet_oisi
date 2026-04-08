@@ -1,0 +1,209 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Report.ViewModels.EnrolledStudent.DetailedReportPdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte Ingresantes</title>
+    <style>
+        @@page {
+            margin: 0
+        }
+
+        body {
+            margin: 0
+        }
+
+        .sheet {
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+        }
+    </style>
+    <!-- Set page size here: A5, A4 or A3 -->
+    <!-- Set also "landscape" if you need -->
+    <style>
+        /*@@page {
+            size: A5 landscape
+        }*/
+    </style>
+    <!-- Custom styles for this document -->
+
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        /*body.A5.landscape .sheet {
+            width: 159mm;
+            height: 102mm;
+        }
+
+        body.A4.landscape .sheet {
+            width: 296mm;
+            height: 210mm;
+        }*/
+
+        .table {
+            border-spacing: 0px;
+            border-collapse: collapse;
+        }
+
+            .table > thead {
+                font-size: 12px;
+            }
+
+            .table > tbody {
+                font-size: 12px;
+            }
+
+                .table > tbody > tr {
+                    page-break-inside: avoid;
+                    height: 23px;
+                }
+
+                    .table > thead > tr > th,
+                    .table > tbody > tr > th,
+                    .table > tbody > tr > td.boder {
+                        font-weight: normal;
+                        line-height: 1.4;
+                        vertical-align: middle;
+                        border-top: 1px solid black;
+                        border-bottom: 1px solid black;
+                        padding: 2px 3px;
+                    }
+
+            .table > thead > tr > th {
+                text-align: center;
+            }
+
+            .table > tbody > tr > td.td-name {
+                width: 33mm;
+                max-width: 33mm;
+                text-transform: uppercase;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                overflow: hidden;
+            }
+
+            .table > tbody > tr > td.td-cost {
+                width: 25mm;
+                text-align: right;
+            }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+
+<body class="A4">
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <hr style="border-style: double;
+    border-width: 5px;
+    margin: 0 150px;" />
+
+    <div class="report-header" style="min-height: 0;">
+        <div class="title-container" style="padding-top: 3mm;">
+            <label class="sub-title">REPORTE DE ESTUDIANTES MATRICULADOS</label>
+            <label class="sub-title">@Model?.Term</label>
+        </div>
+    </div>
+
+    <section class="sheet">
+        <div style="margin-bottom: 7px; font-size: 12px">
+            <label>ESCUELA: @Model.Code?.ToUpper() @Model.Career.ToUpper()</label>
+        </div>
+
+        <div class="row table-container">
+
+            <table class="table" style="margin-bottom: 8px; width: 100%">
+                <thead>
+                    <tr>
+                        <th width="25px">Código</th>
+                        <th width="180px">Apellidos y Nombres</th>
+                        <th width="20px">Año</th>
+                        <th width="20px">Ciclo</th>
+                        <th width="25px">Curso</th>
+                        <th width="20px">Sec</th>
+                        <th width="180px">Nombre del Curso</th>
+                        <th width="20px">Cred.</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        var firstLine = true;
+
+                        @foreach (var section in student.Sections)
+                        {
+                            <tr>
+                                <td align="center"><span> @(firstLine ? student.UserName : "") </span></td>
+                                <td><span> @(firstLine ? student.FullName : "") </span></td>
+                                <td align="center"><span> @(firstLine ? student.Year.ToString() : "") </span> </td>
+                                <td align="center"><span> @(firstLine ? student.AcademicYear : "") </span> </td>
+                                <td align="center"><span> @(section.Code)  </span> </td>
+                                <td align="center"><span> @(section.Section) </span> </td>
+                                <td><span> @(section.Course) </span> </td>
+                                <td align="center"><span> @(section.Credits) </span> </td>
+                            </tr>
+
+                            firstLine = false;
+                        }
+
+                        <tr>
+                            <td align="center"><span> @(firstLine ? student.UserName : "") </span></td>
+                            <td><span> @(firstLine ? student.FullName : "") </span></td>
+                            <td align="center"> <span> @(firstLine ? student.Year.ToString() : "") </span> </td>
+                            <td align="center"> <span> @(firstLine ? student.AcademicYear : "") </span> </td>
+                            <td align="right" colspan="3"><span> Total Créditos: </span> </td>
+                            <td align="center"><span>  @(student.Sections.Sum(x => x.Credits)) </span> </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,476 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Admin.ViewModels.ProcedureViewModels
+@inject AKDEMIC.SERVICE.Services.Generals.Interfaces.IConfigurationService _configurationService
+
+@model ProcedureViewModel
+@{
+    ViewData["Title"] = "Editar Trámite Académico";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Trámites Académicos", Action = "Index", Area = "Admin", Controller = "Procedure" },
+new BreadcrumbViewData { Name = "Editar" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Procedure", new { area = "Admin" });
+
+    var onlyManualTupac = Convert.ToBoolean(await _configurationService.GetValueByKey(ConstantHelpers.Configuration.DocumentaryProcedureManagement.ONLY_MANUAL_TUPA_PROCEDURE));
+}
+
+@section Styles {
+    <link rel="stylesheet" type="text/css" href="~/css/areas/admin/procedure/edit.css">
+    <style>
+        .note-editable {
+            padding: 20px !important;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 id="h3-text" class="m-portlet__head-text ">
+                        @Model.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#procedure-edit-tab-1" role="tab">
+                            <i class="flaticon-file-1"></i> Trámite
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#procedure-edit-tab-3" role="tab">
+                            <i class="flaticon-suitcase"></i> Resolución
+                        </a>
+                    </li>
+
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#procedure-edit-tab-5" role="tab">
+                            <i class="flaticon-network"></i> Roles
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="procedure-edit-tab-1" role="tabpanel">
+                    <form id="procedure-update-form" class="m-form m-form--fit m-form--label-align-right m-form--state" asp-action="UpdateProcedure" asp-area="Admin" asp-controller="Procedure" method="post">
+                        <input name="Id" type="hidden" value="@Model.Id">
+                        <div class="m-portlet__body">
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="Name" class="required-form-label">Nombre</label>
+                                    <input name="Name" type="text" class="form-control m-input" placeholder="Nombre del Trámite" value="@Model.Name" required>
+                                </div>
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="Type">Tipo</label>
+                                    <select asp-for="Type" id="procedure-type-select2" name="Type" class="form-control m-input m-select2 procedure-type-select2">
+                                        @if (Model.EnableTupa && !Model.TupaReadonly)
+                                        {
+                                            @foreach (var item in ConstantHelpers.PROCEDURES.TYPE.VALUES)
+                                            {
+                                                <option value="@item.Key">@item.Value</option>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <option value="@ConstantHelpers.PROCEDURES.TYPE.DEPENDENCY">@ConstantHelpers.PROCEDURES.TYPE.VALUES[ConstantHelpers.PROCEDURES.TYPE.DEPENDENCY]</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-12 m-form__group-sub">
+                                    <label asp-for="DependencyId" id="text-dependency">
+                                        @ConstantHelpers.PROCEDURES.TYPE.VALUES[Model.Type]
+                                    </label>
+                                    <input type="hidden" value="@Model.DependencyId" id="DependencyId_Value_Id" />
+                                    <input type="hidden" value="@Model.Dependency" id="DependencyId_Value_Text" />
+                                    <select name="DependencyId" class="form-control m-input m-select2 procedure-dependency-select2" required></select>
+                                </div>
+                            </div>
+
+                            @*               <div class="form-group m-form__group row d-none" id="div_start_dependency_null">
+                            <div class="col-lg-12 m-form__group-sub">
+                            <div class="m-alert m-alert--outline m-alert--outline-2x alert alert-primary alert-dismissible mb-0" role="alert">
+                            <strong>Solo será posible asignar el rol 'ALUMNO'.</strong>
+                            </div>
+                            </div>
+                            </div>*@
+
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-8 m-form__group-sub">
+                                    <label asp-for="StartDependencyId">Área de Inicio</label>
+                                    <input type="hidden" value="@Model.StartDependencyId" id="StartDependencyId_Value_Id" />
+                                    <select name="StartDependencyId" class="form-control m-input m-select2 procedure-start-dependency-select2" required></select>
+                                </div>
+
+                                <div class="col-lg-4 m-form__group-sub" style="display:flex; flex-direction:column;">
+                                    <label asp-for="Enabled">¿Trámite Habilitado?</label>
+                                    <span class="m-switch m-switch--outline m-switch--icon m-switch--primary">
+                                        <label>
+                                            <input type="checkbox" asp-for="Enabled">
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="EnabledStartDate">Fecha de Inicio</label>
+                                    @if (Model.Enabled)
+                                    {
+                                        <input asp-for="EnabledStartDate" class="form-control m-input" placeholder="Fecha de Inicio">
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="EnabledStartDate" class="form-control m-input" placeholder="Fecha de Inicio" disabled>
+                                    }
+                                </div>
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="EnabledEndDate">Fecha Fin</label>
+                                    @if (Model.Enabled)
+                                    {
+                                        <input asp-for="EnabledEndDate" class="form-control m-input" placeholder="Fecha Fin">
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="EnabledEndDate" class="form-control m-input" placeholder="Fecha Fin" disabled>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="ProcedureCategoryId">Categoría</label>
+                                    <select name="ProcedureCategoryId" class="form-control m-input m-select2 procedure-category-select2"></select>
+                                </div>
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="ProcedureSubcategoryId">Subcategoría</label>
+                                    <select name="ProcedureSubcategoryId" class="form-control m-input m-select2 procedure-subcategory-select2"></select>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="ClassifierId" class="required-form-label">Clasificador</label>
+                                    <select name="ClassifierId" class="form-control m-input m-select2 classifier-select2" required></select>
+                                </div>
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="Score" class="required-form-label">Calificación</label>
+                                    <select name="Score" class="form-control m-input m-select2 score-select2" required></select>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-5 m-form__group-sub">
+                                    <label asp-for="Code">Código</label>
+                                    <input name="Code" type="text" class="form-control m-input" placeholder="Código del Trámite" value="@Model.Code">
+                                    <span class="m-form__help">Ingrese un código para el trámite</span>
+                                </div>
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="Duration" class="required-form-label">Duración (en días)</label>
+                                    <input name="Duration" type="number" class="form-control m-input" placeholder="Duración del Trámite" min="0" max="@int.MaxValue" value="@Model.Duration" required>
+                                </div>
+                                <div class="col-lg-3 m-form__group-sub">
+                                    <label asp-for="MaximumRequestByTerm">Solicitudes máx. por periodo</label>
+                                    <input type="number" class="form-control" asp-for="MaximumRequestByTerm" placeholder="Solicitudes máximas por periodo" min="0" max="@int.MaxValue">
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <label asp-for="Description">Descripción</label>
+                                <textarea name="Description" class="form-control m-input input-description-summernote" rows="10">@Model.Description</textarea>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <label asp-for="LegalBase">Base Legal</label>
+                                <textarea name="LegalBase" class="form-control m-input" rows="10">@Model.LegalBase</textarea>
+                            </div>
+                        </div>
+                        <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                            <div class="m-form__actions m-form__actions--solid">
+                                <button name="Send" type="submit" class="btn btn-primary">Guardar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="tab-pane" id="procedure-edit-tab-2" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-4 order-2 order-xl-1">
+                                <label>Adjuntar Foto</label>
+                                <div class="col-lg-6">
+                                    <span class="m-switch">
+                                        <label class="form-label">
+                                            <input type="checkbox" asp-for="HasPicture" onclick="procedureRequirement.ajax.load.change(this, event, '@Model.Id')" />
+                                            <span></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </div>
+                            @if (Model.HasConcept)
+                            {
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="ConceptId">Concepto</label>
+                                    <select name="ConceptId" class="form-control m-input m-select2 concept-select2"></select>
+                                </div>
+                            }
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="procedureRequirement.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nuevo Requisito</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="procedure-requirement-datatable-get" class="m-datatable"></div>
+
+                    <br />
+                    <br />
+                    <br />
+                    <h5><strong>Validaciones del Sistema:</strong></h5>
+                    <br />
+                    <div class="col-xl-12 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-primary m-btn m-btn--icon" onclick="procedureRequirement.modal.load.create_system_requirement(this, event)">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva Validación</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                    <br />
+                    <div id="procedure-requirement-system-validation-datatable-get" class="m-datatable"></div>
+                </div>
+                <div class="tab-pane" id="procedure-edit-tab-3" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                @*<div class="form-group m-form__group row align-items-center">
+                                <div class="col-md-4">
+                                <div class="m-input-icon m-input-icon--left">
+                                <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-3">
+                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                <span><i class="la la-search"></i></span>
+                                </span>
+                                </div>
+                                </div>
+                                </div>*@
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="procedureResolution.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Nueva Resolución</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="procedure-resolution-datatable-get" class="m-datatable"></div>
+                </div>
+                <div class="tab-pane" id="procedure-edit-tab-4" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="form-group m-form__group m--margin-top-10">
+                                    <div class="alert m-alert m-alert--default" role="alert">
+                                        Orden de las dependencias que gestionarán las solicitudes del trámite
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                                @*<div class="form-group m-form__group row align-items-center">
+                                <div class="col-md-4">
+                                <div class="m-input-icon m-input-icon--left">
+                                <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-4">
+                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                <span><i class="la la-search"></i></span>
+                                </span>
+                                </div>
+                                </div>
+                                </div>*@
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" onclick="procedureDependency.modal.load.create(this, event)">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Agregar Dependencia</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="procedure-dependency-datatable-get" class="m-datatable"></div>
+                </div>
+
+                <div class="tab-pane" id="procedure-edit-tab-6" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="form-group m-form__group m--margin-top-10">
+                                    <div class="alert m-alert m-alert--default" role="alert">
+                                        Orden de las tareas a realizar.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 order-2 order-xl-1">
+                            </div>
+                            <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                                <button class="btn btn-primary m-btn m-btn--icon" id="btn_add_procedure_task">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>Agregar Tarea</span>
+                                    </span>
+                                </button>
+                                <div class="m-separator m-separator--dashed d-xl-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="procedure-task-datatable" class="table table-striped table-bordered"></table>
+                </div>
+
+                <div class="tab-pane" id="procedure-edit-tab-5" role="tabpanel">
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="form-group m-form__group m--margin-top-10">
+                                    <div class="alert m-alert m-alert--default" role="alert">
+                                        Roles a los que se les permite visualizar y solicitar el trámite
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-xl-8">
+                                <div class="form-group m-form__group row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-5">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4">
+                                <div class="form-group m-form__group row align-items-end">
+                                    <button type="button" class="btn btn-primary m-btn m-btn m-btn--icon" data-toggle="modal" data-target="#modal_assigned_roles">
+                                        <span>
+                                            <i class="la la-eye"></i>
+                                            <span>Ver Roles Asignados</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="procedure-role-datatable-get" class="table table-striped"></table>
+
+                    <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="form-group m-form__group m--margin-top-10">
+                                    <div class="alert m-alert m-alert--default" role="alert">
+                                        Modalidades de admisión a los que se les permite visualizar y solicitar el trámite
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-xl-8">
+                                <div class="form-group m-form__group row align-items-center">
+                                    <div class="col-md-4">
+                                        <div class="m-input-icon m-input-icon--left">
+                                            <input type="text" class="form-control m-input m-input--solid" placeholder="Buscar..." id="search-admission-type">
+                                            <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table id="procedure-admission-types-datatable-get" class="table table-striped"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modal_assigned_roles" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Roles Asignados
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped" id="assigned_roles_datatable"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@await Html.PartialAsync("Edit/_ProcedureDependencyModalCreate", new ProcedureDependencyViewModel()
+{
+    ProcedureId = Model.Id
+})
+@await Html.PartialAsync("Edit/_ProcedureDependencyModalUpdate", new ProcedureDependencyViewModel())
+@await Html.PartialAsync("Edit/_ProcedureRequirementModalCreate", new ProcedureRequirementViewModel()
+{
+    ProcedureId = Model.Id
+})
+@await Html.PartialAsync("Edit/_ProcedureRequirementModalDetail", new ProcedureRequirementViewModel())
+@await Html.PartialAsync("Edit/_ProcedureRequirementModalUpdate", new ProcedureRequirementViewModel())
+@await Html.PartialAsync("Edit/_ProcedureResolutionModalCreate", new ProcedureResolutionViewModel()
+{
+    ProcedureId = Model.Id
+})
+@await Html.PartialAsync("Edit/_ProcedureResolutionModalUpdate", new ProcedureResolutionViewModel())
+@await Html.PartialAsync("Edit/_ProcedureTaskModal")
+
+@section Scripts {
+    <script>
+        var id = '@Model.Id';
+        var conceptId = '@Model.ConceptId';
+        var concept = JSON.parse('@Json.Serialize(Model.ConceptViewModel)');
+        var classifierId = '@Model.ClassifierId';
+        var classifier = JSON.parse('@Json.Serialize(Model.ClassifierViewModel)');
+        var facultyId = null;
+        var faculty = null;
+        var procedureCategoryId = '@Model.ProcedureCategoryId';
+        var procedureCategory = JSON.parse('@Json.Serialize(Model.ProcedureCategoryViewModel)');
+        var procedureSubcategoryId = '@Model.ProcedureSubcategoryId';
+        var procedureSubcategory = JSON.parse('@Json.Serialize(Model.ProcedureSubcategoryViewModel)');
+        var uit = JSON.parse('@Json.Serialize(Model.UITViewModel)');
+        var procedureResolutionResolutionTypes = JSON.parse('@Json.Serialize(Model.ProcedureResolutionResolutionTypes)');
+        var score = '@Model.Score' * 1;
+        var procedureScores = JSON.parse('@Json.Serialize(Model.ProcedureScores)');
+    </script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/areas/admin/procedure/edit.js" asp-append-version="true"></script>
+}

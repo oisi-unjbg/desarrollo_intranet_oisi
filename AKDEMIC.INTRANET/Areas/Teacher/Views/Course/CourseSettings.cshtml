@@ -1,0 +1,125 @@
+﻿@model AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.CourseSettingsViewModel
+@{
+    ViewData["Title"] = "Gestión de Actividades";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Mis Cursos", Action = "Index", Controller = "Course", Area = "Teacher" },
+    new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Configuración
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form id="form_course_settings"> 
+                <input type="hidden" asp-for="CourseId"/>
+                <input type="hidden" asp-for="TermId" />
+
+                <div class="m-form__section m-form__section--first">
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Curso</label>
+                            <input asp-for="CourseFullName" class="form-control m-input" type="text" disabled />
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Periodo Académico</label>
+                            <input asp-for="TermName" class="form-control m-input" disabled />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-4">
+                            <label>Horas Teóricas</label>
+                            <input asp-for="TheoricalHours" class="form-control m-input" type="number" min="0" disabled />
+                        </div>
+                        <div class="form-group m-form__group col-lg-4">
+                            <label>Horas Prácticas</label>
+                            <input asp-for="PracticalHours" class="form-control m-input" type="number" min="0" disabled />
+                        </div>
+                        <div class="form-group m-form__group col-lg-4">
+                            <label>Horas Seminarios</label>
+                            <input asp-for="SeminarHours" class="form-control m-input" type="number" min="0" disabled />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Horas Virtuales</label>
+                            <input asp-for="VirtualHours" class="form-control m-input" type="number" min="0" disabled />
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Horas Totales</label>
+                            <input asp-for="TotalHours" class="form-control m-input" type="number" min="0" disabled />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Unidades:</label>
+                            @if (Model.CanEdit)
+                            {
+                                <select asp-for="CourseComponentId" class="form-control m-input m-select2 select2-coursecomponent" required></select>
+                            }
+                            else
+                            {
+                                <select asp-for="CourseComponentId" class="form-control m-input m-select2 select2-coursecomponent" required disabled></select>
+                            }
+                            <input type="hidden" value="@Model.CourseComponentId" id="CourseComponentId_Value"/>
+                        </div>
+                        <div class="form-group m-form__group col-lg-6">
+                            <label>Docente Responsable:</label>
+                            <input asp-for="Coordinator" class="form-control m-input" type="text" disabled />
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.CanEdit)
+                {
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12 mt-3" style="text-align:end;">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--custom m-btn--icon">
+                                <span>
+                                    <i class="la la-save"></i>
+                                    <span>
+                                        Guardar
+                                    </span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                }
+
+               
+            </form>
+        </div>
+    </div>
+
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Actividades
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+             <div id="course_units_container"></div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("Partials/_CourseUnitModal", new AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.CourseUnitViewModel())
+@await Html.PartialAsync("Partials/_CourseUnitActivityModal", new AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.CourseUnitActivityViewModel())
+@await Html.PartialAsync("Partials/_CourseUnitResourceModal", new AKDEMIC.INTRANET.Areas.Teacher.Models.CourseViewModels.CourseUnitResourceViewModel())
+
+
+
+@section Scripts {
+    <script src="~/js/areas/teacher/course/course-settings.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,265 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Report.ViewModels.IncomeReceipt.ClassifierReportPdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <style>
+        body {
+            font-family: Arial;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+
+        table.table-fixed {
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        table.table-border {
+            border-collapse: collapse;
+            border: 1px solid black;
+        }
+
+            table.table-border td, table.table-border th {
+                border: 1px solid black;
+                padding: 3px;
+            }
+
+        .report-header {
+            /*margin-bottom: 5px;*/
+            /*min-height: 60px;*/
+        }
+
+            .report-header .logo-container {
+                /*display: inline-block;*/
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    text-align: center;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+
+    <style type="text/css">
+        table {
+            page-break-inside: auto
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto
+        }
+
+        thead {
+            display: table-header-group
+        }
+
+        tfoot {
+            display: table-footer-group
+        }
+    </style>
+</head>
+
+<body>
+    <table style="width: 100%">
+        <tbody>
+            <tr>
+                <td>
+
+                    <table class="table-fixed table-border">
+                        <thead style="font-size: 11px;">
+                            <tr>
+                                <th rowspan="2" style="width: 105px;">1<br />CÓDIGO</th>
+                                <th rowspan="2">2<br />CONCEPTO</th>
+                                <th colspan="2" style="width: 230px;font-size: 9px;">3<br />IMPORTE</th>
+                            </tr>
+                            <tr>
+                                <th style="font-size: 9px;">(a)<br />PARCIAL</th>
+                                <th style="font-size: 9px;">(b)<br />TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var category in Model.IncomeReceipt.Categories)
+                            {
+                                <tr>
+                                    <td><b>@category.Code</b></td>
+                                    <td colspan="3"><b>@category.Name</b></td>
+                                </tr>
+
+                                @foreach (var account in category.Accounts)
+                                {
+                                    <tr>
+                                        <td>@account.Code</td>
+                                        <td>
+                                            @account.Name
+                                            @if (account.IgvAmount > 0)
+                                            {
+                                                <label>--- IGV: @account.IgvAmount</label>
+                                            }    
+                                        </td>
+                                        <td style="text-align: right;">@account.Total</td>
+                                        <td></td>
+                                    </tr>
+                                }
+
+                                <tr>
+                                    <td colspan="4" style="text-align: right;">@category.Total</td>
+                                </tr>
+                            }
+
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td style="text-align: center;">TOTAL S/.</td>
+                                <td style="text-align: right;">@Model.IncomeReceipt.Total</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <br />
+
+                    <table class="table-border" style="width: 100%;">
+                        <thead style="font-size: 12px;">
+                            <tr>
+                                <th colspan="14"> Código de la Contabilidad Presupuestal y Clasificación Programática del Gasto Público </th>
+                            </tr>
+                            <tr>
+                                <th colspan="2" style="font-weight: 400; width: 50px;">CUENTA MAYOR</th>
+                                <th rowspan="2" style="font-weight: 400;">Sector</th>
+                                <th rowspan="2" style="font-weight: 400;">Pliego</th>
+                                <th rowspan="2" style="font-weight: 400;">Programa</th>
+                                <th rowspan="2" style="font-weight: 400;">Sub<br />Programa</th>
+                                <th rowspan="2" style="font-weight: 400;">Proyecto</th>
+                                <th rowspan="2" style="font-weight: 400; width: 25px;">Obra</th>
+                                <th rowspan="2" style="font-weight: 400;">Actividad</th>
+                                <th rowspan="2" style="font-weight: 400;">Tarea</th>
+                                <th rowspan="2" style="font-weight: 400;">Funcional</th>
+                                <th rowspan="2" style="font-weight: 400;">Rubro</th>
+                                <th rowspan="2" style="font-weight: 400;">Dependencia</th>
+                                <th rowspan="2" style="font-weight: 400;">V° B°</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td>Gob. Nacional</td>
+                                <td>0095</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>09-RDR</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <br />
+
+                    <table class="table-border table-fixed">
+                        <thead style="font-size: 11px;">
+                            <tr>
+                                <th colspan="4" style="font-weight: 400;">CONTABILIDAD PATRIMONIAL</th>
+                                <th style="width: 45%; border-bottom: none;"></th>
+                            </tr>
+                            <tr>
+                                <th colspan="2" style="font-weight: 400;">CÓDIGO</th>
+                                <th colspan="2" style="font-weight: 400;">IMPORTE</th>
+                                <th style="border-top: none; border-bottom: none;"></th>
+                            </tr>
+                            <tr>
+                                <th style="font-weight: 400;">Cuenta Mayor</th>
+                                <th style="font-weight: 400;">Sub Cuentas</th>
+                                <th style="font-weight: 400;">Debe</th>
+                                <th style="font-weight: 400;">Haber</th>
+                                <th style="border-top: none; border-bottom: none;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border-bottom: none;"></td>
+                                <td style="border-bottom: none;"></td>
+                                <td style="border-bottom: none;">&nbsp;</td>
+                                <td style="border-bottom: none;"></td>
+                                <td rowspan="2" style="text-align: center; vertical-align: bottom; font-size: 11px;border-top: none;">
+                                    <hr style="width: 150px; border-style:dashed; border-color: black; border-top: 1px;" />
+                                    CONTADOR GENERAL<br />(Firma y Sello)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none; text-align: right;">@Model.IncomeReceipt.Total</td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none; text-align: right;">@Model.IncomeReceipt.Total</td>
+                                <td rowspan="5" style="text-align: center; vertical-align: bottom; font-size: 11px;">
+                                    <hr style="width: 150px; border-style:dashed; border-color: black; border-top: 1px;" />
+                                    TESORERO<br />(Firma y Sello)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;">&nbsp;</td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;">&nbsp;</td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                                <td style="border-bottom: none;border-top: none;">&nbsp;</td>
+                                <td style="border-bottom: none;border-top: none;"></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center; font-size: 11px; font-weight: bold;">V° B°</td>
+                                <td style="text-align: center; font-size: 11px; font-weight: bold;">Total Ingresos</td>
+                                <td style="text-align: right;border-top: none;">@Model.IncomeReceipt.Total</td>
+                                <td style="text-align: right;border-top: none;">@Model.IncomeReceipt.Total</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+
+</body>
+</html>

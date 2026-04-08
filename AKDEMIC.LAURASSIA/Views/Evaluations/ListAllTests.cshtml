@@ -1,0 +1,139 @@
+﻿@model AKDEMIC.ENTITIES.Models.Generals.ApplicationUser
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Section = "Tests";
+}
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/EvaluationController.js"></script>
+}
+@section styles{
+    <link asp-append-version="true" href="~/css/indexTests.css" rel="stylesheet" />
+    <style>
+        .background-masker {
+            background: #f1f2f2;
+        }
+    </style>
+}
+<div ng-controller="ListAllTests">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpsTests"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" style="height:28px" />
+                <span class="title-header">&nbsp; @SharedLocalizer["IndexTestTitle"]</span>
+                <div class="pull-right">
+                    <a id="btn-back" href="@Url.Action("Index","Course")?s={{SectionId}}" class="btn btn-back btn-sm">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12" style="padding:0px;">
+                <div class="col-lg-6" ng-repeat="evaluation in ListEvaluations" ng-if="!evaluation.isFinished" style="margin-bottom:15px;">
+                    <div class="row body-color-tests margin-0" ng-if="evaluation.show">
+                        <div class="col-lg-3 height-img">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" />
+                        </div>
+                        <div class="col-lg-9 body-test-item">
+                            <h1 class="exam-tittle dots-1-lines title-def">{{evaluation.title}}</h1>
+                            <h3 class="h3-title dots-1-lines title-def" style="text-overflow: ellipsis; white-space: pre;overflow: hidden;">{{evaluation.unidad}}</h3>
+                            <h3 class="dots-1-lines title-def">{{evaluation.unidadTema}}</h3>
+                            @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+                            {
+                                <p class="test">@SharedLocalizer["IndexTestLabelStart"] <b class="title-def">@SharedLocalizer["IndexTestStart"]</b> @SharedLocalizer["IndexTestsLabel2"]</p>
+                            }
+                            <p class="p-note1">@SharedLocalizer["IndexTestExpiration"] : {{evaluation.expireDate}}.</p>
+                            <p class="p-note1">@SharedLocalizer["Attempts"] : {{evaluation.attempts < 99 ? evaluation.attempts: '@SharedLocalizer["Unlimited"]'}}.</p>
+                            @*<p class="p-note1">@SharedLocalizer["QualificationApprove"] : {{evaluation.calification}}.</p>*@
+                            <div class="margin-10-0">
+                                @if (User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT))
+                                {
+                                    @*<div ng-if="evaluation.isStarted">
+                                        <a class="btn btn-sm btn-def" href="@Url.Action("Index", "Evaluations")?EvaluationId={{evaluation.evaluationId}}&SectionId={{Id}}">@SharedLocalizer["IndexTestResume"]</a>
+                                    </div>*@
+                                    <div>
+                                        <a class="btn btn-sm btn-def" ng-click="confirmEvaluation(evaluation.evaluationId,'@SharedLocalizer["ListAllTestTitleMessage"]','@SharedLocalizer["ListAllTestTextMessage"]','@SharedLocalizer["ListAllTestStartButton"]','@SharedLocalizer["ListAllTestCancelButton"]','@Url.Action("Index", "Evaluations")?e='+ evaluation.evaluationId + '&s=' + evaluation.sectionId)" href="">@SharedLocalizer["IndexTestStart"]</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" ng-if="!ListEvaluations">
+                    <div class="row body-color-tests margin-0">
+                        <div class="col-lg-3 height-img">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" />
+                        </div>
+                        <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:30px;padding-bottom:80px">
+                            <div class="timeline-wrapper" style="padding: 0px 16px;">
+                                <div class="timeline-item">
+                                    <div class="animated-background" style="height:126px">
+                                        <div class="background-masker header-top"></div>
+                                        <div class="background-masker header-right" style="left:40%"></div>
+                                        <div class="background-masker header-bottom"></div>
+                                        <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                        <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                        <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                        <div class="background-masker content-second-line" style="top:46px"></div>
+                                        <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                        <div class="background-masker content-third-line" style="top:59px"></div>
+                                        <div class="background-masker content-third-end" style="top:65px;left:88%"></div>
+                                        <div class="background-masker content-third-line" style="top:73px"></div>
+                                        <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                        <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                        <div class="background-masker content-third-end" style="top:105px;left:40%"></div>
+                                        <div class="background-masker content-third-line" style="top: 112px"></div>
+                                        <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" ng-if="!ListEvaluations">
+                    <div class="row body-color-tests margin-0">
+                        <div class="col-lg-3 height-img">
+                            <img src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-evaluaciones.svg" />
+                        </div>
+                        <div class="col-lg-9 body-test-item item-Announcement" style="padding-top:30px;padding-bottom:80px">
+                            <div class="timeline-wrapper" style="padding: 0px 16px;">
+                                <div class="timeline-item">
+                                    <div class="animated-background" style="height:126px">
+                                        <div class="background-masker header-top"></div>
+                                        <div class="background-masker header-right" style="left:40%"></div>
+                                        <div class="background-masker header-bottom"></div>
+                                        <div class="background-masker subheader-right" style="left:18%;height:8px"></div>
+                                        <div class="background-masker subheader-bottom" style="top: 30px;height: 16px;"></div>
+                                        <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                        <div class="background-masker content-second-line" style="top:46px"></div>
+                                        <div class="background-masker content-second-end" style="top:52px;left:55%"></div>
+                                        <div class="background-masker content-third-line" style="top:59px"></div>
+                                        <div class="background-masker content-third-end" style="top:65px;left:88%"></div>
+                                        <div class="background-masker content-third-line" style="top:73px"></div>
+                                        <div class="background-masker content-third-end" style="top:79px;left:25%"></div>
+                                        <div class="background-masker content-third-line" style="top: 87px;height: 18px;"></div>
+                                        <div class="background-masker content-third-end" style="top:105px;left:40%"></div>
+                                        <div class="background-masker content-third-line" style="top: 112px"></div>
+                                        <div class="background-masker content-third-end" style="top:118px;left:33%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="no-data-message" ng-if="ListEvaluations.length == 0" style="text-align:center">@SharedLocalizer["NoExam"]</p>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>

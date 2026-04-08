@@ -1,0 +1,69 @@
+﻿@{
+    ViewBag.Title = "Atenciones a Tutorados";
+    ViewBag.SubTitle = "Listado de Atenciones a Tutorados";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Periodo</label>
+                                <select id="term_filter" class="form-control m-input m-select2 select2-terms"></select>
+                            </div>
+                            <div class="form-group m-form__group col-md-4">
+                                <label>Escuela Profesional</label>
+                                <select id="career-filter" class="m-select2 select2-careers">
+                                    <option value="0" selected>Todos</option>
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button data-toggle="modal" data-target="#add-modal" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva Atenci&oacute;n</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-hover table-striped table-bordered attendance-datatable"></table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_TutoringAttendanceCreateModal")
+@await Html.PartialAsync("_TutoringAttendanceEditModal")
+@await Html.PartialAsync("_TutoringSessionProblemsModal")
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/support-office-user/tutoring-attendance/index.js"></script>
+}

@@ -1,0 +1,150 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CareerViewModel
+@model NewCareerViewModel
+@{
+    ViewBag.Title = "Gestión de escuelas";
+    ViewBag.SubTitle = "Gestión de escuelas";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+};
+}
+
+    <!--begin::Modal-->
+    <div class="modal fade" id="edit_term_modal" role="dialog" aria-labelledby="editLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                        Gestión de Escuela
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="edit-form" asp-controller="Career" asp-action="UpdateCoordinator">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-form-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="edit-form-alert-txt">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <input asp-for="CareerId" hidden />
+
+                        <div class="form-group m-form__group">
+                            <label for="Course">Director de Escuela:</label>
+                            <select asp-for="CareerDirectorId" class="form-control m-select2" id="cCareerDirectorSearch">
+                            </select>
+                        </div>
+                        <div class="form-group m-form__group">
+                            <label for="Course">Coordinador Académico:</label>
+                            <select asp-for="CoordinatorId" class="form-control m-select2" id="cCoordinatorSearch">
+                            </select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label for="Course">Secretario de Dirección de Escuela:</label>
+                            <select asp-for="SecretaryId" class="form-control m-select2" id="cSecretarySearch">
+                            </select>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button id="btnSave" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                            <span class="ladda-spinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--end::Modal-->
+    <!--begin::Modal-->
+    <div class="modal fade" id="history_modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold" id="edit-label">
+                        Historial de Escuela
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-hover table-striped table-bordered" id="history_table"></table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::Modal-->
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a class="btn btn-primary btn-sm m-btn m-btn--icon" href="javascript:;" id="exportAsExcel">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Excel</span>
+                    </span>
+                </a>
+                &emsp;
+                <a class="btn btn-primary btn-sm m-btn m-btn--icon" href="javascript:;" id="exportAsPdf">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>PDF</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right"></div>
+                </div>
+            </div>
+            @*<div class="m-datatable" id="ajax_data"></div>*@
+            <table class="table table-hover table-striped table-bordered" id="data-table"></table>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/career/index.js"></script>
+}
+

@@ -1,0 +1,208 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PettyCashBookViewModels
+@model DetailViewModel
+
+@{
+    ViewData["Title"] = "Libro Caja Diario";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Libros Diarios", Action = "Index", Controller = "PettyCashBook", Area = "Cashier" },
+new BreadcrumbViewData { Name = "Detalle" }
+};
+}
+
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Edici&oacute;n de Libro Caja Diario : @Model.Date
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a class="btn btn-info btn-sm m-btn m-btn--icon" asp-controller="PettyCashBook" asp-area="Cashier" asp-action="Report" asp-route-id="@Model.Id" target="_blank">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>Reporte de caja</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            @*<div class="form-group m-form__group col-xl-4">
+                                    <div class="m-input m-input-icon m-input-icon--left">
+                                        <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                        <span class="m-input-icon__icon m-input-icon__icon--left">
+                                            <span><i class="la la-search"></i></span>
+                                        </span>
+                                    </div>
+                                </div>*@
+
+                            <div class="form-group m-form__group col-xl-4">
+                                <span class="alert alert-success font-weight-bold" role="alert">
+                                    Entrada (S/.) : <span id="totalIncome">0.00</span>
+                                </span>
+                            </div>
+
+                            <div class="form-group m-form__group col-xl-4">
+                                <span class="alert alert-warning font-weight-bold" role="alert">
+                                    Salida (S/.) : <span id="totalOutcome">0.00</span>
+                                </span>
+                            </div>
+
+                            <div class="form-group m-form__group col-xl-4">
+                                <span class="alert alert-danger font-weight-bold">
+                                    (S/.) <span id="totalAmount">0.00</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#create-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nueva deposito</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="data-table"></table>
+
+            <input id="Id" value="@Model.Id" hidden />
+        </div>
+    </div>
+</div>
+
+
+<partial name="_DetailModalForms" model="new BankDepositViewModel()" />
+
+@*<div id="create-modal" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary font-weight-bold">
+                        Nuevo depósito en cuenta corriente
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="create-form" class="m-form m-form--state" asp-action="CreateDeposit" asp-controller="PettyCashBook" asp-area="Cashier" method="post" novalidate="novalidate">
+                    <div class="modal-body">
+
+                        <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="create-form-alert">
+                            <div class="m-alert__text" id="create-form-alert-txt">
+                                Oh rayos! Ocurrió un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Date" class="form-control-label required-form-label"></label>
+                            <input asp-for="Date" class="form-control m-input" value="@($"{DateTime.Today:dd/MM/yyyy}")" disabled>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Number" class="form-control-label required-form-label"></label>
+                            <input asp-for="Number" class="form-control m-input" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="CurrentAccountId" class="form-control-label required-form-label"></label>
+                            <select asp-for="CurrentAccountId" id="cCurrentAccountId" class="form-control m-select2" required></select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Amount" class="form-control-label required-form-label"></label>
+                            <input asp-for="Amount" class="form-control m-input" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Description" class="form-control-label required-form-label"></label>
+                            <input asp-for="Description" class="form-control m-input" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                        <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="edit-modal" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Editar cuenta corriente
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="edit-form" asp-action="EditDeposit" asp-area="Cashier" asp-controller="PettyCashBook">
+                    <div class="modal-body">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-form-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="edit-form-alert-txt">
+                                Por favor, corrija los errores pertinentes
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <input asp-for="Id" id="eId" hidden />
+                        <div class="form-group m-form__group">
+                            <label asp-for="Date" class="form-control-label required-form-label"></label>
+                            <input asp-for="Date" id="eDate" class="form-control m-input" disabled>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Number" class="form-control-label required-form-label"></label>
+                            <input asp-for="Number" id="eNumber" class="form-control m-input" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="CurrentAccountId" class="form-control-label required-form-label"></label>
+                            <select asp-for="CurrentAccountId" id="eCurrentAccountId" class="form-control m-select2" required></select>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Amount" class="form-control-label required-form-label"></label>
+                            <input asp-for="Amount" id="eAmount" class="form-control m-input" required>
+                        </div>
+
+                        <div class="form-group m-form__group">
+                            <label asp-for="Description" class="form-control-label required-form-label"></label>
+                            <input asp-for="Description" id="eDescription" class="form-control m-input" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>*@
+
+@section Scripts {
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/areas/cashier/pettycashbook/detail.js"></script>
+}

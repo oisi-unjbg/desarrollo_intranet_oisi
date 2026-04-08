@@ -1,0 +1,297 @@
+﻿@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Globalization
+@{
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+    var format = "";
+    if (currentCultureName == "es")
+    {
+        format = "DD/MM/YYYY HH:mm";
+    }
+    else if (currentCultureName == "en")
+    {
+        format = "MM/DD/YYYY HH:mm";
+    }
+}
+@section angular {
+    <script src="~/app/Controllers/ConferenceController.js"></script>
+}
+@section scripts {
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+}
+<style>
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .form-control {
+        height: 35px;
+        margin: 6px 0px;
+    }
+
+    tr td {
+        padding-left: 15px;
+    }
+</style>
+<div class="row">
+    <div class="col-lg-12" style="margin-bottom:30px;">
+        <a class="btn btn-sm" href="@Url.Action("Home", "Support")">Conferencias desde hoy</a>
+        <a class="btn btn-sm" href="@Url.Action("AllConferences", "Support")">Todas las conferencias</a>
+    </div>
+</div>
+<div ng-controller="AllConferences">
+    <div id="usage" class="modal fade" tabindex="-1" role="dialog" style="max-height: 90%">
+        <div class="modal-dialog" role="document" style="width: 65%;">
+            <div style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">{{virtualClass.title}}</h4>
+                </div>
+                <div class="modal-body" style="margin: 0px 15px;">
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["StartTime"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">{{virtualClass.startTime}}</label>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["EndTime"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">{{virtualClass.endTime}}</label>
+                        </div>
+                    </div>
+                    <table ng-if="listClassroom && listClassroom.length != 0" class="table table-hover">
+                        <thead style="background-color:white">
+                            <tr class="title-def">
+                                <th class="text-center">#</th>
+                                <th class="text-center">@SharedLocalizer["PlaceHolderUser"]</th>
+                                <th class="text-center">@SharedLocalizer["Role"]</th>
+                                <th class="text-center">@SharedLocalizer["Duration"]</th>
+                                <th class="text-center">@SharedLocalizer["ClassAssistance"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="classroom in listClassroom">
+                                <td class="text-center">{{$index+1}}</td>
+                                <td class="text-center">{{classroom.username}}</td>
+                                <td class="text-center">{{classroom.rol}}</td>
+                                <td class="text-center">{{classroom.duration}}</td>
+                                <td class="text-center">
+                                    {{classroom.percentage}}
+                                    <progress class="progress progress-success progress-striped progress-animated" id="progressbar" value="{{classroom.percentage.replace('%','');}}" max="100">{{classroom.percentage}}</progress>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="row panel-bg padding-15" style="margin-bottom: 10px;" ng-if="!listClassroom || listClassroom.length == 0">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <label class="form-control-label">@SharedLocalizer["NoReportsYet"]</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">
+                        @SharedLocalizer["Cancel"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="recorded" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div style="background-color:white">
+                <div class="col-xs-12 background-def">
+                    <h4 style="margin:15px;color: white !important;">{{virtualClass.title}}</h4>
+                </div>
+                <div class="modal-body" style="margin: 0px 10px;">
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["StartTime"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">{{virtualClass.startTime}}</label>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-3">
+                            <label class="form-control-label">@SharedLocalizer["EndTime"]</label>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-control-label">{{virtualClass.endTime}}</label>
+                        </div>
+                    </div>
+                    <div ng-repeat="video in listVideos" style="margin-bottom:15px;">
+                        <div class="row panel-bg padding-15">
+                            <form class="form-horizontal">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="form-control-label">@SharedLocalizer["Video"] {{$index + 1}}</label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <video width="400" controls>
+                                            <source ng-src="{{trustSrc(video.record_url)}}" type="video/webm">
+                                        </video>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="row panel-bg padding-15" ng-if="!isAvailableVideos">
+                        <form class="form-horizontal">
+                            <div class="row">
+                                <div class="col-md-12" style="text-align:center;">
+                                    <label class="form-control-label">@SharedLocalizer["NoAvailableVideos"]</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: whitesmoke;display:flow-root;">
+                    <button class="btn btn-back btn-sm" style="margin: 0px 5px !important;width: 90px;border-radius: 5px;" data-dismiss="modal">
+                        @SharedLocalizer["Cancel"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-clasevirtual.svg" />
+        <span class="title-header title-def">@SharedLocalizer["VirtualClass"]</span>
+    </div>
+    <div class="row" ng-show="total.length > 0">
+        <table cellpadding="3" cellspacing="0" border="0" style="width: 67%; margin: 0 auto 2em auto;">
+            <tbody>
+                <tr ng-show="total.length > 0">
+                    <td>@SharedLocalizer["Deparment"]</td>
+                    <td align="center" colspan="3">
+                        <select ng-model="faculty" ng-options="faculty as faculty for faculty in faculties" ng-change="search()" class="form-control"></select>
+                    </td>
+                <tr ng-if="total.length > 0">
+                <tr>
+                    <td>@SharedLocalizer["Code"] @SharedLocalizer["IndexSupportCursoLabel"]</td>
+                    <td align="center" colspan="3">
+                        <input ng-model="courseCode" ng-change="search()" type="text" class="form-control">
+                    </td>
+                </tr>
+                <tr ng-show="total.length > 0">
+                    <td>@SharedLocalizer["IndexSupportCursoLabel"]</td>
+                    <td align="center" colspan="3">
+                        <input ng-model="courseName" ng-change="search()" type="text" class="form-control">
+                    </td>
+                </tr>
+                <tr ng-show="total.length > 0">
+                    <td>@SharedLocalizer["IndexSupportSectionLabel"]</td>
+                    <td align="center" colspan="3">
+                        <input ng-model="sectionCode" ng-change="search()" type="text" class="form-control">
+                    </td>
+                </tr>
+                <tr ng-show="total.length > 0">
+                    <td>@SharedLocalizer["AddProfessor"]</td>
+                    <td align="center" colspan="3">
+                        <input ng-model="teacher" ng-change="search()" type="text" class="form-control">
+                    </td>
+                </tr>
+                <tr ng-show="total.length > 0">
+                    <td>@SharedLocalizer["DateBegin"]</td>
+                    <td align="center">
+                        <div style="position:relative"><input id="DateBegin" ng-model="dateBegin" ng-blur="search()" type="text" class="form-control datepicker-init"></div>
+                    </td>
+                    <td>@SharedLocalizer["DateEnd"]</td>
+                    <td align="center">
+                        <div style="position:relative"><input id="DateEnd" ng-model="dateEnd" ng-blur="search()" type="text" class="form-control datepicker-init"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row">
+        <table class="table table-hover" id="table">
+            <thead style="background-color:white">
+                <tr class="title-def">
+                    <th class="text-center">#</th>
+                    <th class="text-center">@SharedLocalizer["Deparment"]</th>
+                    <th class="text-center">@SharedLocalizer["Code"] @SharedLocalizer["IndexSupportCursoLabel"]</th>
+                    <th class="text-center">@SharedLocalizer["IndexSupportCursoLabel"]</th>
+                    <th class="text-center">@SharedLocalizer["IndexSupportSectionLabel"]</th>
+                    <th class="text-center">@SharedLocalizer["AddProfessor"]</th>
+                    <th class="text-center">@SharedLocalizer["Title"]</th>
+                    <th class="text-center">@SharedLocalizer["DateBegin"]</th>
+                    <th class="text-center">@SharedLocalizer["DateEnd"]</th>
+                    <th class="text-center">@SharedLocalizer["Duration"]</th>
+                    <th class="text-center">@SharedLocalizer["Options"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in list">
+                    <td class="text-center">{{$index+1}}</td>
+                    <td class="text-center">{{item.faculty}}</td>
+                    <td class="text-center">{{item.courseCode}}</td>
+                    <td class="text-center">{{item.name}}</td>
+                    <td class="text-center">{{item.code}}</td>
+                    <td class="text-center">{{item.teacher}}</td>
+                    <td class="text-center">{{item.title}}</td>
+                    <td class="text-center">{{item.dateBegin}}</td>
+                    <td class="text-center">{{item.endTime}}</td>
+                    <td class="text-center">{{item.duration}}</td>
+                    <td class="text-center">
+                        <button id="v-{{$index}}" ng-click="getRecordedVideos(item.id,$index)" class="btn btn-sm btn-back"><i class="fa fa-list"></i></button>
+                        <img id="vl-{{$index}}" src="~/images/loadingText.svg" ng-if="!Section" style="width: 32px;height: 37px;display:none;" />
+                        <button id="u-{{$index}}" ng-click="getUsage(item.id,$index)" class="btn btn-sm btn-back"><i class="fa fa-bar-chart"></i></button>
+                        <img id="ul-{{$index}}" src="~/images/loadingText.svg" ng-if="!Section" style="width: 32px;height: 37px;display:none" />
+                    </td>
+                </tr>
+                <tr ng-if="!list">
+                    <td class="text-center" colspan="11"><div class="text-center" style="margin:1%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:0px;margin-bottom:0px" /></div></td>
+                </tr>                                                                                                                                                            
+                <tr ng-if="!list">                                                                                                                                                
+                    <td class="text-center" colspan="11"><div class="text-center" style="margin:1%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:0px;margin-bottom:0px" /></div></td>
+                </tr>                                                                                                                                                             
+                <tr ng-if="!list">                                                                                                                                                
+                    <td class="text-center" colspan="11"><div class="text-center" style="margin:1%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:0px;margin-bottom:0px" /></div></td>
+                </tr>                                                                                                                                                             
+                <tr ng-if="!list">                                                                                                                                                
+                    <td class="text-center" colspan="11"><div class="text-center" style="margin:1%"><img src="@Url.Content("~/images/loading.gif")" style="height:20px;margin-top:0px;margin-bottom:0px" /></div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row row-body">
+        <div class="form-horizontal form-style">
+        </div>
+    </div>
+</div>
+
+<script>
+    var formatoAngularUsed='@format';
+    $('.datepicker-init').datetimepicker({
+        widgetPositioning: {
+            horizontal: 'left'
+        },
+        icons: {
+            time: "fa fa-clock-o",
+            date: "fa fa-calendar",
+            up: "fa fa-arrow-up",
+            down: "fa fa-arrow-down"
+        },
+        format: '@format'
+    });
+    $('.datepicker-init').click(function () {
+        var input = $('.datepicker-init');
+        input.trigger('input'); // Use for Chrome/Firefox/Edge
+        input.trigger('change'); // Use for Chrome/Firefox/Edge + IE11
+    });
+    $("#DateBegin").on("dp.change", function (e) {
+        $('#DateEnd').data("DateTimePicker").minDate($('#DateBegin').data("DateTimePicker").date());
+    });
+</script>

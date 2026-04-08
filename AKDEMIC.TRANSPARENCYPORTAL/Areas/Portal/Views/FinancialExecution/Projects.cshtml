@@ -1,0 +1,120 @@
+﻿@inject AKDEMIC.TRANSPARENCYPORTAL.Services.IActivityMenuService activities
+@model List<AKDEMIC.TRANSPARENCYPORTAL.Areas.Portal.Models.FinancialExecutionViewModels.FinancialExecutionViewModel>
+@using Microsoft.AspNetCore.Html
+@{
+    ViewData["Title"] = "Ejecución Financiera";
+}
+
+@section Styles
+    {
+    <link href="~/css/areas/portal/sidebar.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+    <link href="~/css/areas/admission/index.css" rel="stylesheet" type="text/css" />
+}
+<div class="m-subheader mb-3">
+    <div class="d-flex align-items-center">
+        <div class="mr-auto">
+            <h3 class="m-subheader__title ">Ejecución Financiera</h3>
+        </div>
+    </div>
+</div>
+<div class="m-content">
+    <div class="row">
+
+
+        <div class="col-xl-2 col-lg-2">
+            <ul class="m-nav">
+                <li class="m-nav__item" is-active-route asp-controller="FinancialExecution" asp-area="Portal" asp-action="General">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="FinancialExecution" asp-area="Portal" asp-action="General">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">EJECUCIÓN FINANCIERA DETALLADA</span>
+                    </a>
+                </li>
+
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+                <li class="m-nav__item" is-active-route asp-controller="FinancialExecution" asp-area="Portal" asp-action="Projects">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="FinancialExecution" asp-area="Portal" asp-action="Projects">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">EJECUCIÓN FINANCIERA PROYECTOS</span>
+                    </a>
+                </li>
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+                <li class="m-nav__item" is-active-route asp-controller="FinancialExecution" asp-area="Portal" asp-action="BalanceScoreCards">
+                    <a class="m-nav__link m-link m--font-boldest" asp-controller="FinancialExecution" asp-area="Portal" asp-action="BalanceScoreCards">
+                        <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                        <span class="m-nav__link-text">BALANCE SCORE CARDS</span>
+                    </a>
+                </li>
+                <li class="m-nav__separator m-nav__separator--fit">
+                </li>
+                @foreach (var item in await activities.GetActivityMenu())
+                {
+                    <li class="m-nav__item" is-active-route asp-controller="InstitutionalActivity" asp-area="Portal" asp-action="Activity" asp-route-slug="@item.Slug">
+                        <a class="m-nav__link m-link m--font-boldest" asp-controller="InstitutionalActivity" asp-area="Portal" asp-action="Activity" asp-route-slug="@item.Slug">
+                            <i class="m-nav__link-icon flaticon-interface-1 m--font-primary"></i>
+                            <span class="m-nav__link-text">@item.Title.ToUpper()</span>
+                        </a>
+                    </li>
+                    <li class="m-nav__separator m-nav__separator--fit">
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="col-xl-10 col-lg-10 col-md-12">
+            <div class="m-portlet " id="m_portlet">
+                <div class="m-portlet__head">
+                    <div class="m-portlet__head-caption mx-auto">
+                        <div class="m-portlet__head-title">
+                            <h3>
+                                Ejecución Financiera de Proyectos
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-portlet__body" style="padding: 2.2rem 11rem">
+                    @foreach (var item in Model)
+                    {
+                        <div class="mb-4">
+                            <h4>@item.Name</h4>
+
+                            @if (item.Files.Any())
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table class="table table-bordered table-striped table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Archivo</th>
+                                                    <th>Descargar</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var file in item.Files)
+                                                {
+                                                    <tr>
+                                                        <td>@file.Name</td>
+                                                        @if (file.IsLink)
+                                                        {
+                                                            <td><a href="@file.Url" class="btn btn-info m-btn btn-sm m-btn--icon m-btn--icon-only"><i class="la la-file-pdf-o"></i></a></td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td><a href="/documentos/@file.Url" class="btn btn-info m-btn btn-sm m-btn--icon m-btn--icon-only"><i class="la la-download"></i></a></td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

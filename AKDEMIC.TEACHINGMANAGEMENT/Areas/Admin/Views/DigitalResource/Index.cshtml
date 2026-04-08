@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Documentos digitales";
+    ViewBag.SubTitle = "Listado de documentos";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = ViewBag.Title }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4"> 
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        @if( 
+                        !User.IsInRole(ConstantHelpers.ROLES.DEAN) &&
+                        !User.IsInRole(ConstantHelpers.ROLES.DEAN_SECRETARY)
+                        )
+                        {
+                            <button class="btn btn-primary m-btn m-btn--icon" id="add_resource">
+                                <span>
+                                    <i class="la la-plus"></i>
+                                    <span>Nuevo Recurso</span>
+                                </span>
+                            </button>
+                        }
+                   
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-bordered table-striped" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="document-modal" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+            </div>
+            <form id="document-form" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input name="Id" hidden />
+                    <div class="m-form__group form-group">
+                        <label for="">Carrera*</label>
+                        <div class="m-radio-inline">
+                            <label class="m-radio">
+                                <input type="radio" name="filter_career" checked value="1"> TODAS LAS CARRERAS
+                                <span></span>
+                            </label>
+                            <label class="m-radio">
+                                <input type="radio" name="filter_career" value="2"> FILTRAR
+                                <span></span>
+                            </label>
+                        </div>
+                        <div id="container_select" class="d-none">
+                            <select name="CareerId" class="form-control m-input m-select2 carrerid-select2" multiple></select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Título*</label>
+                        <input name="Title" class="form-control m-input" placeholder="Título" autocomplete="off" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label>Clasificador*</label>
+                        <input name="Sorter" class="form-control m-input" placeholder="Clasificador" autocomplete="off" required>
+                    </div>
+                    <div class="form-group m-form__group">
+                        <label class="form-control-label">Archivo</label>
+                        <div class="custom-file">
+                            <input name="File" type="file" class="custom-file-input" lang="es" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint,text/plain, application/pdf, image/*" />
+                            <label class="custom-file-label">
+                                Seleccione un archivo
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group d-none" id="div_last_file">
+                        <label class="form-control-label"><strong>Archivo Actual :</strong></label>
+                        <a href="" target="_blank" id="last_file">Descargar Aqui</a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-save" data-dismiss="modal"> Cerrar </button>
+                    <button type="submit" class="btn btn-primary"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/admin/digitalresource/index.js"></script>
+}
+

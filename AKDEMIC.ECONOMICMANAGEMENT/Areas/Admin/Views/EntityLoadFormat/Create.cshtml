@@ -1,0 +1,581 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Admin.ViewModels.EntityLoadFormatViewModels.FormatViewModel
+@{
+    ViewData["Title"] = "Agregar Formatos de carga";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData {Name="Formatos de carga", Controller="EntityLoadFormat", Action="Index", Area ="Admin"},
+new BreadcrumbViewData {Name="Nuevo formato"},
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Nuevo formato de carga
+                    </h3>
+                    &nbsp;
+                    <div class="btn-group m-btn-group" role="group" aria-label="...">
+                        <button type="button" class="btn btn-info m-btn m-btn--icon btn-sm" id="btn-txt">
+                            <span>
+                                <i class="la la-file-text-o"></i>
+                                <span>Formato Txt</span>
+                            </span>
+                        </button>
+                        <button type="button" class="btn btn-success m-btn m-btn--icon btn-sm" id="btn-excel">
+                            <span>
+                                <i class="la la-file-excel-o"></i>
+                                <span>Formato Excel</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+
+        <form class="m-form" id="create-form" asp-action="Insert" asp-controller="EntityLoadFormat" asp-area="Admin">
+            <div class="m-portlet__body">
+
+                <input asp-for="DocumentType" value="1" hidden />
+                <div class="m-form__section m-form__section--first">
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group">
+                                <label asp-for="Description" class="form-control-label">Nombre del formato de carga TXT</label>
+                                <input asp-for="Description" type="text" class="form-control m-input" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="EntityCodeStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="EntityCodeStartIndex" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="EntityCodeLength" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="BankConditionStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="BankConditionStartIndex" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="BankConditionLength" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="AgentCodeStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="AgentCodeStartIndex" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="AgentCodeLength" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="CashierCodeStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="CashierCodeStartIndex" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="CashierCodeLength" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Informaci&oacute;n del pago efectuado:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="SecuenceCodeStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="SecuenceCodeStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="SecuenceCodeLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="ConceptBankCodeStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="ConceptBankCodeStartIndex" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="ConceptBankCodeLength" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="CurrentAccountStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="CurrentAccountStartIndex" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="CurrentAccountLength" class="form-control m-input" min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="DateStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="DateStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="DateLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="TimeStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="TimeStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="TimeLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group">
+                                <label asp-for="IsAmountSeparated"></label>
+                                <div class="m-radio-inline">
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="IsAmountSeparated" id="separated_1" value="false" checked> Monto completo
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="IsAmountSeparated" id="separated_2" value="true"> Monto separado por el decimal
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4" id="total-input-container">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="TotalAmountStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="TotalAmountStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="TotalAmountLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 m--hide" id="integer-input-container">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="IntegerPartAmountStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="IntegerPartAmountStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="IntegerPartAmountLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 m--hide" id="decimal-input-container">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="DecimalPartAmountStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="DecimalPartAmountStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="DecimalPartAmountLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Informaci&oacute;n del alumno:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+
+                        <div class="col-md-6">
+                            <div class="form-group m-form__group">
+                                <label asp-for="UserIdentifier"></label>
+                                <div class="m-radio-inline">
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserIdentifier" value="1" id="user-identifier-1" checked> Código de matrícula
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserIdentifier" value="2" id="user-identifier-2"> Documento de identidad
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserIdentifier" value="3" id="user-identifier-3"> Cualquiera de los dos
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="UserNameStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="UserNameStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="UserNameLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="m-alert m-alert--icon alert alert-info m--hide" role="alert" id="user-identifier-alert">
+                                <div class="m-alert__icon">
+                                    <i class="la la-warning"></i>
+                                </div>
+                                <div id="error-try-text" class="m-alert__text">
+                                    &nbsp;No se recomienda en caso el formato del código de alumno coincida con el formato del documento de indentidad. Para estos casos se priorizará el código de usuario.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Informaci&oacute;n del cliente que realizó el pago:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="ClientDocumentStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="ClientDocumentStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="ClientDocumentLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group row">
+                                <label asp-for="ClientNameStartIndex" class="col-12"></label>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="ClientNameStartIndex" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                                <div class="col-md-6 m-form__group-sub">
+                                    <input asp-for="ClientNameLength" class="form-control m-input" required min="0" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section m-form__section--last">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Comsión por transacción:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-4">
+                            <label asp-for="TransactionConceptId" class="required-form-label"></label>
+                            <select asp-for="TransactionConceptId" class="form-control" id="transactionFeeConceptSelect1"></select>
+                        </div>
+                        <div class="m-form__group-sub col-md-2">
+                            <label asp-for="TransactionFee" class="required-form-label"></label>
+                            <input asp-for="TransactionFee" class="form-control" type="number" min="0" step="0.01" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="EntityLoadFormat" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <form class="m-form m--hide" id="create-form2" asp-action="Insert" asp-controller="EntityLoadFormat" asp-area="Admin">
+            <div class="m-portlet__body">
+
+                <input asp-for="DocumentType" value="2" hidden />
+                <div class="m-form__section m-form__section--first">
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group">
+                                <label asp-for="Description" class="form-control-label">Nombre del formato de carga EXCEL</label>
+                                <input asp-for="Description" type="text" class="form-control m-input" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="EntityCodeStartIndex"></label>
+                            <input asp-for="EntityCodeStartIndex" class="form-control m-input" min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="BankConditionStartIndex"></label>
+                            <input asp-for="BankConditionStartIndex" class="form-control m-input" min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="AgentCodeStartIndex"></label>
+                            <input asp-for="AgentCodeStartIndex" class="form-control m-input" min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="CashierCodeStartIndex"></label>
+                            <input asp-for="CashierCodeStartIndex" class="form-control m-input" min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Informaci&oacute;n del pago efectuado:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="SecuenceCodeStartIndex"></label>
+                            <input asp-for="SecuenceCodeStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="ConceptBankCodeStartIndex"></label>
+                            <input asp-for="ConceptBankCodeStartIndex" class="form-control m-input" min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="CurrentAccountStartIndex"></label>
+                            <input asp-for="CurrentAccountStartIndex" class="form-control m-input" min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="DateStartIndex"></label>
+                            <input asp-for="DateStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="TimeStartIndex"></label>
+                            <input asp-for="TimeStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-4">
+                            <div class="form-group m-form__group">
+                                <label asp-for="IsAmountSeparated"></label>
+                                <div class="m-radio-inline">
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="IsAmountSeparated" id="separated_3" value="false" checked> Monto completo
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="IsAmountSeparated" id="separated_4" value="true"> Monto separado por el decimal
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 m-form__group-sub" id="total-input-container-2">
+                            <label asp-for="TotalAmountStartIndex"></label>
+                            <input asp-for="TotalAmountStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub m--hide" id="integer-input-container-2">
+                            <label asp-for="IntegerPartAmountStartIndex"></label>
+                            <input asp-for="IntegerPartAmountStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub m--hide" id="decimal-input-container-2">
+                            <label asp-for="DecimalPartAmountStartIndex"></label>
+                            <input asp-for="DecimalPartAmountStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="DateStartFormat"></label>
+                            <input asp-for="DateStartFormat" class="form-control m-input" autocomplete="off" placeholder="Ingrese formato">
+                        </div>
+
+                 @*       <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="TimeStartFormat"></label>
+                            <input asp-for="TimeStartFormat" class="form-control m-input" autocomplete="off" placeholder="Ingrese formato">
+                        </div>*@
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Informaci&oacute;n del alumno:</h3>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+
+                        <div class="col-md-6">
+                            <div class="form-group m-form__group">
+                                <label asp-for="UserIdentifier"></label>
+                                <div class="m-radio-inline">
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserIdentifier" value="1" id="user-identifier-4" checked> Código de matrícula
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserIdentifier" value="2" id="user-identifier-5"> Documento de identidad
+                                        <span></span>
+                                    </label>
+                                    <label class="m-radio">
+                                        <input type="radio" asp-for="UserIdentifier" value="3" id="user-identifier-6"> Cualquierda de los dos
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="UserNameStartIndex"></label>
+                            <input asp-for="UserNameStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="m-alert m-alert--icon alert alert-info m--hide" role="alert" id="user-identifier-alert-2">
+                                <div class="m-alert__icon">
+                                    <i class="la la-warning"></i>
+                                </div>
+                                <div id="error-try-text" class="m-alert__text">
+                                    &nbsp;No se recomienda en caso el formato del código de alumno coincida con el formato del documento de indentidad. Para estos casos se priorizará el código de usuario.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Informaci&oacute;n del cliente que realizó el pago:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="ClientDocumentStartIndex"></label>
+                            <input asp-for="ClientDocumentStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+
+                        <div class="col-md-2 m-form__group-sub">
+                            <label asp-for="ClientNameStartIndex"></label>
+                            <input asp-for="ClientNameStartIndex" class="form-control m-input" required min="0" autocomplete="off" placeholder="Nro de columna">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="m-form__section m-form__section--last">
+                    <div class="m-form__heading">
+                        <h3 class="m-form__heading-title">Comsisión por transacción:</h3>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-md-4">
+                            <label asp-for="TransactionConceptId" class="required-form-label"></label>
+                            <select asp-for="TransactionConceptId" class="form-control" id="transactionFeeConceptSelect2"></select>
+                        </div>
+                        <div class="m-form__group-sub col-md-2">
+                            <label asp-for="TransactionFee" class="required-form-label"></label>
+                            <input asp-for="TransactionFee" class="form-control" type="number" min="0" step="0.01" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="EntityLoadFormat" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="~/js/areas/admin/entityloadformat/create.js" asp-append-version="true"></script>
+}
+

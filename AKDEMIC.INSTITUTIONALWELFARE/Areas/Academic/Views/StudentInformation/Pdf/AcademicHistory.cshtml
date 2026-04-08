@@ -1,0 +1,630 @@
+﻿@model AKDEMIC.INSTITUTIONALWELFARE.Areas.Academic.ViewModels.StudentInformation.PdfViewModels.AcademicHistoryPdfViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="~/css/pages/pdf/academichistorypdf.css" />
+    <style>
+
+
+        body {
+            font-family: Arial;
+        }
+
+        .document-header {
+            text-align: center;
+            height: auto;
+            width: 100%;
+        }
+
+        * {
+            font-family: Arial;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: Calibri;
+            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+            margin-block-start: 0 !important;
+            margin-block-end: 0 !important;
+        }
+
+        .institution-title {
+            font-weight: bold;
+            font-size: xx-large;
+            text-transform: uppercase;
+        }
+
+        h3.area-title1 {
+            font-weight: 600;
+            font-size: larger;
+            margin-top: 3px !important;
+        }
+
+        h3.area-title2 {
+            font-weight: 600;
+            font-size: medium;
+        }
+
+        .logo-container {
+            float: left;
+            width: 100px;
+            margin-left: 20px;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+        }
+
+        .logo-container2 {
+            float: right;
+            width: 100px;
+            margin-top: -200px;
+            margin-left: 20px;
+            /*position: absolute;*/
+            /*top: 5px;*/
+            /*left: 5px;*/
+        }
+
+        .logo2 {
+            width: 100%;
+            height: auto;
+        }
+
+        .logo {
+            width: 100%;
+            height: auto;
+        }
+
+        .barcode {
+            width: 100%;
+        }
+
+        .barcode-object {
+            width: 50%;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        td, th {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+        }
+
+        .wrap {
+            width: 5%;
+            white-space: nowrap;
+        }
+
+        .student-info {
+            margin-top: 5px;
+        }
+
+        .student-info-title {
+            text-transform: uppercase;
+            font-size: xx-large;
+            text-align: center;
+            margin-left: 5px;
+            font-weight: normal;
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+
+        .student-info-table {
+            border-collapse: collapse;
+            border: 1px solid black;
+            width: 80%;
+        }
+
+            .student-info-table td {
+                border: 1px solid black;
+            }
+
+            .student-info-table .label {
+                background-color: lightgray;
+                font-size: 8px;
+            }
+
+            .student-info-table td {
+                font-size: 8px;
+            }
+
+        .academic-history {
+            margin-top: 5px;
+        }
+
+        .academic-history-title {
+            font-size: large;
+            text-transform: uppercase;
+            margin-left: 5px;
+            font-weight: normal;
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+
+        .academic-history-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+            .academic-history-table th {
+                background-color: lightgray;
+                font-weight: lighter;
+            }
+
+            .academic-history-table td, .academic-history-table th {
+                border: 1px solid black;
+            }
+
+            .academic-history-table td {
+                font-size: small;
+            }
+
+            .academic-history-table tr {
+                page-break-inside: avoid;
+            }
+
+            .academic-history-table tfoot {
+                display: table-row-group; /* fix: footer repeat each page */
+            }
+
+        .director-signature {
+            margin-top: 10px;
+        }
+
+        td.center {
+            text-align: center;
+        }
+
+        .academic-history-footer {
+            font-size: small;
+            text-transform: uppercase;
+        }
+
+            .academic-history-footer td {
+                border: 0;
+                padding-left: 5px;
+            }
+
+        .director-signature {
+            margin-top: 200px;
+            border-top: 2px solid black;
+            text-align: center;
+            width: 30%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .signature-text {
+            text-align: center;
+            width: 40%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+            .signature-text p {
+                font-size: x-small;
+                margin-block-start: 0;
+                margin-block-end: 0;
+            }
+
+        .document-footer {
+            font-style: italic;
+            font-size: medium;
+            margin-top: 20px;
+            margin-bottom: 0;
+        }
+
+        table > tr {
+            page-break-inside: avoid;
+        }
+
+        .transparenttd {
+            border-color: transparent;
+            background-color: white;
+            color: transparent
+        }
+    </style>
+    @if (string.IsNullOrEmpty(Model.JsPath))
+    {
+        <script src="~/js/lib/jsbarcode/JsBarcode.all.min.js"></script>
+    }
+    else
+    {
+        <script src="@Model.JsPath"></script>
+    }
+</head>
+<body>
+    <header class="document-header">
+        <div class="document-title">
+            <h1 class="institution-title">@GeneralHelpers.GetInstitutionName()</h1>
+            <h3 class="area-title1">FACULTAD DE @Model.StudentInfo.Faculty.ToUpper()</h3>
+            <h3 class="area-title2">ESCUELA PROFESIONAL DE @Model.StudentInfo.CareerName.ToUpper()</h3>
+        </div>
+        <div class="logo-container">
+            @if (string.IsNullOrEmpty(Model.ImagePathLogo))
+            {
+                <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo-report.png" />
+            }
+            else
+            {
+                <img class="logo" src="@Model.ImagePathLogo" />
+            }
+        </div>
+    </header>
+    @*<div class="barcode">
+            <svg id="barcode-object" class="barcode-object"></svg>
+        </div>*@
+    <div class="student-info">
+        <h3 class="student-info-title">HISTORIAL ACADEMICO</h3>
+        <table class="student-info-table">
+            <tr>
+                <td colspan="2" class="label">NUMERO DE MATRICULA</td>
+                <td colspan="3" class="label">APELLIDOS Y NOMBRES</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="">@Model.StudentInfo.StudentCode</td>
+                <td colspan="3" class="">@Model.StudentInfo.StudentName</td>
+            </tr>
+            <tr>
+                <td colspan="5" class="label">ESPECIALIDAD / MENCION</td>
+            </tr>
+            <tr>
+                <td colspan="5" class="">@Model.StudentInfo.StudentRegime</td>
+            </tr>
+            <tr>
+                <td class="label">AÑO DE INGRESO</td>
+                <td class="label">MODALIDAD DE INGRESO</td>
+                <td class="label">NRO DE INSCRIPCION</td>
+                <td class="label">PUNTAJE / SOBRE</td>
+                <td class="label">ORDEN / SOBRE</td>
+            </tr>
+            <tr>
+                <td class="">@Model.StudentInfo.IncomeYear</td>
+                <td class="">@Model.StudentInfo.Modality</td>
+                <td class="">@Model.StudentInfo.RegisterNumber</td>
+                <td class="">@Model.StudentInfo.Score</td>
+                <td class="">@Model.StudentInfo.Position</td>
+            </tr>
+            <tr>
+                <td class="label">INGRESADO POR</td>
+                <td colspan="2" class="label">REVISADO POR</td>
+                <td class="label">FIRMA DEL ESTUDIANTE</td>
+                <td class="label">OBSERVACIONES</td>
+            </tr>
+            <tr style="height:60px">
+                <td class=""></td>
+                <td colspan="2" class=""></td>
+                <td class=""></td>
+                <td class=""></td>
+            </tr>
+        </table>
+        @if (!string.IsNullOrEmpty(Model.StudentInfo.Image))
+        {
+            <div class="logo-container2">
+                <img class="logo2" src="@Model.StudentInfo.Image" />
+            </div>
+        }
+        @*<table class="student-info-table">
+                <tr>
+                    <td class="label">CODIGO/DNI</td>
+                    <td>@Model.StudentInfo.StudentCode / @Model.StudentInfo.StudentDni</td>
+                    <td class="label">SEDE/LUGAR</td>
+                    <td>@Model.StudentInfo.CampusName</td>
+                </tr>
+                <tr>
+                    <td class="label">ESTUDIANTE</td>
+                    <td>@Model.StudentInfo.StudentName</td>
+                    <td class="label">CURRICULA</td>
+                    <td>@Model.StudentInfo.CurriculumCode</td>
+                </tr>
+                <tr>
+                    <td class="label">ESCUELA PROFESIONAL</td>
+                    <td>@Model.StudentInfo.CareerName</td>
+                    <td class="label">REGIMEN</td>
+                    <td>@Model.StudentInfo.StudentRegime</td>
+                </tr>
+            </table>*@
+    </div>
+    <div class="academic-history">
+        @*<h3 class="academic-history-title">DETALLE DE CURSOS</h3>*@
+        @{
+            var headNumber = Model.AcademicYears.Max(ay => ay.Courses.Count == 0 ? 0 : ay.Courses.Max(c => c.AcademicHistories.Count()));
+        }
+        <table class="academic-history-table">
+            <thead>
+                <tr>
+                    @*<th class="wrap">CICLO</th>*@
+                    <th>CODIGO</th>
+                    <th>CURSO</th>
+                    <th>CRED</th>
+                    @for (var i = 0; i < headNumber; ++i)
+                    {
+                        <th>NOTA</th>
+                        <th>AÑO-PER</th>
+                    }
+                    <th>ACTA</th>
+                    <th>FECHA</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{var group = 0;}
+                @{var row = 0;}
+                @foreach (var academicYear in Model.AcademicYears)
+                {
+                    if (group != academicYear.AcademicYearNumber)
+                    {
+                        group = academicYear.AcademicYearNumber;
+                        row = Model.AcademicYears.Where(x => x.AcademicYearNumber == group).Count();
+
+                        <tr style="border:unset;font-size:12px">
+                            <th colspan="@( 5 + (headNumber * 2) )" style="text-align:left;border:unset">SEMESTRE: @ConstantHelpers.ACADEMIC_YEAR.TEXT[group].ToUpper()</th>
+                        </tr>
+                    }
+                    foreach (var course in academicYear.Courses)
+                    {
+                        if (course.AcademicHistories != null && course.AcademicHistories.Any())
+                        {
+                            <tr>
+                                @*<td class="center">@academicYear.AcademicYearNumber.ToString("D2")</td>*@
+                                <td>@course.Code</td>
+                                <td>@course.Name</td>
+                                <td class="center">@course.Credits</td>
+                                @foreach (var academicHistory in course.AcademicHistories)
+                                {
+                                    <td class="center">@(academicHistory.IsValidated ? "CV" : academicHistory.Withdrawn ? "RET" : academicHistory.Grade.ToString())</td>
+                                    <td class="center">@academicHistory.Term</td>
+                                }
+                                @for (var i = 0; i < headNumber - course.AcademicHistories.Count(); ++i)
+                                {
+                                    <td class="center">---</td>
+                                    <td class="center">---</td>
+                                }
+                                <td>@course.EvaluationReports?.GeneratedId.ToString().PadLeft(6, '0')</td>
+                                <td class="center">@course.EvaluationReports?.CreatedAt.ToLocalDateFormat()</td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+            <tbody class="elective-courses">
+                @foreach (var elective in Model.AcademicYears.SelectMany(ay => ay.Courses.Where(c => c.IsElective && c.AcademicHistories != null && c.AcademicHistories.Any())))
+                {
+                    <tr>
+                        <td>EL</td>
+                        <td>@elective.Code</td>
+                        <td>@elective.Name</td>
+                        <td>@elective.Credits</td>
+                        @foreach (var academicHistory in elective.AcademicHistories)
+                        {
+                            <td>@(academicHistory.IsValidated ? "CV" : academicHistory.Withdrawn ? "RET" : academicHistory.Grade.ToString()) /@academicHistory.Term</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+            <tfoot class="academic-history-footer">
+                <tr>
+                    <td colspan="@(headNumber + 4)">
+                        CREDITOS APROBADOS: @Model.AcademicYears.Sum(ay => ay.Courses.Where(c => c.AcademicHistories.Any(ah => ah.Approved)).Sum(c => c.Credits))
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+        @*  *@
+        <br />
+        <table class="academic-history-table">
+            <thead>
+                <tr>
+                    <th>AÑOS ACADEMICOS</th>
+                    @{ var before = ""; }
+                    @foreach (var deta in Model.Details)
+                    {
+                        var colspan = Model.Details.Where(x => x.Year == deta.Year).Count();
+                        if (before != deta.Year.ToString())
+                        {
+                            before = deta.Year.ToString();
+                            <th colspan="@colspan" style="text-align:center">@deta.Year</th>
+                        }
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>DATOS PARCIALES</strong> </td>
+                    @foreach (var deta in Model.Details)
+                    {
+                        <td style="text-align:center"><strong>@deta.Number</strong></td>
+                    }
+                </tr>
+                <tr>
+                    <td>CREDITOS CURSADOS</td>
+                    @foreach (var deta in Model.Details)
+                    {
+                        <td style="text-align:center">@deta.TotalCredits</td>
+                    }
+                </tr>
+                <tr>
+                    <td>CREDITOS APROBADOS</td>
+                    @foreach (var deta in Model.Details)
+                    {
+                        <td style="text-align:center">@deta.ApprovedCredits</td>
+                    }
+                </tr>
+                <tr>
+                    <td>PUNTAJE SEMESTRAL</td>
+                    @foreach (var deta in Model.Details)
+                    {
+                        <td style="text-align:center">-</td>
+                    }
+                </tr>
+                <tr>
+                    <td>PROMEDIO PONDERADO SEMESTRAL</td>
+                    @foreach (var deta in Model.Details)
+                    {
+                        <td style="text-align:center">@deta.Average</td>
+                    }
+                </tr>
+                <tr>
+                    <td><strong>DATOS ACUMULATIVOS</strong></td>
+                    <td colspan="20"></td>
+                    @*@foreach (var deta in Model.Details)
+                        {
+                        }*@
+                </tr>
+                <tr>
+                    <td>CREDITOS CURSADOS</td>
+                    @{var totalaccumulated = 0.0M; }
+                    @for (int i = 0; i < Model.Details.Count(); i++)
+                    {
+                        <td style="text-align:center">@(totalaccumulated = totalaccumulated + Model.Details[i].TotalCredits)</td>
+                    }
+                </tr>
+                <tr>
+                    <td>CREDITOS APROBADOS</td>
+                    @{var totalapproved = 0.0M; }
+                    @for (int i = 0; i < Model.Details.Count(); i++)
+                    {
+                        <td style="text-align:center">@(totalapproved = totalapproved + Model.Details[i].ApprovedCredits)</td>
+                    }
+                </tr>
+                <tr>
+                    <td>PUNTAJE ACUMULATIVO</td>
+                    @for (int i = 0; i < Model.Details.Count(); i++)
+                    {
+                        <td style="text-align:center">-</td>
+                    }
+                </tr>
+                <tr>
+                    <td>PROMEDIO PONDERADO ACUMULATIVO</td>
+                    @{ var totalaverage = 0M;}
+                    @for (int i = 0; i < Model.Details.Count(); i++)
+                    {
+                        @if (i == 0)
+                        {
+                            totalaverage = Model.Details[i].Average;
+                        }
+                        else
+                        {
+                            totalaverage = ((totalaverage + Model.Details[i].Average) / 2);
+                        }
+                        <td style="text-align:center;border:1px solid black">@totalaverage.ToString("0.00")</td>
+                    }
+                </tr>
+            </tbody>
+        </table>
+
+        <br />
+        @*  *@
+
+        <div style="text-align:center">
+            <strong>Resumen de notas</strong>
+        </div>
+        <table class="" style="font-size: 13px;
+    width: 100%;
+    padding: 13px;
+    padding-right: 10px;
+    padding-left: 10px;
+    border-collapse: collapse;page-break-inside: avoid;">
+            <colgroup span="1"></colgroup>
+            <colgroup span="2"></colgroup>
+            <colgroup span="2"></colgroup>
+            <tr style="border:1px solid black">
+                <th style="border:1px solid black" colspan="1" scope="colgroup"></th>
+                <th style="border:1px solid black" colspan="5" scope="colgroup">DATOS PARCIALES</th>
+                <th style="border:1px solid black" colspan="5" scope="colgroup"> DATOS ACUMULATIVOS</th>
+            </tr>
+            <tr style="border:1px solid black">
+
+                <th style="border:1px solid black"> Año - Per </th>
+                @* parciales *@
+
+                <th style="border:1px solid black"> C Cu</th>
+                <th style="border:1px solid black"> C Ap</th>
+                <th style="border:1px solid black"> C Ds</th>
+                <th style="border:1px solid black">
+                    Ptje
+                </th>
+
+                <th style="border:1px solid black"> PPS </th>
+                @* acumulativos *@
+
+                <th style="border:1px solid black">
+                    C Cu
+                </th>
+                <th style="border:1px solid black"> C Ap</th>
+                <th style="border:1px solid black"> C Ds</th>
+                <th style="border:1px solid black">
+                    Ptje
+                </th>
+
+                <th style="border:1px solid black"> PPA </th>
+
+            </tr>
+            @{
+                var totalaccumulated2 = 0.0M;
+                var totalapproved2 = 0.0M;
+                var totaldisapproved2 = 0.0M;
+                var totalaverage2 = 0M;
+            }
+            @for (int i = 0; i < Model.Details.Count(); i++)
+            {
+                <tr style="border:1px solid black">
+                    <td style="text-align:center;border:1px solid black">@Model.Details[i].Term</td>
+
+                    @* parciales *@
+
+                    <td style="text-align:center;border:1px solid black">@Model.Details[i].TotalCredits</td>
+                    <td style="text-align:center;border:1px solid black">@Model.Details[i].ApprovedCredits</td>
+                    <td style="text-align:center;border:1px solid black">@Model.Details[i].DisapprovedCredits</td>
+                    <td style="text-align:center;border:1px solid black">--</td>
+                    <td style="text-align:center;border:1px solid black">@Model.Details[i].Average</td>
+
+                    @* acumulativos *@
+
+                    <td style="text-align:center;border:1px solid black">@(totalaccumulated2 = totalaccumulated2 + Model.Details[i].TotalCredits)</td>
+                    <td style="text-align:center;border:1px solid black">@(totalapproved2 = totalapproved2 + Model.Details[i].ApprovedCredits)</td>
+                    <td style="text-align:center;border:1px solid black">@(totaldisapproved2 = totaldisapproved2 + Model.Details[i].DisapprovedCredits)</td>
+                    <td style="text-align:center;border:1px solid black">--</td>
+                    @if (i == 0)
+                    {
+                        totalaverage2 = Model.Details[i].Average;
+                    }
+                    else
+                    {
+                        totalaverage2 = ((totalaverage2 + Model.Details[i].Average) / 2);
+                    }
+                    <td style="text-align:center;border:1px solid black">@totalaverage2.ToString("0.00")</td>
+                </tr>
+            }
+        </table>
+
+        @*  *@
+    </div>
+    @*<div class="director-signature">
+            </div>
+            <div class="signature-text">
+                    <p>DIRECCION DE ACTIVIDADES Y SERVICIOS ACADEMICOS</p>
+                    <p>UNIDAD DE REGISTRO CENTRAL</p>
+                </div>
+        @Model.Today.Day de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[Model.Today.Month] del @Model.Today.Year
+        <footer class="document-footer">
+                URC / @Model.Today.Day de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[Model.Today.Month] del @Model.Today.Year
+            </footer>*@
+    <script>
+        JsBarcode("#barcode-object", "@Model.StudentInfo.StudentCode", {
+            textAlign: "left",
+            format: "CODE39",
+            height: 50,
+            fontSize: 16,
+            font: "Arial"
+        });
+    </script>
+</body>
+</html>

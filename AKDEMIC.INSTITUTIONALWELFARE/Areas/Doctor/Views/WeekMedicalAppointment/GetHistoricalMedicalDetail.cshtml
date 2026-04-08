@@ -1,0 +1,471 @@
+﻿@using AKDEMIC.INSTITUTIONALWELFARE.Areas.Admin.Models.InstitutionalWelfareViewModels;
+@model PsychologicalRecordViewModel
+
+@{
+    ViewData["Title"] = "Cita";
+    ViewData["SubTitle"] = "Cita";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Horario de citas" , Url = Url.Action("Index","WeekMedicalAppointment")} ,
+new BreadcrumbViewData { Name = ViewData["SubTitle"].ToString() }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "WeekMedicalAppointment", new { area = "Doctor" });
+}
+<div class="m-portlet">
+    <div class="m-portlet__body">
+
+        <input id="DoctorView" type="hidden" name="DoctorView" value="@Model.DoctorView" />
+        <input id="CurrentPsychologicalDiagnostic" type="hidden" name="CurrentPsychologicalDiagnostic" value="@Model.currenthistoricaldiagnostic" />
+        <input asp-for="MedicalAppointmet" type="hidden" />
+        <input asp-for="UserId" type="hidden" />
+        <div class="m-portlet m-portlet--tabs m-portlet--primary m-portlet--head-solid-bg">
+            <div class="m-portlet__head" style="padding:inherit;">
+                <div class="m-portlet__head-tools">
+                    <ul class="nav nav-tabs m-tabs-line m-tabs-line--primary" role="tablist">
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link active show" data-toggle="tab" href="#m_tabs_12_1" role="tab" aria-selected="false">
+                                <i class="la la-file-text-o"></i> Detalle de la cita
+                            </a>
+                        </li>
+                        <li class="nav-item m-tabs__item">
+                            <a class="nav-link m-tabs__link" data-toggle="tab" href="#m_tabs_12_2" role="tab" aria-selected="true">
+                                <i class="la la-clipboard"></i> Historial de citas
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="m-portlet__body">
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="m_tabs_12_1" role="tabpanel">
+
+                        @if (!Model.IsTestFinished)
+                        {
+                            <div style="text-align:right;">
+                                <a asp-area="Welfare" asp-controller="PsychologyTestExam" asp-action="Index" asp-route-Id="@Model.Id" class="btn btn-primary m-btn m-btn--air m-btn--icon btn-addsubject">
+                                    <span>
+                                        <span>Test Psicológica</span>
+                                    </span>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="text-align:right;">
+                                <button class="btn btn-primary  m-btn m-btn--air m-btn--icon" disabled> Test realizado</button>
+                            </div>
+                        }
+
+                        <form id="medical-form">
+                            <input id="Id" name="Id" type="hidden" value="@Model.Id" />
+                            <h3 class="m-form__heading-title">1. Datos Generales</h3>
+
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-8">
+                                            <label for="fullname">Apellidos y Nombres:</label>
+                                            <input id="Fullname" name="Fullname" type="text" class="form-control m-input" autocomplete="off" value="@Model.FullName" disabled>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label for="Age">Edad:</label>
+                                            <input id="Age" name="Age" type="text" class="form-control m-input" autocomplete="off" value="@Model.Age" disabled>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <label for="Sex"> Sexo:</label>
+                                            <input id="Sex" name="Sex" type="text" class="form-control m-input" autocomplete="off" value="@Model.Sex" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <label for="BirthDay">Fecha de Nacimiento:</label>
+                                            <input id="BirthDay" name="BirthDay" type="text" class="form-control m-input" autocomplete="off" value="@Model.Birthday" disabled>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <label for="DNI:">DNI:</label>
+                                            <input id="DNI" name="DNI" type="text" class="form-control m-input" autocomplete="off" value="@Model.DNI" disabled>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <label for="UserName"> Código:</label>
+                                            <input id="UserName" name="UserName" type="text" class="form-control m-input" autocomplete="off" value="@Model.UserName" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <label for="ComeFrom">Lugar de Nacimiento:</label>
+                                            <input id="ComeFrom" name="ComeFrom" type="text" class="form-control m-input" autocomplete="off" value="@Model.ComeFrom" disabled>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <label for="CurrentAddress:">Domicilio Actual:</label>
+                                            <input id="CurrentAddress" name="CurrentAddress" type="text" class="form-control m-input" autocomplete="off" value="@Model.CurrentAddress" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        @if (Model.UserType == ConstantHelpers.USER_TYPES.STUDENT)
+                                        {
+                                            <div class="col-lg-4">
+                                                <label for="CareerName">Escuela Profesional:</label>
+                                                <input id="CareerName" name="CareerName" type="text" class="form-control m-input" value="@Model.CareerName" autocomplete="off" disabled>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label for="Cycle:">Ciclo:</label>
+                                                <input id="Cycle" name="Cycle" type="text" class="form-control m-input" value="@Model.Cycle" autocomplete="off" disabled>
+                                            </div>
+                                        }
+                                        else if (Model.UserType == ConstantHelpers.USER_TYPES.TEACHER)
+                                        {
+                                            <div class="col-lg-4">
+                                                <label for="AcademicDepartment">Departamento Académico:</label>
+                                                <input id="AcademicDepartment" name="AcademicDepartment" type="text" class="form-control m-input" value="@Model.AcademicDepartment" autocomplete="off" disabled>
+                                            </div>
+                                        }
+
+                                        <div class="col-lg-4">
+                                            <label for="Phone"> Celular:</label>
+                                            <input id="Phone" name="Phone" type="text" class="form-control m-input" value="@Model.Phone" autocomplete="off" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="padding:15px; display:inline-block;" class="m-form__heading-title">2. Motivo de Consulta</h3>
+                            <button type="button" style="margin-top: -5px;margin-left: -10px;" class="btn btn-primary btn-mc"><i class="la la-plus"></i></button>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+
+                                    <div class="m-datatable_consult_reason"></div>
+
+                                </div>
+                            </div>
+
+
+
+                            <h3 style="padding:15px; display:inline-block;" class="m-form__heading-title">3. Antecedentes Personales</h3>
+                            <button style="margin-top: -5px;margin-left: -10px;" class="btn btn-primary btn-ap"><i class="la la-plus"></i></button>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="m-datatable_personal_history"></div>
+                                </div>
+                            </div>
+
+                            <h3 style="padding:15px; display:inline-block;" class="m-form__heading-title">4. Historia Familiar</h3>
+                            <button style="margin-top: -5px;margin-left: -10px;" class="btn btn-primary btn-hf"><i class="la la-plus"></i></button>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="m-datatable_family_history"></div>
+                                </div>
+                            </div>
+
+                            <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">5. Observación de la conducta</h3>
+                            <button style="margin-top: -5px;margin-left: -10px;" class="btn btn-primary btn-oc"><i class="la la-plus"></i></button>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="m-datatable_observations"></div>
+                                </div>
+                            </div>
+
+
+                            <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">6. Historial de Test Psicológicos</h3>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="m-datatable_test_psicology"></div>
+                                </div>
+                            </div>
+
+                            <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">7. Impresión Diagnóstica</h3>
+                            <button style="margin-top: -5px;margin-left: -10px;" class="btn btn-primary btn-di"><i class="la la-plus"></i></button>
+                            <div class="form-group m-form__group row">
+                                <div class="col-lg-6">
+                                    <div class="m-datatable_diagnostic_impressions"></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="m-datatable_current_test"></div>
+                                </div>
+                            </div>
+
+                            <h3 style="padding:15px;display:inline-block;" class="m-form__heading-title">8. Historial de diagnósticos psicológicos</h3>
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="m-datatable_historical_diagnostics"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group m-form__group">
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-12" style="text-align:left">
+                                            <h3 style="display:inline-block;" class="m-form__heading-title">9. Seguimiento del usuario</h3>
+                                            <label style="display: block;" for="select-historical-diagnostics">Seleccionar diagnóstico psicológico</label>
+                                            <select class="m-select2" id="select-historical-diagnostics" required></select>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-12" style="margin-top: 28px;">
+                                    <div class="row">
+                                        <div class="col-lg-12" style="text-align:left">
+                                            <b>¿El usuario esta rehabilitado ?</b>
+                                            <input asp-for="IsRehabilitaded" type="checkbox">
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-12" style="text-align:right; margin-top: 20px;">
+                                            <button type="submit" class="btn btn-primary" id="btn-save-all"> Finalizar Cita </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                    <div class="tab-pane " id="m_tabs_12_2" role="tabpanel">
+                        <div class="m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                            <div class="row align-items-center">
+                                <div class="col-xl-8 order-2 order-xl-1">
+                                    <div class="row">
+                                        <div class="form-group m-form__group col-xl-4">
+                                            <label>&emsp;</label>
+                                            <div class="m-input m-input-icon m-input-icon--left">
+                                                <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                                <span class="m-input-icon__icon m-input-icon__icon--left">
+                                                    <span><i class="la la-search"></i></span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-datatable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal_consult_reason" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Motivo de Consulta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_consult_reason" method="post">
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Motivo de Consulta*</label>
+                                <textarea style="margin-top: 0px;  margin-bottom: 0px; height: 187px;  resize: none;" type="text" name="Description" class="form-control m-input" required></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_personal_history" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Antecedentes Personales</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_personal_history" method="post">
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Antecedente Personal*</label>
+                                <textarea style="margin-top: 0px;  margin-bottom: 0px; height: 187px;  resize: none;" type="text" name="Description" class="form-control m-input" required></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_family_history" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Historia Familiar</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_family_history" method="post">
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Historia Familiar*</label>
+                                <textarea style="margin-top: 0px;  margin-bottom: 0px; height: 187px;  resize: none;" type="text" name="Description" class="form-control m-input" required></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_observations" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Observaciones</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_observations" method="post">
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Observación*</label>
+                                <textarea style="margin-top: 0px;  margin-bottom: 0px; height: 187px;  resize: none;" type="text" name="Description" class="form-control m-input" required></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_diagnostic_impressions" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Impresión Diagnóstica</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form_diagnostic_impressions" method="post">
+
+                    <div class="form-group m-form__group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Impresión Diagnóstica*</label>
+                                <textarea style="margin-top: 0px;  margin-bottom: 0px; height: 187px;  resize: none;" type="text" name="Description" class="form-control m-input" required></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_test_psychologic_detail" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalle del test psicológico</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-datatable_test_psicology_detail"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_test_psychologic_detail_point" tabindex="-1" role="dialog" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Puntuación del test psicológico</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-datatable_test_psicology_detail_point"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/doctor/weekmedicalappointment/detailMedical.js" asp-append-version="true"></script>
+    <script src="~/js/areas/admin/institutionalwelfare/indexpsychological.js" asp-append-version="true"></script>
+
+}

@@ -1,0 +1,190 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.ReportEnrollmentViewModels.AcademicSummaryByModalityDetailViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            <div class="title">@Model.SuperiorText</div>
+        </div>
+        <div class="title-container">
+            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>
+        </div>
+    </div>
+
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;" class="negrita">
+            REPORTE DE MATRICULADOS POR MODALIDAD
+        </p>
+        <br />
+        <p style="margin:0px;text-align:left" class="negrita">PERIODO:&emsp;@Model.Term</p>
+        <p style="margin:0px;text-align:left" class="negrita">FACULTAD:&emsp;@Model.Faculty</p>
+        <p style="margin:0px;text-align:left" class="negrita">ESCUELA PROFESIONAL:&emsp;@Model.Career</p>
+    </div>
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+
+                <th style="background-color:lightgray" class="border">Cod</th>
+                @*<th style="background-color:lightgray" class="border">Semestre</th>*@
+                <th style="background-color:lightgray" class="border">Nombre Curso</th>
+                <th style="background-color:lightgray" class="border">Reg</th>
+                <th style="background-color:lightgray" class="border">3ra</th>
+                <th style="background-color:lightgray" class="border">4ta</th>
+                <th style="background-color:lightgray" class="border">5ta</th>
+                <th style="background-color:lightgray" class="border">6ta</th>
+                <th style="background-color:lightgray" class="border">7ma</th>
+                <th style="background-color:lightgray" class="border">8va</th>
+                <th style="background-color:lightgray" class="border">Obs</th>
+                <th style="background-color:lightgray" class="border">Dir</th>
+                <th style="background-color:lightgray" class="border">Esp</th>
+                <th style="background-color:lightgray" class="border">Total</th>
+            </tr>
+            @{var group = "";}
+            @for (int i = 0; i < Model.Details.Count; i++)
+            {
+                if (group != Model.Details[i].GroupingName)
+                {
+                    group = Model.Details[i].GroupingName;
+
+                    <tr style="">
+                        <th style="text-align:left;background-color:lightgray" class="border" colspan="21">@Model.Details[i].GroupingName</th>
+                    </tr>
+                }
+                <tr>
+                    <td class="border" style="text-align:left">@Model.Details[i].CourseCode</td>
+                    @*<td class="border">@Model.Details[i].AcademicYear</td>*@
+                    <td class="border">@Model.Details[i].CourseName</td>
+                    <td class="border">@Model.Details[i].Regular</td>
+                    <td class="border">@Model.Details[i].Third</td>
+                    <td class="border">@Model.Details[i].Fourth</td>
+                    <td class="border">@Model.Details[i].Fifth</td>
+                    <td class="border">@Model.Details[i].Sixth</td>
+                    <td class="border">@Model.Details[i].Seventh</td>
+                    <td class="border">@Model.Details[i].Eighth</td>
+                    <td class="border">@Model.Details[i].Observed</td>
+                    <td class="border">@Model.Details[i].Dir</td>
+                    <td class="border">@Model.Details[i].Esp</td>
+                    <td class="border">@Model.Details[i].Total</td>
+                </tr>
+            }
+
+            @if (Model.Details.Count == 0)
+            {
+                <tr>
+                    <td colspan="13" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,122 @@
+﻿@{
+    ViewBag.Title = "Gestión de Subtipos de Carga";
+    ViewData["Breadcrumbs"] = new[] {
+    new BreadcrumbViewData { Name = "Tipos de Carga" }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-6">
+                                <label>Tipo de carga</label>
+                                <select id="select_teaching_load_type" class="m-select2"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <button id="btn_add_subtype" class="btn btn-sm btn-primary m-btn m-btn--icon">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo Subtipo de Carga</span>
+                            </span>
+                        </button>
+                        <div class="m-separator m-separator--dashed d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-hover table-striped table-bordered" id="ajax_datatable"></table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_subtype" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Subtipo de Carga</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="form_subtype">
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Tipo de Carga</label>
+                            <select name="TeachingLoadTypeId" class="form-control m-select2" required></select>
+                        </div>
+                    </div>
+
+                    <div class="m-form__group form-group row">
+                        <label class="col-5 col-form-label required-form-label">¿Horas Fijas?</label>
+                        <div class="col-7">
+                            <span class="m-switch">
+                                <label>
+                                    <input type="checkbox" name="FixedTime" value="true">
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label form-control-label">Hora Min.</label>
+                            <input class="form-control" type="number" step="1" min="0" name="MinHours" required />
+                        </div>
+                        <div class="m-form__group-sub col-lg-6">
+                            <label class="required-form-label form-control-label">Hora Máx.</label>
+                            <input class="form-control" type="number" step="1" min="0" name="MaxHours" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label class="required-form-label form-control-label">Nombre</label>
+                            <input class="form-control" name="Name" required />
+                        </div>
+                    </div>
+
+                    <div class="m-form__group form-group row div_enabled_subtype d-none">
+                        <label class="col-5 col-form-label required-form-label">¿Habilitado?</label>
+                        <div class="col-7">
+                            <span class="m-switch">
+                                <label>
+                                    <input type="checkbox" name="Enabled" disabled value="true">
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/areas/admin/teaching-load-sub-type/index.js" asp-append-version="true"></script>
+}
+

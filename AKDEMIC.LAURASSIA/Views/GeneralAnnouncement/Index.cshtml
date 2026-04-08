@@ -1,0 +1,244 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.GeneralAnnouncementViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@{
+    ViewBag.Title = "Index";
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Section = "Announcements";
+}
+@section angular{
+    <script src="~/app/admin/general-announcement/index.js" asp-append-version="true"></script>
+}
+@section scripts{
+    <script src="~/assets/vendors/moment/min/moment.min.js"></script>
+    <script src="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/shared/shared-functions.js"></script>
+}
+@section styles{
+    <link href="~/assets/vendors/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="~/assets/common/css/source/vendors/eonasdan-bootstrap-datetimepicker.css" rel="stylesheet" />
+
+    <style>
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 75%;
+        }
+    </style>
+    @*<style>
+        .modal {
+            text-align: center;
+            padding: 0 !important;
+        }
+
+            .modal:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -4px;
+            }
+
+        .modal-dialog {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            width: 75%;
+        }
+
+        table.dataTable.nowrap th, table.dataTable.nowrap td {
+            white-space: pre-line;
+        }
+    </style>*@
+}
+
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li class="breadcrumb-active"><a href="#">@SharedLocalizer["GeneralAnnouncement"]</a></li>
+        </ul>
+    </div>
+    <div class="page-content-inner">
+        <section class="panel" style="background:#ffffff">
+            <div class="panel-heading">
+                <div class="pull-right">
+                    <a class="btn btn-custom btn-sm" data-toggle="modal" data-target="#add">@SharedLocalizer["Create"]</a>
+                </div>
+                <h3> @SharedLocalizer["GeneralAnnouncement"]</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="table-responsive">
+                        <table id="AnnouncementTable" class="table table-hover nowrap" style="width:100% !important">
+                            <thead>
+                                <tr>
+                                    <th>@SharedLocalizer["Title"]</th>
+                                    <th>@SharedLocalizer["Content"]</th>
+                                    <th>@SharedLocalizer["Start"]</th>
+                                    <th>@SharedLocalizer["End"]</th>
+                                    <th>@SharedLocalizer["Type"]</th>
+                                    <th>@SharedLocalizer["State"]</th>
+                                    <th>@SharedLocalizer["Options"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.LstAnnouncement)
+                                {
+                                <tr>
+                                    <td>@item.Title</td>
+                                    <td>@item.Content</td>
+                                    <td>@item.DateBegin</td>
+                                    <td>@item.DateEnd</td>
+                                    <td>
+                                        @(item.Type == AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER ? SharedLocalizer["AddProfessor"].Value : item.Type == AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT ? SharedLocalizer["AddStudent"].Value : SharedLocalizer["AddEverybody"].Value)
+                                    </td>
+                                    <td>
+                                        @if (item.State == AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ESTADO_ACTIVO)
+                                            {
+                                        <label class="label label-success">@SharedLocalizer["Enabled"]</label>
+                                            }
+                                            else
+                                            {
+                                        <label class="label label-danger">@SharedLocalizer["Disabled"]</label>
+                                            }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("EditGeneralAnnouncement","GeneralAnnouncement", new { GeneralAnnouncementId = item.Id })" title="@SharedLocalizer["Edit"]"><i class="fa fa-2x fa-edit" style="font-size:18px"></i></a>
+                                        <a href="#" class="delete-element" data-answer="@SharedLocalizer["DeleteAnswer"]" data-subtitle="@SharedLocalizer["DeleteSubtitle"]" data-title="@SharedLocalizer["DeleteTitle"]" data-url="@Url.Action("DeleteAnnouncement","GeneralAnnouncement", new { AnnouncementId = item.Id })" title="@SharedLocalizer["Delete"]"><i class="fa fa-2x fa-trash" style="font-size:18px"></i></a>
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div ng-controller="index" class="modal fade modal-size-large" id="add" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="form-horizontal">
+                <form class="modal-content" ng-submit="submit();">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" style="color: #FFF"><i class="icmn-plus2"></i>&nbsp;&nbsp;@SharedLocalizer["AddAnnouncement"]</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["AddAnnouncementTitle"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <input type="text" ng-model="form.title" ng-change="validate();" class="form-control" placeholder="@SharedLocalizer["AddHomeworkWriteTitle"]" ng-class="{'input-validation-error' : form.title == undefined}" required maxlength="100" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["AddAnnouncementDescription"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <textarea ng-model="form.content" ng-change="validate();" class="form-control" placeholder="@SharedLocalizer["AddHomeworkWriteDescription"]" rows="5" ng-class="{'input-validation-error' : form.content == undefined}" maxlength="140" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["RangeDate"]</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input ng-model="form.dateBegin" ng-change="validate();" id="dateBegin" class="form-control datepicker" ng-class="{'input-validation-error' : form.dateBegin == undefined}" placeholder="@SharedLocalizer["AddHomeworkStart"].Value" />
+                            </div>
+                            <div class="col-md-5">
+                                <input ng-model="form.dateEnd" ng-change="validate();" id="dateEnd" class="form-control datepicker" ng-class="{'input-validation-error' : form.dateEnd == undefined}" placeholder="@SharedLocalizer["AddHomeworkEnd"].Value" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["AddManualType"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <select ng-model="form.type" ng-change="validate();" class="form-control" ng-class="{'input-validation-error' : form.type == '0'}">
+                                    <option value="0" selected>-- @SharedLocalizer["AddReadingSelectType"] --</option>
+                                    <option value="@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT">@SharedLocalizer["AddStudent"]</option>
+                                    <option value="@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER">@SharedLocalizer["AddProfessor"]</option>
+                                    <option value="ALL">@SharedLocalizer["AddEverybody"]</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-2">
+                                <label class="form-control-label">@SharedLocalizer["AddAnnouncementState"]</label>
+                            </div>
+                            <div class="col-md-10">
+                                <label class="checkbox-inline">
+                                    <input ng-model="form.status" type="checkbox">@SharedLocalizer["AddHomeworkEnabled"]
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="submit" class="btn btn-custom" ng-disabled="invalid">@SharedLocalizer["ScheduleIndexSave"]</button>
+                    </div>
+                </form>
+                <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+                    <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $('#AnnouncementTable').DataTable({
+            "ordering": false,
+            responsive: true,
+            "paging": true,
+            "language": {
+                "lengthMenu": "@SharedLocalizer["Showing"] _MENU_ @SharedLocalizer["Records"]",
+                "info": "@SharedLocalizer["Pages"] _PAGE_ @SharedLocalizer["of"] _PAGES_",
+                "infoEmpty": "@SharedLocalizer["Nodata"]",
+                "emptyTable": "@SharedLocalizer["TableNoData"]",
+                "sSearch": "@SharedLocalizer["Search"]:",
+                "infoFiltered": "(filtered from _MAX_ total records)",
+                "paginate": {
+                    "previous": "@SharedLocalizer["Previous"]",
+                    "next": "@SharedLocalizer["Next"]"
+                }
+            }
+        });
+
+        $('.delete-element').click(function () {
+            var url = $(this).data('url');
+            var title = $(this).data('title');
+            var subtitle = $(this).data('subtitle');
+            var answer = $(this).data('answer');
+            swal({
+                title: title,
+                text: subtitle,
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: answer,
+                closeOnConfirm: false,
+                showLoaderOnConfirm: true
+            },function (isconfirm) {
+                if (isconfirm) {
+                    document.location.href = url;
+                }
+            });
+        });
+    </script>

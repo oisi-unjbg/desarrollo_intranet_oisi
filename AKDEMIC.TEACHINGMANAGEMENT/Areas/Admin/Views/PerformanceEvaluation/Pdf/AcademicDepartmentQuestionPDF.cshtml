@@ -1,0 +1,178 @@
+﻿@model AKDEMIC.REPOSITORY.Repositories.TeachingManagement.Templates.PerformanceEvaluation.DetailedReport
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte</title>
+    <style>
+        body {
+            font-family: "Arial";
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+            border: 1px solid black;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .body {
+            width: 100%;
+        }
+
+        .container_table_result {
+            width: 100%;
+            /*padding-bottom:20px !important;*/
+        }
+
+        .container_description {
+            /*margin-top: 190px !important;*/
+        }
+
+        .container_indicator {
+            margin-top: 30px !important;
+        }
+
+        table th {
+            background-color: lightgray;
+            font-size: 16px !important;
+            font-weight: bold !important;
+        }
+
+        .background-light {
+            background-color: lightgray;
+        }
+
+        .container_signature {
+            margin-top: 100px !important;
+        }
+
+        .no-signature {
+            border: 4px solid white;
+        }
+
+        .signature {
+            border-top: 1.5px dashed black;
+            border-bottom: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 90px;width:90px" src="@Model.Image" />
+    </div>
+    <br />
+    <div class="unk-header">
+        <p style="margin:0px;text-transform: uppercase; font-size:18px;" class="negrita">@GeneralHelpers.GetInstitutionName()</p>
+        <p style="margin:0px; font-size:17px;" id="123123">
+            VICERRECTORADO ACADÉMICO
+        </p>
+        <p style="margin:0px; font-size:17px;">
+            DIRECCIÓN UNIVERSITARIA DE ASUNTOS ACADÉMICOS
+        </p>
+        <p style="margin:0px; font-size:22px;" class="negrita">
+            @Model.Evaluation.ToUpper()
+        </p>
+        <br />
+        <p style="margin:0px; font-size:22px;" class="negrita">
+            @Model.AcademicDepartment.ToUpper()
+        </p>
+        <br />
+    </div>
+    <div class="body">
+
+        @for (var i = 0; i < Model.Details.Count(); i++)
+        {
+            <div class="container_item">
+                <div style="text-align:center; width:100% !important;">
+                    @Html.Raw(Model.SVGImages[i])
+                </div>
+                <br>
+                <table style="font-size:18px !important; margin-left:auto;margin-right:auto;">
+                    <tr>
+                        <th style="padding:3px !important;">DESCRIPCIÓN</th>
+                        <th style="padding:3px !important;">CANTIDAD</th>
+                        <th style="padding:3px !important;">PORCENTAJE</th>
+                    </tr>
+                    @foreach (var item in Model.Details[i].TableDetails)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td style="text-align:center;">@item.Quantity</td>
+                            <td style="text-align:center;">@item.Percentage%</td>
+                        </tr>
+                    }
+
+                </table>
+                <br>
+            </div>
+        }
+
+    </div>
+</body>
+</html>

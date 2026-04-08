@@ -1,0 +1,190 @@
+﻿@model AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.FormatViewModel.Labor2ViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .teacherInfo {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .firstTeacherInfo {
+            width: 45%;
+            display: inline-block;
+        }
+
+        .truelabel {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .truelabel2 {
+            width: 110px;
+            display: inline-block;
+        }
+
+        .truelabel3 {
+            width: 250px;
+            display: inline-block;
+        }
+
+        .secondTeacherInfo {
+            width: 54%;
+            display: inline-block;
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .vertical {
+            text-align: center;
+            white-space: nowrap;
+            transform-origin: 50% 50%;
+            -webkit-transform: rotate(270deg);
+            -moz-transform: rotate(270deg);
+            -ms-transform: rotate(270deg);
+            -o-transform: rotate(270deg);
+            transform: rotate(270deg);
+            height: 10px;
+        }
+
+            .vertical:before {
+                content: '';
+                padding-top: 100%;
+                display: inline-block;
+                vertical-align: middle;
+            }
+    </style>
+</head>
+<body>
+    <div style="position:absolute;text-align: center;padding: 0px 20px;">
+        <img style="top: 0; left: 0; height: 60px;width:60px" src="@Model.image" />
+        <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">OFICINA GENERAL DE GESTIÓN DE RECURSOS HUMANOS</P>
+        @*<P style="margin:0px;">Av. De Los Maestros S/N-Ciudad Universitaria S/N</P>
+        <P style="margin:0px;">Telefax 056-386109</P>
+        <P style="margin:0px;">ICA-PERÚ</P>*@
+    </div>
+    <div class="unk-header" style="font-size:14px;">
+        <p style="margin:0px;" class="negrita">@GeneralHelpers.GetInstitutionName().ToUpper()</p>
+        <p style="margin:0px;" class="negrita">FACULTAD DE @Model.Faculty</p>
+        <p style="margin:0px;" class="negrita">ESCUELA ACADÉMICO PROFESIONAL DE @Model.AcademicDepartment</p>
+        <p style="margin:0px;" class="negrita">REGISTRO DE LABORES LECTIVAS Y NO LECTIVAS</p>
+        <br />
+    </div>
+    <br />
+    <div>
+        <label>Fecha:</label>
+        <label>@Model.Date</label>&emsp;
+        <label>FACULTAD:</label>
+        <label>@Model.Faculty</label>&emsp;
+        <label>ESCUELA:</label>
+        <label>@Model.AcademicDepartment</label>
+    </div>
+    <br />
+    <table>
+        <thead>
+            <tr>
+                <th class="border">N°</th>
+                <th class="border">HORA</th>
+                <th class="border">DOCENTE</th>
+                <th class="border vertical">TITULAR</th>
+                <th class="border vertical">DE APOYO</th>
+                <th class="border">ASIGNATURA</th>
+                <th class="border vertical">TEORÍA</th>
+                <th class="border vertical">PRÁCTICA</th>
+                <th class="border vertical">LABORATORIO</th>
+                <th class="border">AULA</th>
+                <th class="border">Lugar en que se<br />imparte las clases</th>
+                <th class="border vertical">CICLO</th>
+                <th class="border vertical">GRUPO</th>
+                <th class="border">TEMA<br />Desarrollo<br />Silábico</th>
+                <th class="border">FIRMA<br />Del<br />Docente</th>
+                <th class="border">OBSERVACIONES</th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center;">
+            @for (var i = 0; i < Model.List.Count(); i++)
+            {
+            <tr>
+                <td class="border">@(i + 1)</td>
+                <td class="border">@Model.List[i].Time</td>
+                <td class="border">@Model.List[i].Teacher</td>
+                <td class="border">-</td>
+                <td class="border">-</td>
+                <td class="border">@Model.List[i].Course</td>
+                @if (Model.List[i].Type == "Teoría")
+                {
+                    <td class="border">X</td>
+                    <td class="border"></td>
+                }
+                else if (Model.List[i].Type == "Práctica")
+                {
+                    <td class="border"></td>
+                    <td class="border">X</td>
+                }
+                else
+                {
+                    <td class="border"></td>
+                    <td class="border"></td>
+                }
+                <td class="border"></td>
+                <td class="border">@Model.List[i].Classroom</td>
+                <td class="border">-</td>
+                <td class="border">@Model.List[i].Cycle</td>
+                <td class="border">@Model.List[i].Section</td>
+                <td class="border">@Model.List[i].Topic</td>
+                <td class="border"></td>
+                <td class="border"></td>
+            </tr>
+            }
+            @if (Model.List.Count == 0)
+            {
+                <tr>
+                    <td colspan="16" class="border">No hay resultados</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

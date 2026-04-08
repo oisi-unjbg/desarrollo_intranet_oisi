@@ -1,0 +1,58 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.CurriculumViewModels
+@model AddCurriculumViewModel
+@{
+    ViewData["Title"] = "Planes de Estudios";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name =(string)ViewData["Title"], Controller = "Curriculum", Action = "Index", Area = "Admin" },
+new BreadcrumbViewData { Name = "Crear Plan de Estudios" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Curriculum", new { area = "Admin" });
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Nuevo plan de estudios
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <form class="m-form m-form--state m-form--fit m-form--label-align-right" asp-action="Add" asp-controller="Curriculum" asp-area="Admin" enctype="multipart/form-data">
+            <div class="m-portlet__body">
+
+                @await Html.PartialAsync("_CurriculumForm")
+
+            </div>
+            <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                <div class="m-form__actions m-form__actions--solid">
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-action="Index" asp-controller="Curriculum" class="btn btn-secondary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-reply"></i>
+                                    <span>Atr&aacute;s</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="col-6 m--align-right">
+                            <button type="submit" class="btn-submit btn btn-primary m-btn m-btn--icon">
+                                <span>
+                                    <i class="la la-archive"></i>
+                                    <span>Guardar</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/curriculum/add.js" asp-append-version="true"></script>
+}

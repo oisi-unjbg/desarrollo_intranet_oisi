@@ -1,0 +1,839 @@
+﻿@using AKDEMIC.DOCUMENTARYPROCEDURE.Areas.Dependency.ViewModels.UserProcedureViewModels
+@model UserProcedureViewModel
+@{
+    ViewData["Title"] = "Detalle del Trámite de Usuario";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Trámites de Usuario", Action = "Index", Area = "Dependency", Controller = "UserProcedure" },
+new BreadcrumbViewData { Name = "Detalle" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "UserProcedure", new { area = "Dependency" });
+}
+
+@section Styles {
+    <link rel="stylesheet" type="text/css" href="~/css/areas/dependency/userprocedure/detail.css">
+    <style>
+        .note-editor.note-frame .note-editing-area .note-editable {
+            padding: 25px !important;
+        }
+    </style>
+}
+
+<div class="m-content">
+    <div class="m-portlet m-portlet--tabs">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 id="title" class="m-portlet__head-text">
+                        @Model.ProcedureViewModel.Name
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link active" data-toggle="tab" href="#user-procedure-tab-1" role="tab">
+                            <i class="flaticon-list-3"></i> Trámite
+                        </a>
+                    </li>
+                    <li class="nav-item m-tabs__item">
+                        <a class="nav-link m-tabs__link" data-toggle="tab" href="#user-procedure-tab-2" role="tab">
+                            <i class="flaticon-squares-4"></i> Hoja de Ruta
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body" style="padding-top:0;">
+            <div class="col-12 d-flex justify-content-end">
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="user-procedure-tab-1" role="tabpanel">
+                    <input id="Id" name="Id" type="hidden" value="@Model.Id">
+                    <input id="UserId_Value" type="hidden" value="@Model.UserId" />
+                    <div class="m-portlet__body">
+                        <div class="form-group m-form__group row">
+                            @if (Model.UserId != null)
+                            {
+                                <div class="col-lg-6 m-form__group-sub">
+                                    <label asp-for="UserViewModel.FullNameCode">Solicitante</label>
+                                    <div class="row">
+                                        <div class="col-lg-11">
+                                            <input name="UserViewModel.FullName" type="text" class="form-control m-input" placeholder="Nombre del Solicitante" value="@Model.UserViewModel.FullName" disabled readonly>
+                                        </div>
+                                        <div class="col-lg-1">
+                                            <button type="button" class="btn btn-primary btn-sm m-btn m-btn--icon" data-toggle="modal" data-target="#detailModal"><i class="la la-eye"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 m-form__group-sub">
+                                    @if (Model.HasPicture)
+                                    {
+                                        <label>Fotografía</label>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <button type="button" class="btn btn-primary btn-sm m-btn m-btn--icon" data-toggle="modal" data-target="#pictureModal"><i class="la la-picture-o"></i></button>
+                                            </div>
+                                        </div>
+                                    }
+
+                                </div>
+                                <div class="col-lg-2 d-flex justify-content-end">
+
+                                    @if (Model.Next.HasValue)
+                                    {
+                                        <a asp-controller="UserProcedure" asp-action="Detail" asp-area="Dependency" asp-route-id="@Model.Next" class="mr-3 btn btn-primary m-btn m-btn--icon btn-sm m-btn--icon-only">
+                                            <i class="la la-angle-double-left"></i>
+                                        </a>
+                                    }
+
+                                    @if (Model.Previous.HasValue)
+                                    {
+                                        <a asp-controller="UserProcedure" asp-action="Detail" asp-area="Dependency" asp-route-id="@Model.Previous" class="btn btn-primary m-btn m-btn--icon btn-sm m-btn--icon-only">
+                                            <i class="la la-angle-double-right"></i>
+                                        </a>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-lg-4 m-form__group-sub">
+                                    <label asp-for="DNI">DNI del Solicitante</label>
+                                    <input name="DNI" type="text" class="form-control m-input" placeholder="DNI del Solicitante" value="@Model.DNI" disabled readonly>
+                                </div>
+                            }
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-6 m-form__group-sub">
+                                <label asp-for="ProcedureViewModel.Name">Trámite</label>
+                                <input name="ProcedureViewModel.Name" type="text" class="form-control m-input" placeholder="Nombre del Trámite" value="@Model.GeneratedId - @Model.ProcedureViewModel.Name" disabled readonly>
+                            </div>
+                            <div class="col-lg-6 m-form__group-sub">
+                                @if (Model.Status == 9)
+                                {
+                                    <label asp-for="Status">Estado</label>
+                                    <select asp-for="Status" class="form-control m-input m-select2 status-select2" disabled>
+                                        <option value="@Model.Status"> @AKDEMIC.CORE.Helpers.ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[Model.Status]</option>
+                                        @*@foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.USER_PROCEDURES.STATUS.VALUES)
+                                    {
+                                    <option value="@item.Key">@item.Value</option>
+                                    }*@
+                                    </select>
+                                }
+                                else
+                                {
+                                    <label asp-for="Status">Estado</label>
+                                    <select asp-for="Status" class="form-control m-input m-select2 status-select2">
+                                        <option value="@Model.Status"> @AKDEMIC.CORE.Helpers.ConstantHelpers.USER_PROCEDURES.STATUS.VALUES[Model.Status]</option>
+                                    </select>
+                                }
+
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-6 m-form__group-sub">
+                                <label asp-for="Comment">Sustento</label>
+                                <textarea name="Comment" class="form-control m-input disable-resize" placeholder="Sustento del Trámite" rows="5" disabled readonly>@(Model.Comment != null ? Model.Comment : "---")</textarea>
+                            </div>
+                            <div class="col-lg-4 m-form__group-sub">
+                                <label asp-for="DependencyId">Dependencia Actual</label>
+                                <input name="DependencyId" type="text" class="form-control m-input" placeholder="Dependencia Actual" value="@(Model.DependencyId != null ? Model.DependencyViewModel.Name : "---")" disabled readonly>
+                            </div>
+                        </div>
+
+                        @if (Model.ProcedureTask != null)
+                        {
+                            <div class="form-group m-form__group row" style="display:flex; justify-content: end;">
+                                @*  <a href="/constancias/imprimir/@Model.Id" target="_blank" class="btn btn-primary m-btn m-btn--custom m-btn--icon">
+                            <span>
+                            <i class="la la-download"></i>
+                            <span>Previsualizar</span>
+                            </span>
+                            </a>*@
+
+                                <a href="@(GeneralHelpers.GetApplicationRoute(AKDEMIC.CORE.Helpers.ConstantHelpers.Solution.Intranet, false))registrosacademicos/solicitudes/imprimir/@Model.ProcedureTask.RecordHistoryId" target="_blank" class="btn btn-primary m-btn m-btn--custom m-btn--icon">
+                                    <span>
+                                        <i class="la la-download"></i>
+                                        <span>Previsualizar</span>
+                                    </span>
+                                </a>
+                                &emsp;
+                                @*  @if (Model.ProcedureTask.RecordHistoryType == AKDEMIC.CORE.Helpers.ConstantHelpers.RECORDS.FIRST_ENROLLMENT || Model.ProcedureTask.RecordHistoryType == AKDEMIC.CORE.Helpers.ConstantHelpers.RECORDS.UPPERTHIRD || Model.ProcedureTask.RecordHistoryType == AKDEMIC.CORE.Helpers.ConstantHelpers.RECORDS.CERTIFICATE_MERIT_ORDER)
+                            {
+                            <button id="btn_edit_record_history_modal" type="button" class="btn btn-primary m-btn m-btn--custom m-btn--icon">
+                            <span>
+                            <i class="la la-edit"></i>
+                            <span>Generar Documento</span>
+                            </span>
+                            </button>
+                            }*@
+                            </div>
+                            <div class="row col-12">
+                                <div style="border: 1px solid transparent;padding: 10px;color: black;background-color: #ebebeb;width: 100%;">
+                                    <span>*El alumno podrá imprimir aquellos trámites con estado FINALIZADO.</span>
+                                </div>
+                            </div>
+                            <br />
+                        }
+
+                        <div class="form-group m-form__group row">
+                            <div class="col-lg-6">
+                                <label class="form-control-label">Recibo de Pago</label>
+                                <div class="row align-items-center">
+                                    <div class="col-md-10 pr-0">
+                                        @if (Model.PaymentViewModel != null)
+                                        {
+                                            <input type="text" class="form-control m-input" value="@Model.PaymentViewModel.PayDateTime - @Model.PaymentViewModel.OperationCodeB - @Model.PaymentViewModel.Total" disabled readonly />
+                                        }
+                                        else
+                                        {
+                                            <input type="text" class="form-control m-input" value="" disabled readonly />
+                                        }
+                                    </div>
+                                    <div class="col-md-2 text-center pl-0">
+                                        <a href="#" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5 btn-receipt" title="Ver Recibo de Pago" data-toggle="modal" data-target="#receipt-modal">
+                                            <i class="la la-eye"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.LastTaskDescription))
+                        {
+                              <div class="form-group m-form__group row">
+                            <div class="col-lg-12">
+                                <label class="form-control-label">Tarea Asignada</label>
+                                <div class="row align-items-center">
+                                    <div class="col-md-12 pr-0">
+                                        <input type="text" class="form-control m-input" value="@Model.LastTaskDescription" disabled readonly />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+
+                        <div class="table-responsive" style="margin-top:20px;">
+                            <table class="table table-striped w-auto" id="data-table"></table>
+                        </div>
+
+                        @if (Model.TaskBachelor || Model.TaskJobTitle)
+                        {
+                            <strong>Portafolio</strong>
+                            <div class="table-responsive" style="margin-top:20px;">
+                                <table class="table table-striped w-auto" id="data-table-student-portfolio"></table>
+                            </div>
+                        }
+
+                    </div>
+                    @if (Model.Status != 9)
+                    {
+
+                        <div class="m--align-right m--margin-top-10">
+                            <div class="m-form__actions">
+                                <button id="btnSend" class="btn btn-primary m-btn m-btn--custom m-btn--icon">
+                                    Derivar
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="tab-pane" id="user-procedure-tab-2" role="tabpanel">
+                    <div class="m-content">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="m-section">
+                                    <h3 class="m-section__heading">Dependencias del Trámite</h3>
+                                    <span class="m-section__sub">Orden de dependencias sugerido</span>
+                                    <div class="m--space-30"></div>
+                                    <div class="m-section__content">
+                                        <div id="procedure-dependency-datatable-get" class="m-datatable"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="m-section">
+                                    <h3 class="m-section__heading">Historial de derivaciones</h3>
+                                    <span class="m-section__sub">Flujo actual de derivaciones</span>
+                                    <div class="m--space-30"></div>
+                                    <div class="m-section__content">
+                                        <div class="m-scrollable m-scroller ps ps--active-y" data-scrollable="true" style="min-height: 100px; max-height:800px;overflow: hidden;">
+                                            <div id="user-procedure-derivation-content"></div>
+                                        </div>
+                                    </div>
+                                    <div class="m--space-30"></div>
+                                    <div class="m-section__content">
+                                        <div class="m-scrollable m-scroller ps ps--active-y" data-scrollable="true" style="min-height: 100px; max-height:800px;overflow: hidden;">
+                                            <div id="user-procedure-finish-content"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" tabindex="-1" role="dialog" id="modal_portfolio">
+    <div class="modal-dialog" role="document">
+        <form id="create-portfolio-form" enctype="multipart/form-data" action="/dependencia/tramites/usuarios/portafolio-estudiante/subir" method="post">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Adjuntar Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="portfolio-modal-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="portfolio_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="UserId">
+                    <input type="hidden" name="PortfolioTypeId">
+                    <div class="form-group m-form__group m-form__group--first">
+                        <label>Archivo</label>
+                        <div class="custom-file">
+                            <input id="portfolio-file" type="file" name="File" class="custom-file-input" required="">
+                            <label class="custom-file-label" for="File">Buscar archivo...</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@await Html.PartialAsync("Detail/_UserProcedureDerivationModalDocumentFiles", new UserProcedureDerivationViewModel())
+@await Html.PartialAsync("Detail/_UserProcedureDerivationModalObservation", new UserProcedureDerivationViewModel())
+
+<div id="user-procedure-files-requirement-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Archivos adjuntos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+
+            <div class="modal-body">
+                <div class="m-portlet__head-tools">
+                    <ul class="nav nav-tabs m-tabs-line m-tabs-line--right" role="tablist">
+                        @{
+                            var cont = 0;
+                        }
+                        @foreach (var item in Model.RequirementViewModel)
+                        {
+                            cont++;
+                            var cont_string = cont.ToString();
+                            <li class="nav-item m-tabs__item">
+                                <a class="nav-link m-tabs__link file-tab-@cont_string modal-nav" data-toggle="tab" href="#file-tab-@cont_string" role="tab" title="@item.FileName">
+                                    <i class="flaticon-list-3"></i> @item.Title &ensp; @cont_string
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+
+                <div class="col-12 d-flex justify-content-end">
+                </div>
+                <div class="tab-content">
+
+
+                    @{
+                        var contt = 0;
+                    }
+                    @foreach (var item in Model.RequirementViewModel)
+                    {
+                        contt++;
+                        var cont_string = contt.ToString();
+                        <div class="tab-pane modal-nav" id="file-tab-@cont_string" role="tabpanel">
+                            <div class="m-content" style="text-align:center;">
+
+                                @item.RequirementCode - @item.RequirementName
+
+                                @if (!string.IsNullOrEmpty(item.Path))
+                                {
+
+                                    var extension = item.Path.Split(".");
+
+
+                                    @if (extension[1] == "pdf")
+                                    {
+                                        <object width="100%" height="500" hspace="0" vspace="0" src="/pdf/@item.Path"><embed width="100%" height="500" hspace="0" vspace="0" src="/pdf/@item.Path"></embed></object>
+                                    }
+                                    else if (extension[1] == "jpg" || extension[1] == "jpeg")
+                                    {
+                                        <a download="custom-filename.jpg" href="/pdf/@item.Path" title="@item.FileName">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span style="font-size:30px;" class="badge badge-light">DESCARGAR ARCHIVO</span>
+                                                </div>
+                                                <div class="col-12">
+                                                    <img width="50%" height="500" hspace="0" vspace="0" alt="ImageName" src="/imagenes/@item.Path">
+                                                </div>
+                                            </div>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a download="custom-filename.jpg" href="/pdf/@item.Path" title="@item.FileName">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span style="font-size:30px;" class="badge badge-light">DESCARGAR ARCHIVO</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    }
+                                }
+
+
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="user-procedure-finish-modal-document-files" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Archivos adjuntos
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table id="user-procedure-finish-modal-document-files-datatable-document-files" class="table table-striped table-bordered"></table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="user-procedure-finish-modal-observation" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Observación
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-scrollable m-scroller ps" data-scrollbar-shown="true" data-scrollable="true" data-height="200" style="height: 200px; overflow: hidden;">
+                    <div id="user-procedure-finish-modal-observation-content"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="pictureModal" tabindex="-1" role="dialog" aria-labelledby="pictureModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Foto de Portada</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-12 m-form__group-sub text-center">
+                        <img src="@(string.IsNullOrEmpty(Model.UrlImage) ? "/images/demo/user.png" : "/imagenes/" + Model.UrlImage)" style="width:300px; height:300px;" class="m--img-centered" alt="" />
+                    </div>
+                </div>
+                <div class="form-group m-form__group row justify-content-center">
+                    <div class="col-lg-6 m-form__group-sub text-center">
+                        <a id="download-image" href="@( "/imagenes/" + Model.UrlImage )" class="btn btn-primary m-btn m-btn--custom m-btn--icon form-control-file" download>Descargar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModal" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Datos Personales del Solicitante</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-6 m-form__group-sub">
+                        <label asp-for="UserViewModel.FullName">Nombre Completo</label>
+                        <input type="text" class="form-control m-input" value="@Model.UserViewModel.Username -  @Model.UserViewModel.FullName" disabled readonly>
+                    </div>
+
+                    <div class="col-lg-6 m-form__group-sub">
+                        <label asp-for="UserViewModel.Dni">Dni</label>
+                        <input asp-for="UserViewModel.Dni" type="text" class="form-control m-input" disabled readonly>
+                    </div>
+                </div>
+                <div class="form-group m-form__group row">
+                    <div class="col-lg-6 m-form__group-sub">
+                        <label asp-for="UserViewModel.Email">Correo</label>
+                        <input asp-for="UserViewModel.Email" type="text" class="form-control m-input" disabled readonly>
+                    </div>
+                    <div class="col-lg-6 m-form__group-sub">
+                        <label asp-for="UserViewModel.Phone">Teléfono</label>
+                        <input asp-for="UserViewModel.Phone" type="text" class="form-control m-input" disabled readonly>
+                    </div>
+
+                </div>
+                <div class="form-group m-form__group row">
+                    @if (Model.UserViewModel.Type == 1)
+                    {
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="UserViewModel.Career">Escuela Profesional</label>
+                            <input asp-for="UserViewModel.Career" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                    }
+                    else if (Model.UserViewModel.Type == 2)
+                    {
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="UserViewModel.DepartmentAcademic">Departamento académico</label>
+                            <input asp-for="UserViewModel.DepartmentAcademic" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                    }
+                    else if (Model.UserViewModel.Type == 3)
+                    {
+                        <div class="col-lg-6 m-form__group-sub">
+                            <label asp-for="UserViewModel.Dependency">Dependencia Actual</label>
+                            <input asp-for="UserViewModel.Dependency" type="text" class="form-control m-input" disabled readonly>
+                        </div>
+                    }
+                    else
+                    {
+
+                    }
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="receipt-modal" role="dialog" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold" id="receipt-modal-label">
+                    Agregar Recibo de Pago
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="create-receipt-form" class="m-form m-form--state m-form--fit m-form--label-align-right" asp-action="ValidateReceipt" asp-controller="UserProcedure">
+                <div class="modal-body tab-content m-portlet__body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="add_reference_msg">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="add_form_msg_txt">
+                            Oh rayos! Ocurri&oacute; un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label asp-for="PaymentViewModel.PayDateTime">Fecha</label>
+                            <div class="input-group">
+                                <input asp-for="PaymentViewModel.PayDateTime" class="form-control m-input date-picker" disabled />
+                                <div class="input-group-append"><span class="input-group-text"><i class="la la-calendar"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label asp-for="PaymentViewModel.OperationCodeB">Secuencia</label>
+                            <div class="input-group">
+                                <input asp-for="PaymentViewModel.OperationCodeB" class="form-control m-input" disabled />
+                                <div class="input-group-append"><span class="input-group-text"><i class="la la-sort-numeric-asc"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label asp-for="PaymentViewModel.Total">Monto</label>
+                            <div class="input-group">
+                                <input asp-for="PaymentViewModel.Total" class="form-control m-input" type="number" disabled />
+                                <div class="input-group-append"><span class="input-group-text"><i class="la la-money"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="active-user-procedure-modal-derive" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Derivar trámite
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="active-user-procedure-modal-derive-form" class="m-form m-form--label-align-right m-form--state" asp-action="CreateUserProcedureDerivation" asp-area="Dependency" asp-controller="UserProcedureDerivation" method="post">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="active-user-procedure-modal-derive-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="create_msg_txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <input asp-for="UserProcedureDerivationViewModel.UserProcedureId" type="hidden">
+                    <input asp-for="UserProcedureDerivationViewModel.UserProcedureViewModel.ProcedureViewModel.Name" type="hidden" name="UserProcedureProcedureName">
+                    <input asp-for="UserDependencyId" type="hidden" />
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-12 m-form__group-sub">
+                            <label asp-for="UserProcedureDerivationViewModel.Observation">Observación</label>
+                            <textarea asp-for="UserProcedureDerivationViewModel.Observation" class="form-control m-input disable-resize" placeholder="Escriba observación..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-4 m-form__group-sub">
+                            <label asp-for="UserProcedureDerivationViewModel.DependencyId" class="required-form-label">Dependencia</label>
+                            <select asp-for="UserProcedureDerivationViewModel.DependencyId" class="form-control m-input m-select2 dependency-select2" required></select>
+                        </div>
+                        <div class="col-lg-4 m-form__group-sub">
+                            <label asp-for="UserProcedureDerivationViewModel.UserDependencyId" class="required-form-label">Usuario de Dependencia</label>
+                            <select asp-for="UserProcedureDerivationViewModel.UserDependencyId" class="form-control m-input m-select2 dependency-user-select2" required></select>
+                        </div>
+                        <div class="col-lg-4 m-form__group-sub">
+                            <label asp-for="UserProcedureDerivationViewModel.ActivityProcedureId" class="required-form-label">Tarea</label>
+                            <select asp-for="UserProcedureDerivationViewModel.ActivityProcedureId" class="form-control m-input m-select2 activity-select2"></select>
+                        </div>
+                    </div>
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-12 m-form__group-sub">
+                            <label asp-for="UserProcedureDerivationViewModel.DocumentFiles">Documentos</label><br />
+                            <span style="color:#aea611;font-weight:400;"> Adjuntar archivos con un máximo de 25MB y en formato word, excel, pdf, png, jpg, jpeg</span>
+                            <div class="custom-file">
+                                <input name="DocumentFiles" type="file" class="custom-file-input" placeholder="Documentos" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel,image/*,.pdf" multiple onchange="InitApp.file.load.documentFiles(this, event)">
+                                <label class="custom-file-label" for="SignatureFile">Seleccione archivos</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-12 m-form__group-sub">
+                            <table id="active-user-procedure-modal-derive-form-datatable-document-files" class="table table-striped table-bordered"></table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button name="Send" type="submit" class="btn btn-primary ladda-button btn-submit" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="statusModal" tabindex="-1" role="dialog" aria-labelledby="statusModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Detalle del estado del trámite</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="status-user-procedure-modal-form" class="m-form m-form--label-align-right m-form--state" asp-action="StatusUserProcedure" asp-area="Dependency" asp-controller="UserProcedureDerivation" method="post">
+                <div class="modal-body">
+                    <input name="Status" type="hidden">
+                    <input name="UserProcedureId" type="hidden">
+
+                    <div class="form-group m-form__group row">
+                        <div class="col-lg-12">
+                            <label class="required-form-label">Observaci&oacute;n</label>
+                            <textarea name="Observation" class="form-control m-input disable-resize" placeholder="Observación de la finalización del trámite" rows="5" required></textarea>
+                        </div>
+                    </div>
+
+                    @if (Model.ProcedureTask != null)
+                    {
+                        <input type="hidden" name="RecordHistoryTaskId" value="@Model.ProcedureTask.RecordHistoryId">
+
+                        <div class="form-group m-form__group row finish">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <label>Documento Final</label><br />
+                                <span style="color:#aea611;font-weight:400;"> Adjuntar archivo con un máximo de 25MB</span>
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" placeholder="Documento Final" name="FinalDocumentTask">
+                                    <label class="custom-file-label">Seleccionar archivo</label>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    else
+                    {
+                        <div class="form-group m-form__group row finish">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <label asp-for="UserProcedureDerivationViewModel.DocumentFiles">Documentos</label><br />
+                                <span style="color:#aea611;font-weight:400;"> Adjuntar archivos con un máximo de 25MB</span>
+                                <div class="custom-file">
+                                    <input name="DocumentFiles" type="file" class="custom-file-input" placeholder="Documentos" multiple onchange="InitApp.file.status.documentFiles(this, event)">
+                                    <label class="custom-file-label" for="SignatureFile">Seleccione archivos</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group m-form__group row finish">
+                            <div class="col-lg-12 m-form__group-sub">
+                                <table id="status-user-procedure-modal-derive-form-datatable-document-files" class="table table-striped table-bordered"></table>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button id="btn-finish" type="submit" class="btn btn-primary ladda-button btn-submit" data-style="slide-down">
+                        <span class="ladda-label">Guardar</span>
+                        <span class="ladda-spinner"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (Model.ProcedureTask != null)
+{
+    <div class="modal fade" id="modal_edit_record_history_modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Generar Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="form_edit_record_history">
+                    <input type="hidden" value="@Model.ProcedureTask.RecordHistoryId" name="RecordHistoryId" />
+                    <div class="modal-body">
+                        <p>
+                            <span style="font-weight: bold;">Nombre Completo :</span> @Model.ProcedureTask.FullName &emsp;&emsp;&emsp; <span style="font-weight: bold;">Usuario :</span> @Model.ProcedureTask.Username
+                        </p>
+                        <p>
+                            <span style="font-weight: bold;">Escuela Profesional :</span> @Model.ProcedureTask.Career &emsp;&emsp;&emsp; <span style="font-weight: bold;">Facultad : </span>@Model.ProcedureTask.Faculty
+                        </p>
+                        <p>
+                            <span style="font-weight: bold;">Periodo de Admisión :</span> @Model.ProcedureTask.AdmissionTerm
+                        </p>
+                        <textarea name="HtmlContent" id="summernote_record_history">
+                            @Model.ProcedureTask.HtmlContent
+                                                    </textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+}
+
+
+@section Scripts {
+    <script>
+        var id = '@Model.Id';
+        var procedureId = '@Model.ProcedureId';
+    </script>
+    <script src="~/js/modules/file.js"></script>
+    <script src="~/js/modules/form.js"></script>
+    <script src="~/js/modules/select.js"></script>
+    <script src="~/js/modules/unit.js"></script>
+    <script src="~/js/areas/dependency/userprocedure/detail.js" asp-append-version="true"></script>
+}

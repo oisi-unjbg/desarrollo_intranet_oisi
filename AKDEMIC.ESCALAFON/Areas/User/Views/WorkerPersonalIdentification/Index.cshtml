@@ -1,0 +1,47 @@
+﻿
+@inject IViewLocalizer Localizer
+ 
+
+@{
+    ViewBag.Title = Localizer["PageTitle"].Value;
+    ViewBag.SubTitle = Localizer["PageSubtitle"].Value;
+
+    ViewBag.BackUrl = Url.Action("Detail", "User");
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = Localizer["Breadcrumb02"].Value, Area = "User", Controller = "User", Action = "Detail"},
+    new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+}
+
+@section Styles {
+    <link href="~/css/areas/admin/user-personal-identification/index.css" rel="stylesheet" type="text/css" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                        @await Html.PartialAsync("_UserManageDataNotAdmin")
+                        <a asp-action="DataInfo" asp-controller="WorkerPersonalIdentification" asp-area="User" class="m-portlet__nav-link btn btn-primary m-btn m-btn--icon m--margin-left-10">
+                            <i class="la la-info-circle"></i>&nbsp;@Localizer["UserDataInfo"]
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        @await Html.PartialAsync("_PersonalDocumentsForm")
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/user/user-personal-identification/index.js"></script>
+}

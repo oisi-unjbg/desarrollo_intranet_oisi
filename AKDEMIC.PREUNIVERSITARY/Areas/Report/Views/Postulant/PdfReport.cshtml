@@ -1,0 +1,133 @@
+﻿@model AKDEMIC.PREUNIVERSITARY.Areas.Report.ViewModels.PostulantViewModels.PdfReportViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: normal;
+        }
+
+        table, th, td {
+            font-weight: normal;
+        }
+
+            table tr {
+                page-break-inside: avoid;
+            }
+
+        .border {
+            border: 1px solid black;
+        }
+
+        span {
+            font-weight: normal;
+        }
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        .report-header {
+            margin-bottom: 5px;
+            min-height: 60px;
+        }
+
+            .report-header .logo-container {
+                display: inline-block;
+                text-align: center;
+            }
+
+                .report-header .logo-container img {
+                    top: 0;
+                    left: 0;
+                    height: 60px;
+                }
+
+                .report-header .logo-container .title {
+                    font-size: 11px;
+                    font-style: italic;
+                }
+
+            .report-header .title-container {
+                font-weight: bold;
+                padding-top: 5mm;
+                font-size: 14px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <div class="logo-container">
+            <img src="@Model.Logo" />
+            @*<div class="title">@Model.SuperiorText</div>*@
+            <div class="title">CEPRE</div>
+        </div>
+        <div class="title-container">
+            @*            <div class="title">@Model.HeaderText</div>
+            <div class="title">@Model.SubheaderText</div>*@
+            <div class="title">Reporte de Postulantes CEPRE</div>
+            <div class="title">POSTULANTES [@Model.Term]</div>
+        </div>
+    </div>
+
+    @*    <div class="unk-header" style="font-size:14px;">
+    <p style="margin:0px;text-align:left" class="negrita">POSTULANTES [@Model.Term]</p>
+    </div>
+    *@
+    <br />
+    <table>
+        <tbody style="text-align:center;">
+            <tr>
+                <th style="background-color:lightgray" class="border">DOCUMENTO</th>
+                <th style="background-color:lightgray" class="border">CÓDIGO</th>
+                <th style="background-color:lightgray" class="border">CÓDIGO WEB</th>
+                <th style="background-color:lightgray" class="border">APELLIDO PATERNO</th>
+                <th style="background-color:lightgray" class="border">APELLIDO MATERNO</th>
+                <th style="background-color:lightgray" class="border">NOMBRES</th>
+                <th style="background-color:lightgray" class="border">ESCUELA PROFESIONAL</th>
+                <th style="background-color:lightgray" class="border">¿ES INGRESANTE?</th>
+            </tr>
+            @foreach (var item in Model.Postulants)
+            {
+                <tr>
+                    <td class="border">@item.Document</td>
+                    <td class="border">@item.Code</td>
+                    <td class="border">@item.WebCode</td>
+                    <td class="border">@item.PaternalSurname</td>
+                    <td class="border">@item.MaternalSurname</td>
+                    <td class="border">@item.Name</td>
+                    <td class="border">@item.Career</td>
+                    <td class="border">@item.IsPaid</td>
+                </tr>
+
+            }
+            @if (Model.Postulants.Count == 0)
+            {
+                <tr>
+                    <td colspan="8" class="border">No se encontraron postulantes.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,495 @@
+﻿@using AKDEMIC.TEACHINGMANAGEMENT.Areas.Admin.Models.TeacherViewModels
+@model TeacherItemViewModel
+@{
+    ViewBag.Title = "Detalles del Docente";
+    ViewBag.Breadcrumbs = new[] {
+    new BreadcrumbViewData { Name = "Gestión de Docentes", Area = "Admin", Controller = "Teacher", Action = "Index"},
+    new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+}
+<input type="hidden" asp-for="id" id="UserId" />
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Listado de docentes
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item" style="width:400px">
+                        <select id="search" class="m-select2"></select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-lg-3 col-info">
+            <div class="row">
+                <div class="col-4 col-lg-12">
+                    <div class="m-portlet">
+                        <div class="m-portlet__body m-portlet__body-profile">
+                            <div class="student-profile-section text-center">
+                                <img src="@(string.IsNullOrEmpty(Model.Picture) ? "/images/demo/user.png" : $"/imagenes/{Model.Picture}")" class="m--img-rounded m--img-centered" alt="" id="student-picture" />
+
+                                <label class="fullname" id="student-fullname">
+                                    @Model.fullname
+                                </label>
+
+                                <label class="title">USUARIO</label>
+
+                                <label class="code" id="student-code">@Model.userName</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-8 col-lg-12">
+                    <div class="m-portlet">
+                        <div class="m-portlet__head">
+                            <div class="m-portlet__head-caption">
+                                <div class="m-portlet__head-title">
+                                    <h3 class="m-portlet__head-text">
+                                        DATOS GENERALES
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-portlet__body">
+                            <div class="student-info-block">
+                                <label class="title">Departamento Académico:</label>
+                                <label class="description" id="student-career">@Model.AcademicDepartment</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Régimen:</label>
+                                <label class="description" id="student-career">@Model.regime</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Condición:</label>
+                                <label class="description" id="student-career">@Model.condition</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Categoria:</label>
+                                <label class="description" id="student-career">@Model.category</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Dedicación:</label>
+                                <label class="description" id="student-career">@Model.dedication</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Cod. Plaza:</label>
+                                <label class="description" id="student-career">@Model.PlaceCode</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Cod. Trabajador:</label>
+                                <label class="description" id="student-career">@Model.WorkerCode</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Correo:</label>
+                                <label class="description" id="student-career">@Model.email</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">DNI:</label>
+                                <label class="description" id="student-career">@Model.Dni</label>
+                            </div>
+                            <div class="student-info-block">
+                                <label class="title">Celular:</label>
+                                <label class="description" id="student-career">@Model.phoneNumber</label>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-options">
+
+            <div class="m-portlet" id="option-block">
+                <div id="school-container" class="m--margin-top-10">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios de Primaria y Secundaria
+                                            @*<a asp-area="Education" asp-controller="SchoolDegree" asp-action="AddSchoolDegree" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-school">
+                        <thead>
+                            <tr>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="technical-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios Técnicos
+                                            @*<a asp-area="Education" asp-controller="TechnicalStudy" asp-action="AddTechnicalStudy" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-technical">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="bachelor-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios de Bachillerato
+                                            @*<a asp-area="Education" asp-controller="BachelorDegree" asp-action="AddBachelorDegree" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="col-xl-4 order-1 order-xl-2 m--align-right">
+                        <a asp-controller="WorkerEducation" asp-action="AddBachelorDegree" asp-route-id="@Model.id" class="btn btn-primary m-btn m-btn--icon btn-add">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Nuevo</span>
+                            </span>
+                        </a>
+                    </div>*@
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-bachelor">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="professional-title-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Títulos Profesionales
+                                            @*<a asp-area="Education" asp-controller="ProfessionalTitle" asp-action="AddProfessionalTitle" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-professional-title">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="professional-school-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Colegiaturas
+                                            @*<a asp-area="Education" asp-controller="ProfessionalSchool" asp-action="AddProfessionalSchool" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-professional-school">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                <th>Vigencia Hasta</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="master-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios de Maestría
+                                            @*<a asp-area="Education" asp-controller="MasterDegree" asp-action="AddMasterDegree" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-master">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="doctoral-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios de Doctorado
+                                            @*<a asp-area="Education" asp-controller="DoctoralDegree" asp-action="AddDoctoralDegree" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-doctoral">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="specialty-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios de 2da Especialidad
+                                            @*<a asp-area="Education" asp-controller="SecondSpecialty" asp-action="AddSecondSpecialty" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-specialty">
+                        <thead>
+                            <tr>
+                                <th>2da Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="diplomate-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Estudios de Diplomado
+                                            @*<a asp-area="Education" asp-controller="Diplomate" asp-action="AddDiplomate" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-diplomate">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="other-study-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Otros Estudios
+                                            @*<a asp-area="Education" asp-controller="OtherStudy" asp-action="AddOtherStudy" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-other-study">
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Instituci&oacute;n</th>
+                                <th>Expedici&oacute;n</th>
+                                <th>Documento PDF</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="m-separator m-separator--dashed"></div>
+
+                <div id="training-container">
+                    <div class="m-form--label-align-right">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row">
+                                    <div class="form-group m-form__group col-xl-12">
+                                        <div class="m-form__custom-heading-subtitle">
+                                            Capacitaciones
+                                            @*<a asp-area="Education" asp-controller="WorkerTraining" asp-action="AddWorkerTraining" asp-route-id="@Model.id" class="btn btn-primary btn-sm m-btn m-btn--icon m--margin-left-5" title="Nuevo">
+                                        <i class="la la-plus"></i>
+                                    </a>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped table-bordered" id="tbl-trainings">
+                        <thead>
+                            <tr>
+                                <th>Instituci&oacute;n</th>
+                                <th>Fec. Inicio</th>
+                                <th>Fec. Fin</th>
+                                <th>Tipo</th>
+                                <th>Total Horas</th>
+                                @*<th>Opciones</th>*@
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles{
+    <link type="text/css" rel="stylesheet" href="~/css/areas/admin/teacher/edit.css" asp-append-version="true"/>
+    <link type="text/css" rel="stylesheet" href="~/css/areas/admin/teacher/teacherInstruction/teacherinstruction.css" asp-append-version="true"/>
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/teacher/details.js" asp-append-version="true"></script>
+
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/school.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/bachelor.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/diplomate.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/doctoral.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/master.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/other-study.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/professional-school.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/professional-title.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/second-specialty.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/technical-study.js"></script>
+    <script asp-append-version="true" src="~/js/areas/admin/teacher/worker-education/training.js"></script>
+}

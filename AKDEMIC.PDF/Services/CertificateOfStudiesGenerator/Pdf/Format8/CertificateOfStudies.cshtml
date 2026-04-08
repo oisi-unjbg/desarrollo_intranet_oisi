@@ -1,0 +1,152 @@
+﻿@model AKDEMIC.PDF.Services.CertificateOfStudiesGenerator.Models.CertificateOfStudiesModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificado de Estudios</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .img-header {
+            width: 550px !important;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        html, body {
+            height: 100%;
+            letter-spacing : 1px !important;
+            font-size:12px !important;
+
+        }
+
+        .table-header-detail{
+            font-weight:normal !important;  
+            font-size: 14px !important;
+        }
+
+        .document-header{
+            font-size: 17px !important;
+            font-weight:bold !important;
+        }
+    </style>
+
+</head>
+<body>
+    <table>
+        <tbody class="minimalistBlack">
+            <tr>
+                <th colspan="7">
+                    <img class="img-header" src="@Environment.CurrentDirectory/wwwroot/images/themes/@AKDEMIC.CORE.Helpers.GeneralHelpers.GetTheme()/logo.png" />
+                </th>
+            </tr>
+            <tr>
+                <th colspan="7">
+                    <div class="document-header">
+                        <h3>CERTIFICADO DE ESTUDIOS</h3>
+                        @if (!string.IsNullOrEmpty(Model.UserProcedureCode))
+                        {
+                            <h3>Nº @Model.UserProcedureCode</h3>
+                        }
+                    </div>
+                </th>
+            </tr>
+            <tr>
+                <th colspan="7">
+                    <table width="100%" class="table-header-detail">
+                        <tr>
+                            <td class="bold">FACULTAD DE @Model.Student.Faculty</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">CARRERA PROFESIONAL DE @Model.Student.Career</td>
+                        </tr>
+                        <tr>
+                            <td>El Decano de la facultad certifica que:</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">@Model.Student.FullName &emsp; Código: @Model.Student.UserName &emsp; DNI: @Model.Student.Document</td>
+                        </tr>
+                        <tr>
+                            <td>ha sido aprobado en las siguientes asignaturas:</td>
+                        </tr>
+                    </table>
+                </th>
+            </tr>
+            <tr>
+                <th>&emsp;</th>
+            </tr>
+            <tr class="minimalistBlack">
+                <th style="text-align: left !important;">Asignatura</th>
+                <th style="text-align: left !important;" colspan="2">Calificativo</th>
+                <th style="text-align: left !important;">Créd.</th>
+                <th style="text-align: left !important;">Acta</th>
+                <th style="text-align: left !important;">Periodo</th>
+                <th style="text-align: left !important;">Observaciones</th>
+            </tr>
+            @foreach (var ayc in Model.AcademicYearCourses)
+            {
+                <tr>
+                    <td style="font-weight: bold; font-style:italic !important; text-align:left; text-decoration:underline;" colspan="7"> @AKDEMIC.CORE.Helpers.ConstantHelpers.ACADEMIC_YEAR.TEXT[ayc.AcademicYear].ToUpper() CICLO </td>
+                </tr>
+                @foreach (var item in ayc.Courses)
+                {
+                    <tr>
+                        <td> @item.Name</td>
+                        <td>@item.GradeText.ToUpper()</td>
+                        <td>(@item.Grade)</td>
+                        <td>@item.Credits</td>
+                        <td>@item.EvaluationReport</td>
+                        <td>@item.Term</td>
+                        <td>@item.Observation</td>
+                    </tr>
+                }
+            }
+            <tr>
+                <td>&emsp;</td>
+            </tr>
+            <tr>
+                <td colspan="7">
+                    @for (int i = 0; i < 70; i++)
+                    {
+                        Html.Raw("*");
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td colspan="6">@AKDEMIC.CORE.Helpers.GeneralHelpers.GetInstitutionLocation(), @DateTime.Now.Day de @AKDEMIC.CORE.Helpers.ConstantHelpers.MONTHS.VALUES[DateTime.Now.Month] del @DateTime.Now.Year</td>
+                @*<td>@Model.UserProcedureCode</td>*@
+            </tr>
+            <tr>
+                <td colspan="7">Así consta en las actas respectivas a las que me remito.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

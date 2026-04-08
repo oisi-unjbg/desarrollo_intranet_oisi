@@ -1,0 +1,84 @@
+﻿@model List<AKDEMIC.ENROLLMENT.Areas.Admin.Models.ReportEnrollmentViewModels.EnrolledByGroupsDataViewModel>
+
+@{
+
+
+}
+
+<table class="table table table-hover mb-2" id="data-table">
+    @foreach (var iitems in Model)
+    {
+        var columns = 4 + iitems.Codes.Count;
+        var groupByAcademicYear = iitems.StudentSectionByGroup.GroupBy(x => x.AcademicYear).ToList();
+
+        <thead>
+
+            <tr>
+                <th style="background-color:lightgray" class="border text-center">CÓD</th>
+                <th style="background-color:lightgray" class="border text-center">NIVEL-SEMESTRE</th>
+                <th style="background-color:lightgray" class="border text-center">NOMBRE CURSO</th>
+                @foreach (var item in iitems.Codes)
+                {
+                    <th style="background-color:lightgray" class="border text-center">@item.Description.ToUpper()</th>
+                }
+                <th style="background-color:lightgray" class="border text-center">TOTAL</th>
+            </tr>
+
+
+            <tr style="text-align:left">
+                <th class="border" colspan="@columns" style="padding-left:10px; font-weight:bold;">
+                    PLAN DE ESTUDIOS: @iitems.Curriculum.TextCurriculum - SISTEMA: FLEXIBLE
+                </th>
+            </tr>
+        </thead>
+        @foreach (var academicYear in groupByAcademicYear)
+        {
+            <thead>
+                <tr style="text-align:left">
+                    <th class="border" colspan="@columns" style="padding-left:20px;">
+                        @(ConstantHelpers.ACADEMIC_YEAR.TEXT.ContainsKey(academicYear.Key) ? $"NIVEL - SEMESTRE: {ConstantHelpers.ACADEMIC_YEAR.TEXT[academicYear.Key]}" : "-")
+                    </th>
+                </tr>
+            </thead>
+
+            var groupByAcademicProgram = academicYear.GroupBy(x => x.AcademicProgram).ToList();
+
+            foreach (var academicProgram in groupByAcademicProgram)
+            {
+                <thead>
+                    <tr style="text-align:left">
+                        <th class="border" colspan="@columns" style="padding-left:30px;">
+                            @academicProgram.Key
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var row in academicProgram)
+                    {
+
+                        <tr>
+                            <td class="text-center">@row.CourseCode</td>
+                            <td class="text-center">@row.strAcademicYear</td>
+                            <td class="" style="text-align:left">@row.CourseName</td>
+                            @foreach (var item in iitems.Codes)
+                            {
+                                var sectionvm = row.Sections.FirstOrDefault(x => x.Code == item.Description);
+                                if (sectionvm != null)
+                                {
+                                    <td style="" class="text-center">@sectionvm.students</td>
+                                }
+                                else
+                                {
+                                    <td style="" class="text-center"></td>
+                                }
+                            }
+                            <td class="text-center">@row.Sections.Sum(x => x.students)</td>
+                        </tr>
+                    }
+                </tbody>
+
+            }
+        }
+    }
+</table>

@@ -1,0 +1,108 @@
+﻿@model AKDEMIC.ENTITIES.Models.InstitutionalAgenda.AgendaEvent
+@{
+    ViewData["Title"] = "EventDetail";
+}
+<div class="content-row">
+    <input type="hidden" id="target" value="@ViewData["MenuUrl"]" />
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="content-title">
+                <p>@Model.Name</p>
+            </div>
+            <div class="content-body-2">
+                <div class="pic-container">
+                    <img src="@($"/imagenes/{Model.Pic}")" alt="Alternate Text" />
+                </div>
+                <div class="descriptioncard-container">
+                    <p class="descriptioncard-content">@Model.Description</p>
+                    @if (Model.Type == ConstantHelpers.Agenda.AgendaEvent.Type.Event)
+                    {
+                        <p class="descriptioncard-place"><span>Ubicación:&emsp;</span> @Model.Place </p>
+                        <p class="descriptioncard-date"><span>Fecha de inscripción:&emsp;</span> @Model.InscriptionStartDate.ToLocalDateTimeFormat() al @Model.InscriptionEndDate.ToLocalDateTimeFormat()</p>
+                    }
+                    <p class="descriptioncard-date"><span>Fecha:&emsp;</span> @Model.StartDate.ToLocalDateTimeFormat() al @Model.EndDate.ToLocalDateTimeFormat()</p>
+                    @if (Model.Type == ConstantHelpers.Agenda.AgendaEvent.Type.Event)
+                    {
+                        <p class="descriptioncard-date"><span>Dirigido a:&emsp;</span> @Model.DirectedTo</p>
+                        <p class="descriptioncard-date"><span>Expositor:&emsp;</span> @Model.Exhibitor</p>
+                        <p class="descriptioncard-date"><span>Requisitos:&emsp;</span> @Model.Requiremetes</p>
+                        <p class="descriptioncard-date"><span>Organizador:&emsp;</span> @Model.Organizer</p>
+                    }
+                    <p class="descriptioncard-date">
+                        <span>Costo:&emsp;</span>
+                        @if (Model.IsFree)
+                        {
+                            <text>Gratis</text>
+                        }
+                        else
+                        {
+                            @($"S/. {Model.Cost:F}")
+                        }
+                    </p>
+                    @if (Model.Type == ConstantHelpers.Agenda.AgendaEvent.Type.Event)
+                    {
+                        <p class="descriptioncard-date"><span>Contacto de Informes:&emsp;</span> @Model.InfoContact</p>
+                    }
+                    <button class="btn btn-sm btn-primary btn-block btn_trigger_registrationmodal" data-id="@Model.Id" data-toggle="modal" data-target="#registration_modal">
+                        INSCRIBIRSE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="registration_modal" tabindex="-1" role="dialog" aria-labelledby="MembersModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <form id="register_form" action="@($"/portal/{ViewData["MenuUrl"]}/inscripcion")" method="post">
+            <input type="hidden" id="EventId" name="EventId" value="" />
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="members-title">Inscribirme en el Evento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="Names">Nombres</label>
+                            <input id="Names" name="Names" class="form-control m-input letters" autocomplete="off" required maxlength="100" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="SurNames">Apellidos</label>
+                            <input id="SurNames" name="SurNames" class="form-control m-input letters" autocomplete="off" required maxlength="150" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="DocumentOfIdentification">DNI / C.E.</label>
+                            <input id="DocumentOfIdentification" name="DocumentOfIdentification" class="form-control m-input letters" autocomplete="off" required maxlength="100" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="PhoneNumber">Teléfono / Celular</label>
+                            <input id="PhoneNumber" name="PhoneNumber" class="form-control m-input letters" autocomplete="off" maxlength="100" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="form-group m-form__group col-lg-12">
+                            <label for="Email">Correo</label>
+                            <input id="Email" name="Email" class="form-control m-input letters" type="email" autocomplete="off" maxlength="100" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Inscribirme</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/areas/user/portal/event-detail.js"></script>
+
+}

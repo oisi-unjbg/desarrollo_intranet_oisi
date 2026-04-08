@@ -1,0 +1,56 @@
+﻿@model List<AKDEMIC.ENTITIES.Models.Cafeteria.MenuPlateSupply>
+@{
+    ViewBag.Title = "Registro de salidas";
+    ViewBag.SubTitle = "Listado de insumos";
+    ViewBag.Breadcrumbs = new[] {
+new BreadcrumbViewData { Name ="Listado de insumos" , Controller = null, Action = null }
+};
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <form method="post" id="frm-register-output">
+                <input type="hidden" id="Turn" name="Turn" value="@(ViewBag.Turn)"  />
+                <div class="modal-body">
+                    @foreach (var item in Model)
+                    {
+                        <div class="row">
+                            <div class="form-group m-form__group col-md-12">
+                                <label class="form-control-label">@(item.ProviderSupply.Supply.ClassifierCode + " - " +  item.ProviderSupply.Supply.Name + " (" + item.ProviderSupply.Supply.UnitMeasurement.Description + ") ")</label>
+                                <input data-providersupply="@(item.ProviderSupplyId)" name="@(item.ProviderSupply.Supply.Name)" type="text" value="@(item.Quantity)" class="form-control m-input itemToSend" required>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align:right;">
+                        <button id="btn-send" type="submit" class="btn btn-primary ladda-button" data-style="slide-down">
+                            <span class="ladda-label">Guardar</span>
+                        </button>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+      
+        
+
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/areas/warehouse/cafeteriaoutput/active-days.js"></script>
+}

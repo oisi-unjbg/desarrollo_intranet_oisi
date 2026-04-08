@@ -1,0 +1,199 @@
+﻿@model AKDEMIC.DOCUMENTARYPROCEDURE.ViewModels.ExternalProcedureRequestViewModels.UserExternalProcedureViewModel
+
+@{
+    Layout = "~/Views/Shared/Templates/Default/_PublicLayout.cshtml";
+    ViewBag.BackUrl = Url.Action("Index", "UserExternalProcedure", new { area = "Dependency" });
+}
+
+@section Styles {
+
+}
+
+<div class="m-grid__item m-grid__item--fluid m-wrapper">
+    <div class="m-content">
+        <!--Begin::Main Portlet-->
+        <div class="m-portlet m-portlet--full-height">
+            <!--begin: Portlet Head-->
+
+            <div class="m-portlet__head d-flex justify-content-center">
+                <div class="m-portlet__head-caption">
+                    <h3 class="m--font-primary m--font-boldest">
+                        SOLICITUD DE TRÁMITE EXTERNO
+                    </h3>
+                </div>
+            </div>
+
+            <div class="card card-custom">
+                <div class="card-header" style="display:flex; justify-content:end; font-weight:bold; font-size:16px;">
+                    Horario de Atención : @ViewBag.AttentionTimeRange
+                </div>
+            </div>
+
+
+            <form id="main_form" enctype="multipart/form-data" class="m-form m-form--state m-form--fit">
+                <div class="card-body">
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    <div class="m-form__heading">
+                        <h5 class="m-form__custom-heading-subtitle">DATOS DEL REMITENTE </h5>
+                    </div>
+
+                    <input type="hidden" asp-for="ExternalUser.ExternalUserId" />
+                    <div class="form-group m-form__group row">
+
+                        <div class="m-form__group-sub col-lg-6">
+                            <label>Nro de Documento</label>
+                            <div class="input-group">
+                                <input asp-for="ExternalUser.Document" type="text" maxlength="8" class="form-control" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-primary" type="button" id="btn_search_external_user">Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-6">
+                            <label>Tipo de Documento</label>
+                            <select asp-for="ExternalUser.DocumentType" class="form-control m-input m-select2 document-type-select2" required>
+                                @foreach (var item in AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.VALUES.Where(x => x.Key == AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.DNI || x.Key == AKDEMIC.CORE.Helpers.ConstantHelpers.DOCUMENT_TYPES.RUC))
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row " id="row-dni">
+                        <div class="m-form__group-sub col-lg-3">
+                            <label>Nombres</label>
+                            <input asp-for="ExternalUser.Name" class="form-control" required disabled />
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-3">
+                            <label>Apellido Paterno</label>
+                            <input asp-for="ExternalUser.PaternalSurname" class="form-control" required disabled />
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-3">
+                            <label>Apellido Materno</label>
+                            <input asp-for="ExternalUser.MaternalSurname" class="form-control" required disabled />
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-3">
+                            <label>Celular</label>
+                            <input asp-for="ExternalUser.PhoneNumber" class="form-control" required disabled maxlength="9"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row d-none" id="row-ruc">
+
+                        <div class="m-form__group-sub col-lg-12">
+                            <label>Razón Social</label>
+                            <input asp-for="ExternalUser.BusinessName" class="form-control" required disabled />
+                        </div>
+
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-4">
+                            <label>Correo Electrónico</label>
+                            <input asp-for="ExternalUser.Email" class="form-control" required disabled />
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-8">
+                            <label>Dirección</label>
+                            <input asp-for="ExternalUser.Address" class="form-control" required disabled />
+                        </div>
+                    </div>
+
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    <div class="m-form__heading">
+                        <h5 class="m-form__custom-heading-subtitle">DATOS DEL TRÁMITE EXTERNO</h5>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-7">
+                            <label>Trámite</label>
+                            <select class="form-control m-select2" asp-for="ExternalProcedureId" required></select>
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-5">
+                            <label>Asunto</label>
+                            <select class="form-control m-select2" asp-for="RecordSubjectTypeId" required></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+
+                        <div class="m-form__group-sub col-lg-4">
+                            <label>Folios</label>
+                            <input asp-for="Pages" class="form-control" required min="0" step="1" />
+                        </div>
+
+                        <div class="m-form__group-sub col-lg-8">
+                            <label>Tipo de Documento</label>
+                            <select class="form-control m-select2" asp-for="DocumentTypeId" required></select>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label>Descripción</label>
+                            <textarea class="form-control" asp-for="Subject" rows="5" maxlength="2000" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="m-separator m-separator--dashed"></div>
+
+                    <div class="m-form__heading">
+                        <h5 class="m-form__custom-heading-subtitle">DOCUMENTOS DEL EXPEDIENTE</h5>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <label>Adjuntar Documentos</label>
+                            <div class="m-input-icon m-input-icon--right">
+                                <input type="file" class="form-control m-input custom-file-input" id="document_attach">
+                                <label class="custom-file-label selected">Seleccione los documentos</label>
+                            </div>
+                            <span>
+                                *El archivo no debe pesar más de @ViewBag.MaxFileSizeMB MB.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group m-form__group row">
+                        <div class="m-form__group-sub col-lg-12">
+                            <table class="table table-striped table-bordered" id="tbl-files">
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="m-portlet__foot">
+                    <div class="row align-items-center d-flex justify-content-center">
+                        <button type="submit" class="btn btn-info m-btn m-btn--custom m-btn--icon">
+                            <span>
+                                <i class="la la-save"></i>
+                                <span>Enviar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        var MaxFileSizeBytes = @ViewBag.MaxFileSizeBytes;
+        var MaxFileSizeMB = @ViewBag.MaxFileSizeMB;
+    </script>
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+    <script src="~/js/modules/file.js" asp-append-version="true"></script>
+    <script src="~/js/views/externalprocedurerequest/index.js" asp-append-version="true"></script>
+}

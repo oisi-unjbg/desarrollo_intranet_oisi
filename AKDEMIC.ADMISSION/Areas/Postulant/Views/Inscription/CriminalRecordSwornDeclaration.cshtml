@@ -1,0 +1,179 @@
+﻿@model AKDEMIC.ADMISSION.Areas.Postulant.ViewModels.InscriptionViewModels.SwornDeclarationPdfViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Report</title>
+    <style>
+        body {
+            font-family: "Verdana";
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .unk-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+
+
+        .negrita {
+            font-weight: bold;
+        }
+
+        table tr {
+            page-break-inside: avoid
+        }
+
+        #registration-table td {
+            padding: 2px
+        }
+    </style>
+</head>
+<body style="padding:45px">
+    <table>
+        <tbody>
+            <tr style="height: 100px;margin: 10px;">
+                <th colspan="1" style="text-align: center;width:31%; vertical-align: top">
+                    <img style="top: 0;
+                                left: 0;
+                                height: 50px;
+                                width: 50px;
+                                float: left" src="@Model.image" />
+                    <P style="margin:0px;font-style: italic;font-weight: 600;letter-spacing: -0.5px;">@GeneralHelpers.GetInstitutionName()</P>
+
+                </th>
+                <th style="width:40%">
+                    <p style="margin:0px;font-size:14px;line-height:25px" class="negrita">@Model.OfficeText</p>
+                    <p style="margin:0px;font-size:11px;line-height:25px" class="">PROCESO DE ADMISI&Oacute;N @Model?.Postulant?.ApplicationTerm?.Name</p>
+                    <p style="margin:0px;font-size:14px;line-height:25px" class="negrita">DECLARACI&Oacute;N JURADA DE NO TENER <br />ANTECEDENTES PENALES</p>
+                </th>
+                <th colspan="1" style="width: 31%">
+                    <div style="border:1px solid white;height:130px;width:100px;float:right;color:white;text-align:center;vertical-align:central">
+                        <div style="line-height:130px">&emsp;</div>
+                    </div>
+                </th>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <br />
+    <table style="padding:10px">
+        <tbody>
+            <tr>
+                <td colspan="3">
+                    Por la presente, el suscrito:
+                </td>
+            </tr>
+            <tr>
+                <td width="30%">
+                    Apellidos
+                </td>
+                <td width="10%">
+                    :
+                </td>
+                <td width="60%" style="text-align:left">
+                    @Model.Postulant.PaternalSurname @Model.Postulant.MaternalSurname
+                </td>
+            </tr>
+            <tr>
+                <td width="30%">
+                    Nombres(s)
+                </td>
+                <td width="10%">
+                    :
+                </td>
+                <td width="60%" style="text-align:left">
+                    @Model.Postulant.Name
+                </td>
+            </tr>
+            <tr>
+                <td width="30%">
+                    @ConstantHelpers.DOCUMENT_TYPES.VALUES[Model.Postulant.DocumentType]
+                </td>
+                <td width="10%">
+                    :
+                </td>
+                <td width="60%" style="text-align:left">
+                    @Model.Postulant.Document
+                </td>
+            </tr>
+            <tr>
+                <td width="30%">
+                    Fecha de Nacimiento
+                </td>
+                <td width="10%">
+                    :
+                </td>
+                <td width="60%" style="text-align:left">
+                    @Model.Postulant.BirthDate.ToLocalDateFormat()
+                </td>
+            </tr>
+            <tr>
+                <td width="30%">
+                    Modalidad
+                </td>
+                <td width="10%">
+                    :
+                </td>
+                <td width="60%" style="text-align:left">
+                    @Model.Postulant.AdmissionType.Name
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <br />
+    <br />
+    <div style="margin:10px;font-size:12px;line-height:15px;text-align:justify">
+        <p>
+            @Html.Raw(Model.SwornDeclarationNoCriminalRecordDescription)
+            @*            Declaro Bajo Juramento De Ley, NO HABER SIDO CONDENADO POR EL DELITO DE TERRORISMO O APOLOG&Iacute;A AL TERRORISMO EN CUALQUIERA DE SUS MODALIDADES
+            (Ley N° 30220, Art 98°), para el Proceso de Admisi&oacute;n @Model.Postulant.AdmissionType.Name.*@
+        </p>
+        <br />
+        <p>
+            En señal de conformidad, firmo a continuaci&oacute;n.
+        </p>
+    </div>
+    <br />
+    <br />
+
+    <table width="100%">
+        <tr>
+            <td style="text-align:right">@GeneralHelpers.GetInstitutionLocation(), @DateTime.UtcNow.ToLocalDateFormat()</td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td style="width:80%">
+            </td>
+            <td style="width:20%;text-align:right">
+                @*<div style="border:1px solid lightgray;height:130px;width:100px;display:inline-block;margin:5px">
+                </div>*@
+                <div style="border:1px solid lightgray;height:130px;width:100px;display:inline-block;margin:5px">
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:80%;padding-left:80px;padding-right:80px">
+                <div style="border-bottom:1px solid black">
+                </div>
+                <div style="text-align:center">
+                    <p>Firma del Postulante</p>
+                    <p>@ConstantHelpers.DOCUMENT_TYPES.VALUES[Model.Postulant.DocumentType] N° @Model.Postulant.Document</p>
+                </div>
+            </td>
+            <td style="width:20%">
+                <div style="height:130px;width:100px;display:inline-block;margin:5px;vertical-align:top;padding:2px;padding-top:0px">
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

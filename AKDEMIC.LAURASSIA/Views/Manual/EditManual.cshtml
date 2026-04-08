@@ -1,0 +1,201 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@model AKDEMIC.LAURASSIA.ViewModels.ManualViewModel
+@{
+    Layout = AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.Layout.ADMINLAYOUT_PATH;
+    ViewBag.Title = "EditManual";
+    ViewBag.Section = "Manuals";
+}
+<div class="row" style="padding:5px;">
+    <ul class="list-unstyled breadcrumb">
+        <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+        <li><a href="@Url.Action("Index","Manual")">@SharedLocalizer["Manuals"]</a></li>
+        <li class="breadcrumb-active"><a href="#">@SharedLocalizer["EditManual"]</a></li>
+    </ul>
+</div>
+<div class="page-content-inner">
+    <section class="panel" style="background:#ffffff">
+        <div class="panel-heading">
+            <div class="pull-right">
+                <a class="btn btn-back btn-sm" href="@Url.Action("Index", "Manual")">@SharedLocalizer["Back"]</a>
+            </div>
+            <h3>@SharedLocalizer["EditManual"]</h3>
+        </div>
+        <div class="panel-body">
+            <div id="example1" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                <div role="document">
+                    <form action="@Url.Action("EditManual","Manual")" class="form-horizontal" method="post" enctype="multipart/form-data" id="editman">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <div>
+                                @Html.HiddenFor(x => x.ManualId, new { @class = "form-control" })
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["EditAnnouncementTitle"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(x => x.Title, new { @class = "form-control", @placeholder = SharedLocalizer["AddHomeworkWriteTitle"].Value, @oninput = "Validate()" })
+                                        <span class="field-validation-error text-danger" id="Title-error" style="display:none">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["EditAnnouncementDescription"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(x => x.Content, new { @class = "form-control", @placeholder = SharedLocalizer["AddManualWriteContent"].Value, @oninput = "Validate()", @rows = 5 })
+                                        <span class="field-validation-error text-danger" id="Content-error" style="display:none">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["AddReadingType"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <select class="form-control" name="Type" id="Type" onchange="Validate()">
+                                            <option value="">-- @SharedLocalizer["AddReadingSelectType"] --</option>
+                                            <option value="@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT">@SharedLocalizer["AddStudent"]</option>
+                                            <option value="@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER">@SharedLocalizer["AddProfessor"]</option>
+                                            <option value="@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_ALL">@SharedLocalizer["AddEverybody"]</option>
+                                        </select>
+                                        <span class="field-validation-error text-danger" id="Type-error" style="display:none">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["File"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <span class="btn btn-success fileinput-button">
+                                            <i class="fa fa-plus" style="margin-right:  7px;"></i>
+                                            <span>@SharedLocalizer["AddFile"]</span>
+                                            <input id="imgInp" type="file" name="URL" accept=".pdf" onchange="Validate()" data-title="@SharedLocalizer["AlertUploadLargeFile"]" data-subtitle="@String.Format(SharedLocalizer["FileSizeMaximun"].Value,20)" data-answer="@SharedLocalizer["ButtonOkMessageAlert"]">
+                                        </span>
+                                        <small id="blah"></small><br />
+                                        <small>@SharedLocalizer["TypeFile"] .pdf</small><br />
+                                        <small>@string.Format(SharedLocalizer["FileSizeMaximun"].Value, AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.MAX_CONTENTLENGTHMB)</small>
+                                        <span class="field-validation-error text-danger" id="File-error" style="display:none">@SharedLocalizer["FieldRequiredErroMessage"]</span>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-2">
+                                        <label class="form-control-label">@SharedLocalizer["EditAnnouncementState"]*</label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <label class="checkbox-inline">
+                                            @Html.CheckBoxFor(x => x.Available)
+                                            &nbsp;@SharedLocalizer["EditAnnouncementEnabled"]&nbsp;
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <button type="submit" id="edit-man" class="btn btn-custom">@SharedLocalizer["ScheduleIndexSave"]</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div style="display:none;background:white;opacity:0.5;position:absolute" id="loader">
+            <img src="~/images/loading.gif" style="position: absolute;top: 0;bottom: 0;left: 0;right: 0;margin: auto;" />
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            switch ("@Model.Type")
+            {
+                case "@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER":
+                    $("#Type").val("@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_TEACHER");
+                    break;
+                case "@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT":
+                    $("#Type").val("@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_STUDENT");
+                    break;
+                case "@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_ALL":
+                    $("#Type").val("@AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_ALL");
+                    break;
+            }
+        });
+    </script>
+}
+@section styles{
+    <link href="@Url.Content("~/assets/common/css/source/upload/uploadbutton.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/assets/common/css/source/upload/jquery.fileupload.css")" rel="stylesheet" />
+}
+<script>
+    $('#editman').submit(function () {
+        var loader = document.getElementById("loader");
+        loader.style.height = loader.parentNode.parentNode.getBoundingClientRect().height + "px";
+        loader.style.width = loader.parentNode.parentNode.getBoundingClientRect().width + "px";
+        loader.style.marginLeft = "-8px";
+        loader.style.marginTop = "-" + (loader.parentNode.parentNode.getBoundingClientRect().height) + "px";
+        loader.style.display = "block";
+        return true;
+    });
+
+    function Validate() {
+        document.getElementById("edit-man").disabled = true;
+        if ($("#Title").val() == "")
+            return;
+        if ($("#Content").val() == "")
+            return;
+        if (document.getElementById("Type").selectedIndex <= 0)
+            return;
+        document.getElementById("edit-man").disabled = false;
+    }
+
+
+    $('#Title').on('input', function () {
+        if ($("#Title").val() == "")
+            document.getElementById("Title-error").style.display = "block";
+        else
+            document.getElementById("Title-error").style.display = "none";
+    });
+    $('#Content').on('input', function () {
+        if ($("#Content").val() == "")
+            document.getElementById("Content-error").style.display = "block";
+        else
+            document.getElementById("Content-error").style.display = "none";
+    });
+    $('#Type').on('change', function () {
+        if (document.getElementById("Type").selectedIndex <= 0)
+            document.getElementById("Type-error").style.display = "block";
+        else
+            document.getElementById("Type-error").style.display = "none";
+    });
+
+
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var filename = $('#imgInp').val();
+                $('#blah').html(filename);
+            }
+        }
+    }
+    $("#imgInp").change(function () {
+        var filename = $("#imgInp").val()
+        $('#blah').text(filename);
+    });
+</script>
+<script>
+    $('#imgInp').bind('change', function () {
+        if (this.files.length > 0 && this.files[0].size / 1000000 > 20) {
+            document.getElementById("imgInp").value = "";
+            $('#blah').html("");
+            swal({
+                title: $(this).data('title'),
+                text: $(this).data('subtitle'),
+                type: "warning",
+                showCancelButton: false,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: $(this).data('answer'),
+                closeOnConfirm: false,
+                showLoaderOnConfirm: true
+            });
+        }
+    });
+</script>

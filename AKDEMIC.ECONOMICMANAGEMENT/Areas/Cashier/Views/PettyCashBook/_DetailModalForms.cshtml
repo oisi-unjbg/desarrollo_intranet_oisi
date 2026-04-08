@@ -1,0 +1,127 @@
+﻿@using AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.PettyCashBookViewModels
+@model BankDepositViewModel
+
+<div id="create-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary font-weight-bold">
+                    Nuevo depósito en cuenta corriente
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <form id="create-form" class="m-form m-form--state" asp-action="CreateDeposit" asp-controller="PettyCashBook" asp-area="Cashier" method="post" novalidate="novalidate">
+                <div class="modal-body">
+
+                    <div class="m-alert alert-dismissible alert alert-danger m--hide" role="alert" id="create-form-alert">
+                        <div class="m-alert__text" id="create-form-alert-txt">
+                            Oh rayos! Ocurrió un error en el servidor
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="PettyCashBookId" hidden />
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Date" class="form-control-label required-form-label"></label>
+                        <input asp-for="Date" class="form-control m-input" value="@($"{DateTime.Today:dd/MM/yyyy}")">
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Number" class="form-control-label required-form-label"></label>
+                        <input asp-for="Number" class="form-control m-input" required>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="CurrentAccountId" class="form-control-label required-form-label"></label>
+                        <select asp-for="CurrentAccountId" id="cCurrentAccountId" class="form-control m-select2" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Amount" class="form-control-label required-form-label"></label>
+                        <input asp-for="Amount" class="form-control m-input" required>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Description" class="form-control-label required-form-label"></label>
+                        <input asp-for="Description" class="form-control m-input" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"> Cerrar </button>
+                    <button id="btnCreate" type="submit" class="btn btn-primary btn-submit"> Guardar </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Editar depósito en cuenta corriente
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="edit-form" asp-action="EditDeposit" asp-area="Cashier" asp-controller="PettyCashBook">
+                <div class="modal-body">
+                    <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="edit-form-alert">
+                        <div class="m-alert__icon">
+                            <i class="la la-warning"></i>
+                        </div>
+                        <div class="m-alert__text" id="edit-form-alert-txt">
+                            Por favor, corrija los errores pertinentes
+                        </div>
+                        <div class="m-alert__close">
+                            <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+
+                    <input asp-for="PettyCashBookId" id="ePettyCashBookId" hidden />
+
+                    <input asp-for="Id" id="eId" hidden />
+                    <div class="form-group m-form__group">
+                        <label asp-for="Date" class="form-control-label required-form-label"></label>
+                        <input asp-for="Date" id="eDate" class="form-control m-input">
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Number" class="form-control-label required-form-label"></label>
+                        <input asp-for="Number" id="eNumber" class="form-control m-input" required>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="CurrentAccountId" class="form-control-label required-form-label"></label>
+                        <select asp-for="CurrentAccountId" id="eCurrentAccountId" class="form-control m-select2" required></select>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Amount" class="form-control-label required-form-label"></label>
+                        <input asp-for="Amount" id="eAmount" class="form-control m-input" required>
+                    </div>
+
+                    <div class="form-group m-form__group">
+                        <label asp-for="Description" class="form-control-label required-form-label"></label>
+                        <input asp-for="Description" id="eDescription" class="form-control m-input" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,145 @@
+﻿@model AKDEMIC.LAURASSIA.ViewModels.Wiki.AddEditWikiViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Globalization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewBag.Section = "Wikis";
+    String currentCultureName = CultureInfo.CurrentCulture.Name;
+}
+
+@section angular {
+    <script src="~/app/Controllers/WikiController.js"></script>
+}
+
+@section styles{
+    <link rel="stylesheet" type="text/css" href="~/assets/vendors/summernote/dist/summernote.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/views/wiki/wiki.css" />
+}
+
+@section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/assets/vendors/summernote/dist/summernote.min.js"></script>
+    @if (currentCultureName == "es")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-es-ES.js"></script>
+    }
+    else if (currentCultureName == "pt")
+    {
+        <script src="~/assets/vendors/summernote/dist/lang/summernote-pt-BR.js"></script>
+    }
+    <script src="~/js/views/wiki/wiki.js"></script>
+}
+
+@section extendedscripts {
+    <script>
+        $(document).ready(function () {
+            initializeSummerNote('@currentCultureName')
+        });
+    </script>
+}
+<style>
+    .dropdown-toggle::after {
+        display:none;
+    }
+</style>
+<div ng-controller="AddEditWikiController">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index","Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li>
+                <a href="@Url.Action("Index", "Course")?s={{SectionId}}" ng-if="Section">{{Section.name}}</a>
+                <img src="~/images/loadingText.svg" ng-if="!Section" class="loader-text" />
+            </li>
+            <li><a href="@Url.Action("Index","Wiki")?s={{SectionId}}">@SharedLocalizer["Wikis"]</a></li>
+            <li class="breadcrumb-active">
+                <a href="#" ng-if="!WikiId"> @SharedLocalizer["Add"]</a>
+                <a href="#" ng-if="WikiId"> @SharedLocalizer["Edit"]</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" style="height:28px" src="~/images/layout/icons/themes/@(GeneralHelpers.GetTheme())/icon-wikis.svg" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["AddWiki"]</span>
+                <div class="pull-right">
+                    <a class="btn btn-back btn-sm" href="@Url.Action("Index","Wiki")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="panel-bg padding-15">
+                    <form asp-action="AddEditWiki" asp-controller="Wiki" class="form-horizontal" method="post" id="SubmittingForm">
+                        @Html.HiddenFor(x => x.SectionId)
+                        @Html.HiddenFor(x => x.Id)
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Title"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(x => x.Title, new { @class = "form-control", @placeholder = SharedLocalizer["WriteTitle"].Value })
+                                @Html.ValidationMessageFor(x => x.Title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Description"]*</label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextAreaFor(x => x.Description, new { @class = "form-control", @placeholder = SharedLocalizer["WriteDescription"].Value })
+                                @Html.ValidationMessageFor(x => x.Description, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <label class="form-control-label">@SharedLocalizer["Body"]</label>
+                            </div>
+                            <div class="col-md-9">
+                                <div id="summernote">@Html.Raw(Model.Text)</div>
+                                @Html.HiddenFor(x => x.Text)
+                                @Html.HiddenFor(x => x.Plain_Text)
+                            </div>
+                        </div>
+                        @if (Model.IsOwner)
+                        {
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["State"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="checkbox-inline">
+                                        @Html.CheckBoxFor(x => x.State, new { @class = "" })&nbsp;@SharedLocalizer["Enabled"]
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label class="form-control-label">@SharedLocalizer["Editable"]</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <label class="checkbox-inline">
+                                        @Html.CheckBoxFor(x => x.isEditable, new { @class = "" })
+                                    </label>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="form-group col-md-offset-3">
+                            <button type="submit" id="SubmittingButton" class="btn btn-sm btn-def">@SharedLocalizer["ScheduleIndexSave"]</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+</div>

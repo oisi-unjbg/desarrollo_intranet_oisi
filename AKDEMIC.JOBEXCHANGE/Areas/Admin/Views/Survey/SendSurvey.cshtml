@@ -1,0 +1,117 @@
+﻿@{
+    var SurveyId = ViewBag.SurveyId;
+    ViewBag.Title = "Enviar Encuesta";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Encuestas" , Url = "/admin/encuestas" },
+new BreadcrumbViewData { Name = "Detalle" ,Url = "/admin/encuestas/detalle/"+SurveyId },
+new BreadcrumbViewData { Name = ViewData["Title"].ToString() }
+};
+    var DegreeYear = ViewBag.DegreeYear;
+    var hasCareerId = Convert.ToBoolean(ViewBag.HasCareer);
+    var currentCareerId = ViewBag.CurrentCareerId;
+    var currentCareer = ViewBag.CurrentCareer;
+}
+<input type="hidden" value="@SurveyId" id="SurveyId" />
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">          
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Enviar Encuesta
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-20">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 m--align-right">
+                        @if ( User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.SUPERADMIN) ||
+                              User.IsInRole(AKDEMIC.CORE.Helpers.ConstantHelpers.ROLES.JOB_EXCHANGE_ADMIN))
+                        {
+                            <button class="btn btn-sm btn-primary m-btn m-btn--air btn-send" data-type="Todos">Enviar a Todos</button>
+                            <button class="btn btn-sm btn-primary m-btn m-btn--air btn-send" data-type="Empresa">Enviar a Empresas</button>
+                        }
+                        <button class="btn btn-sm btn-primary m-btn m-btn--air btn-send" data-type="Alumnos">Enviar a Alumnos</button>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div id="rol_container" class="form-group m-form__group col-xl-3">
+                                <label>Rol</label>
+                                <select id="roles" class="form-control m-select2 select2-roles">
+                                    <option value="@Guid.Empty" selected>Todos</option>
+                                </select>
+                            </div>
+                            <div id="company_container" class="form-group m-form__group col-xl-3" style="display:none">
+                                <label>Practicantes en Empresa</label>
+                                <select id="companies" class="form-control m-select2 select2-companies">
+                                    <option value="@Guid.Empty" disabled selected>Seleccione Empresa</option>
+                                </select>
+                            </div>
+                            @if (hasCareerId)
+                            {
+                                <div id="career_container" class="form-group m-form__group col-xl-4">
+                                    <label>Escuela Profesional</label>
+                                    <select id="careers" class="form-control m-select2 select2-one-career">
+                                        <option value="@currentCareerId" selected>@currentCareer</option>
+                                    </select>
+                                </div>
+                            }
+                            else
+                            {
+                                <div id="career_container" class="form-group m-form__group col-xl-4" style="display:none">
+                                    <label>Escuela Profesional</label>
+                                    <select id="careers" class="form-control m-select2 select2-careers">
+                                        <option value="0" selected>Todos</option>
+                                    </select>
+                                </div>
+                            }
+
+                            <div class="form-group m-form__group col-xl-3">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input m-input--pill m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group m-form__group col-xl-2">
+                                <label style="display:block">&emsp;</label>
+                                <button class="btn btn-sm btn-primary m-btn m-btn--air btn-send" data-type="Filtros">Enviar por Filtros</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="studenstate_container" class="form-group m-form__group col-xl-3" style="display:none">
+                                <label>Estado del Alumno</label>
+                                <select id="studenstates" class="form-control m-select2 select2-studenstates">
+                                    <option value="-1" selected>Todos</option>
+                                </select>
+                            </div>
+                            <div id="graduationTerms_container" class="form-group m-form__group col-xl-2" style="display:none">
+                                <label>Periodo de Egreso</label>
+                                <select id="graduationTerms" class="form-control m-select2 select2-graduationTerms" multiple>
+                                    <option value="@Guid.Empty" selected>Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row align-items-center">
+                <div class="col-12 order-1 order-xl-2 m--align-right">
+                    <button class="btn btn-sm btn-primary m-btn m-btn--air btn-send-custom" disabled>Enviar</button>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="users_table"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/survey/sendsurvey.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,60 @@
+﻿@{
+    ViewBag.Title = "Sistemas de Información";
+    //ViewBag.SubTitle = "Listado de alumnos con préstamos por Periodo y Facultad";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Inicio" , Controller = "Home" , Action = "Index" },
+new BreadcrumbViewData { Name = (string)ViewBag.Title }
+};
+    var i = 1;
+}
+
+
+@section Styles {
+    <link href="~/css/views/information_system/index.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.Title
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                @foreach (var item in AKDEMIC.INDICATORS.Helpers.ConstantHelpers.InformationSystems.MAIN_DICTIONARY[ConstantHelpers.GENERAL.Institution.Value])
+                {
+                    <div class="col-sm-6 col-xl-3 section-container">
+                        <div class="index-section bg-primary" data-url-target="@($"sistemas-de-informacion/{item.Key}")">
+                            <div class="index-section-title-container">
+                                <p class="index-section-title text-white">@item.Value.ToUpper()</p>
+                            </div>
+                            <div class="index-section-arrowbutton-container">
+                                <a href="javascript:;" class="btn m-btn m-btn--icon btn-lg m-btn--icon-only m-btn--pill bg-white text-primary">
+                                    <i class="la la-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        $(".index-section").click(function () {
+            var url = $(this).data("url-target");
+            window.location.href = url;
+        });
+
+    </script>
+
+}

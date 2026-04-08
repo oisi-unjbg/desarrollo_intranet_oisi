@@ -1,0 +1,111 @@
+﻿@model AKDEMIC.ENROLLMENT.Areas.Admin.Models.SummerEnrollmentViewModels.EditViewModel 
+
+@{
+    ViewData["Title"] = "Matrícula Nivelación";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = (string)ViewData["Title"], Action = "Index", Controller = "SummerEnrollment", Area = "Admin" },
+new BreadcrumbViewData { Name = "Editar Matrícula" }
+};
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @Model.Course - @Model.Group - Estudiantes matriculados
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label><strong>DOCENTE ASIGNADO:</strong> &nbsp; @Model.Teachers.ToUpper()</label>
+                </div>
+
+                <div class="col-md-6">
+                    <label><strong>PROGRAMA ACAD&Eacute;MICO:</strong> &nbsp; @Model.AcademicProgram.ToUpper()</label>
+                </div>
+                @*<div class="col-md-6">
+            <label>CURSO: @Model.Course</label>
+        </div>*@
+            </div>
+
+            <br />
+
+            <form asp-action="CreateStudentSection" asp-controller="SummerEnrollment" asp-route-sectionId="@Model.SectionId" asp-area="Admin" id="create-form">
+
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create-form-alert">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create-form-alert-txt">
+                        Por favor, corrija los errores pertinentes
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <input asp-for="SectionId" hidden />
+                
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-12 order-1 order-xl-1">
+                            <div class="row">
+                                <div class="form-group m-form__group col-md-4">
+                                    <label>Seleccione un estudiante</label>
+                                    <select type="text" class="form-control m-select2" id="search" name="StudentId" required>
+                                        <option></option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group m-form__group col-md-4">
+                                    <label class="d-block">&nbsp;</label>
+                                    <button class="btn btn-primary m-btn m-btn--icon" id="btn-search">
+                                        <span><i class="fa fa-arrow-alt-circle-right"></i><span>Agregar</span></span>
+                                    </button>
+                                </div>
+                                <div class="form-group m-form__group col-md-4 m--align-right">
+                                    <label class="d-block">&nbsp;</label>
+                                    <button type="button" class="btn btn-primary m-btn m-btn--icon" id="btn-imprimir">
+                                        <span><i class="fa fa-file-pdf"></i><span>PDF</span></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="row">
+                    <div class="col-md-6">
+                        <label>Seleccione un estudiante</label>
+                        <select type="text" class="form-control m-select2" id="search" name="StudentId" required>
+                            <option></option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label class="d-block">&nbsp;</label>
+                        <button class="btn btn-primary m-btn m-btn--icon" id="btn-search">
+                            <span><i class="fa fa-arrow-alt-circle-right"></i><span>Agregar</span></span>
+                        </button>
+                    </div>
+                </div>*@
+            </form>
+
+
+
+           
+
+
+            <table class="table table-striped table-bordered" id="data-table"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/admin/summerenrollment/edit.js" asp-append-version="true"></script>
+}

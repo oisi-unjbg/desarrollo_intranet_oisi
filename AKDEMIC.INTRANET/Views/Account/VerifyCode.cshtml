@@ -1,0 +1,38 @@
+﻿@model LoginWith2faViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/Templates/Login/_Layout.cshtml";
+}
+
+<div class="m-login__wrapper">
+    <div class="form">
+        <a asp-action="Index" asp-controller="Home">
+            <img class="logo" src="~/images/themes/@GeneralHelpers.GetTheme()/logo.png">
+        </a>
+        <h1>@AKDEMIC.INTRANET.Helpers.ConstantHelpers.Project.NAME.ToUpper()</h1>
+        <h5>Autenticación doble-factor</h5>
+        <label>
+            Su cuenta esta protegida por doble autenticación. Introduzca el código enviado a su celular por SMS.
+        </label>
+        <form method="post" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="group">
+                <input asp-for="TwoFactorCode" placeholder="Código" autocomplete="off" />
+                <img src="~/images/login/mail.svg" style="width: 20px;float: right;margin-top: -28px;margin-right: 5px;" />
+                <div class="bar"></div>
+                <span asp-validation-for="TwoFactorCode" class="text-danger"></span>
+            </div>
+
+            <div class="group">
+                <button class="btn button-submit" type="submit">
+                    ENVIAR
+                </button>
+                <a class="forget-password-label" asp-controller="Account" asp-action="Login">Regresar para iniciar sesión</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

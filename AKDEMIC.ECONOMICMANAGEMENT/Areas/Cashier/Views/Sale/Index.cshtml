@@ -1,0 +1,437 @@
+﻿@model AKDEMIC.ECONOMICMANAGEMENT.Areas.Cashier.ViewModels.SaleViewModels.SaleViewModel
+@{
+    ViewData["Title"] = "Módulo de venta";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Módulo de venta" }
+};
+    ViewData["BackUrl"] = Url.Action("Index", "Invoice", new { area = "Cashier" });
+}
+
+@section Styles {
+    <style>
+        table .select2-selection.select2-selection--single {
+            height: calc(2.2125rem + 2px);
+        }
+
+        table .select2-container--default .select2-selection--single .select2-selection__rendered {
+            padding: .45rem .8rem;
+            font-size: .875rem;
+            line-height: 1.5;
+            min-height: initial;
+        }
+    </style>
+}
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        Módulo de venta
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools"></div>
+        </div>
+
+        <form class="m-form" id="invoice-form" asp-controller="Sale" asp-area="Cashier" asp-action="Create" method="post">
+            <div class="m-portlet__body">
+                <div class="form-group m-form__group row">
+                    <div class="col-12 col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="typeOfSale">TIPO DE VENTA</label>
+                            <div class="col-12 col-md-8">
+                                <select class="form-control" id="typeOfSale" name="typeOfSale" required>
+                                    <option value=""> -- Seleccionar tipo de venta -- </option>
+                                    <option value="3">FACTURA</option>
+                                    <option value="2">BOLETA</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 mt-4 mt-md-0">
+                        <div class="form-group m-form__group row">
+                            <label class="col-4 col-form-label text-left text-md-right">SERIE</label>
+                            <div class="col-8 text-center col-form-label">
+                                <span id="ctsf-serialnumbertext" class="m--font-boldest">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="rucBusinessName">CLIENTE</label>
+                            @*<div class="col m-typeahead">
+                                    <input class="form-control" autocomplete="off" disabled="disabled" type="text" data-val="true" data-val-required="Ingresar datos del cliente." id="rucBusinessName" name="rucBusinessName" placeholder="Ingresar ruc o razón social" value="">
+                                </div>*@
+                            <div class="col-12 col-md-6">
+                                <select id="rucBusinessName" name="rucBusinessName" class="form-control form-control-sm m-select2" placeholder="Ingresar ruc o razón social" required>
+                                    <option></option>
+                                </select>
+                            </div>
+
+                            <div class="col-auto text-left text-lg-right">
+                                <a id="newmember-modaltrigger" href="javascript:;" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only disabled">
+                                    <i class="la la-plus"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 ">
+                        <div class="form-group m-form__group row">
+                            <label class="col-12 col-md-4 col-form-label text-left text-md-right" for="issueDate">FEC. EMISIÓN</label>
+                            <div class="col-12 col-md-8 text-center">
+                                <span>@( $"{DateTime.UtcNow.ToDefaultTimeZone():dd/MM/yyyy}" )</span>
+                                @* <input type="text" class="form-control" autocomplete="off" data-val="true" data-val-required="Ingresar fecha de emisión." id="issueDate" name="issueDate" placeholder="dd-mm-aaaa" value="04-10-2018" aria-describedby="issueDate-error" aria-invalid="false">*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <button id="btn-new" type="button" class="btn btn-sm btn-primary m-btn m-btn--icon" data-toggle="modal" data-target="#concept-modal">
+                            <span>
+                                <i class="la la-plus"></i>
+                                <span>Concepto</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="dataTables_wrapper">
+                    <table id="ctsf-table-invoicedetail" class="table m-table m-table--head-separator-primary w-100 m--margin-bottom-50" data-allow-updateprice="false" data-allow-discount="false" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th style="width: 400px">
+                                    Cod. Artículo - Descripción
+                                </th>
+                                <th style="width: 60px; text-align:center">
+                                    Cantidad
+                                </th>
+                                <th style="width: 80px; text-align: center">
+                                    P. Unitario
+                                </th>
+                                <th style="width: 115px; text-align: center">
+                                    Opciones
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="-">
+                                <td colspan="4" align="center">
+                                    <span>-- Seleccione un concepto --</span>
+                                </td>
+                            </tr>
+                            @*<tr id="-">
+                                    <td>
+                                        <select data-select="product" class="form-control form-control-sm" placeholder="Buscar producto...">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input class="form-control form-control-sm text-center" type="text" value="0" disabled />
+                                    </td>
+                                    <td>
+                                        <input class="form-control form-control-sm text-right" type="text" value="" disabled />
+                                    </td>
+                                    <td class="text-center">
+                                        --
+                                    </td>
+                                    <td class="text-center">
+                                        <span style="overflow: visible; width: 132px;">
+                                            <a href="javascript:;" class="btn btn-accent m-btn m-btn--icon m-btn--icon-only disabled" data-prodcommentary-action="create" title="Agregar/Editar comentario">
+                                                    <i class="la la-comment"></i>
+                                                </a>
+                                            <a href="javascript:;" class="btn btn-info btn-sm m-btn m-btn--icon custom-button-detail disabled" data-documentdetail-action="create" title="Agregar producto">
+                                                <span><i class="la la-plus"></i><span> AGREGAR </span></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>*@
+                        </tbody>
+                    </table>
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-12 col-md-4 order-3 order-md-1">
+                        @*<div class="form-group m-form__group">
+                            <label for="">Tipo de pago</label>
+                            <div class="m-radio-inline">
+                                <label class="m-radio">
+                                    <input type="radio" name="PaymentType" value="1" required="" checked> Efectivo
+                                    <span></span>
+                                </label>
+                                <label class="m-radio">
+                                    <input type="radio" name="PaymentType" value="2" required=""> Voucher de pago
+                                    <span></span>
+                                </label>
+                            </div>
+
+                            <div class="collapse" id="m_datatable_vouchers">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span class="m-form__help">Nro. de voucher u operación bancaria</span>
+                                        <input class="form-control" id="voucher" name="Voucher" type="text" autocomplete="off" />
+                                    </div>
+
+                                    <div class="col-6">
+                                        <span class="m-form__help">Fecha de pago en banco</span>
+                                        <input class="form-control" id="voucher-date" name="VoucherDate" type="text" autocomplete="off" />
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="m-form__help">Monto total del voucher</span>
+                                        <input class="form-control text-right" id="voucher-amount" name="VoucherAmount" type="number" placeholder="0.00" step="0.01" min="0" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                    </div>
+
+                    <div class="col-12 col-md-4 order-2 order-md-2">
+                        <div class="form-group m-form__group">
+                            <label for="">Comentario</label>
+                            <textarea class="form-control" rows="4" id="comment" style="resize: none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 order-1 order-md-3">
+                        <div class="form-group m-form__group row m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIscTotalAmount">SUBTOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field ISC must be a number." id="iIscTotalAmount" name="iIscTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field iscTotalAmount must be a number." id="iscTotalAmount" name="iscTotalAmount" value="">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iIgvTotalAmount">IGV</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field IGV must be a number." id="iIgvTotalAmount" name="iIgvTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field igvTotalAmount must be a number." id="igvTotalAmount" name="igvTotalAmount" value="0.00">
+                            </div>
+                        </div>
+                        <div class="form-group m-form__group row m--padding-top-5 m--padding-bottom-5">
+                            <label class="col-7 col-form-label text-right" for="iSalesTotalAmount">MONTO TOTAL</label>
+                            <div class="col-5">
+                                <input class="form-control ctsf-class-form-control text-right" placeholder="0.00" autocomplete="off" disabled="" type="text" data-val="true" data-val-number="The field MONTO TOTAL must be a number." id="iSalesTotalAmount" name="iSalesTotalAmount" value="">
+                                <input type="hidden" data-val="true" data-val-number="The field salesTotalAmount must be a number." data-val-required="El campo monto toal debe tener el valor mínimo de 0.00." id="salesTotalAmount" name="salesTotalAmount" value="0.00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="m-portlet__foot m-portlet__foot--fit container">
+                <div class="m-form__actions m-form__actions">
+                    <div class="row">
+                        <div class="col-lg-3"></div>
+                        <div class="offset-lg-2 col-lg-4">
+                            <a asp-controller="Invoice" asp-area="Treasury" asp-action="Index" class="btn btn-secondary"> Cancelar </a>
+                            <button type="submit" class="btn btn-primary btn-submit"> Procesar </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="ctsf-modal-newmember" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <form asp-area="Cashier" asp-controller="Sale" asp-action="CreateClient" class="m-form m-form--state" method="post" autocomplete="off" id="createClientForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        NUEVO SOCIO
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            &times;
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="m-scrollable" data-scrollbar-shown="true" data-scrollable="true" data-max-height="400">
+                        <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="client-alert">
+                            <div class="m-alert__icon">
+                                <i class="la la-warning"></i>
+                            </div>
+                            <div class="m-alert__text" id="client-alert-text">
+                                Oh rayos! Ocurri&oacute; un error en el servidor
+                            </div>
+                            <div class="m-alert__close">
+                                <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                        <div class="m-form__heading">
+                            <h3 class="m-form__heading-title">
+                                DATOS PRINCIPALES
+                            </h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group m-form__group">
+                                    <label for="IdentificationDocumentType">TIPO DE DOCUMENTO DE IDENTIFICACIÓN *</label>
+                                    <select class="form-control" id="IdentificationDocumentType" name="IdentificationDocumentType">
+                                        <option value=""> -- Seleccionar tipo de documento -- </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group m-form__group">
+                                    <label for="IdentificationDocumentNumber">DOCUMENTO DE IDENTIFICACIÓN *</label>
+                                    <div class="input-group">
+                                        <input name="IdentificationDocumentNumber" id="IdentificationDocumentNumber" class="form-control" required>
+                                        <div class="input-group-append">
+                                            <button id="ctsf-button-query" class="btn btn-primary" type="button">
+                                                Consultar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="dniRow" class="row mt-3">
+                            <div class="col-4">
+                                <div class="form-group m-form__group">
+                                    <label for="PatSurname">AP. PATERNO</label>
+                                    <input name="PatSurname" id="PatSurname" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group m-form__group">
+                                    <label for="MatSurname">AP. MATERNO</label>
+                                    <input name="MatSurname" id="MatSurname" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group m-form__group">
+                                    <label for="Name">NOMBRE</label>
+                                    <input name="Name" id="Name" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="rucRow" class="row mt-3">
+                            <div class="col">
+                                <div class="form-group m-form__group">
+                                    <label for="BusinessName">RAZÓN SOCIAL</label>
+                                    <input name="BusinessName" id="BusinessName" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col">
+                                <div class="form-group m-form__group">
+                                    <label for="BusinessName">DIRECCIÓN</label>
+                                    <input name="Address" id="Address" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-separator m-separator--fit"></div>
+                        <div class="m-form__heading">
+                            <h3 class="m-form__heading-title">
+                                DATOS DE CONTACTO
+                            </h3>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col">
+                                <div class="form-group m-form__group">
+                                    @*<label for="ContactName">NOMBRE</label>
+        <input name="ContactName" id="ContactName" class="form-control" maxlength="200">*@
+                                    <label for="ContactPhone">TELEFONO</label>
+                                    <input name="ContactPhone" id="ContactPhone" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="form-group m-form__group">
+                                    <label for="ContactEmail">EMAIL</label>
+                                    <input name="ContactEmail" id="ContactEmail" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Procesar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="concept-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    Agregar concepto
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="m-alert m-alert--icon alert alert-danger m--hide" role="alert" id="create_msg">
+                    <div class="m-alert__icon">
+                        <i class="la la-warning"></i>
+                    </div>
+                    <div class="m-alert__text" id="create_msg_txt">
+                        Oh rayos! Ocurri&oacute; un error en el servidor
+                    </div>
+                    <div class="m-alert__close">
+                        <button type="button" class="close" data-close="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-12 m-form__group-sub row">
+                        <label for="input-search-concept" class="col-md-3 col-form-label">Buscar</label>
+                        <div class="col-md-3">
+                            <input id="input-search-concept" name="input-search-concept" class="form-control m-input" autocomplete="off" >
+                        </div>
+                    </div>
+                </div>
+
+                <table class="table table-striped table-bordered" id="concepts_table">
+                    <thead>
+                        <tr>
+                            <th>Cuenta</th>
+                            <th>Concepto</th>
+                            <th>Costo</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                </table>
+
+                <div class="form-group m-form__group row">
+                    <div class="col-md-6">
+
+                    </div>
+                    <div class="col-md-6 m-form__group-sub row">
+                        <label for="quantity" class="col-md-3 col-form-label">Cantidad</label>
+                        <div class="col-md-3">
+                            <input id="quantity" class="form-control m-input m--align-right" required type="number" min="1" autocomplete="off" value="1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @*<script src="~/js/areas/cashier/invoice/invoice.js"></script>*@
+    <script src="~/js/areas/cashier/sale/index.js" asp-append-version="true"></script>
+}

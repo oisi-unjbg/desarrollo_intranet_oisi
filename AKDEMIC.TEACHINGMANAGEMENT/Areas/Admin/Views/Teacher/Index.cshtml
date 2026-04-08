@@ -1,0 +1,97 @@
+﻿@{
+    ViewBag.Title = "Gestión de Docentes";
+    ViewBag.SubTitle = "Listado de Docentes";
+    ViewBag.Breadcrumbs = new[] {
+        new BreadcrumbViewData { Name = ViewBag.Title, Controller = null, Action = null }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        @ViewBag.SubTitle
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <a class="btn btn-primary btn-sm m-btn m-btn--icon" href="javascript:;" id="exportAsExcel">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Excel</span>
+                    </span>
+                </a>
+                &emsp;
+                <a class="btn btn-primary btn-sm m-btn m-btn--icon" href="javascript:;" id="exportAsPdf">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>PDF</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Departamento Acad&eacute;mico</label>
+                                <select id="academic_department_filter" class="form-control m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>R&eacute;gimen</label>
+                                <select id="regime_filter" class="form-control m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Categoría</label>
+                                <select id="category_filter" class="form-control" disabled></select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Condición</label>
+                                <select id="conditions_filter" class="form-control" disabled></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Dedicación</label>
+                                <select id="dedications_filter" class="form-control" disabled></select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>Grado Académico</label>
+                                <select id="max_study_level_select" class="form-control">
+                                    <option>Todos</option>
+                                    @foreach (var item in ConstantHelpers.STUDIES_LEVEL.VALUES)
+                                    {
+                                        <option value="@item.Key">@item.Value</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group m-form__group col-xl-4">
+                                <label>&emsp;</label>
+                                <div class="m-input m-input-icon m-input-icon--left">
+                                    <input type="text" class="form-control m-input  m-input--solid" placeholder="Buscar..." id="search">
+                                    <span class="m-input-icon__icon m-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered" id="tbl-data" style="width:100%">
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    var CanViewPortfolio = @("false");
+</script>
+<script src="~/js/areas/admin/teacher/index.js" asp-append-version="true"></script>
+}
+

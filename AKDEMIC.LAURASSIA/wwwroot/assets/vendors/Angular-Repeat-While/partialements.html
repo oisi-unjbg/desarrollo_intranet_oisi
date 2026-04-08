@@ -1,0 +1,32 @@
+﻿<!--{{margin}}-->
+<div ng-init="subitems=false;a=a;margin=margin+50;nstyle={'margin-left':(margin)+'px'}" style="width: 100%;" ng-repeat="item3 in subItems">
+    <div ng-init="item3.open=false" ng-class="{ 'lineargradient': subitems &&  item3.Type != 'File' && item3.LstUnits.length > 0}" style="width: 100%;">
+        <i ng-if="item3.Type == 'Folder'" class="fa genericitem" ng-style="nstyle" ng-class="{ 'fa-caret-right item-clicked': !item3.open, 'fa-caret-down': item3.open }" style="float: left;cursor: pointer;margin-right:15px;font-size:18px;color: #afb0b1;" ng-click="item3.open = !item3.open;" ng-hide="item3.Type == 'File'"></i>
+        <i ng-if="item3.Type == 'Url'&&YouTubeGetID(item3.Hyperlink)!=''" class="left-menu-link-icon icmn-youtube link" style="margin-right: 5px;cursor:pointer;margin-left: 24px;" ng-click="openYT(item3.Hyperlink,item3.Name,listContentUnit.Name)" ng-style="nstyle"></i>
+        <i ng-if="item3.Type == 'Url'&&YouTubeGetID(item3.Hyperlink)==''" class="left-menu-link-icon icmn-link2 link" style="margin-right: 5px;cursor:pointer;margin-left: 24px;" ng-click="openUrl(item3.Hyperlink,item3.Type)" ng-style="nstyle"></i>
+        <i ng-if="item3.Type == 'Folder'" class="left-menu-link-icon icmn-folder-open" style="margin-right: 5px;cursor:pointer" ng-click="showsubitems=(showsubitems?false:true);item3.open = !item3.open"></i>
+        <i ng-if="item3.Type == 'File'" ng-class="item3.Class" class="left-menu-link-icon" style="margin-right: 5px;margin-left: 24px;cursor:pointer;" ng-style="nstyle"></i>
+        <label ng-if="item3.Type == 'File'" style="color:#696969;font-size:18px;cursor:pointer;margin-top: 7px;margin-bottom: 7px;cursor:pointer" ng-click="loadFile(item3.Url,item3.Name,listContentUnit.Name)">{{item3.Name}}</label>
+        <label ng-if="item3.Type == 'Url'&&YouTubeGetID(item3.Hyperlink)!=''" style="text-decoration: underline;font-size:18px;cursor:pointer;margin-top: 7px;margin-bottom: 7px;cursor:pointer" ng-click="openYT(item3.Hyperlink,item3.Name,listContentUnit.Name)"><a class="link">{{item3.Name}}</a></label>
+        <label ng-if="item3.Type == 'Url'&&YouTubeGetID(item3.Hyperlink)==''" style="text-decoration: underline;font-size:18px;cursor:pointer;margin-top: 7px;margin-bottom: 7px;cursor:pointer" ng-click="openUrl(item3.Hyperlink,item3.Type)"><a class="link">{{item3.Name}}</a></label>
+        <label ng-if="item3.Type == 'Folder'" style="color:#696969;font-size:18px;cursor:pointer;margin-top: 7px;margin-bottom: 7px;" ng-click="showsubitems=(showsubitems?false:true);item3.open = !item3.open">{{item3.Name}} {{item3.Url.split('.')[5]}}</label>
+        <i ng-if="a==1" style="float: right; margin-right: 15px;" class="fa fa-trash-o genericitem"
+           ng-click="Remove(item3.UnitId,deletetitle,deletesub,deleteansw)"
+           onclick="event.stopPropagation();">
+        </i>
+        <i ng-if="a==1" style="float: right;margin-right: 15px;cursor:pointer; font-size: 18px;" class="fa fa-edit genericitem" ng-click="Edit(item3.UnitId)" onclick="event.stopPropagation();"></i>
+        <i ng-if="a==1&&item3.Type == 'Folder'" style="float: right;margin-right: 15px;cursor:pointer; font-size: 18px;" class="fa fa-plus genericitem" ng-click="Redirect(SectionId,item3.UnitId);" onclick="event.stopPropagation();"></i>
+        <i ng-if="item3.Type == 'File'" style="float: right; margin-right: 15px;cursor:pointer;font-size: 18px;" class="fa genericitem"  ng-class="{'fa-eye':item3.Class != 'icmn-file-text2', 'fa-download':item3.Class == 'icmn-file-text2'}"
+           ng-click="loadFile(item3.Url,item3.Name,listContentUnit.Name)" onclick="event.stopPropagation();">
+        </i>
+        <i ng-if="(YouTubeGetID(item3.Hyperlink)!=''&&item3.Type == 'Url')" style="float: right; margin-right: 15px;cursor:pointer;font-size: 18px;" class="fa fa-eye genericitem"
+           ng-click="openYT(item3.Hyperlink,item3.Name,listContentUnit.Name)" onclick="event.stopPropagation();">
+        </i>
+    </div>
+    <div ng-if="item3.open" ng-switch="item3.LstUnits.length > 0">
+        <div ng-switch-when="true">
+            <div ng-init="subItems = item3.LstUnits;" ng-include="'/assets/vendors/Angular-Repeat-While/partialements.html'">
+            </div>
+        </div>
+    </div>
+</div>

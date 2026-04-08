@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Matriculados por Origen";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Reportes Detallados", Controller = "EnrollmentReport", Action = "Detailed", Area = "Report" },
+    new BreadcrumbViewData { Name = (string)ViewData["Title"] }
+    };
+}
+
+<div class="m-content">
+    <div class="m-portlet">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        <a asp-controller="EnrollmentReport" asp-area="Report" asp-action="Detailed" class="btn btn-primary m-btn m-btn--icon m-btn--icon-only"><i class="la la-arrow-left"></i></a>
+                        &nbsp;
+                        Listado de matriculados por origen
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                @*<button type="button" id="print_excel" class="btn btn-primary m-btn m-btn--icon">
+                    <span>
+                        <i class="la la-file-excel-o"></i>
+                        <span>Generar Excel</span>
+                    </span>
+                </button>*@
+                <button type="button" id="print_pdf" class="btn btn-primary m-btn m-btn--icon ml-1">
+                    <span>
+                        <i class="la la-file-pdf-o"></i>
+                        <span>Consolidado</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <div class="m-form--label-align-right">
+                <div class="row align-items-center">
+                    <div class="col-xl-12 order-2 order-xl-1">
+                        <div class="row">
+                            <div class="form-group m-form__group col-sm-12 col-xl-2">
+                                <label>Periodo Académico:</label>
+                                <select id="term_select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-sm-12 col-xl-2">
+                                <label>Departamento:</label>
+                                <select id="department_select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-sm-12 col-xl-2">
+                                <label>Provincia:</label>
+                                <select id="province_select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-sm-12 col-xl-2">
+                                <label>Distrito:</label>
+                                <select id="district_select" class="m-select2"></select>
+                            </div>
+                            <div class="form-group m-form__group col-sm-12 col-xl-2">
+                                <label>Escuela Profesional:</label>
+                                <select id="career_select" class="m-select2" multiple></select>
+                            </div>
+                            <div class="col-sm-12 col-xl-1">
+                                <label style="display:block">&emsp;</label>
+                                <button id="btn-apply" class="btn btn-primary ladda-button" data-style="slide-down" title="Aplicar">
+                                    <span class="ladda-label">Aplicar</span>
+                                    <span class="ladda-spinner"></span>
+                                </button>
+                            </div>
+                            <div class="form-group m-form__group col-1 d-flex align-items-end col-sm-12 col-xl-1">
+                                <button type="button" id="print_pdf2" class="btn btn-primary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-file-pdf-o"></i>
+                                        <span>PDF</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="div-datatable"  class="table-responsive">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/areas/report/enrolledstudent/reportbyorigin.js" asp-append-version="true"></script>
+    <script src="~/js/dataTables.rowGroup.js"></script>
+    <script src="~/assets/plugins/datatables/buttons.html5.min.js"></script>
+    <script src="~/js/lib/jquery.fileDownload/jquery.fileDownload.min.js"></script>
+}
+

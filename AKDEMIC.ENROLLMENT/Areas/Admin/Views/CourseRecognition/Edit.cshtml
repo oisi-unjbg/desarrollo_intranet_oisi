@@ -1,0 +1,110 @@
+﻿@using AKDEMIC.ENROLLMENT.Areas.Admin.Models.CourseRecognitionViewModels
+@model StudentViewModel
+@{
+    ViewData["Title"] = "Convalidar Estudiante";
+    ViewData["Breadcrumbs"] = new[] {
+new BreadcrumbViewData { Name = "Convalidaciones", Action="Index",Controller ="CourseRecognition",Area="Admin" },
+new BreadcrumbViewData { Name = "Estudiante" }
+};
+}
+<div class="m-content">
+
+    <div class="m-portlet m-portlet__student-info">
+        <div class="m-portlet__body">
+            <div class="student-picture">
+                <img src="~/images/demo/user.png"/>
+            </div>
+            <div class="student-detail-container">
+                <h3>@Model.FullName.ToUpper()<small> - @Model.Code.ToUpper()</small></h3>
+                <h5>@Model.Career.ToUpper()</h5>
+                <span> Ciclo actual&emsp;&emsp;: @Model.AcademicYear</span><br />                
+                <span>Plan de estudios&emsp;: @Model.CurriculumCode.ToUpper()</span>
+            </div>           
+        </div>
+    </div>
+
+    @*@if (Model.HasHistory)
+    {
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Historial de cursos aprobados
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-portlet__body">
+                <div class="m-form--label-align-right">
+                    <div class="row align-items-center">
+                        <div class="col-xl-8 order-2 order-xl-1">
+                            <div class="row">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" id="history_table"></table>
+            </div>
+        </div>
+    }*@
+
+        <div class="m-portlet">
+            <div class="m-portlet__head">
+                <div class="m-portlet__head-caption">
+                    <div class="m-portlet__head-title">
+                        <h3 class="m-portlet__head-text">
+                            Cursos Convalidados
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <form id="form-validate" class="m-form m-form--state" asp-action="UpdateRecognition" asp-controller="CourseRecognition" asp-area="Admin">
+                <div class="m-portlet__body">
+                    <input asp-for="Id" hidden />
+                    @*<table class="table table-bordered" id="history_table"></table>*@
+                    <table class="table table-bordered" id="course_table"></table>
+
+                    <div class="form-group m-form__group comment">
+                        <label>Comentario</label>
+                        <textarea name="Comment" class="form-control m-input" rows="3" required></textarea>
+                    </div>
+
+                    <div class="resolucion">
+                        @await Html.PartialAsync("_Resolution")
+                    </div>
+                </div>
+                <div class="m-portlet__foot m-portlet__no-border m-portlet__foot--fit">
+                    <div class="m-form__actions m-form__actions--solid">
+                        <div class="row">
+                            <div class="col-6">
+                                <a asp-action="Index" asp-controller="CourseRecognition" class="btn btn-secondary m-btn m-btn--icon">
+                                    <span>
+                                        <i class="la la-reply"></i>
+                                        <span>Atr&aacute;s</span>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="col-6 m--align-right">
+                                <button type="submit" class="btn btn-primary m-btn m-btn--icon" id="button_submit">
+                                    <span>
+                                        <i class="la la-archive"></i>
+                                        <span>Guardar</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+</div>
+
+@section Styles{
+    <link rel="stylesheet" href="~/css/areas/admin/courserecognition/validate.css" type="text/css" />
+}
+
+@section Scripts {
+    <script src="~/js/areas/admin/courserecognition/edit.js" asp-append-version="true"></script>
+}

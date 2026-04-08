@@ -1,0 +1,339 @@
+﻿@model AKDEMIC.ENTITIES.Models.Generals.ApplicationUser
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewBag.Section = "Qualifications";
+}
+@section angular {
+    <script asp-append-version="true" src="~/app/Controllers/CourseController.js"></script>
+}
+
+@section styles{
+    <link asp-append-version="true" rel="stylesheet" type="text/css" href="@Url.Content("~/css/indexQualification.css")">
+    <style>
+        .error {
+            pointer-events: none;
+            color: #e8e8e8;
+        }
+
+        .th {
+            background-color: #F1F2F2;
+        }
+    </style>
+}
+<div ng-controller="ListQualificationTeacher" id="QualificationList">
+    <div class="row" style="padding:5px 0px;">
+        <ul class="list-unstyled breadcrumb">
+            <li><a href="@Url.Action("Index", "Home")">@SharedLocalizer["BreadCrumpMainPage"]</a></li>
+            <li><a href="@Url.Action("Index", "Course" )?s={{SectionId}}" ng-if="Section">{{Section.name}}</a><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="width:17px;" /></li>
+            <li class="breadcrumb-active"><a href="#">@SharedLocalizer["BreadCrumpQualification"]</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-9" style="padding:0px;">
+            <div class="col-lg-12" style="margin: 8px 0px;display: flow-root;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/icon-calificaciones.svg" style="height:28px" />
+                <span class="title-header title-def">&nbsp;@SharedLocalizer["IndexQualificationTitle"]</span>
+                <a style="float: right;border:1px solid !important" class="btn btn-back btn-sm" href="@Url.Action("Index", "Course")?s={{SectionId}}">@SharedLocalizer["Back"]</a>
+                @if (!User.IsInRole(AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.ROLE_SUPERVISOR))
+                {
+                    <button ng-click="download();" id="report" data-url="@Url.Action("DownloadResults", "Qualification" )?sectionId={{SectionId}}" style="float: right;margin-right: 5px;" class="btn btn-sm">
+                        <i id="icon" class="fa fa-download" style="margin-right:  7px"></i>
+                        <img id="gif" src="~/images/loadingText.svg" style="max-height: 19px;display:none;margin-left: -4.3px;margin-right: 4px;" />
+                        @SharedLocalizer["Download"]
+                    </button>
+                    @if (AKDEMIC.LAURASSIA.Helpers.ConstantHelpers.CanShowPublishButton)
+                    {
+                        <a style="float: right;" class="btn btn-sm" href="@Url.Action("PublishGrade", "Qualification")?s={{SectionId}}">
+                            <i class="fa fa-pencil" style="margin-right:  7px"></i> Publicar notas
+                        </a>
+                    }
+                }
+            </div>
+            <div ng-if="!ListEvaluations || !Section" class="col-lg-12" style="padding-bottom:16px">
+                <div class="col-sm-12 item-Announcement item-qualification" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12" ng-if="ListEvaluations && Section" style="margin: 10px 0px;">
+                <span style="text-align: center;font-size: 20px;font-weight: 700;">@SharedLocalizer["BreadCrumpsTests"]</span>
+                <table class="table table-hover">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center">#</th>
+                            <th class="text-center">@SharedLocalizer["AddAnnouncementTitle"]</th>
+                            <th class="text-center">@SharedLocalizer["EvaluationsAddEvaluationLabelUnit"]</th>
+                            <th class="text-center">@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in ListEvaluations">
+                            <td class="text-center">{{$index+1}}</td>
+                            <td class="text-center">{{item.title}}</td>
+                            <td class="text-center">{{item.unidad}}</td>
+                            <td class="text-center"><a href="@Url.Action("ListQualification", "Qualification")?e={{item.evaluationId}}&s={{SectionId}}"><i class="fa fa-eye genericitem"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="ListEvaluations.length == 0" colspan="4">@SharedLocalizer["NoExam"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div ng-if="!listHomeworks || !Section" class="col-lg-12" style="padding-bottom:16px;">
+                <div class="col-sm-12 item-Announcement item-qualification" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12" ng-if="listHomeworks" style="margin: 10px 0px;">
+                <span style="text-align: center;font-size: 20px;font-weight: 700;">@SharedLocalizer["BreadCrumpHomeworks"]</span>
+                <table class="table table-hover" ng-if="listHomeworks">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center">#</th>
+                            <th class="text-center">@SharedLocalizer["AddAnnouncementTitle"]</th>
+                            <th class="text-center">@SharedLocalizer["EvaluationsAddEvaluationLabelUnit"]</th>
+                            <th class="text-center">@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listHomeworks">
+                            <td class="text-center">{{$index+1}}</td>
+                            <td class="text-center">{{item.title}}</td>
+                            <td class="text-center">{{item.unidad}}</td>
+                            <td class="text-center"><a href="@Url.Action("ListHomeworkUpload","Homework")?h={{item.id}}&s={{SectionId}}"><i class="fa fa-eye genericitem"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="listHomeworks.length == 0" colspan="4">@SharedLocalizer["NoHomework"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div ng-if="!listForums || !Section" class="col-lg-12" style="padding-bottom:16px;">
+                <div class="col-sm-12 item-Announcement item-qualification" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12" ng-if="listForums" style="margin: 10px 0px;">
+                <span style="text-align: center;font-size: 20px;font-weight: 700;">@SharedLocalizer["BreadCrumpsForums"]</span>
+                <table class="table table-hover" ng-if="listForums">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center">#</th>
+                            <th class="text-center">@SharedLocalizer["AddAnnouncementTitle"]</th>
+                            <th class="text-center">@SharedLocalizer["EvaluationsAddEvaluationLabelUnit"]</th>
+                            <th class="text-center">@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listForums">
+                            <td class="text-center">{{$index+1}}</td>
+                            <td class="text-center">{{item.name}}</td>
+                            <td class="text-center">{{item.unidadName}}</td>
+                            <td class="text-center"><a href="@Url.Action("ListForumsQualification", "Forum")?f={{item.forumId}}&s={{item.sectionId}}"><i class="fa fa-eye genericitem"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="listForums.length == 0" colspan="4">@SharedLocalizer["NoForum"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div ng-if="!listparticipations || !Section" class="col-lg-12" style="padding-bottom:16px;">
+                <div class="col-sm-12 item-Announcement item-qualification" style="padding-top:7px;padding-bottom:15px">
+                    <div class="timeline-wrapper" style="padding: 0px 16px;">
+                        <div class="timeline-item">
+                            <div class="animated-background" style="height:73px">
+                                <div class="background-masker header-top"></div>
+                                <div class="background-masker header-right" style="left:20%"></div>
+                                <div class="background-masker header-bottom"></div>
+                                <div class="background-masker subheader-right" style="left:60%;height:8px"></div>
+                                <div class="background-masker subheader-bottom" style="top: 31px;height: 7px;"></div>
+                                <div class="background-masker content-first-end" style="width: auto;left: 28%;right: 0;top: 38px;height: 8px;"></div>
+                                <div class="background-masker content-second-line" style="top:46px"></div>
+                                <div class="background-masker content-second-end" style="top:52px;left:15%"></div>
+                                <div class="background-masker content-third-line" style="top:59px"></div>
+                                <div class="background-masker content-third-end" style="top:65px;left:10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12" ng-if="listparticipations" style="margin: 10px 0px;">
+                <span style="text-align: center;font-size: 20px;font-weight: 700;">@SharedLocalizer["OtherQualifications"]</span>
+                @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS))
+                {
+                    <button ng-click="addOtherQualification()" style="float:right" id="add" class="btn btn-primary btn-sm">@SharedLocalizer["Add"] <i class="fa fa-plus"></i></button>
+                }
+                <table class="table table-hover" ng-if="listparticipations">
+                    <thead style="background-color:white">
+                        <tr class="title-def">
+                            <th class="text-center">#</th>
+                            <th class="text-center">@SharedLocalizer["AddAnnouncementTitle"]</th>
+                            <th class="text-center">@SharedLocalizer["EvaluationsAddEvaluationLabelUnit"]</th>
+                            <th class="text-center">@SharedLocalizer["Options"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in listparticipations">
+                            <td class="text-center">{{$index+1}}</td>
+                            <td class="text-center">{{item.name}}</td>
+                            <td class="text-center">{{item.unidadName}}</td>
+                            <td class="text-center">
+                                <a href="@Url.Action("ParticipationScore", "Qualification")?p={{item.id}}&s={{item.sectionId}}"><i class="fa fa-eye genericitem"></i></a>
+                                @if (User.IsInRole(ConstantHelpers.ROLES.TEACHERS)) { 
+                                    <a ng-click="editOtherQualification(item.id)" style="margin-left: 5px;"><i class="fa fa-pencil"></i></a>
+                                    <a ng-click="deleteOtherQualification(item.id)" style="margin-left: 5px;"><i class="fa fa-trash"></i></a>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center" ng-if="listparticipations.length == 0" colspan="4">@SharedLocalizer["NoQualification"]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-12">
+            <div class="col-lg-12" style="display:flex;margin:8px 0px;">
+                <img class="img-header" src="~/images/layout/icons/themes/@GeneralHelpers.GetTheme()/sidebar/icon-course.svg" style="padding-bottom: 0px;margin-top: 10.035px;margin-bottom: 10.035px;" />
+                <span class="title-header title-def" ng-if="Section" title="{{Section.name}}" style="margin-left:5px;">{{Section.name}}</span><img src="@Url.Content("~/images/loadingText.svg")" ng-if="!Section" style="margin-left:10px;height:35px" />
+            </div>
+            @await Html.PartialAsync("~/Views/Shared/_sidebarCourse.cshtml")
+        </div>
+    </div>
+    <div class="modal fade modal-size-large" id="add-modal" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="others-qualifications-form" action="#" method="post" class="form">
+                <div class="modal-content">
+                    <div class="modal-header background-def" style="">
+                        <button type="button" class="close" data-dismiss="modal" style="color:white" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="myModalLabel" style="color: #FFF">
+                            <i class="icmn-display"></i>&nbsp;&nbsp;@SharedLocalizer["OtherQualifications"]
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="col-lg-12">@SharedLocalizer["Name"]</label>
+                                <div class="col-lg-12">
+                                    <input class="form-control" id="Name" name="Name" style="width:100%" required />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="col-lg-12">@SharedLocalizer["Unit"]</label>
+                                <div class="col-lg-12">
+                                    <select class="form-control" id="unit-select" name="UnitId" style="width:100%" required>
+                                        <option value="{{item.id}}" ng-repeat="item in listunits">{{item.text}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="submit" class="btn btn-sm btn-primary">@SharedLocalizer["Save"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade modal-size-large" id="edit-modal" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="others-qualifications-form-edit" method="post" class="form">
+                <input type="hidden" name="otherqualificationId" id="otherqualificationId"/>
+                <div class="modal-content">
+                    <div class="modal-header background-def" style="">
+                        <button type="button" class="close" data-dismiss="modal" style="color:white" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="myModalLabel" style="color: #FFF">
+                            <i class="icmn-display"></i>&nbsp;&nbsp;Editar calificación
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="col-lg-12">@SharedLocalizer["Name"]</label>
+                                <div class="col-lg-12">
+                                    <input class="form-control" name="Name" style="width:100%" required />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="col-lg-12">@SharedLocalizer["Unit"]</label>
+                                <div class="col-lg-12">
+                                    <select class="form-control" id="unit-edit-select" name="UnitId" style="width:100%" required>
+                                        <option value="{{item.id}}" ng-repeat="item in listunits">{{item.text}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm" data-dismiss="modal">@SharedLocalizer["ScheduleIndexClose"]</button>
+                        <button type="submit" class="btn btn-sm btn-primary">@SharedLocalizer["Save"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        //function openmodaldata() {
+        //    angular.element(document.getElementById('QualificationList')).scope().units();
+        //}
+    </script>
+</div>
+
